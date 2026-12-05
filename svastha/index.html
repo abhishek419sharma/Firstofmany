@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Svastha — Learn Ayurveda, Step by Step</title>
+    <meta name="description" content="An interactive, illustrated course that takes you from zero to everyday Ayurveda: elements, doshas, agni, food, daily and seasonal rhythms, and a personal plan." />
+    <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply the saved theme before first paint, so there is no flash of the wrong colours.
+      (function () {
+        var theme = 'system', motion = 'system', size = 'default';
+        try {
+          var raw = localStorage.getItem('svastha:settings');
+          if (raw) {
+            var s = JSON.parse(raw).state || {};
+            theme = s.theme || theme; motion = s.motion || motion; size = s.textSize || size;
+          }
+        } catch (e) {}
+        var dark = theme === 'dark' || (theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        var d = document.documentElement;
+        d.dataset.theme = dark ? 'dark' : 'light';
+        if (motion === 'reduce') d.dataset.motion = 'reduce';
+        if (size !== 'default') d.dataset.textSize = size;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: Georgia, serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6">
+        Svastha is an interactive course and needs JavaScript to run. Please enable JavaScript in your browser settings and reload this page.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

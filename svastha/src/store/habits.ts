@@ -1,0 +1,60 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import type { LText } from '@/content/schema';
+import { jsonStorage, KEYS } from './storage';
+
+export type Habit = {
+  id: string;
+  label: LText | string;
+  fromLesson?: string;
+  days: number[]; // 0 = Sunday
+  createdAt: string;
+  archived?: boolean;
+};
+export type Habits = { list: Habit[]; log: Record<string, string[]> };
+
+const empty = (): Habits => ({ list: [], log: {} });
+export const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
+
+type Actions = {
+  add: (h: Omit<Habit, 'createdAt' | 'days'> & { days?: number[] }) => void;
+  toggle: (day: string, id: string) => void;
+  archive: (id: string, archived: boolean) => void;
+  remove: (id: string) => void;
+  reset: () => void;
+  replace: (h: Habits) => void;
+};
+
+export const useHabits = create<Habits & Actions>()(
+  persist(
+    (set, get) => ({
+      ...empty(),
+      add: (h) => {
+        const existing = get().list.find((x) => x.id === h.id);
+        if (existing) {
+          if (existing.archived) set({ list: get().list.map((x) => (x.id === h.id ? { ...x, archived: false } : x)) });
+          return;
+        }
+        set({ list: [...get().list, { ...h, days: h.days ?? EVERY_DAY, createdAt: new Date().toISOString() }] });
+      },
+      toggle: (day, id) => {
+        const done = get().log[day] ?? [];
+        const next = done.includes(id) ? done.filter((x) => x !== id) : [...done, id];
+        set({ log: { ...get().log, [day]: next } });
+      },
+      archive: (id, archived) => set({ list: get().list.map((x) => (x.id === id ? { ...x, archived } : x)) }),
+      remove: (id) => set({ list: get().list.filter((x) => x.id !== id) }),
+      reset: () => set(empty()),
+      replace: (h) => set({ ...empty(), ...h }),
+    }),
+    {
+      name: KEYS.habits,
+      version: 1,
+      storage: jsonStorage,
+      partialize: ({ list, log }) => ({ list, log }),
+      migrate: (state) => ({ ...empty(), ...(state as Partial<Habits>) }),
+    },
+  ),
+);
+
+export const pickHabits = ({ list, log }: Habits): Habits => ({ list, log });

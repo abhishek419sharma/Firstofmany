@@ -1,0 +1,53 @@
+/**
+ * The course: the generated outline of all 19 modules, plus the modules that are fully built.
+ * Built modules load on demand, one chunk per module.
+ */
+import { COURSE_OUTLINE } from './course-outline';
+import type { LessonOutline, LevelOutline, ModuleContent, ModuleOutline } from './schema';
+
+export const LEVELS: LevelOutline[] = COURSE_OUTLINE;
+export const MODULES: ModuleOutline[] = LEVELS.flatMap((l) => l.modules);
+export const MODULE_BY_ID: Record<string, ModuleOutline> = Object.fromEntries(MODULES.map((m) => [m.id, m]));
+export const LESSON_ORDER: string[] = MODULES.flatMap((m) => m.lessons.map((l) => l.id));
+export const LESSON_OUTLINE: Record<string, LessonOutline & { module: string }> = Object.fromEntries(
+  MODULES.flatMap((m) => m.lessons.map((l) => [l.id, { ...l, module: m.id }])),
+);
+
+const loaders: Record<string, () => Promise<{ default: ModuleContent }>> = {
+  m1: () => import('./lessons/m01'),
+};
+
+export const BUILT_MODULES = Object.keys(loaders);
+export const isBuilt = (moduleId: string) => moduleId in loaders;
+export const moduleOf = (lessonId: string) => LESSON_OUTLINE[lessonId]?.module;
+export const levelOf = (moduleId: string) => LEVELS.find((l) => l.modules.some((m) => m.id === moduleId));
+
+const cache = new Map<string, ModuleContent>();
+const pending = new Map<string, Promise<ModuleContent>>();
+
+export function getLoadedModule(id: string): ModuleContent | undefined {
+  return cache.get(id);
+}
+
+export function loadModule(id: string): Promise<ModuleContent> {
+  const hit = cache.get(id);
+  if (hit) return Promise.resolve(hit);
+  const inflight = pending.get(id);
+  if (inflight) return inflight;
+  const load = loaders[id];
+  if (!load) return Promise.reject(new Error(`Module ${id} is in preparation`));
+  const p = load().then((m) => {
+    cache.set(id, m.default);
+    pending.delete(id);
+    return m.default;
+  });
+  pending.set(id, p);
+  return p;
+}
+
+export function loadAllBuilt(): Promise<ModuleContent[]> {
+  return Promise.all(BUILT_MODULES.map(loadModule));
+}
+
+/** Lessons that are built and therefore can be opened. */
+export const BUILT_LESSONS: string[] = MODULES.filter((m) => isBuilt(m.id)).flatMap((m) => m.lessons.map((l) => l.id));

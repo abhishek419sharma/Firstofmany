@@ -1,0 +1,38 @@
+/**
+ * Badges available so far. Module badges are added as each module is built (names from docs/01-curriculum.md),
+ * so every badge listed can actually be earned.
+ */
+import type { Badge } from './schema';
+
+export const BADGES: Badge[] = [
+  {
+    id: 'first-leaf', emblem: 'leaf', rule: { kind: 'module-complete', module: 'm1' },
+    title: { en: 'First Leaf' },
+    description: { en: 'Completed Module 1, What Ayurveda Is.' },
+  },
+  {
+    id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
+    title: { en: 'First Look' },
+    description: { en: 'Took the Quick Dosha Quiz.' },
+  },
+  {
+    id: 'three-dawns', emblem: 'sun', rule: { kind: 'streak', days: 3 },
+    title: { en: 'Three Dawns' },
+    description: { en: 'Learned or practised on three days in a row.' },
+  },
+  {
+    id: 'one-week', emblem: 'moon', rule: { kind: 'streak', days: 7 },
+    title: { en: 'A Quarter Moon' },
+    description: { en: 'Learned or practised seven days in a row.' },
+  },
+  {
+    id: 'twenty-five-cards', emblem: 'knot', rule: { kind: 'flashcards-reviewed', count: 25 },
+    title: { en: 'Memory Knot' },
+    description: { en: 'Reviewed 25 flashcards.' },
+  },
+  {
+    id: 'four-mastered', emblem: 'flame', rule: { kind: 'lessons-mastered', count: 4 },
+    title: { en: 'Steady Flame' },
+    description: { en: 'Mastered four lessons (4 out of 5 or better on the quiz).' },
+  },
+];

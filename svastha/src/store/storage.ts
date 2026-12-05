@@ -1,0 +1,64 @@
+/**
+ * Storage that never throws. localStorage is used when it works; otherwise (private browsing, a full disk,
+ * blocked storage) the app keeps working in memory and a quiet banner suggests an export.
+ */
+import { createJSONStorage, type StateStorage } from 'zustand/middleware';
+
+const memory = new Map<string, string>();
+let failed = false;
+const listeners = new Set<() => void>();
+
+function markFailed() {
+  if (failed) return;
+  failed = true;
+  listeners.forEach((fn) => fn());
+}
+
+const safe: StateStorage = {
+  getItem(key) {
+    try {
+      const v = window.localStorage.getItem(key);
+      return v ?? memory.get(key) ?? null;
+    } catch {
+      markFailed();
+      return memory.get(key) ?? null;
+    }
+  },
+  setItem(key, value) {
+    memory.set(key, value);
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      markFailed();
+    }
+  },
+  removeItem(key) {
+    memory.delete(key);
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      markFailed();
+    }
+  },
+};
+
+export const jsonStorage = createJSONStorage(() => safe);
+export const rawStorage = safe;
+
+export const storageHealth = {
+  get failed() {
+    return failed;
+  },
+  subscribe(fn: () => void) {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  },
+};
+
+export const KEYS = {
+  settings: 'svastha:settings',
+  profile: 'svastha:profile',
+  progress: 'svastha:progress',
+  cards: 'svastha:cards',
+  habits: 'svastha:habits',
+} as const;

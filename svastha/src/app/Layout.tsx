@@ -15,6 +15,7 @@ import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 import { storageHealth } from '@/store/storage';
 import { startTabSync } from '@/store/sync';
+import { PREVIEW } from './target';
 import { Emblem, Icon, IconSprite, type IconName } from '@/ui/Icon';
 import { Loading } from '@/ui/kit';
 import { useL } from './hooks';
@@ -59,12 +60,21 @@ function useThemeSync() {
   }, [textSize]);
 }
 
-/** After each navigation, move focus to the page's main heading (not on first load). */
+// Whether the reader has clicked, tapped or pressed a key yet. A redirect on load (Today → Welcome, a lesson's
+// canonical address) is not their navigation, so it must not move focus; sandboxed frames refuse it anyway.
+let interacted = false;
+if (typeof window !== 'undefined') {
+  const mark = () => { interacted = true; };
+  window.addEventListener('pointerdown', mark, { capture: true, once: true });
+  window.addEventListener('keydown', mark, { capture: true, once: true });
+}
+
+/** After each navigation the reader makes, move focus to the page's main heading (not on load or redirects). */
 function useRouteFocus() {
   const { pathname, hash } = useLocation();
   const first = useRef(true);
   useEffect(() => {
-    if (first.current) {
+    if (first.current || !interacted) {
       first.current = false;
       return;
     }
@@ -125,8 +135,8 @@ function StorageBanner() {
   return (
     <div className="storage-banner no-print" role="status">
       <Icon name="alert" className="icon-md" />
-      <span>{t('app.storageFailed')}</span>
-      <Link to="/me#data">{t('app.exportNow')}</Link>
+      <span>{PREVIEW ? t('app.storagePreview') : t('app.storageFailed')}</span>
+      {!PREVIEW && <Link to="/me#data">{t('app.exportNow')}</Link>}
     </div>
   );
 }

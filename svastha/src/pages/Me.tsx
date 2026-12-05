@@ -4,6 +4,7 @@
  */
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
+import { PREVIEW } from '@/app/target';
 import { useTranslation } from 'react-i18next';
 import { BADGES } from '@/content/badges';
 import { liveStreak } from '@/engine/badges';
@@ -251,10 +252,13 @@ function DataSection() {
   return (
     <Section id="data" title={t('me.data')}>
       <p>{t('me.dataNote')}</p>
+      {PREVIEW && <p className="hint">{t('me.previewExport')}</p>}
       <div className="btn-row">
-        <button type="button" className="btn btn-primary" onClick={() => downloadBackup(today)}>
-          <Icon name="download" /> {t('me.export')}
-        </button>
+        {!PREVIEW && (
+          <button type="button" className="btn btn-primary" onClick={() => downloadBackup(today)}>
+            <Icon name="download" /> {t('me.export')}
+          </button>
+        )}
         <button type="button" className="btn btn-secondary" onClick={() => file.current?.click()}>
           <Icon name="upload" /> {t('me.import')}
         </button>

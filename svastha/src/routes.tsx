@@ -1,4 +1,5 @@
-import { createBrowserRouter, type RouteObject } from 'react-router';
+import { createBrowserRouter, createMemoryRouter, type RouteObject } from 'react-router';
+import { PREVIEW } from './app/target';
 import type { ComponentType } from 'react';
 import Layout from './app/Layout';
 import { PageError, RootError } from './app/ErrorPage';
@@ -40,4 +41,4 @@ export const routes: RouteObject[] = [
 ];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-export const router = createBrowserRouter(routes, base ? { basename: base } : undefined);
+export const router = PREVIEW ? createMemoryRouter(routes) : createBrowserRouter(routes, base ? { basename: base } : undefined);

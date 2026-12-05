@@ -14,7 +14,10 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type check, unit and content tests, font check, then a static build in dist/
 npm run e2e        # after a build. Playwright: setup → lesson → quiz → unlock, backup round trip, 375 px crawl, axe, print
+npm run build:preview  # the same app for a claude.ai preview page, in dist-preview/ (see below)
 ```
+
+The preview build routes in memory, because the claude.ai viewer keeps the page at one address. That viewer runs pages in a sandboxed frame, so the preview switches off what the frame refuses: printing and export (each replaced by a short note), device location (the city picker stays) and, where the browser blocks storage there, saving progress (a banner says so). Everything else is the same code as the website build.
 
 Phase 2 contains the app shell (light and dark, three text sizes, reduced motion), Today (live dosha clock from your sunrise, the current season, next lesson, habits, flashcards), the course map, module pages and printable cheat sheets, the lesson template with all its parts, setup, My Ayurveda (constitution, badges, habits, settings, place and seasons, export, import and erase), the glossary, search, spaced-repetition flashcards, the practice tools that exist so far (Live Dosha Clock, Quick Dosha Quiz), and the Sources, Disclaimer and About pages.
 

@@ -68,6 +68,17 @@ test('the Module 1 cheat sheet prints on one page (A4 and Letter)', async ({ pag
   }
 });
 
+test('on a wide screen the top bar keeps its height on a short page', async ({ page, context }) => {
+  await seed(context);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const url of ['/search', '/learn']) {
+    await page.goto(url);
+    await page.waitForLoadState('networkidle');
+    const height = await page.locator('.topbar').evaluate((el) => el.getBoundingClientRect().height);
+    expect(height, url).toBeLessThan(80);
+  }
+});
+
 test('accessibility of interactive states: feedback, open panels, popover, dialog', async ({ page, context }) => {
   test.setTimeout(120_000);
   await seed(context, { settings: { skipAhead: true } });

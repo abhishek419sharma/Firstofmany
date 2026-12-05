@@ -11,6 +11,7 @@ import { deviceTimeZone, parseHM } from '@/engine/dates';
 import { normalizeTerm } from '@/engine/search';
 import { SIX, SIX_STARTS } from '@/engine/seasons';
 import { useL } from '@/app/hooks';
+import { PREVIEW } from '@/app/target';
 import { announce } from '@/app/notify';
 import { useProfile, type Location } from '@/store/profile';
 import { Icon } from './Icon';
@@ -112,17 +113,22 @@ export function PlacePicker({ suggestSeasons = false }: { suggestSeasons?: boole
           )}
         </div>
       )}
-      <div className="btn-row">
-        <button type="button" className="btn btn-secondary" onClick={useDevice} disabled={status === 'locating'}>
-          <Icon name="location" /> {status === 'locating' ? t('app.loading') : t('place.useDevice')}
-        </button>
-        {location && (
-          <button type="button" className="btn btn-quiet" onClick={() => save(undefined)}>
-            {t('place.none')}
-          </button>
-        )}
-      </div>
-      <p className="hint">{t('place.deviceNote')}</p>
+      {/* The claude.ai preview runs in a frame that may not ask for the device's location, so it offers cities only. */}
+      {(!PREVIEW || location) && (
+        <div className="btn-row">
+          {!PREVIEW && (
+            <button type="button" className="btn btn-secondary" onClick={useDevice} disabled={status === 'locating'}>
+              <Icon name="location" /> {status === 'locating' ? t('app.loading') : t('place.useDevice')}
+            </button>
+          )}
+          {location && (
+            <button type="button" className="btn btn-quiet" onClick={() => save(undefined)}>
+              {t('place.none')}
+            </button>
+          )}
+        </div>
+      )}
+      {!PREVIEW && <p className="hint">{t('place.deviceNote')}</p>}
       {status === 'failed' && <p role="alert" className="form-error">{t('place.deviceFailed')}</p>}
     </div>
   );

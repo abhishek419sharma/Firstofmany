@@ -1,5 +1,6 @@
 /** A module's one-page cheat sheet. "Print or save as PDF" uses the print stylesheet, which fits it on one page. */
 import { Link, useParams } from 'react-router';
+import { PREVIEW } from '@/app/target';
 import { useTranslation } from 'react-i18next';
 import { MODULE_BY_ID } from '@/content/course';
 import { useL, useModuleContent, useTitle } from '@/app/hooks';
@@ -37,10 +38,16 @@ export default function CheatSheet() {
     <div className="page page-narrow">
       <nav className="crumbs no-print"><Link to={moduleUrl(mod.id)}><Icon name="left" className="icon-sm" /> {t('sheet.back')}</Link></nav>
       <div className="sheet-actions no-print">
-        <button type="button" className="btn btn-primary" onClick={() => window.print()}>
-          <Icon name="print" /> {t('sheet.print')}
-        </button>
-        <p className="hint">{t('sheet.printHint')}</p>
+        {PREVIEW ? (
+          <p className="hint">{t('sheet.previewPrint')}</p>
+        ) : (
+          <>
+            <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+              <Icon name="print" /> {t('sheet.print')}
+            </button>
+            <p className="hint">{t('sheet.printHint')}</p>
+          </>
+        )}
       </div>
       <article className="sheet">
         <p className="label">{t('app.module', { n: mod.number })} · {mod.title}</p>

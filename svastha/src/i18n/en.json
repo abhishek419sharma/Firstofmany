@@ -19,7 +19,8 @@
     "module": "Module {{n}}",
     "level": "Level {{n}}",
     "inPreparation": "In preparation",
-    "provisional": "Provisional"
+    "provisional": "Provisional",
+    "storagePreview": "This preview cannot save progress in this browser, so it starts fresh each time you open it."
   },
   "nav": {
     "learn": "Learn",
@@ -463,7 +464,8 @@
     "resetDone": "All data erased.",
     "redoOnboarding": "Go through setup again",
     "more": "More",
-    "streakBest": "Best streak: {{count}} days",
+    "streakBest_one": "Best streak: {{count}} day",
+    "streakBest_other": "Best streak: {{count}} days",
     "history": "Earlier results",
     "importReplaces": "Your current data will be replaced. You can undo this straight afterwards.",
     "removed": "Removed",
@@ -477,7 +479,8 @@
       "day": "Your day",
       "data": "Your data",
       "more": "More"
-    }
+    },
+    "previewExport": "Export is switched off in this claude.ai preview. It works when the course is hosted as its own website. Import still works."
   },
   "practice": {
     "title": "Practice",
@@ -495,7 +498,8 @@
     "print": "Print or save as PDF",
     "printHint": "In the print dialog, choose “Save as PDF” to download it.",
     "footer": "Svastha · Module {{n}} cheat sheet · Educational, not medical advice.",
-    "back": "Back to the module"
+    "back": "Back to the module",
+    "previewPrint": "Printing is switched off in this claude.ai preview. It works when the course is hosted as its own website."
   },
   "pages": {
     "sources": "Sources and further reading",

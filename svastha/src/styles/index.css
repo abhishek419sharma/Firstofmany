@@ -121,7 +121,9 @@ html[data-theme="dark"] {
   .mainnav a[aria-current="page"], .mainnav a.active { color: var(--indigo); }
   .mainnav a.active .icon { --wash: var(--indigo-tint); }
   @media (min-width: 1024px) {
-    .shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+    /* The rail is a full screen tall and spans both rows: on a short page the spare height must go to the content row, */
+    /* not be shared with the top bar. */
+    .shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto 1fr; }
     .mainnav { position: sticky; top: 0; height: 100vh; border-top: 0; border-right: 1px solid var(--line); padding: 84px 12px 20px; grid-row: 1 / span 2; }
     .mainnav ul { grid-template-columns: 1fr; gap: 4px; }
     .mainnav a { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 0 14px; font-size: .9375rem; }

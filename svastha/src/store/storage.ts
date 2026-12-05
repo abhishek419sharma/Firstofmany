@@ -55,6 +55,16 @@ export const storageHealth = {
   },
 };
 
+/**
+ * New data for a store, replacing the old wholesale. Zustand's `set` merges, so an optional field the new data
+ * lacks (a name, a location) would otherwise survive an erase or an import. Actions are kept.
+ */
+export function wholesale<T extends object>(current: object, next: T): T {
+  const out = { ...next } as Record<string, unknown>;
+  for (const [k, v] of Object.entries(current)) if (typeof v !== 'function' && !(k in out)) out[k] = undefined;
+  return out as T;
+}
+
 export const KEYS = {
   settings: 'svastha:settings',
   profile: 'svastha:profile',

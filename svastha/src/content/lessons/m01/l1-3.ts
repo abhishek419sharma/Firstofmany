@@ -61,7 +61,7 @@ export const lesson: Lesson = {
       type: 'diagram',
       id: 'health-verse-map',
       alt: { en: 'Sushruta’s two-line verse, with each phrase linked to one segment of a six-part mandala.' },
-      longDesc: { en: 'On the left, the verse in Devanagari and IAST, split into six phrases. Lines link each phrase to a segment of a mandala on the right: balanced doshas, balanced agni and balanced tissues and wastes form the outer, bodily ring; a clear, content self, senses and mind form the inner ring. At the centre is the word {sa|svastha}.' },
+      longDesc: { en: 'A mandala of six numbered segments, with the verse below it split into six numbered phrases; each number marks a phrase and its segment. The outer ring, the body, holds 1 balanced doshas ({sa|samadoṣaḥ}), 2 balanced agni ({sa|samāgniḥ}) and 3 balanced tissues and wastes ({sa|samadhātumalakriyaḥ}). The inner ring, the inner life, holds 4 a clear, content self, 5 clear senses and 6 a clear, calm mind (together, {sa|prasannātmendriyamanāḥ}). At the centre is the word {sa|svastha}, healthy.' },
       caption: { en: 'Sushruta’s verse, mapped onto the Health Mandala you can explore next.' },
     },
     {

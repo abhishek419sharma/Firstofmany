@@ -1,0 +1,104 @@
+/** One practice tool, full size. */
+import { lazy, Suspense } from 'react';
+import { Link, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { CLOCK_NOTES } from '@/content/time/clock';
+import { CLOCK_TOOL_TEXT, TOOL_BY_ID } from '@/content/practice';
+import { formatClock } from '@/engine/dates';
+import { useL, useTitle } from '@/app/hooks';
+import { lessonUrl, moduleUrl } from '@/app/urls';
+import { useProfile } from '@/store/profile';
+import { useSettings } from '@/store/settings';
+import { ClockDial, useClock } from '@/ui/DoshaClock';
+import { Icon } from '@/ui/Icon';
+import { doshaClass, Segmented, Tags } from '@/ui/kit';
+import { usePlaceLabel } from '@/ui/PlaceSettings';
+import { Rich } from '@/ui/Rich';
+import NotFound from './NotFound';
+
+const QuickDoshaQuiz = lazy(() => import('@/interactives/m01/QuickDoshaQuiz'));
+
+export default function PracticeTool() {
+  const { t } = useTranslation();
+  const l = useL();
+  const { tool: id } = useParams();
+  const tool = id ? TOOL_BY_ID[id] : undefined;
+  useTitle(tool ? `${l(tool.title)} · ${t('practice.title')}` : undefined);
+  if (!tool) return <NotFound />;
+  return (
+    <div className="page page-narrow">
+      <nav className="crumbs"><Link to="/practice"><Icon name="left" className="icon-sm" /> {t('practice.back')}</Link></nav>
+      <header className="page-head">
+        <h1>{l(tool.title)}</h1>
+        <p className="lede">{l(tool.text)}</p>
+      </header>
+      {!tool.built ? (
+        <p className="note-box">
+          {t('app.inPreparation')}. <Link to={moduleUrl(`m${tool.module}`)}>{t('practice.later', { n: tool.module })}</Link>
+        </p>
+      ) : tool.id === 'dosha-clock' ? (
+        <ClockTool />
+      ) : (
+        <>
+          <Suspense fallback={<p className="muted" role="status">{t('app.loading')}</p>}>
+            <section className="interactive"><QuickDoshaQuiz /></section>
+          </Suspense>
+          {tool.lesson && <p className="hint" style={{ marginTop: 16 }}><Link to={lessonUrl(tool.lesson)}>{t('practice.from', { id: tool.lesson })}</Link></p>}
+        </>
+      )}
+    </div>
+  );
+}
+
+function ClockTool() {
+  const { t } = useTranslation();
+  const l = useL();
+  const mode = useSettings((s) => s.clockMode);
+  const setSettings = useSettings((s) => s.set);
+  const location = useProfile((s) => s.location);
+  const placeLabel = usePlaceLabel();
+  const { minute, sun, blocks, current } = useClock(mode);
+  const sourceNote =
+    sun.source === 'fixed' ? t('today.fixedSunrise')
+    : sun.source === 'polar' ? t('today.polar')
+    : sun.source === 'default' ? t('today.noPlace')
+    : t('today.sunFor', { place: placeLabel(location) });
+  return (
+    <div className="clock-tool">
+      <Segmented<'simple' | 'classical'>
+        label={t('today.clockLabel')}
+        value={mode}
+        onChange={(v) => setSettings({ clockMode: v })}
+        options={[{ value: 'simple', label: t('today.simpleClock') }, { value: 'classical', label: t('today.classicalClock') }]}
+      />
+      <p className="hint">{mode === 'simple' ? t('today.simpleClockNote') : t('today.classicalClockNote')}</p>
+      <div className="clock-tool-dial">
+        <ClockDial blocks={blocks} current={current} minute={minute} sun={sun} large />
+      </div>
+      <p className="muted center">
+        {t('today.sunriseSunset', { sunrise: formatClock(sun.sunrise), sunset: formatClock(sun.sunset) })}. {sourceNote}
+        {sun.source === 'default' && <> <Link to="/me#place">{t('today.setCity')}</Link></>}
+      </p>
+      <Tags tags={mode === 'simple' ? ['modern'] : ['classical']} />
+      <h2>{t('practice.periods')}</h2>
+      <ol className="period-list">
+        {blocks.map((b) => {
+          const note = CLOCK_NOTES[b.dosha];
+          const now = b.index === current.index;
+          return (
+            <li key={b.index} className={`period ${doshaClass(b.dosha)}${now ? ' now' : ''}`} aria-current={now ? 'time' : undefined}>
+              <p className="period-time">
+                <strong>{formatClock(b.start)} – {formatClock(b.end)}</strong>
+                {now && <span className="chip">{t('today.now')}</span>}
+              </p>
+              <h3 className="d-text"><Icon name={b.dosha} /> {t('dosha.time', { dosha: t(`dosha.${b.dosha}`) })} · <span className="muted">{l(note.quality)}</span></h3>
+              <p>{l(b.part === 'day' ? note.day : note.night)}</p>
+            </li>
+          );
+        })}
+      </ol>
+      <h2>{t('practice.aboutClock')}</h2>
+      {CLOCK_TOOL_TEXT.map((x, i) => <p key={i}><Rich text={x} /></p>)}
+    </div>
+  );
+}

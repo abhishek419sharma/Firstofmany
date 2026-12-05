@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { LText } from '@/content/schema';
-import { jsonStorage, KEYS } from './storage';
+import { jsonStorage, KEYS, wholesale } from './storage';
 
 export type Habit = {
   id: string;
@@ -44,8 +44,8 @@ export const useHabits = create<Habits & Actions>()(
       },
       archive: (id, archived) => set({ list: get().list.map((x) => (x.id === id ? { ...x, archived } : x)) }),
       remove: (id) => set({ list: get().list.filter((x) => x.id !== id) }),
-      reset: () => set(empty()),
-      replace: (h) => set({ ...empty(), ...h }),
+      reset: () => set((s) => wholesale(s, empty())),
+      replace: (h) => set((s) => wholesale(s, { ...empty(), ...h })),
     }),
     {
       name: KEYS.habits,

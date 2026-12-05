@@ -1,0 +1,67 @@
+import type { BrowserContext, Page } from '@playwright/test';
+
+/** Every console error, console warning and uncaught exception on the page, tagged with the URL it happened on. */
+export function watchErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error' || m.type() === 'warning') errors.push(`${page.url()} console.${m.type()}: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => errors.push(`${page.url()} uncaught: ${e.message}`));
+  return errors;
+}
+
+/** Start with a learner who has finished setup. Extra settings (theme, skipAhead…) and profile fields can be given. */
+export async function seed(context: BrowserContext, opts: { profile?: Record<string, unknown>; settings?: Record<string, unknown> } = {}) {
+  await context.addInitScript((o) => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('svastha:profile', JSON.stringify({ state: { onboarded: true, ...o.profile }, version: 1 }));
+    if (o.settings) localStorage.setItem('svastha:settings', JSON.stringify({ state: o.settings, version: 1 }));
+  }, opts);
+}
+
+/** Answer the question on screen with its first option (any score opens the next lesson), then check it. */
+export async function answerQuestion(page: Page) {
+  const selects = page.locator('.match select');
+  if (await selects.count()) {
+    for (const s of await selects.all()) await s.selectOption({ index: 1 });
+  } else if (!(await page.locator('.order-list').count())) {
+    await page.locator('.opts button.opt').first().click();
+  }
+  await page.getByRole('button', { name: 'Check answer' }).click();
+}
+
+/** Problems a reader would see: sideways scrolling, and rich-text markup shown as raw symbols. */
+export async function layoutProblems(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const out: string[] = [];
+    const vw = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth > vw) {
+      const culprits: string[] = [];
+      for (const el of document.querySelectorAll<HTMLElement>('body *')) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || r.right <= vw + 1 || getComputedStyle(el).position === 'fixed') continue;
+        let p = el.parentElement;
+        let clipped = false;
+        while (p) {
+          if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(p).overflowX)) { clipped = true; break; }
+          p = p.parentElement;
+        }
+        if (!clipped) culprits.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')}`);
+      }
+      out.push(`scrolls sideways (${document.documentElement.scrollWidth} > ${vw}): ${culprits.slice(0, 5).join(', ')}`);
+    }
+    const raw = (document.querySelector('main') ?? document.body).innerText.match(/\{(sa|deva|hi|hi-Latn)\||\[\[|\]\]|\*\*|\[\^|\{\{/g);
+    if (raw) out.push(`raw markup on screen: ${[...new Set(raw)].join(' ')}`);
+    return out;
+  });
+}
+
+export const ROUTES = [
+  '/', '/learn', '/learn/1', '/learn/2', '/learn/1/cheat-sheet', '/learn/2/cheat-sheet',
+  '/practice', '/practice/dosha-clock', '/practice/quick-dosha-quiz', '/practice/dosha-simulator',
+  '/glossary', '/glossary/dosha', '/glossary/trayopastambha', '/search?q=dosha', '/search?q=zzzz',
+  '/cards', '/me', '/sources', '/disclaimer', '/about', '/no-such-page', '/welcome', '/learn/2/1',
+];
+export const BUILT_LESSONS = ['1.1', '1.2', '1.3', '1.4'];
+export const lessonPath = (id: string, folio = '') => `/learn/${id.replace('.', '/')}${folio ? `/${folio}` : ''}`;

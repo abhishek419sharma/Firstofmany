@@ -1,0 +1,83 @@
+/**
+ * Practice tools: interactives that are also useful outside their lessons. A tool opens here once the module
+ * that teaches it is built; until then the list says which module brings it.
+ */
+import type { LText } from './schema';
+
+export type PracticeTool = {
+  id: string;
+  title: LText;
+  text: LText;
+  /** Taught in this module (number). */
+  module: number;
+  /** For tools that started life in a lesson. */
+  lesson?: string;
+  built: boolean;
+};
+
+export const PRACTICE_TOOLS: PracticeTool[] = [
+  {
+    id: 'dosha-clock', module: 10, built: true,
+    title: { en: 'Live Dosha Clock' },
+    text: { en: 'The day as six periods of Kapha, Pitta and Vata, worked out from your own sunrise, with a note on what each period suits.' },
+  },
+  {
+    id: 'quick-dosha-quiz', module: 1, lesson: '1.4', built: true,
+    title: { en: 'Quick Dosha Quiz' },
+    text: { en: 'Ten questions about your lifelong tendencies. Your provisional result shapes every “For you” box until the full assessment.' },
+  },
+  {
+    id: 'dosha-simulator', module: 3, built: false,
+    title: { en: 'Dosha Balance Simulator' },
+    text: { en: 'Change food, weather, sleep and stress, and watch how each dosha responds.' },
+  },
+  {
+    id: 'agni-simulator', module: 5, built: false,
+    title: { en: 'Digestive Fire Simulator' },
+    text: { en: 'See how meal timing, quantity and the qualities of food strengthen or weaken digestion.' },
+  },
+  {
+    id: 'food-explorer', module: 9, built: false,
+    title: { en: 'Food Explorer' },
+    text: { en: 'About 180 foods, each with its tastes, qualities and effect on each dosha.' },
+  },
+  {
+    id: 'my-plate', module: 9, built: false,
+    title: { en: 'My Plate' },
+    text: { en: 'Build a plate for your constitution and the season, filtered for the way you eat.' },
+  },
+  {
+    id: 'combination-checker', module: 10, built: false,
+    title: { en: 'Food Combination Checker' },
+    text: { en: 'Check food pairings that the classical texts call incompatible, and the reasons they give.' },
+  },
+  {
+    id: 'season-wheel', module: 12, built: false,
+    title: { en: 'Season Wheel' },
+    text: { en: 'The six seasons as a wheel: what builds, flares and settles in each, and how to adjust food and routine.' },
+  },
+  {
+    id: 'breath-pacer', module: 16, built: false,
+    title: { en: 'Breath Pacer' },
+    text: { en: 'Slow, even breathing with a visual guide, and patterns suited to each dosha.' },
+  },
+  {
+    id: 'meditation-timer', module: 16, built: false,
+    title: { en: 'Meditation Timer' },
+    text: { en: 'A quiet timer with gentle bells, for a practice of any length.' },
+  },
+  {
+    id: 'pose-player', module: 16, built: false,
+    title: { en: 'Pose Sequence Player' },
+    text: { en: 'Short yoga sequences played step by step, adapted for each dosha.' },
+  },
+];
+
+export const TOOL_BY_ID: Record<string, PracticeTool> = Object.fromEntries(PRACTICE_TOOLS.map((x) => [x.id, x]));
+
+/** Text for the Live Dosha Clock tool page. */
+export const CLOCK_TOOL_TEXT: LText[] = [
+  { en: 'Ayurveda describes the day as moving through the qualities of the three doshas. In the classical account, Kapha predominates in the first part of the day and of the night, Pitta in the middle and Vata at the end (Ashtanga Hridayam, Sutrasthana ch. 1).' },
+  { en: 'The simple clock divides the day into six blocks of four hours counted from sunrise. It is a modern simplification: easy to remember, but not in the classical texts. The classical clock divides daylight and darkness each into thirds, so the periods grow and shrink with the seasons.' },
+  { en: 'The clock uses your sunrise: from your city or device location if you gave one, from a fixed time you chose, or 6:00 if neither. Module 10 shows how to plan meals and sleep around it.' },
+];

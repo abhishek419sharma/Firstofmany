@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import type { DietPref, Season, SeasonModel } from '@/content/schema';
 import type { Goal } from '@/content/vocab';
 import type { AssessmentResult } from '@/engine/scoring';
-import { jsonStorage, KEYS } from './storage';
+import { jsonStorage, KEYS, wholesale } from './storage';
 
 export type Location = { cityId?: string; label: string; lat: number; lon: number; tz: string; source: 'city' | 'device' };
 
@@ -66,8 +66,8 @@ export const useProfile = create<Profile & Actions>()(
         delete results[which];
         set({ results, updatedAt: new Date().toISOString() });
       },
-      reset: () => set(defaultProfile()),
-      replace: (p) => set({ ...defaultProfile(), ...p }),
+      reset: () => set((s) => wholesale(s, defaultProfile())),
+      replace: (p) => set((s) => wholesale(s, { ...defaultProfile(), ...p })),
     }),
     {
       name: KEYS.profile,

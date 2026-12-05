@@ -89,7 +89,7 @@ export const lesson: Lesson = {
     minutes: 5,
   },
   takeaways: [
-    { en: 'Āyurveda means knowledge of life: āyus (life) + veda (knowledge).' },
+    { en: '{sa|Āyurveda} means knowledge of life: {sa|āyus} (life) + {sa|veda} (knowledge).' },
     { en: 'Charaka defines life as body, senses, mind and self held together.' },
     { en: 'Ayurveda is mainly a way of living: food, rhythm, sleep and the mind come before remedies.' },
     { en: 'Many everyday kitchen habits in South Asia carry Ayurvedic ideas.' },

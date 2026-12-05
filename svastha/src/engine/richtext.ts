@@ -48,6 +48,14 @@ function parseNested(s: string): Token[] {
   return tokens;
 }
 
+/** Start and end of every markup span, so text can be cut without breaking one. */
+export function markupRanges(src: string): [number, number][] {
+  const re = new RegExp(RE.source, 'g');
+  const out: [number, number][] = [];
+  for (let m = re.exec(src); m; m = re.exec(src)) out.push([m.index, m.index + m[0].length]);
+  return out;
+}
+
 /** Plain text, for search, aria labels and flashcards. */
 export function toPlain(src: string, termLabel: (id: string) => string = (id) => id): string {
   const walk = (ts: Token[]): string =>

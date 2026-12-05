@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { type LessonProgress, withAttempt } from '@/engine/unlock';
 import { type Streak, emptyStreak, touchStreak } from '@/engine/badges';
 import { todayISO } from '@/engine/dates';
-import { jsonStorage, KEYS } from './storage';
+import { jsonStorage, KEYS, wholesale } from './storage';
 
 export type Progress = {
   lessons: Record<string, LessonProgress>;
@@ -52,8 +52,8 @@ export const useProgress = create<Progress & Actions>()(
         const next = touchStreak(get().streak, todayISO(tz));
         if (next !== get().streak) set({ streak: next });
       },
-      reset: () => set(empty()),
-      replace: (p) => set({ ...empty(), ...p }),
+      reset: () => set((s) => wholesale(s, empty())),
+      replace: (p) => set((s) => wholesale(s, { ...empty(), ...p })),
     }),
     {
       name: KEYS.progress,

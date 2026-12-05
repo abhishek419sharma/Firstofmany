@@ -22,7 +22,7 @@ Versions are the current releases as of December 2026 and will be pinned in `pac
 | Zustand | 5.1 | Small state stores with `persist` for `localStorage`, versioning and migrations |
 | zod | 4.6 | Schemas for content (build time) and for imported backups (run time) |
 | @dnd-kit | 6.3 | Drag and drop with keyboard and screen-reader support (Thali Builder, Element Combiner, sorting games) |
-| MiniSearch | 7.2 | Site-wide search over a prebuilt index |
+| MiniSearch | 7.2 | Site-wide search, indexed in the browser on the first search |
 | Fontsource | 5.3 | Self-hosted Literata, Source Sans 3 and Noto Serif Devanagari |
 | vite-plugin-pwa | 2.0 | Service worker: works offline after the first visit |
 | i18next | 27.2 | Interface strings with ICU plurals; English now, Hindi later |
@@ -42,7 +42,7 @@ svastha/
   index.html             inline theme script (no flash of the wrong theme), font preloads
   package.json  tsconfig.json  vite.config.ts  playwright.config.ts
   public/                favicon.svg, manifest, robots.txt
-  scripts/               check-content.ts · check-fonts.ts · build-search-index.ts
+  scripts/               check-fonts.mjs · spa-fallback.mjs · gen-course-outline.mjs  (the content check runs as vitest tests in src/content/)
   src/
     main.tsx  App.tsx  routes.tsx
     app/                 shell: layout, navigation, theme, folio navigator, error boundary, toasts
@@ -101,10 +101,10 @@ Navigation is a bottom tab bar on phones (Learn · Today · Practice · Glossary
 ## 5. Content pipeline
 
 1. Authors write typed TypeScript files in `src/content/` (one file per lesson).
-2. `scripts/check-content.ts` (run by `npm run content:check` and in CI) validates every file against its zod schema and runs the cross-checks listed in 03 § 12: placeholders, broken references, quiz shape, citations, safety gates, IAST, the accuracy anchors and more. Any failure stops the build.
+2. The content check (`src/content/*.test.ts`, run by `npm run content:check`, `npm test` and every build) validates every file against its zod schema and runs the cross-checks listed in 03 § 12: placeholders, broken references, quiz shape, citations, safety gates, IAST, the accuracy anchors and more. Any failure stops the build.
 3. Rich text is parsed by a small tokenizer into React elements; `innerHTML` is never used. The content check parses all of it, so malformed markup fails in CI, not in a learner's browser.
 4. Derived fields (diet tags from `contains`, each food's incompatible list, flashcards from takeaways and terms) are computed when content loads, by pure, memoised functions. Authors never type them.
-5. `scripts/build-search-index.ts` builds the MiniSearch index before `vite build`.
+5. The search index is built in the browser on the first search (`src/content/search-docs.ts`) and kept for the session. With one module built it takes a few milliseconds; if it grows past the budget it will move to a build step.
 6. Lessons load per module: `import.meta.glob` gives one chunk per module, prefetched when the learner opens the previous module's last lesson.
 
 ---
@@ -275,7 +275,7 @@ Once a result exists, these adapt to it: the "For you" box in every lesson, the 
 
 ## 10. Search
 
-The prebuilt MiniSearch index covers lesson titles, objectives and text; glossary terms (IAST, Devanagari, pronunciation, meaning); foods (all names and aliases); and herbs (all names). It is loaded on the first search, with a budget of 150 KB gzipped. Matching ignores diacritics and accepts common spellings, so *kashaya*, *kasaya* and *kaṣāya* all find कषाय, and *moong* finds mung dal. Results are grouped (Lessons, Glossary, Foods, Herbs) and fully keyboard-navigable.
+The MiniSearch index covers lesson titles, objectives and text; glossary terms (IAST, Devanagari, pronunciation, meaning); foods (all names and aliases); and herbs (all names). It is loaded on the first search, with a budget of 150 KB gzipped. Matching ignores diacritics and accepts common spellings, so *kashaya*, *kasaya* and *kaṣāya* all find कषाय, and *moong* finds mung dal. Results are grouped (Lessons, Glossary, Foods, Herbs) and fully keyboard-navigable.
 
 ---
 
@@ -345,7 +345,7 @@ Lighthouse CI enforces the budgets on the Today page, a lesson folio and the Foo
 
 ## 16. Build and hosting
 
-- `npm run build` runs the content check, the font check and the search index build, then `vite build`, producing a static `dist/` folder.
+- `npm run build` runs the type check, the unit and content tests and the font check, then `vite build`, producing a static `dist/` folder. `npm run e2e` then runs the Playwright suite against it.
 - Any static host works: GitHub Pages (from this repository with a GitHub Actions workflow), Netlify, Cloudflare Pages or Vercel. The base path is configurable for hosting in a subfolder.
 - Deep links work on every host: the build copies `index.html` to `404.html` for GitHub Pages, and a rewrite rule is included for the others.
 - The service worker precaches the app shell and caches each module when it is first opened. When a new version is deployed, a small "Update available" prompt appears, so learners are never stuck on stale content.

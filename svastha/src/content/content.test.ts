@@ -33,8 +33,10 @@ function strings(value: unknown, path: string, out: { path: string; s: string }[
   else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) strings(v, `${path}.${k}`, out);
   return out;
 }
+/** Markup that would show as raw symbols in a field rendered as plain text. */
+const MARKUP_IN_PLAIN = /\*\*|\[\[|\{(sa|deva|hi|hi-Latn)\||\[\^|\]\(/;
 /** The rich-text strings: the `en`/`hi` of any LRich field. We lint every `en` string; plain ones simply have no markup. */
-const RICH_KEYS = /(text|translation|longDesc|caption|prompt|why|whyTrue|whyFalse|left|right|items|rows|vata|pitta|kapha|tridoshic|unassessed|VP|PK|VK|summary|intro|detail)(\[\d+\])*(\.\w+)?(\[\d+\])*\.en$/;
+const RICH_KEYS = /(text|translation|longDesc|caption|prompt|why|whyTrue|whyFalse|left|right|items|rows|vata|pitta|kapha|tridoshic|unassessed|VP|PK|VK|summary|intro|detail|takeaways)(\[\d+\])*(\.\w+)?(\[\d+\])*\.en$/;
 
 describe('schemas', () => {
   it('glossary', () => {
@@ -185,7 +187,11 @@ describe('other rich text', () => {
     const check = (path: string, s: string) => lintRich(s, known).forEach((e) => problems.push(`${path}: ${e}`));
     for (const m of modules) {
       if (m.cheatSheet.intro) check(`${m.id}.intro`, m.cheatSheet.intro.en);
-      m.cheatSheet.sections.forEach((sec, i) => sec.items.forEach((it, j) => check(`${m.id}.sections[${i}][${j}]`, it.en)));
+      m.cheatSheet.sections.forEach((sec, i) => {
+        check(`${m.id}.sections[${i}].heading`, sec.heading.en);
+        sec.items.forEach((it, j) => check(`${m.id}.sections[${i}][${j}]`, it.en));
+      });
+      problems.push(...(MARKUP_IN_PLAIN.test(m.cheatSheet.title.en) ? [`${m.id}.cheatSheet.title has markup`] : []));
     }
     for (const t of GLOSSARY) if (t.detail) check(`glossary.${t.id}`, t.detail.en);
     for (const n of SAFETY_NOTES) check(`safety.${n.id}`, n.text.en);

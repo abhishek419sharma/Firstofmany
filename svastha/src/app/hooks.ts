@@ -1,0 +1,107 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { LText, ModuleContent } from '@/content/schema';
+import { getLoadedModule, isBuilt, loadModule, LESSON_ORDER } from '@/content/course';
+import { deviceTimeZone, todayISO, ymdFromISO, zonedParts } from '@/engine/dates';
+import { flaringIn, seasonToday } from '@/engine/seasons';
+import { personalFocus } from '@/engine/focus';
+import { lessonState, type LessonState } from '@/engine/unlock';
+import { useProfile } from '@/store/profile';
+import { useProgress } from '@/store/progress';
+import { useSettings } from '@/store/settings';
+
+/** Picks the current language from an LText (falls back to English). */
+export function useL() {
+  const { i18n } = useTranslation();
+  const lang = i18n.language as keyof LText;
+  return useCallback((x: LText | string | undefined | null) => (x == null ? '' : typeof x === 'string' ? x : (x[lang] ?? x.en)), [lang]);
+}
+
+/** The learner's time zone: their chosen place, else the device. */
+export function useTimeZone() {
+  const tz = useProfile((s) => s.location?.tz);
+  return tz ?? deviceTimeZone();
+}
+
+/** Today's date and the minute of the day in the learner's time zone, refreshed every minute. */
+export function useNow() {
+  const tz = useTimeZone();
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      setNow(new Date());
+      timer = setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50);
+    };
+    timer = setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50);
+    return () => clearTimeout(timer);
+  }, []);
+  return useMemo(() => {
+    const parts = zonedParts(now, tz);
+    return { now, tz, today: todayISO(tz, now), minute: parts.minutes };
+  }, [now, tz]);
+}
+
+/** Today's season in the learner's model, and the personal focus that depends on it. */
+export function useSeason(today: string) {
+  const region = useProfile((s) => s.region);
+  return useMemo(() => seasonToday(ymdFromISO(today), region), [today, region]);
+}
+
+export function useFocus() {
+  const results = useProfile((s) => s.results);
+  const { today } = useNow();
+  const season = useSeason(today);
+  return useMemo(() => personalFocus(results, flaringIn(season.six.key)), [results, season.six.key]);
+}
+
+/** Lock and completion state for every lesson, recomputed from stored facts. */
+export function useLessonState() {
+  const lessons = useProgress((s) => s.lessons);
+  const skipAhead = useSettings((s) => s.skipAhead);
+  return useCallback((id: string): LessonState => lessonState(LESSON_ORDER, id, lessons, skipAhead), [lessons, skipAhead]);
+}
+
+export type ModuleLoad = { status: 'loading' | 'ready' | 'preparing' | 'error'; module?: ModuleContent };
+
+/** Loads a built module's content (cached after the first load). */
+export function useModuleContent(moduleId: string | undefined): ModuleLoad {
+  const cached = moduleId ? getLoadedModule(moduleId) : undefined;
+  const [state, setState] = useState<ModuleLoad>(() =>
+    cached ? { status: 'ready', module: cached } : moduleId && isBuilt(moduleId) ? { status: 'loading' } : { status: 'preparing' },
+  );
+  useEffect(() => {
+    if (!moduleId || !isBuilt(moduleId)) {
+      setState({ status: 'preparing' });
+      return;
+    }
+    const hit = getLoadedModule(moduleId);
+    if (hit) {
+      setState({ status: 'ready', module: hit });
+      return;
+    }
+    let live = true;
+    setState({ status: 'loading' });
+    loadModule(moduleId).then(
+      (m) => live && setState({ status: 'ready', module: m }),
+      () => live && setState({ status: 'error' }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [moduleId]);
+  if (cached && state.module !== cached) return { status: 'ready', module: cached };
+  return state;
+}
+
+/** Sets the document title as "<page> · Svastha". */
+export function useTitle(title: string | undefined) {
+  useEffect(() => {
+    if (title) document.title = `${title} · Svastha`;
+  }, [title]);
+}
+
+/** True when the browser can speak (Web Speech API). */
+export function canSpeak() {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+}

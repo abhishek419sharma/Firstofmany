@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { type CardState, type Grade, newCard, review } from '@/engine/srs';
-import { jsonStorage, KEYS } from './storage';
+import { jsonStorage, KEYS, wholesale } from './storage';
 
 export type Cards = {
   states: Record<string, CardState>;
@@ -38,8 +38,8 @@ export const useCards = create<Cards & Actions>()(
         if (!cur) return;
         set({ states: { ...get().states, [id]: { ...cur, suspended } } });
       },
-      reset: () => set(empty()),
-      replace: (c) => set({ ...empty(), ...c }),
+      reset: () => set((s) => wholesale(s, empty())),
+      replace: (c) => set((s) => wholesale(s, { ...empty(), ...c })),
     }),
     {
       name: KEYS.cards,

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { jsonStorage, KEYS } from './storage';
+import { jsonStorage, KEYS, wholesale } from './storage';
 
 export type Settings = {
   theme: 'system' | 'light' | 'dark';
@@ -21,8 +21,8 @@ export const useSettings = create<Settings & Actions>()(
     (set) => ({
       ...defaultSettings,
       set: (patch) => set(patch),
-      reset: () => set(defaultSettings),
-      replace: (s) => set({ ...defaultSettings, ...s }),
+      reset: () => set((cur) => wholesale(cur, { ...defaultSettings })),
+      replace: (s) => set((cur) => wholesale(cur, { ...defaultSettings, ...s })),
     }),
     {
       name: KEYS.settings,

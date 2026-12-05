@@ -1,10 +1,22 @@
 # Svastha — Learn Ayurveda, Step by Step
 
-**Status: Phase 1 (plan) is ready for review. No app code has been written yet.**
+**Status: Phase 2 is done. The app runs, and Module 1 (lessons 1.1–1.4) is complete. Modules 2–19 show their outline and are marked "in preparation" until their phase.**
 
 Svastha is an interactive, illustrated course that takes a complete beginner to confident everyday practice of Ayurveda: 7 levels, 19 modules and 83 lessons of 8–12 minutes, each with a custom diagram, a hands-on interactive, a "For you" box personalised to the learner's dosha, a small action for today, an honest "Tradition vs Evidence" panel and a 5-question quiz that explains every answer. It ends with a personal daily routine, seasonal guide and 7-day food plan.
 
 The name comes from Sushruta's definition of a healthy person, *svastha* (स्वस्थ), "established in oneself", which lesson 1.3 unpacks line by line.
+
+## Run it
+
+```sh
+cd svastha
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type check, unit and content tests, font check, then a static build in dist/
+npm run e2e        # after a build. Playwright: setup → lesson → quiz → unlock, backup round trip, 375 px crawl, axe, print
+```
+
+Phase 2 contains the app shell (light and dark, three text sizes, reduced motion), Today (live dosha clock from your sunrise, the current season, next lesson, habits, flashcards), the course map, module pages and printable cheat sheets, the lesson template with all its parts, setup, My Ayurveda (constitution, badges, habits, settings, place and seasons, export, import and erase), the glossary, search, spaced-repetition flashcards, the practice tools that exist so far (Live Dosha Clock, Quick Dosha Quiz), and the Sources, Disclaimer and About pages.
 
 ## The plan
 
@@ -35,7 +47,7 @@ The name comes from Sushruta's definition of a healthy person, *svastha* (स्
 | Phase | Scope |
 |---|---|
 | 1 · Plan | Curriculum, design system and specimen, data schemas, architecture ✔ |
-| 2 · Foundation | App shell, design system in code, course map, lesson template, onboarding, profile and progress, glossary, search, flashcards, badges, export and import, sources and disclaimer pages, quick dosha quiz, and **Module 1 complete** |
+| 2 · Foundation | App shell, design system in code, course map, lesson template, onboarding, profile and progress, glossary, search, flashcards, badges, export and import, sources and disclaimer pages, quick dosha quiz, and **Module 1 complete** ✔ |
 | 3 | Modules 2–4: elements and qualities, the three doshas (body map, Dosha Balance Simulator), the full Prakriti and Vikriti assessment |
 | 4 | Modules 5–7: agni and ama (Digestive Fire Simulator), tissues, channels and ojas, how imbalance becomes disease (pulse and tongue illustrations) |
 | 5 | Modules 8–9: six tastes and food energetics (Thali Builder), the full food database (about 180 foods), Food Explorer and My Plate |
@@ -47,14 +59,16 @@ The name comes from Sushruta's definition of a healthy person, *svastha* (स्
 
 After each phase: a report of what's done, what's next and anything uncertain, then a pause until you say "next".
 
-## Open questions
+## Settled questions
 
-1. **Where should the app live?** The plan keeps it in `svastha/` inside this repository. It could move to its own repository if you prefer.
-2. **Seasons outside India:** is offering the temperate three-season model (labelled Modern) the right approach, or should everyone use the six Indian seasons with their own dates?
-3. **Unlocking:** is "any quiz score unlocks the next lesson; 4/5 = mastered" right, or should the next lesson wait for a minimum score?
-4. **Location:** is a city picker plus optional device location acceptable for sunrise times?
-5. **Name:** keep "Svastha — Learn Ayurveda, Step by Step"?
-6. **Hosting:** where should it be deployed (GitHub Pages from this repository, Netlify, Cloudflare Pages), or is a build you host yourself enough?
+Answered after Phase 1 ("go with your defaults"):
+
+1. The app lives in `svastha/` inside this repository.
+2. Both season models: the six Indian seasons by default, and a temperate three-season model labelled Modern, with the hemisphere flipped and custom dates allowed.
+3. Any quiz score unlocks the next lesson; 4 out of 5 marks it mastered.
+4. Sunrise comes from a city list, or from the device location only when the learner asks; 6:00 if neither.
+5. The name stays "Svastha — Learn Ayurveda, Step by Step".
+6. No hosting yet. The build is a static folder that any host can serve.
 
 ---
 

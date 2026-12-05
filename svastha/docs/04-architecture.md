@@ -1,0 +1,351 @@
+# Svastha — Architecture
+
+*Phase 1 plan · for review before any code is written*
+
+A static single-page app: no server, no accounts, no analytics. Everything the learner does stays in their browser, and they can export it.
+
+---
+
+## 1. Stack
+
+Versions are the current releases as of December 2026 and will be pinned in `package.json`.
+
+| Package | Version | Role |
+|---|---|---|
+| React + React DOM | 19.3 | UI |
+| TypeScript | 7.0 | Strict mode everywhere, including content files |
+| Vite | 8.4 | Dev server and static build; one lazy chunk per module |
+| Tailwind CSS | 4.3 | Utility styles generated from the design tokens (CSS-first `@theme`); dark mode keyed to `data-theme` |
+| React Router | 8.5 | Client routing with lazy route modules; every folio has its own URL |
+| Motion (formerly Framer Motion) | 15.0 | Animation through `motion/react`, loaded with `LazyMotion` to keep it small; follows reduced-motion settings |
+| d3-shape, d3-scale | 3.2, 4.0 | Arcs, curves and scales for the ternary chart, wheels, clock and meters. React draws the SVG, so the DOM-manipulating parts of D3 are not used |
+| Zustand | 5.1 | Small state stores with `persist` for `localStorage`, versioning and migrations |
+| zod | 4.6 | Schemas for content (build time) and for imported backups (run time) |
+| @dnd-kit | 6.3 | Drag and drop with keyboard and screen-reader support (Thali Builder, Element Combiner, sorting games) |
+| MiniSearch | 7.2 | Site-wide search over a prebuilt index |
+| Fontsource | 5.3 | Self-hosted Literata, Source Sans 3 and Noto Serif Devanagari |
+| vite-plugin-pwa | 2.0 | Service worker: works offline after the first visit |
+| i18next | 27.2 | Interface strings with ICU plurals; English now, Hindi later |
+| Vitest | 5.1 | Unit, engine and content tests |
+| Playwright + @axe-core/playwright | 1.65, 4.14 | End-to-end, mobile-width, print and accessibility tests |
+
+---
+
+## 2. Where it lives
+
+Svastha is built in the `svastha/` folder of this repository. The meal planner at the repository root is not touched, and the two share no code.
+
+```
+svastha/
+  README.md
+  docs/                  01-curriculum · 02-design-system · 03-data-schemas · 04-architecture · design-specimen.html
+  index.html             inline theme script (no flash of the wrong theme), font preloads
+  package.json  tsconfig.json  vite.config.ts  playwright.config.ts
+  public/                favicon.svg, manifest, robots.txt
+  scripts/               check-content.ts · check-fonts.ts · build-search-index.ts
+  src/
+    main.tsx  App.tsx  routes.tsx
+    app/                 shell: layout, navigation, theme, folio navigator, error boundary, toasts
+    pages/               Today · CourseMap · Module · Lesson · CheatSheet · Practice · Glossary · Search
+                         Cards · Me · Assessment · Plan · Exam · Certificate · Sources · Disclaimer · Welcome · NotFound
+    content/             all course data (see 03-data-schemas.md)
+    engine/              pure logic, no React: gunas · simulator · agni · scoring · advice · sun · clock
+                         seasons · meals · plan · srs · unlock · badges · exam · rich-text · search · random
+    store/               profile · settings · progress · cards · habits · plan · backup · migrations
+    interactives/        one folder per interactive + registry.ts
+    diagrams/            one SVG component per diagram + registry.ts
+    art/                 icon sprite, element and dosha marks, food and herb drawings, line figures, ornaments
+    ui/                  design-system components (Button, Card, Tag, EvidenceDots, Term, Popover, Tabs,
+                         Dialog, Meter, Slider, Segmented, Toggle, Wheel, TernaryChart, Flame, ProgressRing, PhotoSlot…)
+    i18n/                en.json (hi.json later) and setup
+    styles/              tokens.css (@theme) · base.css · print.css
+  tests/                 e2e/ · a11y/ · print/ (unit tests sit next to the code they test)
+```
+
+---
+
+## 3. Routes
+
+| Path | Screen |
+|---|---|
+| `/` | **Today** ("My Ayurveda" dashboard). First visit redirects to `/welcome` |
+| `/welcome` | Onboarding: goal → diet → region and seasons → wake and sleep times → quick dosha quiz (each step skippable) |
+| `/learn` | Course map: 7 levels on a winding path, a progress ring per module |
+| `/learn/:module` | Module overview: goal, lessons, interactives, cheat sheet, badge |
+| `/learn/:module/:lesson/:folio?` | A lesson folio. Slugs: `hook`, `concept`, `concept-2`, `interactive`, `for-you`, `try-today`, `evidence`, `takeaways`, `quiz-1`…`quiz-5`, `complete` (no slug = title folio) |
+| `/learn/:module/cheat-sheet` | Printable one-page cheat sheet |
+| `/practice`, `/practice/:tool` | Tools outside lessons: Dosha Clock, Season Wheel, Breath Pacer, Meditation Timer, Pose Player, Food Explorer, Combination Checker, both simulators, My Plate |
+| `/glossary`, `/glossary/:term` | Glossary, with A–Z, category filter and Devanagari or IAST search |
+| `/search?q=` | Site-wide search |
+| `/cards` | Flashcard review |
+| `/me` | Profile, results, badges, habits, settings, export and import |
+| `/me/assessment` | Full Prakriti and Vikriti assessment |
+| `/me/plan` | Personal plan (capstone) |
+| `/exam`, `/certificate` | Final exam and certificate |
+| `/sources`, `/disclaimer`, `/about` | Sources and further reading, disclaimer, about |
+
+Navigation is a bottom tab bar on phones (Learn · Today · Practice · Glossary · Me) and a side rail on wide screens, where Sanskrit glosses also sit in the margin. Moving between folios moves focus to the folio heading and announces "Folio 3 of 14". Back and forward work as expected because each folio is a URL.
+
+---
+
+## 4. State and storage
+
+- **Stores.** One Zustand store per slice (`profile`, `settings`, `progress`, `cards`, `habits`, `plan`). Each persists to its own `localStorage` key with a `version` and a `migrate` function, so a schema change never loses data.
+- **Derived state is never stored.** Whether a lesson is locked, the personal focus dosha, today's season and badge eligibility are computed from stored facts, so they cannot drift out of date.
+- **Several tabs.** A `storage` event listener reloads a slice when another tab changes it.
+- **When storage fails** (private browsing, a full disk): the app keeps working in memory and shows a quiet banner suggesting an export.
+- **Export** writes the `BackupFile` described in 03. **Import** validates it with zod, migrates it, shows a summary, replaces data only after confirmation and keeps one-step undo. zod is loaded only when an import starts, so it never weighs on first load.
+
+---
+
+## 5. Content pipeline
+
+1. Authors write typed TypeScript files in `src/content/` (one file per lesson).
+2. `scripts/check-content.ts` (run by `npm run content:check` and in CI) validates every file against its zod schema and runs the cross-checks listed in 03 § 12: placeholders, broken references, quiz shape, citations, safety gates, IAST, the accuracy anchors and more. Any failure stops the build.
+3. Rich text is parsed by a small tokenizer into React elements; `innerHTML` is never used. The content check parses all of it, so malformed markup fails in CI, not in a learner's browser.
+4. Derived fields (diet tags from `contains`, each food's incompatible list, flashcards from takeaways and terms) are computed when content loads, by pure, memoised functions. Authors never type them.
+5. `scripts/build-search-index.ts` builds the MiniSearch index before `vite build`.
+6. Lessons load per module: `import.meta.glob` gives one chunk per module, prefetched when the learner opens the previous module's last lesson.
+
+---
+
+## 6. Interactives
+
+Every interactive is a lazy component in `src/interactives/<id>/` registered in `registry.ts` (type `InteractiveDef` in 03). Each one must:
+
+- **Work with keyboard alone.** Sliders and wheels use arrow keys (fine steps) and Page Up / Page Down (big steps), Home returns to "now", and drag and drop always has a tap-to-place alternative.
+- **Announce changes** through a polite live region in words ("Vata rose to 7.3, Raised, because of cold, dry wind").
+- **Have a text alternative** (`textAlternative`) that teaches the same point without the visual.
+- **Respect reduced motion.** Animations become instant state changes or gentle crossfades; the breath pacer switches to a counting display.
+- **Fit 375 px** with no horizontal scrolling, and use touch targets of at least 44 px.
+- **Show its rules.** Every simulator has a "How this works" panel listing the rules below, with their source tags.
+
+The shared interaction kit (`src/ui/`) provides the parts that recur: Slider, Segmented control, Toggle, Stepper, dosha Meter (wind, flame, water-earth), Flame, Wheel (the clock and season wheel, built on d3-shape arcs), TernaryChart, DnD board, FlipCard, Timeline, BodyMap (layered SVG groups), Pacer and Timer (on `requestAnimationFrame`), Term popover, Dialog (for safety gates) and ProgressRing.
+
+---
+
+## 7. Engines: the models behind the simulations
+
+All engines are pure TypeScript functions in `src/engine/`, with no React, and are unit-tested. Their numbers live in content files (03 § 10) so a teacher can review them.
+
+### 7.1 Qualities and tastes → doshas
+
+The core of the course's "like increases like, opposites balance" logic. Each quality pushes each dosha by the amount below. The qualities listed for each dosha in Charaka Samhita, Sutrasthana ch. 1 and Ashtanga Hridayam, Sutrasthana ch. 1 push that dosha up, and their opposites push it down. The exact strengths (1 or ½) and the weaker secondary links are modelling choices, and the simulator's "How this works" panel labels them Modern interpretation.
+
+| Quality | V | P | K | | Quality | V | P | K |
+|---|---|---|---|---|---|---|---|---|
+| heavy | −1 | −½ | +1 | | light | +1 | +½ | −1 |
+| slow | 0 | −1 | +1 | | sharp | +½ | +1 | −1 |
+| cold | +1 | −1 | +1 | | hot | −1 | +1 | −1 |
+| oily | −1 | +½ | +1 | | dry | +1 | 0 | −1 |
+| smooth | −1 | 0 | +1 | | rough | +1 | 0 | −1 |
+| dense | −½ | 0 | +1 | | liquid | −½ | +1 | +½ |
+| soft | −½ | 0 | +1 | | hard | +½ | 0 | −1 |
+| stable | −1 | 0 | +1 | | mobile | +1 | +½ | −1 |
+| subtle | +1 | +½ | −½ | | gross | −1 | 0 | +½ |
+| clear | +1 | 0 | −1 | | sticky | −1 | 0 | +1 |
+
+Tastes follow the accuracy anchors exactly: sweet (V−1 P−1 K+1), sour (V−1 P+1 K+1), salty (V−1 P+1 K+1), pungent (V+1 P+1 K−1), bitter (V+1 P−1 K−1), astringent (V+1 P−1 K−1). A test fails if this table changes.
+
+### 7.2 Dosha Balance Simulator
+
+**Inputs:** season (or "today" from the date), time of day, weather, the meal's tastes and temperature, sleep, stress, exercise and travel. Each option is an `Influence` record: a set of qualities with strengths from 0 to 1, optional tastes, and a one-line "why".
+
+**Model.** For each dosha *d*:
+
+```
+Δd = Σ over chosen inputs of [ Σ quality strength × table value
+                               + 0.6 × Σ taste effect
+                               + direct effect (season and time of day only) ]
+
+level d = 5 + 5 × tanh( s_d × Δd / 6 )          → 0 to 10, where 5 is "your own normal"
+s_d    = 0.7 + 0.9 × (prakriti share of d)      → 1.0 for everyone until assessed
+```
+
+- **Season** (from the anchors): +1 where a dosha builds, +2 where it flares, −1 where it settles. One weather nudge is added and labelled Modern: Shishira's cold, dry wind (Vata +½). **Time of day:** +½ to the dosha whose period it is.
+- **Susceptibility** means a Vata-dominant person moves further on Vata for the same input, which is the idea behind "like increases like" applied to a person.
+- **States:** below 3.5 Low · 3.5–6.5 Balanced · 6.5–8 Raised · 8 and above High.
+- **"Why" lines:** every input whose contribution to a dosha is at least ±0.5 shows its sentence with an arrow, largest first.
+- **Presets** such as "Monsoon + travel + cold salads" (Vata about 9, High; Pitta about 4; Kapha about 5), "Summer noon + chilli + argument" and "Winter + oversleeping + sweets" set several inputs at once.
+
+### 7.3 Digestive Fire Simulator
+
+**Inputs:** meal size (small, right, large), heaviness (light, medium, heavy), temperature (iced, room, warm), timing (hungry and on time, before the last meal is digested, late at night, skipped then feasted), mood (calm, anxious, angry, low) and four habits (fresh ginger before the meal, sipping warm water, screens while eating, a short walk after).
+
+**Model.** Three tendency scores (irregular = *viṣama*, sharp = *tīkṣṇa*, slow = *manda*) start from the learner's prakriti shares, and an ama score starts at 0. Each `AgniRule` adds to them when its condition is met. Examples:
+
+| Condition | Irregular | Sharp | Slow | Ama | Tag |
+|---|---|---|---|---|---|
+| Eating before the last meal is digested (*adhyaśana*) | +1 | | +1 | +3 | Classical |
+| Large meal | | | +1 | +2 | Classical (right quantity: Charaka Samhita, Vimana Sthana ch. 2) |
+| Heavy and large together | | | +1 | +1 | Classical |
+| Iced food or drink | | −½ | +1 | +1.5 | Modern, based on the classical advice to eat warm food |
+| Late-night meal | | | +1 | +1.5 | Modern |
+| Skipped, then feasted | +1.5 | +1 | | +1.5 | Modern |
+| Anxious while eating | +2 | | | +1 | Classical: worry, fear, anger and grief disturb the digestion of even wholesome food in the right amount (Charaka Samhita, Vimana Sthana ch. 2) |
+| Angry while eating | | +2 | | +½ | Classical (as above) |
+| Low or grieving while eating | | | +1.5 | +1 | Classical (as above) |
+| Screens while eating | +½ | | | +½ | Modern application of the classical rule to eat with attention (Charaka Samhita, Vimana Sthana ch. 1) |
+| Fresh ginger before the meal | | | −1 | −½ | Classical |
+| Sipping warm water | | | −½ | −½ | Classical |
+| A short walk after | | | −½ | −½ | Modern |
+
+**Result:** balanced (*sama*) agni when every tendency is below 2 and ama is below 3; otherwise the highest tendency names the state (ties show both). The flame's height, steadiness and colour follow the scores: steady and golden when balanced, flickering when irregular, tall with a white core when sharp, low and smoky when slow. Ama appears as a sticky dark film on the clay pot, its opacity set by the ama score. The three rules contributing most to ama or to the main tendency show their tips.
+
+### 7.4 Assessment scoring
+
+- Each answer adds its option's dosha scores × the domain weight (frame 1.5; body and digestion 1.0; mind, emotions, speech and memory 0.75). The weights are shown openly in lesson 4.3.
+- Percentages are the shares of the total, rounded so that they add up to exactly 100.
+- **Type:** three-dosha (VPK) if the highest and lowest are within 10 points; otherwise dual if the top two are within 10 points; otherwise single. A result within 3 points of either threshold is flagged as a close call, and the profile says so in plain words.
+- **Vikriti** options include "none of these / steady", which scores nothing. With fewer than 6 dosha-scoring answers the result reads "no clear imbalance right now".
+- The quick quiz uses the same rules without weights and is always labelled provisional.
+- **Ternary chart:** the point sits at the barycentric position of (V, P, K). Prakriti is a filled dot and Vikriti a ring, joined by an arrow. The seven regions are drawn from the same thresholds as the scoring, so the chart and the label always agree.
+
+### 7.5 Personal focus and food advice
+
+- **Focus dosha**: *live by your prakriti, correct your vikriti.* If a Vikriti dosha is at least 10 points above its Prakriti share, that dosha is the focus. Otherwise the focus follows the Prakriti result, then the quick quiz, and with no result there is no focus and the course shows general guidance.
+- **Weights:** single types use their dosha alone; dual types use the two shares, normalised (for example Pitta 55 %, Kapha 45 %); three-dosha types follow the season's flaring dosha.
+- **Food advice:** score = Σ weight × effect. Then ≤ −0.5 *Favour* · between −0.5 and 0.5 *Fine* · 0.5 to 1.5 *Moderate* · ≥ 1.5 *Reduce*. When a food pacifies one of a dual type's doshas but aggravates the other, it is marked *Depends* and the Dual-Type Resolver (lesson 9.4) explains how the season decides.
+- The diet preference filters foods and dishes before any advice is given.
+
+### 7.6 Dosha clock and sunrise
+
+- **Simple clock** (the default; labelled Modern simplification): six 4-hour blocks counted from sunrise: Kapha, Pitta, Vata, Kapha, Pitta, Vata. With sunrise at 6:00 this gives the anchors: Kapha 6–10, Pitta 10–2, Vata 2–6, morning and evening.
+- **Classical clock** (toggle): day and night are each divided into thirds (Kapha, Pitta, Vata), so the blocks stretch and shrink with the season, as in Ashtanga Hridayam, Sutrasthana ch. 1.
+- **Sunrise and sunset** come from the NOAA solar equations (zenith 90.833°), using the learner's city (about 200 to choose from, no permission needed) or, only if they tap "use my location", the device location rounded to 0.1° and stored only on the device. With no location the clock uses 6:00 and 18:00 and says so. Where the sun does not rise or set (polar regions), it falls back to the same times with a note.
+- **The hand** follows the device clock, and the learner can drag it or use arrow keys (15 minutes), Page Up / Page Down (1 hour) and Home (now) to explore any hour.
+
+### 7.7 Seasons and the seasonal junction
+
+- **Indian six-season model** (default): Shishira from 15 January, Vasanta 15 March, Grishma 15 May, Varsha 15 July, Sharad 15 September, Hemanta 15 November.
+- **Temperate three-season model** (labelled Modern interpretation): Vata season about October–January, Kapha about February–May, Pitta about June–September. Its guidance comes from the dosha's own guidance rather than from the six Indian seasons.
+- **Southern hemisphere:** both models shift by six months. **Custom:** the learner can set their own start dates.
+- **Ritu sandhi:** the last 7 days of a season and the first 7 of the next. The Season Wheel and Today screen show "Junction: day 4 of 14" with the junction guidance.
+- **Build, flare and settle** per dosha come from the anchors and are drawn as tides around the wheel (lesson 12.2).
+
+### 7.8 Meal-timing planner
+
+Inputs: wake time, sleep time, sunrise and sunset, and the focus dosha. Output: a timeline over the dosha clock, rounded to 15 minutes, with a short reason for each time.
+
+- **Breakfast:** about 1–1½ hours after waking; light. Kapha may keep it very light; Vata should not skip it.
+- **Lunch, the main meal:** at solar noon (the midpoint of sunrise and sunset), kept inside the Pitta block.
+- **Dinner:** light, at the earlier of sunset + 1 hour or 3 hours before sleep, and not before 17:30.
+- **Snack:** offered to Vata and Pitta when lunch and dinner are more than 6 hours apart.
+- **Gentle flags:** sleeping after 22:00 ("the Pitta part of the night begins, when many people get a second wind"); waking well after sunrise ("the Kapha period can make mornings feel heavy").
+
+### 7.9 Plan generator (capstone)
+
+- **Inputs:** focus and type, diet, season, preferred cuisines, wake and sleep times, and the practices and habits the learner chose in earlier lessons.
+- **Routine:** dinacharya steps from Module 11, timed from the wake and sleep times and adapted to the dosha.
+- **7-day meals:** dishes are filtered by diet and meal, then scored: food advice for the focus (largest weight), a seasonal fit bonus, a variety penalty (no dish twice within 3 days, no grain twice in a day) and a taste-balance bonus that aims for all six tastes across each day. The planner fills the week greedily, breaking ties with a seeded random generator, so the same inputs and seed always give the same plan. "Regenerate" changes the seed. Swaps the learner makes are saved as edits and kept when the plan is regenerated.
+- **Practices:** a breath practice, a pose sequence and a meditation for the dosha, with minutes and times. **Seasonal tweaks:** a few changes for each season, with the next junction dated.
+
+### 7.10 Flashcards (SM-2)
+
+Cards come from lesson takeaways and glossary terms and become due after the lesson is completed. The answer buttons Again, Hard, Good and Easy map to qualities 1, 3, 4 and 5. Below 3: repetitions reset, the interval becomes 1 day and a lapse is counted. Otherwise the interval goes 1 day, then 6 days, then the previous interval × ease, and ease changes by 0.1 − (5 − q)(0.08 + 0.02(5 − q)), never falling below 1.3. At most 20 new cards a day.
+
+### 7.11 Unlocks, mastery, badges and streaks
+
+- **Soft locks:** finishing a lesson's quiz, with any score, unlocks the next lesson. The first lesson of a module needs the previous module's last lesson. A locked lesson is never a dead end: "Open anyway" asks once and then opens it, and the **Skip ahead** setting unlocks everything for returning learners.
+- **Mastered:** a best score of 4/5 or more, shown as a filled ring on the course map. Quizzes can be retaken any time with options reshuffled.
+- **Badges:** pure functions of progress, checked after each change. Each is earned once and announced with a toast and the live region.
+- **Streak:** a day counts when the learner completes a folio, reviews cards or ticks a habit. Days are dated in the learner's time zone.
+
+### 7.12 Final exam and certificate
+
+- **Draw:** 40 of about 120 bank questions, by level in proportion to lesson count (8 · 6 · 7 · 4 · 6 · 7 · 2), avoiding questions from the previous attempt where possible.
+- **Pass mark:** 70 % (28 of 40). Retake any time with a fresh draw. Results show every explanation.
+- **Certificate:** the learner's name, the date and a locally generated serial. It reads "Certificate of completion. Svastha is an educational course; this is not a professional or medical qualification." It downloads as a PNG (the SVG design drawn onto a canvas, with fonts embedded) and as a PDF through print. There is no verification server, and the page says so.
+
+---
+
+## 8. Personalisation
+
+Once a result exists, these adapt to it: the "For you" box in every lesson, the Today dashboard, the Food Explorer's default view, My Plate, sample menus, the Meal-Timing Planner, the Routine Builder, Season Wheel guidance, the breath and pose presets (your dosha first), herb card filters, personalised cheat sheets (Modules 4, 10, 11, 16, 19) and the capstone plan. Dual types get combined guidance, and unassessed learners see general guidance with a gentle invitation to take the quick quiz. Personalisation never hides content.
+
+---
+
+## 9. Printing and downloads
+
+- **Cheat sheets, the dosha profile and the personal plan** have a print stylesheet that fits each cheat sheet on one A4 or US Letter page. "Download PDF" opens the print dialog, with a hint to choose "Save as PDF". A Playwright test prints every cheat sheet and fails if any runs over one page.
+- **Certificate:** PNG and PDF, as above.
+- **Data:** JSON export, as above.
+
+---
+
+## 10. Search
+
+The prebuilt MiniSearch index covers lesson titles, objectives and text; glossary terms (IAST, Devanagari, pronunciation, meaning); foods (all names and aliases); and herbs (all names). It is loaded on the first search, with a budget of 150 KB gzipped. Matching ignores diacritics and accepts common spellings, so *kashaya*, *kasaya* and *kaṣāya* all find कषाय, and *moong* finds mung dal. Results are grouped (Lessons, Glossary, Foods, Herbs) and fully keyboard-navigable.
+
+---
+
+## 11. Accessibility and motion
+
+- **Target:** WCAG 2.2 AA. All colour pairs are verified in 02 § 2 (normal text at least 4.5:1, large text and graphics at least 3:1).
+- **Language:** every element carries its language (`en`, `hi`, `sa` for Devanagari Sanskrit, `sa-Latn` for IAST) so screen readers switch voices and the right fonts apply.
+- **Visuals:** every diagram has a short `alt` and a long description, and photo placeholders describe what the photo would show. Colour never carries meaning alone: dosha meters also have labels and icons, and quiz feedback uses words and icons as well as colour.
+- **Keyboard and focus:** focus is always visible; a skip link jumps to the content; dialogs trap and return focus.
+- **Zoom:** layouts hold at 200 % zoom and at the large text-size settings.
+- **Motion:** respects `prefers-reduced-motion` and the in-app setting through Motion's `MotionConfig`. Nothing flashes more than three times a second.
+
+---
+
+## 12. Performance budgets
+
+| Measure | Budget |
+|---|---|
+| JavaScript on first load (shell, router, stores, Today) | ≤ 170 KB gzipped |
+| Each module chunk (content + its interactives) | ≤ 120 KB gzipped; any interactive over 40 KB gets its own chunk |
+| Fonts on a lesson page | about 180 KB of Literata (Latin + Latin-Extended) + 87 KB Source Sans 3 roman (its italic only where used); Devanagari (124 KB) only where Devanagari appears; all cached by the service worker |
+| Images | none: all inline SVG |
+| Largest Contentful Paint (mid-range phone, slow 4G) | < 2.5 s |
+| Cumulative Layout Shift | < 0.05 (metric-matched fallback fonts) |
+| Lighthouse mobile (Performance · Accessibility · Best practices) | ≥ 90 · 100 · 100 |
+
+Lighthouse CI enforces the budgets on the Today page, a lesson folio and the Food Explorer.
+
+---
+
+## 13. Testing and QA
+
+| Layer | What is checked |
+|---|---|
+| **Engines** (Vitest) | Quality and taste tables against the anchors; simulator presets give the documented levels; agni rules; assessment scoring, rounding and type thresholds; food advice for single, dual and three-dosha types; sunrise and sunset within ±2 minutes of NOAA reference values for Delhi, Mumbai, Chennai, London, New York and Sydney across the year; season detection at every boundary and with the hemisphere flip; ritu sandhi windows; SM-2 intervals; unlock rules; exam draw proportions; same seed gives the same plan |
+| **Content** (Vitest + zod) | Every rule in 03 § 12 |
+| **Fonts** (`check-fonts.ts`) | Every shipped font file covers all IAST letters and has mark positioning |
+| **Components** (Testing Library) | Each interactive works by keyboard alone, announces changes, and its text alternative renders |
+| **End to end** (Playwright) | Onboarding → lesson → quiz → next lesson unlocked; export and import round trip; theme switching; a crawl of every lesson and folio at 375 px wide checks for no horizontal scroll and **no console errors**; internal links all resolve |
+| **Accessibility** (axe) | No serious or critical issues on every route, light and dark |
+| **Print** | Every cheat sheet fits on one page |
+| **Browsers** | Chromium in CI on every push; WebKit and Firefox smoke tests before each phase hand-off |
+| **Content accuracy** | A checklist per module before hand-off: tags present, citations checked, no invented quotes or verse numbers, safety notes present, anchors respected. Anything uncertain is listed in the phase report |
+
+---
+
+## 14. Internationalisation
+
+- English first, Hindi later. Interface strings live in `src/i18n/en.json` (i18next with ICU plurals). Content uses `LText` objects with an `en` field and room for `hi`.
+- No text is baked into SVGs: diagrams receive their labels from content, so they can be translated.
+- Dates, times and numbers use `Intl`. Layouts are tested with strings 30 % longer, as Hindi often runs longer.
+- Hindi body text will add Noto Sans Devanagari; Sanskrit keeps Noto Serif Devanagari.
+
+---
+
+## 15. Privacy and safety
+
+- **No accounts, cookies, analytics or third-party requests.** Fonts are self-hosted. Location is optional, rounded and kept on the device. Data leaves the device only when the learner exports it.
+- **First run:** a short, clear note that Svastha is educational, not medical advice, with links to the disclaimer.
+- **A "see a doctor" note recurs** (a BAMS Ayurvedic doctor and your own doctor), especially for pregnancy, children, chronic illness and anyone taking medicines.
+- **Safety gates:** intense breathwork (Kapalabhati), the fasting guide and the Kitchari Day show contraindications that must be acknowledged before the tool opens. Panchakarma content carries a persistent "only under qualified medical supervision" banner.
+- **Herb and formula cards** always show cautions, interactions and the shared heavy-metal and third-party-testing notice.
+- **Pulse and tongue** interactives are labelled "illustration, not a self-diagnosis tool".
+- **No extreme fasting or restrictive diets** anywhere; the content check enforces the claim-word rules.
+
+---
+
+## 16. Build and hosting
+
+- `npm run build` runs the content check, the font check and the search index build, then `vite build`, producing a static `dist/` folder.
+- Any static host works: GitHub Pages (from this repository with a GitHub Actions workflow), Netlify, Cloudflare Pages or Vercel. The base path is configurable for hosting in a subfolder.
+- Deep links work on every host: the build copies `index.html` to `404.html` for GitHub Pages, and a rewrite rule is included for the others.
+- The service worker precaches the app shell and caches each module when it is first opened. When a new version is deployed, a small "Update available" prompt appears, so learners are never stuck on stale content.

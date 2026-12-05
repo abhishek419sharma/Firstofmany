@@ -1,0 +1,61 @@
+# Svastha — Learn Ayurveda, Step by Step
+
+**Status: Phase 1 (plan) is ready for review. No app code has been written yet.**
+
+Svastha is an interactive, illustrated course that takes a complete beginner to confident everyday practice of Ayurveda: 7 levels, 19 modules and 83 lessons of 8–12 minutes, each with a custom diagram, a hands-on interactive, a "For you" box personalised to the learner's dosha, a small action for today, an honest "Tradition vs Evidence" panel and a 5-question quiz that explains every answer. It ends with a personal daily routine, seasonal guide and 7-day food plan.
+
+The name comes from Sushruta's definition of a healthy person, *svastha* (स्वस्थ), "established in oneself", which lesson 1.3 unpacks line by line.
+
+## The plan
+
+| Document | What it covers |
+|---|---|
+| [01 · Curriculum](docs/01-curriculum.md) | Every level, module and lesson with its one-line summary, interactive, diagram and source tags; the cheat sheets and badges; the lesson template and a fully worked example lesson |
+| [02 · Design system](docs/02-design-system.md) | The "modern illustrated manuscript" look: pigment palette with verified contrast, dosha colours, type, yantra-based icons, illustration rules, layout, motion, components, accessibility and voice |
+| [Design specimen](docs/design-specimen.html) | A single page you can open in a browser: the palette, type, icons and key components working in light and dark mode, including a small dosha simulator and a quiz |
+| [03 · Data schemas](docs/03-data-schemas.md) | TypeScript types for lessons, quizzes, the food database, herbs, glossary, assessment, practices and learner data, with example records and the rules that fail the build |
+| [04 · Architecture](docs/04-architecture.md) | Stack, folders, routes, storage, the content pipeline, the models behind every simulation, personalisation, performance budgets, testing, privacy and hosting |
+
+## Key decisions
+
+1. **Stack:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router, Motion (formerly Framer Motion), D3 (shapes and scales only), Zustand and zod, all current releases. It is a static site with lazy-loaded modules that works offline after the first visit.
+2. **Lives in `svastha/`** in this repository. The meal planner at the root is left untouched.
+3. **Content is typed data,** separate from the UI. A content check fails the build on placeholders, broken references, quizzes without explanations, missing safety notes or cautions, unverified verse numbers, or any departure from the accuracy anchors.
+4. **Honesty is structural.** Every claim carries one of four tags (Classical, Yoga & Tantra, Modern, Research with a strong / moderate / limited / no-evidence rating). Verse numbers can only be entered with the edition they were checked against. Foods that arrived after the classical texts (tomato, potato, chilli…) are marked Modern. Rainbow chakra colours are labelled modern Western.
+5. **The simulators are transparent.** One table of the 20 qualities drives the Dosha Balance Simulator, and every simulator has a "How this works" panel showing its rules and their sources.
+6. **Personalisation follows "live by your prakriti, correct your vikriti".** A clearly raised Vikriti dosha becomes the focus; otherwise the Prakriti result does. Dual types get combined guidance.
+7. **Soft locks:** finishing a lesson's quiz, with any score, unlocks the next lesson; 4 out of 5 marks it mastered. Locked lessons can still be opened, and "Skip ahead" unlocks everything.
+8. **Sunrise and seasons:** the dosha clock is anchored to the learner's sunrise (from a city list, or the device location only if they tap for it; 6:00 if neither). The six Indian seasons are the default; learners elsewhere can choose a three-season temperate model (labelled Modern), with the hemisphere flipped and custom dates allowed.
+9. **Type:** Literata for headings and IAST, Source Sans 3 for reading, Noto Serif Devanagari for Sanskrit. Fraunces was dropped after testing showed it cannot render several IAST letters (ṅ, ṝ, ḹ) or place macrons correctly; a build test now checks every font for full IAST support.
+10. **Illustrations are all custom inline SVG.** Herbs, spices and the 60 or so most-used foods get their own drawings; the other foods use a drawn emblem for their category. Herb cards include a photo placeholder for identification.
+11. **Privacy:** no accounts, analytics, cookies or third-party requests. Progress stays in the browser, with export and import.
+
+## Build phases
+
+| Phase | Scope |
+|---|---|
+| 1 · Plan | Curriculum, design system and specimen, data schemas, architecture ✔ |
+| 2 · Foundation | App shell, design system in code, course map, lesson template, onboarding, profile and progress, glossary, search, flashcards, badges, export and import, sources and disclaimer pages, quick dosha quiz, and **Module 1 complete** |
+| 3 | Modules 2–4: elements and qualities, the three doshas (body map, Dosha Balance Simulator), the full Prakriti and Vikriti assessment |
+| 4 | Modules 5–7: agni and ama (Digestive Fire Simulator), tissues, channels and ojas, how imbalance becomes disease (pulse and tongue illustrations) |
+| 5 | Modules 8–9: six tastes and food energetics (Thali Builder), the full food database (about 180 foods), Food Explorer and My Plate |
+| 6 | Modules 10–11: dosha clock, meal timing, incompatible foods, the ideal day (Routine Builder, abhyanga guide) |
+| 7 | Modules 12–14: seasons (Season Wheel), mind and the three gunas, prana, nadis and marma |
+| 8 | Modules 15–16: the seven chakras, yoga, pranayama (Breath Pacer) and meditation |
+| 9 | Modules 17–18: herbs, spices and formulas; cleansing and rejuvenation |
+| Final | Module 19 capstone (Plan Generator, habit tracker, final exam, certificate), then a full QA pass: mobile, accessibility, performance, broken links and content accuracy |
+
+After each phase: a report of what's done, what's next and anything uncertain, then a pause until you say "next".
+
+## Open questions
+
+1. **Where should the app live?** The plan keeps it in `svastha/` inside this repository. It could move to its own repository if you prefer.
+2. **Seasons outside India:** is offering the temperate three-season model (labelled Modern) the right approach, or should everyone use the six Indian seasons with their own dates?
+3. **Unlocking:** is "any quiz score unlocks the next lesson; 4/5 = mastered" right, or should the next lesson wait for a minimum score?
+4. **Location:** is a city picker plus optional device location acceptable for sunrise times?
+5. **Name:** keep "Svastha — Learn Ayurveda, Step by Step"?
+6. **Hosting:** where should it be deployed (GitHub Pages from this repository, Netlify, Cloudflare Pages), or is a build you host yourself enough?
+
+---
+
+*Svastha is educational and is not medical advice. It encourages learners to consult a qualified Ayurvedic doctor (BAMS) and their own doctor, especially in pregnancy, for children, with chronic illness or alongside medication.*

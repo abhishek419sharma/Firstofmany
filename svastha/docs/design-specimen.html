@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svastha — Design System Specimen</title>
+<meta name="description" content="Visual specimen of the Svastha design system: palette, typography, icons and lesson components, in light and dark.">
+<script>
+  // Resolve the theme before first paint. Storage can be blocked in sandboxed viewers, so guard it.
+  (function () {
+    var choice = 'system';
+    try { choice = localStorage.getItem('svastha-specimen-theme') || 'system'; } catch (e) {}
+    var dark = choice === 'dark' || (choice === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme-choice', choice);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+Devanagari:wght@400..700&family=Source+Sans+3:ital,wght@0,300..800;1,300..800&display=swap">
+<style>
+  /* ── Tokens: light ("day manuscript") ───────────────────────────── */
+  :root {
+    --paper:#FAF6EE; --paper-sunk:#F2EADB; --surface:#FFFDF8; --line:#E5D9C4; --line-strong:#8E7C66;
+    --ink:#2A2018; --ink-muted:#5F5246; --ink-subtle:#8A7A69;
+    --indigo:#2E3B78; --indigo-tint:#E4E7F4; --on-solid:#FFFDF8;
+    --turmeric:#E3A72F; --turmeric-strong:#AD7408; --turmeric-text:#875700; --turmeric-tint:#FBEFD3;
+    --kumkum:#A92E26; --kumkum-tint:#F8E1DD;
+    --neem:#46652A; --neem-tint:#E5ECD7;
+    --sandal:#C49A6C; --sandal-strong:#9E7647; --sandal-text:#7A5734; --sandal-tint:#F3E6D3;
+    --vata:#6A67C0; --vata-text:#47449A; --vata-tint:#E9E8F7;
+    --pitta:#DD5E26; --pitta-text:#A33D0C; --pitta-tint:#FCE5D9;
+    --kapha:#1F7F6E; --kapha-text:#16675A; --kapha-tint:#D9EFEA;
+    --shadow:0 1px 0 var(--line), 0 14px 30px -18px rgba(42,32,24,.28);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --f-display:"Literata","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --f-deva:"Noto Serif Devanagari","Kohinoor Devanagari","Nirmala UI",Mangal,serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    color-scheme:light;
+  }
+  /* ── Tokens: dark ("night manuscript") ──────────────────────────── */
+  html[data-theme="dark"] {
+    --paper:#16130F; --paper-sunk:#1E1A15; --surface:#241F19; --line:#3A3229; --line-strong:#7A6C5B;
+    --ink:#F2E8D8; --ink-muted:#C9BBA6; --ink-subtle:#9E8F7C;
+    --indigo:#AEB8F4; --indigo-tint:#22263F; --on-solid:#16130F;
+    --turmeric:#E0AE3A; --turmeric-strong:#E0AE3A; --turmeric-text:#F0C255; --turmeric-tint:#352A12;
+    --kumkum:#F28B7E; --kumkum-tint:#3A1E1B;
+    --neem:#A9C97E; --neem-tint:#232C18;
+    --sandal:#B8925F; --sandal-strong:#B8925F; --sandal-text:#D6B48A; --sandal-tint:#2B2219;
+    --vata:#9A97EE; --vata-text:#B0ADF6; --vata-tint:#2A2848;
+    --pitta:#F5844E; --pitta-text:#FF9D6B; --pitta-tint:#3A2318;
+    --kapha:#3FB39C; --kapha-text:#62CDB8; --kapha-tint:#16322C;
+    --shadow:0 1px 0 var(--line), 0 14px 30px -18px rgba(0,0,0,.7);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color-scheme:dark;
+  }
+
+  /* ── Base ───────────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper) var(--grain); color:var(--ink); font:400 1.0625rem/1.65 var(--f-body); }
+  h1, h2, h3, h4 { font-family:var(--f-display); font-weight:600; line-height:1.15; margin:0 0 .45em; text-wrap:balance; }
+  p { margin:0 0 .8em; }
+  a { color:var(--indigo); text-underline-offset:.18em; }
+  :focus-visible { outline:2px solid var(--indigo); outline-offset:2px; border-radius:4px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .visually-hidden { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .deva { font-family:var(--f-deva); font-size:1.12em; line-height:1.75; font-weight:500; }
+  .iast { font-family:var(--f-display); font-style:italic; }
+  .iast-set { margin:0; font-size:clamp(1rem, 4.2vw, 1.25rem); line-height:1.7; letter-spacing:.02em; }
+  .label { font:600 .75rem/1.3 var(--f-body); letter-spacing:.08em; text-transform:uppercase; color:var(--sandal-text); }
+  .muted { color:var(--ink-muted); }
+  .icon { width:24px; height:24px; flex:none; stroke:currentColor; stroke-width:1.5; fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  .icon-sm { width:16px; height:16px; }
+  .icon-lg { width:40px; height:40px; }
+
+  /* ── Masthead ───────────────────────────────────────────────────── */
+  .masthead { padding:32px 0 8px; display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; justify-content:space-between; }
+  .brand { display:flex; gap:16px; align-items:center; }
+  .brand-mark { width:64px; height:64px; color:var(--ink); }
+  .display { font-size:clamp(2.25rem, 6vw, 3.5rem); line-height:1.02; margin:0; letter-spacing:-.01em; }
+  .display .deva { font-size:.62em; color:var(--sandal-text); margin-left:.25em; font-weight:500; }
+  .tagline { margin:.2em 0 0; color:var(--ink-muted); font-size:1.125rem; }
+  .theme-switch { display:inline-flex; border:1.5px solid var(--line-strong); border-radius:999px; padding:3px; background:var(--surface); }
+  .theme-switch button { font:600 .875rem var(--f-body); color:var(--ink-muted); background:none; border:0; border-radius:999px; padding:.45em 1em; min-height:36px; cursor:pointer; }
+  .theme-switch button[aria-pressed="true"] { background:var(--indigo); color:var(--on-solid); }
+
+  /* ── Sections ───────────────────────────────────────────────────── */
+  .block { margin:56px 0; }
+  .block-head { margin-bottom:22px; }
+  .block-head h2 { font-size:clamp(1.45rem, 3.4vw, 1.9rem); margin:.2em 0 .3em; }
+  .block-head p { max-width:66ch; color:var(--ink-muted); }
+  .divider { display:block; width:100%; max-width:420px; height:28px; margin:8px 0 0; color:var(--sandal); }
+  .divider .rule { stroke:currentColor; stroke-width:1; }
+  .divider .leaf { fill:var(--sandal-tint); stroke:var(--sandal-strong); stroke-width:1.2; }
+  .divider .leaf-lines { stroke:var(--sandal); stroke-width:.8; }
+  .divider .hole { fill:var(--paper); stroke:var(--sandal-strong); stroke-width:1.2; }
+  .grid { display:grid; gap:16px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); padding:20px; }
+  .sub { font-size:1.2rem; margin:28px 0 12px; }
+
+  /* Principles */
+  .rules { grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+  .rule-card h3 { font-size:1.15rem; display:flex; gap:10px; align-items:center; }
+  .rule-card p { margin:0; color:var(--ink-muted); }
+  .avoid { margin-top:16px; font-size:.95rem; color:var(--ink-muted); }
+  .avoid strong { color:var(--kumkum); }
+
+  /* Swatches */
+  .swatches { grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); }
+  .swatch { background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .chip { height:64px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:center; }
+  .swatch-body { padding:10px 12px 12px; font-size:.875rem; line-height:1.45; }
+  .swatch-body strong { display:block; font-size:.95rem; }
+  .hex { font-variant-numeric:tabular-nums; color:var(--ink-muted); font-size:.8rem; }
+  .dosha-row { grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); }
+  .dosha-card { border-radius:10px; padding:16px; border:1px solid var(--line); }
+  .dosha-card h3 { display:flex; align-items:center; gap:10px; font-size:1.25rem; margin-bottom:.3em; }
+  .dosha-card .icon { width:34px; height:34px; }
+  .d-vata  { --d:var(--vata);  --d-text:var(--vata-text);  --d-tint:var(--vata-tint); }
+  .d-pitta { --d:var(--pitta); --d-text:var(--pitta-text); --d-tint:var(--pitta-tint); }
+  .d-kapha { --d:var(--kapha); --d-text:var(--kapha-text); --d-tint:var(--kapha-tint); }
+  .dosha-card { background:var(--d-tint); }
+  .dosha-card h3 { color:var(--d-text); }
+  .dosha-card .icon { color:var(--d-text); --wash:var(--surface); }
+  .dosha-card p { margin:0; font-size:.95rem; }
+  .bar { height:8px; border-radius:99px; background:var(--d); margin:12px 0 6px; }
+
+  /* Tags */
+  .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .tag { display:inline-flex; align-items:center; gap:6px; font:600 .8125rem/1 var(--f-body); padding:.45em .75em; border-radius:999px; border:1px solid transparent; white-space:nowrap; }
+  .tag .icon { width:16px; height:16px; }
+  .tag-classical { color:var(--sandal-text); background:var(--sandal-tint); border-color:var(--sandal); }
+  .tag-yoga { color:var(--indigo); background:var(--indigo-tint); border-color:color-mix(in srgb, var(--indigo) 35%, transparent); }
+  .tag-modern { color:var(--ink-muted); background:transparent; border:1px dashed var(--line-strong); }
+  .tag-research { color:var(--turmeric-text); background:var(--turmeric-tint); border-color:color-mix(in srgb, var(--turmeric-strong) 45%, transparent); }
+  .dots { letter-spacing:.1em; font-size:.75rem; }
+
+  /* Typography */
+  .type-grid { grid-template-columns:1fr; }
+  @media (min-width:860px) { .type-grid { grid-template-columns:1.2fr 1fr; } }
+  .type-sample .t-display { font-size:clamp(2.25rem, 6vw, 3.5rem); margin:0; line-height:1.05; }
+  .type-sample .t-h1 { font-size:clamp(1.9rem, 4.6vw, 2.75rem); margin:.3em 0 .1em; }
+  .type-sample .t-h2 { font-size:clamp(1.45rem, 3.4vw, 1.9rem); margin:.4em 0 .1em; }
+  .type-sample .t-h3 { font-size:clamp(1.2rem, 2.6vw, 1.4rem); margin:.5em 0 .3em; }
+  .type-sample .t-body { max-width:62ch; }
+  .spec { font-size:.8125rem; color:var(--ink-muted); font-variant-numeric:tabular-nums; margin:0 0 .6em; }
+  .term-card { border-left:3px solid var(--sandal); background:var(--sandal-tint); border-radius:0 10px 10px 0; padding:16px 18px; }
+  .term-card .tc-deva { font-family:var(--f-deva); font-size:2.4rem; line-height:1.4; margin:0; }
+  .term-card .tc-iast { font-family:var(--f-display); font-style:italic; font-size:1.35rem; margin:0; }
+  .term-card .tc-say { font-size:.875rem; color:var(--ink-muted); margin:.1em 0 .6em; }
+
+  /* Icons */
+  .icon-grid { grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); }
+  .icon-tile { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 10px 12px; text-align:center; font-size:.85rem; line-height:1.35; }
+  .icon-tile .icon { width:44px; height:44px; margin:0 auto 8px; display:block; }
+  .icon-tile em { display:block; font-family:var(--f-display); color:var(--ink-muted); }
+  .el-space { --wash:var(--indigo-tint); }
+  .el-air { --wash:var(--vata-tint); }
+  .el-fire { --wash:var(--pitta-tint); }
+  .el-water { --wash:var(--kapha-tint); }
+  .el-earth { --wash:var(--turmeric-tint); }
+  .is-vata { color:var(--vata-text); --wash:var(--vata-tint); }
+  .is-pitta { color:var(--pitta-text); --wash:var(--pitta-tint); }
+  .is-kapha { color:var(--kapha-text); --wash:var(--kapha-tint); }
+
+  /* Components layout */
+  .comp-grid { grid-template-columns:1fr; align-items:start; }
+  @media (min-width:900px) { .comp-grid { grid-template-columns:1fr 1fr; } }
+
+  /* Folio title */
+  .folio { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); padding:28px 26px 24px; }
+  .folio::before { content:""; position:absolute; inset:7px; border:1px solid var(--line); border-radius:6px; pointer-events:none; }
+  .corner { position:absolute; width:30px; height:30px; color:var(--sandal-strong); }
+  .corner.tl { top:10px; left:10px; } .corner.tr { top:10px; right:10px; transform:scaleX(-1); }
+  .corner.bl { bottom:10px; left:10px; transform:scaleY(-1); } .corner.br { bottom:10px; right:10px; transform:scale(-1); }
+  .crumbs { font-size:.8125rem; color:var(--ink-muted); margin:0 0 10px; padding-left:24px; }
+  .folio h3 { font-size:clamp(1.6rem, 4vw, 2.2rem); margin:0 0 .2em; padding:0 8px; }
+  .folio-sanskrit { margin:0 0 .5em; padding:0 8px; }
+  .folio-sanskrit .deva { color:var(--sandal-text); }
+  .folio-meta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:.875rem; color:var(--ink-muted); padding:0 8px; margin-bottom:14px; }
+  .folio-meta span { display:inline-flex; gap:6px; align-items:center; }
+  .objectives { background:var(--paper-sunk); border-radius:8px; padding:12px 16px; margin:0 8px 14px; }
+  .objectives ul { margin:6px 0 0; padding-left:1.2em; }
+  .objectives li { margin:.2em 0; }
+  .folio .tags { padding:0 8px; }
+
+  /* Term + popover */
+  .prose { max-width:62ch; }
+  .term { font:inherit; color:inherit; background:none; border:0; padding:0; border-bottom:1.5px dotted var(--sandal-strong); cursor:help; }
+  .term .iast { font-size:1.02em; }
+  .term[aria-expanded="true"] { background:var(--sandal-tint); border-radius:3px 3px 0 0; }
+  .term-pop { margin:10px 0 0; max-width:340px; background:var(--surface); border:1px solid var(--line-strong); border-radius:10px; box-shadow:var(--shadow); padding:14px 16px; position:relative; }
+  .term-pop::before { content:""; position:absolute; top:-7px; left:28px; width:12px; height:12px; background:var(--surface); border-left:1px solid var(--line-strong); border-top:1px solid var(--line-strong); transform:rotate(45deg); }
+  .tp-deva { font-family:var(--f-deva); font-size:1.9rem; line-height:1.3; margin:0; }
+  .tp-line { margin:0 0 .4em; }
+  .tp-say { color:var(--ink-muted); font-size:.875rem; }
+  .tp-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:.875rem; margin-top:8px; }
+
+  /* Buttons */
+  .btn { display:inline-flex; gap:8px; align-items:center; justify-content:center; font:600 .9375rem/1 var(--f-body); border-radius:8px; padding:.7em 1.1em; min-height:44px; cursor:pointer; border:1.5px solid transparent; text-decoration:none; transition:background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+  .btn .icon { width:18px; height:18px; }
+  .btn-primary { background:var(--indigo); color:var(--on-solid); }
+  .btn-primary:hover { background:color-mix(in srgb, var(--indigo) 86%, var(--ink)); }
+  .btn-secondary { background:transparent; color:var(--indigo); border-color:var(--indigo); }
+  .btn-secondary:hover { background:var(--indigo-tint); }
+  .btn-quiet { background:transparent; color:var(--indigo); padding-inline:.4em; min-height:36px; }
+  .btn-quiet:hover { background:var(--indigo-tint); }
+  .btn-danger { background:var(--kumkum); color:var(--on-solid); }
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  /* For you */
+  .foryou { border-radius:10px; background:var(--d-tint); border:1px solid color-mix(in srgb, var(--d) 40%, transparent); padding:16px 18px; }
+  .foryou-head { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .foryou-head h4 { display:flex; gap:8px; align-items:center; margin:0; font-size:1.15rem; color:var(--d-text); }
+  .foryou-head h4 .icon { color:var(--d-text); --wash:var(--surface); }
+  .seg { display:inline-flex; background:var(--surface); border:1.5px solid var(--line-strong); border-radius:999px; padding:2px; }
+  .seg button { font:600 .8125rem var(--f-body); background:none; border:0; color:var(--ink-muted); border-radius:999px; padding:.4em .8em; min-height:32px; cursor:pointer; }
+  .seg button[aria-selected="true"], .seg button[aria-pressed="true"] { background:var(--d, var(--indigo)); color:var(--on-solid); }
+  .foryou p { margin:0; }
+
+  /* Try it today */
+  .tryit { display:flex; gap:14px; background:var(--neem-tint); border-radius:10px; padding:16px 18px; border:1px solid color-mix(in srgb, var(--neem) 35%, transparent); }
+  .tryit > .icon { color:var(--neem); width:32px; height:32px; --wash:var(--surface); }
+  .tryit h4 { color:var(--neem); font-size:1.15rem; margin-bottom:.3em; }
+  .tryit-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; }
+  .pill { font:600 .8125rem var(--f-body); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:.35em .7em; }
+
+  /* Tradition vs evidence */
+  .tve { display:grid; grid-template-columns:1fr; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--surface); }
+  @media (min-width:560px) { .tve { grid-template-columns:1fr 1fr; } }
+  .tve-head { grid-column:1 / -1; display:flex; gap:10px; align-items:center; padding:12px 16px; background:var(--paper-sunk); border-bottom:1px solid var(--line); }
+  .tve-head h4 { margin:0; font-size:1.1rem; }
+  .tve-col { padding:14px 16px; }
+  .tve-col + .tve-col { border-top:1px solid var(--line); }
+  @media (min-width:560px) { .tve-col + .tve-col { border-top:0; border-left:1px solid var(--line); } }
+  .tve-col h5 { font:600 1rem var(--f-display); margin:.6em 0 .3em; }
+  .tve-col p { font-size:.95rem; margin-bottom:.5em; }
+  .cite { font-size:.8125rem; color:var(--ink-muted); font-style:italic; }
+
+  /* Takeaways */
+  .takeaways { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px 10px; position:relative; }
+  .takeaways::after { content:""; position:absolute; top:-1px; right:22px; width:16px; height:30px; background:var(--kumkum); clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%); }
+  .takeaways ul { margin:6px 0 0; padding-left:1.2em; }
+  .takeaways li { margin:.25em 0; }
+
+  /* Quiz */
+  .quiz { background:var(--paper-sunk); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  .quiz-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .qdots { display:flex; gap:5px; }
+  .qdots span { width:8px; height:8px; border-radius:50%; background:var(--line-strong); }
+  .qdots span.done { background:var(--turmeric-strong); }
+  .qdots span.now { background:var(--indigo); box-shadow:0 0 0 3px var(--indigo-tint); }
+  .quiz-q { font:600 1.15rem/1.35 var(--f-display); margin:0 0 12px; }
+  .opts { display:grid; gap:8px; }
+  .opt { text-align:left; font:inherit; color:var(--ink); background:var(--surface); border:1.5px solid var(--line-strong); border-radius:8px; padding:12px 14px; min-height:48px; cursor:pointer; display:grid; grid-template-columns:24px 1fr; gap:4px 10px; align-items:start; transition:border-color .2s var(--ease), background-color .2s var(--ease); }
+  .opt:hover:not([disabled]) { border-color:var(--indigo); }
+  .opt .mark { grid-row:1 / span 2; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--line-strong); display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .opt .mark .icon { width:14px; height:14px; stroke-width:2.2; display:none; }
+  .opt .why { grid-column:2; font-size:.9rem; color:var(--ink-muted); display:none; }
+  .quiz.answered .opt { cursor:default; }
+  .quiz.answered .opt .why { display:block; }
+  .opt.is-correct { border-color:var(--neem); background:var(--neem-tint); }
+  .opt.is-correct .mark { background:var(--neem); border-color:var(--neem); color:var(--on-solid); }
+  .opt.is-correct .mark .i-ok { display:block; }
+  .opt.is-wrong { border-color:var(--kumkum); background:var(--kumkum-tint); }
+  .opt.is-wrong .mark { background:var(--kumkum); border-color:var(--kumkum); color:var(--on-solid); }
+  .opt.is-wrong .mark .i-no { display:block; }
+  .quiz-feedback { margin:12px 0 0; font-weight:600; min-height:1.6em; }
+  .quiz-feedback.good { color:var(--neem); } .quiz-feedback.bad { color:var(--kumkum); }
+
+  /* Simulator */
+  .sim { background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); padding:18px; }
+  .sim-controls { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
+  .toggle-chip { display:inline-flex; align-items:center; gap:8px; border:1.5px solid var(--line-strong); border-radius:999px; padding:.45em .9em; min-height:44px; cursor:pointer; font-size:.9375rem; background:var(--paper); user-select:none; }
+  .toggle-chip input { width:18px; height:18px; accent-color:var(--indigo); margin:0; }
+  .toggle-chip:has(input:checked) { border-color:var(--indigo); background:var(--indigo-tint); }
+  .toggle-chip:has(input:focus-visible) { outline:2px solid var(--indigo); outline-offset:2px; }
+  .meters { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+  .meter { margin:0; text-align:center; }
+  .meter svg { width:100%; max-width:150px; height:auto; display:block; margin:0 auto; overflow:visible; }
+  .meter .track { stroke:var(--line); stroke-width:9; fill:none; stroke-linecap:round; }
+  .meter .fill { stroke:var(--d); stroke-width:9; fill:none; stroke-linecap:round; stroke-dasharray:100 100; transition:stroke-dashoffset .6s var(--ease); }
+  .meter .band { stroke:var(--sandal-strong); stroke-width:2; fill:none; stroke-linecap:round; }
+  .meter .m-icon { color:var(--d-text); stroke:currentColor; stroke-width:1.5; fill:none; stroke-linecap:round; stroke-linejoin:round; --wash:var(--d-tint); }
+  .meter figcaption { font-size:.875rem; line-height:1.35; }
+  .meter figcaption strong { display:block; font:600 1rem var(--f-display); color:var(--d-text); }
+  .m-val { font-variant-numeric:tabular-nums; font-weight:600; }
+  .m-state { display:block; color:var(--ink-muted); }
+  .why-list { list-style:none; margin:12px 0 0; padding:12px 0 0; border-top:1px solid var(--line); font-size:.9375rem; }
+  .why-list li { display:flex; gap:8px; align-items:baseline; margin:.25em 0; }
+  .why-list .arrow { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .up-vata { color:var(--vata-text); } .up-pitta { color:var(--pitta-text); } .up-kapha { color:var(--kapha-text); }
+  @keyframes blow { 0%,100% { transform:translateX(0); } 50% { transform:translateX(2.5px); } }
+  @keyframes flicker { 0%,100% { transform:scaleY(1); } 50% { transform:scaleY(1.06); } }
+  @keyframes settle { 0%,100% { transform:translateY(0); } 50% { transform:translateY(1.5px); } }
+  .meter.raised .m-icon { transform-box:fill-box; transform-origin:50% 100%; }
+  .d-vata.raised .m-icon { animation:blow 1.6s ease-in-out infinite; }
+  .d-pitta.raised .m-icon { animation:flicker 1.2s ease-in-out infinite; }
+  .d-kapha.raised .m-icon { animation:settle 2.4s ease-in-out infinite; }
+
+  /* Course map */
+  .path { list-style:none; margin:0; padding:0; position:relative; }
+  .path::before { content:""; position:absolute; left:23px; top:24px; bottom:24px; border-left:2px dashed var(--line-strong); }
+  .node { position:relative; display:flex; gap:14px; align-items:center; padding:8px 0; }
+  .ring { width:48px; height:48px; flex:none; background:var(--paper); border-radius:50%; }
+  .ring .r-track { stroke:var(--line); stroke-width:4; fill:var(--surface); }
+  .ring .r-prog { stroke:var(--turmeric-strong); stroke-width:4; fill:none; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; }
+  .ring text { font:600 15px var(--f-display); fill:var(--ink); }
+  .node strong { display:block; font-family:var(--f-display); font-size:1.05rem; line-height:1.25; }
+  .node .meta { font-size:.875rem; color:var(--ink-muted); }
+  .node.locked strong, .node.locked .meta { color:var(--ink-subtle); }
+  .node.current strong { color:var(--indigo); }
+  .level-label { display:flex; gap:10px; align-items:baseline; margin:0 0 6px; }
+  .level-label .deva { color:var(--sandal-text); font-size:1rem; }
+
+  /* Inputs */
+  .field { display:grid; gap:6px; margin-bottom:14px; }
+  .field > span { font-weight:600; font-size:.9375rem; }
+  input[type="range"] { width:100%; accent-color:var(--indigo); min-height:32px; }
+  .range-out { font-variant-numeric:tabular-nums; color:var(--ink-muted); font-size:.875rem; }
+
+  /* Safety */
+  .safety { display:flex; gap:12px; background:var(--kumkum-tint); border:1px solid color-mix(in srgb, var(--kumkum) 45%, transparent); border-left:4px solid var(--kumkum); border-radius:10px; padding:14px 16px; }
+  .safety > .icon { color:var(--kumkum); width:28px; height:28px; --wash:var(--surface); }
+  .safety h4 { color:var(--kumkum); font-size:1.08rem; margin-bottom:.25em; }
+  .safety p { margin:0; font-size:.95rem; }
+
+  /* Plate (photo placeholder) */
+  .plate { margin:0; }
+  .plate-frame { position:relative; aspect-ratio:4 / 3; background:var(--paper-sunk); border:1px solid var(--line-strong); border-radius:4px; outline:1px solid var(--line); outline-offset:-8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px; }
+  .plate-frame svg { width:42%; max-width:150px; height:auto; color:var(--ink); }
+  .plate-frame .leaf-fill { fill:var(--neem-tint); }
+  .plate-frame .flower { fill:var(--vata-tint); }
+  .plate-frame span { font-size:.8125rem; color:var(--ink-muted); font-style:italic; }
+  .plate figcaption { font-size:.875rem; margin-top:8px; color:var(--ink-muted); }
+  .plate figcaption strong { color:var(--ink); }
+
+  /* Tab bar */
+  .phone { max-width:375px; border:1px solid var(--line-strong); border-radius:22px; overflow:hidden; background:var(--paper); box-shadow:var(--shadow); }
+  .phone-top { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--surface); }
+  .phone-top strong { font-family:var(--f-display); font-size:1.15rem; }
+  .phone-body { padding:16px; min-height:110px; font-size:.95rem; color:var(--ink-muted); }
+  .tabbar { list-style:none; margin:0; padding:6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); display:grid; grid-template-columns:repeat(5, 1fr); border-top:1px solid var(--line); background:var(--surface); }
+  .tabbar li { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:.75rem; font-weight:600; color:var(--ink-muted); padding:4px 0; min-height:48px; justify-content:center; }
+  .tabbar li.current { color:var(--indigo); }
+  .tabbar li.current .icon { --wash:var(--indigo-tint); }
+
+  /* Ornament */
+  .orn-row { grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); align-items:center; }
+  .orn-row .card { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
+  .vine { width:100%; max-width:260px; height:40px; color:var(--sandal-strong); }
+
+  footer { margin:64px 0 40px; padding-top:18px; border-top:1px solid var(--line); font-size:.875rem; color:var(--ink-muted); }
+
+  @media (max-width:520px) {
+    .meters { gap:2px; }
+    .meter figcaption { font-size:.8rem; }
+    .folio { padding:26px 16px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+  html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation:none !important; transition:none !important; }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite: 24 × 24 grid, 1.5 px stroke, currentColor ink, optional --wash fill. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Elements, built on their traditional yantra shapes -->
+    <symbol id="i-space" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" style="fill:var(--wash,none)"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-air" viewBox="0 0 24 24"><g stroke="none" style="fill:var(--wash,none)"><path d="M12 3.5 19.36 16.25H4.64Z"/><path d="M12 20.5 4.64 7.75h14.72Z"/></g><path d="M12 3.5 19.36 16.25H4.64Z"/><path d="M12 20.5 4.64 7.75h14.72Z"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3.8 20.2 18.6H3.8Z" style="fill:var(--wash,none)"/><path d="M12 10.3c1.6 1.8 2.4 3.1 2.4 4.3a2.4 2.4 0 0 1-4.8 0c0-1.2.8-2.5 2.4-4.3Z"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M4 10.5a8 8 0 0 0 16 0a8 5.2 0 0 1-16 0Z" style="fill:var(--wash,none)"/><path d="M8 6c1.3-1 2.7-1 4 0s2.7 1 4 0"/></symbol>
+    <symbol id="i-earth" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="1" style="fill:var(--wash,none)"/><path d="M7.5 16.5 10.6 11.6l2.2 2.9 1.7-2.1 2 4.1"/></symbol>
+    <!-- Doshas -->
+    <symbol id="i-vata" viewBox="0 0 24 24"><path d="M3 8.5h9.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12.5h14a3 3 0 1 1-3 3"/><path d="M5 16.5h4"/></symbol>
+    <symbol id="i-pitta" viewBox="0 0 24 24"><path d="M12 3.2c3.3 3.5 5.2 6.3 5.2 9a5.2 5.2 0 0 1-10.4 0c0-1.9 1-3.6 2.5-5.2.3 1.6 1 2.7 2 3.2-.5-2.4-.2-4.6.7-7Z" style="fill:var(--wash,none)"/><path d="M12 13.2c.9 1 1.4 1.8 1.4 2.4a1.4 1.4 0 0 1-2.8 0c0-.6.5-1.4 1.4-2.4Z"/></symbol>
+    <symbol id="i-kapha" viewBox="0 0 24 24"><path d="M12 3.5c3 3.3 4.6 5.8 4.6 7.9a4.6 4.6 0 0 1-9.2 0c0-2.1 1.6-4.6 4.6-7.9Z" style="fill:var(--wash,none)"/><path d="M4 20.5c1.3-2.5 3.8-3.8 8-3.8s6.7 1.3 8 3.8Z"/></symbol>
+    <!-- Source tags -->
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M3.5 9.2c0-.9.8-1.7 1.7-1.7h13.6c.9 0 1.7.8 1.7 1.7v5.6c0 .9-.8 1.7-1.7 1.7H5.2c-.9 0-1.7-.8-1.7-1.7Z" style="fill:var(--wash,none)"/><circle cx="8.2" cy="12" r="1"/><circle cx="15.8" cy="12" r="1"/></symbol>
+    <symbol id="i-yantra" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 19 5.94 8.5h12.12Z"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-nib" viewBox="0 0 24 24"><path d="M12 3.5 17 10l-5 10.5L7 10Z"/><path d="M12 20.5V13"/><circle cx="12" cy="11.4" r="1.3"/></symbol>
+    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <!-- Lesson sections -->
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.9 9.1 13.2 13.2 9.1 14.9 10.8 10.8Z" style="fill:var(--wash,none)"/></symbol>
+    <symbol id="i-diya" viewBox="0 0 24 24"><path d="M3.5 13.5h17c0 3-3.8 5.5-8.5 5.5s-8.5-2.5-8.5-5.5Z" style="fill:var(--wash,none)"/><path d="M12 4.5c1.5 1.7 2.3 3 2.3 4.1a2.3 2.3 0 0 1-4.6 0c0-1.1.8-2.4 2.3-4.1Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5c-1.8-1.3-4.3-2-7.5-2v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2Z" style="fill:var(--wash,none)"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2" style="fill:var(--wash,var(--surface))"/><circle cx="15" cy="16" r="2.2" style="fill:var(--wash,var(--surface))"/></symbol>
+    <symbol id="i-mirror" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5" style="fill:var(--wash,none)"/><path d="M12 15v5.5M9.5 20.5h5"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20v-7.5"/><path d="M12 13c0-3.6-2.6-6-6-6 0 3.4 2.6 6 6 6Z" style="fill:var(--wash,none)"/><path d="M12 11c0-3.3 2.4-5.5 5.6-5.5 0 3.2-2.4 5.5-5.6 5.5Z" style="fill:var(--wash,none)"/><path d="M7.5 20h9"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v15M8.5 19.5h7M5 7.5h14"/><path d="M5 7.5 2.8 13M5 7.5 7.2 13M19 7.5 16.8 13M19 7.5 21.2 13"/><path d="M2.5 13h5a2.5 2.5 0 0 1-5 0Z" style="fill:var(--wash,none)"/><path d="M16.5 13h5a2.5 2.5 0 0 1-5 0Z" style="fill:var(--wash,none)"/></symbol>
+    <symbol id="i-ribbon" viewBox="0 0 24 24"><path d="M7 3.5h10v17l-5-3.5-5 3.5Z" style="fill:var(--wash,none)"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.6-2.2 2-2.2 3.4"/><circle cx="12" cy="16.7" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <!-- Navigation and utility -->
+    <symbol id="i-path" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2" style="fill:var(--wash,none)"/><circle cx="18" cy="18.5" r="2" style="fill:var(--wash,none)"/><path d="M8 5.5h6.5a3.5 3.5 0 0 1 0 7h-5a3.5 3.5 0 0 0 0 7H16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M3.5 18h17"/><path d="M7 18a5 5 0 0 1 10 0" style="fill:var(--wash,none)"/><path d="M12 7.5v2M6.3 10.3l1.4 1.4M17.7 10.3l-1.4 1.4M3.8 14.5h1.9M18.3 14.5h1.9"/></symbol>
+    <symbol id="i-seated" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2" style="fill:var(--wash,none)"/><path d="M12 7.5v6M7 11.5c1.6-1.1 3.2-1.6 5-1.6s3.4.5 5 1.6M4.5 18.5c2.2-2 4.7-3 7.5-3s5.3 1 7.5 3M8 16.6c2.6 1.5 5.4 1.5 8 0"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" style="fill:var(--wash,none)"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4.5 9.5h3l4-3.5v12l-4-3.5h-3Z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3Z" style="fill:var(--wash,none)"/><path d="M12 10v4.2"/><circle cx="12" cy="16.9" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <!-- Ornament -->
+    <symbol id="o-corner" viewBox="0 0 30 30"><path d="M2 28V12C2 6.5 6.5 2 12 2h16" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 28V14c0-3.9 3.1-7 7-7h14" fill="none" stroke="currentColor" stroke-width=".7"/><circle cx="11.5" cy="11.5" r="1.6" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Svastha emblem: a palm-leaf folio inside a circle">
+        <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="25.5" fill="none" stroke="var(--sandal-strong)" stroke-width=".8"/>
+        <path d="M12 28.5c0-2.2 1.8-4 4-4h32c2.2 0 4 1.8 4 4v7c0 2.2-1.8 4-4 4H16c-2.2 0-4-1.8-4-4Z" fill="var(--turmeric-tint)" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M18 29.5h28M18 34.5h28" stroke="var(--sandal-strong)" stroke-width=".8"/>
+        <circle cx="23" cy="32" r="1.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="41" cy="32" r="1.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="32" cy="15.5" r="1.8" fill="var(--kumkum)"/>
+      </svg>
+      <div>
+        <p class="label">Design system · specimen v0.1</p>
+        <h1 class="display">Svastha <span class="deva" lang="sa">स्वस्थ</span></h1>
+        <p class="tagline">Learn Ayurveda, step by step</p>
+      </div>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-choice="system" aria-pressed="false">System</button>
+      <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <!-- 1. Principles -->
+  <section class="block" aria-labelledby="h-principles">
+    <div class="block-head">
+      <p class="label">1 · Concept</p>
+      <h2 id="h-principles">A modern illustrated manuscript</h2>
+      <p>Each lesson is a folio: warm paper, ink line work, a few natural pigments and notes in the margin. Handmade and calm, but clean enough to read on a phone.</p>
+      <svg class="divider" viewBox="0 0 400 28" aria-hidden="true"><path class="rule" d="M0 14H118M282 14H400"/><path class="leaf" d="M126 14c0-5 3-8 8-8h132c5 0 8 3 8 8s-3 8-8 8H134c-5 0-8-3-8-8Z"/><path class="leaf-lines" d="M146 10.5h108M146 17.5h108"/><circle class="hole" cx="168" cy="14" r="2.2"/><circle class="hole" cx="232" cy="14" r="2.2"/></svg>
+    </div>
+    <div class="grid rules">
+      <div class="card rule-card"><h3><svg class="icon" aria-hidden="true"><use href="#i-nib"/></svg>Ink carries meaning</h3><p>Text, outlines and anything you must see are drawn in ink or a contrast-checked text colour.</p></div>
+      <div class="card rule-card"><h3><svg class="icon" aria-hidden="true" style="--wash:var(--turmeric-tint)"><use href="#i-diya"/></svg>Pigment carries mood</h3><p>Turmeric, indigo, kumkum, neem and sandalwood fill shapes inside ink lines. Colour is never the only signal.</p></div>
+      <div class="card rule-card"><h3><svg class="icon" aria-hidden="true" style="--wash:var(--sandal-tint)"><use href="#i-leaf"/></svg>Paper carries calm</h3><p>Generous space, one idea per folio, no visual noise.</p></div>
+    </div>
+    <p class="avoid"><strong>Avoided:</strong> galaxy backgrounds, glowing auras, rainbow gradients (except the chakra lesson's labelled Modern view), stock lotuses, Om as decoration, clip-art, stock or hotlinked photos.</p>
+  </section>
+
+  <!-- 2. Colour -->
+  <section class="block" aria-labelledby="h-colour">
+    <div class="block-head">
+      <p class="label">2 · Colour</p>
+      <h2 id="h-colour">Natural pigments, checked for contrast</h2>
+      <p>Every text pair meets WCAG 2.2 AA (4.5:1) in both themes; graphics meet 3:1. Swatches below switch with the theme.</p>
+    </div>
+
+    <h3 class="sub">Paper, ink and pigments</h3>
+    <div class="grid swatches">
+      <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div class="swatch-body"><strong>Paper</strong><span class="iast">kāgaz</span><div class="hex">#FAF6EE · #16130F</div>Page</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--surface)"></div><div class="swatch-body"><strong>Fresh leaf</strong>surface<div class="hex">#FFFDF8 · #241F19</div>Cards</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="swatch-body"><strong>Lamp-black ink</strong><span class="iast">kājal</span><div class="hex">#2A2018 · #F2E8D8</div>Text 14.7:1</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--indigo)"></div><div class="swatch-body"><strong>Indigo</strong><span class="iast">nīl</span><div class="hex">#2E3B78 · #AEB8F4</div>Links, actions</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--turmeric)"></div><div class="swatch-body"><strong>Turmeric</strong><span class="iast">haldī</span><div class="hex">#E3A72F · text #875700</div>Highlights, research</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--kumkum)"></div><div class="swatch-body"><strong>Kumkum</strong><span class="iast">kuṅkuma</span><div class="hex">#A92E26 · #F28B7E</div>Safety, cautions</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--neem)"></div><div class="swatch-body"><strong>Neem leaf</strong><span class="iast">nimba</span><div class="hex">#46652A · #A9C97E</div>Try it, success</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--sandal)"></div><div class="swatch-body"><strong>Sandalwood</strong><span class="iast">candana</span><div class="hex">#C49A6C · text #7A5734</div>Ornament, classical</div></div>
+    </div>
+
+    <h3 class="sub">Dosha colours, always with icon and name</h3>
+    <div class="grid dosha-row">
+      <div class="dosha-card d-vata"><h3><svg class="icon" aria-hidden="true"><use href="#i-vata"/></svg>Vata</h3><div class="bar" role="presentation"></div><p><span class="hex">#6A67C0 · text #47449A</span><br>Airy blue-violet. Space + air: movement.</p></div>
+      <div class="dosha-card d-pitta"><h3><svg class="icon" aria-hidden="true"><use href="#i-pitta"/></svg>Pitta</h3><div class="bar" role="presentation"></div><p><span class="hex">#DD5E26 · text #A33D0C</span><br>Flame orange-red. Fire + water: transformation.</p></div>
+      <div class="dosha-card d-kapha"><h3><svg class="icon" aria-hidden="true"><use href="#i-kapha"/></svg>Kapha</h3><div class="bar" role="presentation"></div><p><span class="hex">#1F7F6E · text #16675A</span><br>Deep green-teal. Water + earth: structure.</p></div>
+    </div>
+
+    <h3 class="sub">Source tags</h3>
+    <div class="tags">
+      <span class="tag tag-classical"><svg class="icon" aria-hidden="true" style="--wash:var(--surface)"><use href="#i-leaf"/></svg>Classical Ayurveda</span>
+      <span class="tag tag-yoga"><svg class="icon" aria-hidden="true"><use href="#i-yantra"/></svg>Yoga &amp; Tantra tradition</span>
+      <span class="tag tag-modern"><svg class="icon" aria-hidden="true"><use href="#i-nib"/></svg>Modern interpretation</span>
+      <span class="tag tag-research"><svg class="icon" aria-hidden="true"><use href="#i-lens"/></svg>Research: strong <span class="dots" aria-hidden="true">●●●</span></span>
+      <span class="tag tag-research"><svg class="icon" aria-hidden="true"><use href="#i-lens"/></svg>Research: moderate <span class="dots" aria-hidden="true">●●○</span></span>
+      <span class="tag tag-research"><svg class="icon" aria-hidden="true"><use href="#i-lens"/></svg>Research: limited <span class="dots" aria-hidden="true">●○○</span></span>
+      <span class="tag tag-research"><svg class="icon" aria-hidden="true"><use href="#i-lens"/></svg>Research: no good evidence <span class="dots" aria-hidden="true">○○○</span></span>
+    </div>
+  </section>
+
+  <!-- 3. Typography -->
+  <section class="block" aria-labelledby="h-type">
+    <div class="block-head">
+      <p class="label">3 · Typography</p>
+      <h2 id="h-type">Literata, Source Sans 3 and Noto Serif Devanagari</h2>
+      <p>A bookish serif for headings and transliteration (chosen because it draws every IAST letter, from ā to ḹ, with its marks in the right place), a humanist sans for reading, and a calligraphic Devanagari set slightly larger so both scripts look the same size.</p>
+    </div>
+    <div class="grid type-grid">
+      <div class="card type-sample">
+        <p class="spec">Display · Literata 600 · 36–56 px</p>
+        <p class="t-display" style="font-family:var(--f-display);font-weight:600">Food as Medicine</p>
+        <p class="spec" style="margin-top:14px">H1 · Literata 600 · 30–44 px</p>
+        <h3 class="t-h1">The Four States of Agni</h3>
+        <p class="spec">H2 · Literata 600 · 23–30 px</p>
+        <h4 class="t-h2">Why the main meal is at midday</h4>
+        <p class="spec">H3 · Literata 600 · 19–22 px</p>
+        <h4 class="t-h3">Signs of balanced digestion</h4>
+        <p class="spec">Body · Source Sans 3 400 · 17–18 px / 1.65</p>
+        <p class="t-body">When your digestive fire is balanced, you feel light and clear an hour after eating, hungry again at the next mealtime, and your energy stays steady through the afternoon. Think of a pot of dal on a steady flame: neither scorched nor half-cooked.</p>
+      </div>
+      <div>
+        <div class="term-card">
+          <p class="label">A Sanskrit term, always shown the same way</p>
+          <p class="tc-deva" lang="sa">अग्नि</p>
+          <p class="tc-iast" lang="sa-Latn">agni</p>
+          <p class="tc-say">Say it: <strong>UHG-nee</strong></p>
+          <p>Fire; the power of digestion and transformation in body and mind.</p>
+          <button type="button" class="btn btn-quiet speak" data-say="अग्नि" data-say-latin="agni"><svg class="icon" aria-hidden="true"><use href="#i-speak"/></svg>Hear it</button>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <p class="spec">IAST in Literata italic, inline in body text</p>
+          <p style="margin:0">The six tastes are <span class="iast" lang="sa-Latn">madhura, amla, lavaṇa, kaṭu, tikta</span> and <span class="iast" lang="sa-Latn">kaṣāya</span>. Seasons: <span class="iast" lang="sa-Latn">Śiśira, Vasanta, Grīṣma, Varṣā, Śarad, Hemanta</span>.</p>
+          <p class="spec" style="margin-top:12px">Every IAST letter (a font that misses one fails the build)</p>
+          <p class="iast iast-set" lang="sa-Latn">ā ī ū ṛ ṝ ḷ ḹ ṃ ḥ ṅ ñ ṭ ḍ ṇ ś ṣ<br>Ā Ī Ū Ṛ Ṝ Ḷ Ḹ Ṃ Ḥ Ṅ Ñ Ṭ Ḍ Ṇ Ś Ṣ</p>
+          <p class="spec" style="margin-top:12px">Devanagari with conjuncts</p>
+          <p style="margin:0"><span class="deva" lang="sa">पञ्चमहाभूत · षड्रस · ऋतुचर्या · स्रोतस् · ओजस्</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Icons -->
+  <section class="block" aria-labelledby="h-icons">
+    <div class="block-head">
+      <p class="label">4 · Iconography</p>
+      <h2 id="h-icons">One icon per element, built on its yantra</h2>
+      <p>24 × 24 grid, 1.5 px stroke, round joins. The element icons use their traditional yantra shapes, which Module 15 later reveals: the icons quietly teach.</p>
+    </div>
+    <h3 class="sub">The five elements</h3>
+    <div class="grid icon-grid">
+      <div class="icon-tile el-space"><svg class="icon" aria-hidden="true"><use href="#i-space"/></svg>Space<em lang="sa-Latn">ākāśa</em></div>
+      <div class="icon-tile el-air"><svg class="icon" aria-hidden="true"><use href="#i-air"/></svg>Air<em lang="sa-Latn">vāyu</em></div>
+      <div class="icon-tile el-fire"><svg class="icon" aria-hidden="true"><use href="#i-fire"/></svg>Fire<em lang="sa-Latn">agni</em></div>
+      <div class="icon-tile el-water"><svg class="icon" aria-hidden="true"><use href="#i-water"/></svg>Water<em lang="sa-Latn">jala</em></div>
+      <div class="icon-tile el-earth"><svg class="icon" aria-hidden="true"><use href="#i-earth"/></svg>Earth<em lang="sa-Latn">pṛthvī</em></div>
+    </div>
+    <h3 class="sub">Doshas and lesson sections</h3>
+    <div class="grid icon-grid">
+      <div class="icon-tile is-vata"><svg class="icon" aria-hidden="true"><use href="#i-vata"/></svg>Vata<em>wind</em></div>
+      <div class="icon-tile is-pitta"><svg class="icon" aria-hidden="true"><use href="#i-pitta"/></svg>Pitta<em>flame and water</em></div>
+      <div class="icon-tile is-kapha"><svg class="icon" aria-hidden="true"><use href="#i-kapha"/></svg>Kapha<em>water on earth</em></div>
+      <div class="icon-tile" style="--wash:var(--indigo-tint)"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Objectives</div>
+      <div class="icon-tile" style="--wash:var(--turmeric-tint)"><svg class="icon" aria-hidden="true"><use href="#i-diya"/></svg>Hook<em>diya lamp</em></div>
+      <div class="icon-tile" style="--wash:var(--sandal-tint)"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Core concept</div>
+      <div class="icon-tile" style="--wash:var(--indigo-tint)"><svg class="icon" aria-hidden="true"><use href="#i-tune"/></svg>Interactive</div>
+      <div class="icon-tile" style="--wash:var(--vata-tint)"><svg class="icon" aria-hidden="true"><use href="#i-mirror"/></svg>For you</div>
+      <div class="icon-tile" style="--wash:var(--neem-tint)"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>Try it today</div>
+      <div class="icon-tile" style="--wash:var(--turmeric-tint)"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>Tradition vs evidence</div>
+      <div class="icon-tile" style="--wash:var(--kumkum-tint)"><svg class="icon" aria-hidden="true"><use href="#i-ribbon"/></svg>Takeaways</div>
+      <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg>Quiz</div>
+    </div>
+  </section>
+
+  <!-- 5. Components -->
+  <section class="block" aria-labelledby="h-components">
+    <div class="block-head">
+      <p class="label">5 · Components</p>
+      <h2 id="h-components">The lesson, folio by folio</h2>
+      <p>These samples are live: open the term, switch the "For you" dosha, answer the quiz and change the conditions in the simulator.</p>
+    </div>
+
+    <div class="grid comp-grid">
+      <div class="grid" style="gap:16px">
+        <!-- Folio title -->
+        <article class="folio" aria-label="Lesson title folio">
+          <svg class="corner tl" aria-hidden="true"><use href="#o-corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#o-corner"/></svg>
+          <svg class="corner bl" aria-hidden="true"><use href="#o-corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#o-corner"/></svg>
+          <p class="crumbs">Level 1 · Foundations <span aria-hidden="true">›</span> Module 1 · What Ayurveda Is</p>
+          <h3>Two Aims and the Meaning of Health</h3>
+          <p class="folio-sanskrit"><span class="deva" lang="sa">स्वस्थ</span> <span class="iast" lang="sa-Latn">svastha</span> · “established in oneself”</p>
+          <div class="folio-meta"><span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"/></svg>9 min</span><span>Lesson 3 of 4</span></div>
+          <div class="objectives">
+            <p class="label" style="margin:0">You will be able to</p>
+            <ul>
+              <li>Name Ayurveda's two aims</li>
+              <li>Explain each part of Sushruta's definition of health</li>
+              <li>Notice which part of your own health needs attention first</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag tag-classical"><svg class="icon" aria-hidden="true" style="--wash:var(--surface)"><use href="#i-leaf"/></svg>Classical</span>
+            <span class="tag tag-research"><svg class="icon" aria-hidden="true"><use href="#i-lens"/></svg>Research <span class="dots" aria-hidden="true">●●○</span><span class="visually-hidden">moderate evidence</span></span>
+          </div>
+        </article>
+
+        <!-- Term in running text -->
+        <div class="card">
+          <p class="label">Inline term with gloss (a margin note on wide screens)</p>
+          <p class="prose" style="margin:0">Ayurveda says you are only as healthy as your <button type="button" class="term" aria-expanded="true" aria-controls="pop-agni"><span class="iast" lang="sa-Latn">agni</span></button>, the fire that turns food into you.</p>
+          <div class="term-pop" id="pop-agni" role="group" aria-label="Glossary: agni">
+            <p class="tp-deva" lang="sa">अग्नि</p>
+            <p class="tp-line"><span class="iast" lang="sa-Latn">agni</span> · <span class="tp-say">say UHG-nee</span></p>
+            <p class="tp-line">Fire; the power of digestion and transformation.</p>
+            <div class="tp-actions">
+              <button type="button" class="btn btn-quiet speak" data-say="अग्नि" data-say-latin="agni"><svg class="icon" aria-hidden="true"><use href="#i-speak"/></svg>Hear it</button>
+              <span class="muted">First met in Lesson 5.1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- For you -->
+        <div class="foryou d-vata" id="foryou">
+          <div class="foryou-head">
+            <h4><svg class="icon" aria-hidden="true"><use href="#i-mirror"/></svg>For you</h4>
+            <div class="seg" role="tablist" aria-label="Preview the box for each dosha">
+              <button type="button" role="tab" id="fy-t-vata" aria-controls="fy-p" aria-selected="true" data-d="vata">Vata</button>
+              <button type="button" role="tab" id="fy-t-pitta" aria-controls="fy-p" aria-selected="false" tabindex="-1" data-d="pitta">Pitta</button>
+              <button type="button" role="tab" id="fy-t-kapha" aria-controls="fy-p" aria-selected="false" tabindex="-1" data-d="kapha">Kapha</button>
+            </div>
+          </div>
+          <div id="fy-p" role="tabpanel" aria-labelledby="fy-t-vata">
+            <p data-for="vata">Steadiness is your foundation. Regular meals and a fixed bedtime keep the first line of Sushruta's definition, balanced doshas, on track for you.</p>
+            <p data-for="pitta" hidden>You may judge your health by performance. Sushruta's last line, a content self, senses and mind, is your reminder that rest and pleasure count too.</p>
+            <p data-for="kapha" hidden>Your steadiness is a gift. Your watch-point is agni: a light breakfast and daily movement keep your digestive fire bright.</p>
+          </div>
+        </div>
+
+        <!-- Try it today -->
+        <div class="tryit">
+          <svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>
+          <div>
+            <h4>Try it today</h4>
+            <p style="margin:0">Tonight, rate yourself from 1 to 5 on each line of Sushruta's definition. The lowest score is where this course will help you start.</p>
+            <div class="tryit-actions"><span class="pill">5 minutes</span><button type="button" class="btn btn-secondary">Add to my habits</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="gap:16px">
+        <!-- Tradition vs evidence -->
+        <div class="tve">
+          <div class="tve-head"><svg class="icon" aria-hidden="true" style="--wash:var(--turmeric-tint)"><use href="#i-scale"/></svg><h4>Tradition vs evidence: the midday main meal</h4></div>
+          <div class="tve-col">
+            <span class="tag tag-classical"><svg class="icon" aria-hidden="true" style="--wash:var(--surface)"><use href="#i-leaf"/></svg>Classical</span>
+            <h5>What the tradition says</h5>
+            <p>Digestive fire is strongest in the middle of the day, so the largest meal belongs at midday and dinner should be light and early.</p>
+            <p class="cite">Ashtanga Hridayam, Sutrasthana ch. 1 (dosha times); Charaka Samhita, Vimana Sthana ch. 1 (rules of eating)</p>
+          </div>
+          <div class="tve-col">
+            <span class="tag tag-research"><svg class="icon" aria-hidden="true"><use href="#i-lens"/></svg>Research <span class="dots" aria-hidden="true">●●○</span></span>
+            <h5>What research says <span class="muted" style="font:400 .875rem var(--f-body)">· moderate</span></h5>
+            <p>Controlled studies suggest that eating more of the day's food earlier, and less late at night, can improve blood-sugar control in some people. Studies are mostly small and short, and results vary.</p>
+          </div>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" id="quiz">
+          <div class="quiz-top"><span class="label">Question 2 of 5</span><span class="qdots" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span><span></span></span></div>
+          <p class="quiz-q" id="quiz-q">Which of these is <em>not</em> part of Sushruta's definition of health?</p>
+          <div class="opts" role="group" aria-labelledby="quiz-q">
+            <button type="button" class="opt" data-correct="false"><span class="mark" aria-hidden="true"><svg class="icon i-ok"><use href="#i-check"/></svg><svg class="icon i-no"><use href="#i-cross"/></svg></span><span>Balanced doshas</span><span class="why">This is the first phrase of the definition: <span class="iast" lang="sa-Latn">samadoṣa</span>.</span></button>
+            <button type="button" class="opt" data-correct="false"><span class="mark" aria-hidden="true"><svg class="icon i-ok"><use href="#i-check"/></svg><svg class="icon i-no"><use href="#i-cross"/></svg></span><span>Balanced digestive fire</span><span class="why">Agni is named explicitly: <span class="iast" lang="sa-Latn">samāgni</span>.</span></button>
+            <button type="button" class="opt" data-correct="false"><span class="mark" aria-hidden="true"><svg class="icon i-ok"><use href="#i-check"/></svg><svg class="icon i-no"><use href="#i-cross"/></svg></span><span>A clear, content self, senses and mind</span><span class="why">This is the second line: <span class="iast" lang="sa-Latn">prasanna-ātmendriya-manāḥ</span>.</span></button>
+            <button type="button" class="opt" data-correct="true"><span class="mark" aria-hidden="true"><svg class="icon i-ok"><use href="#i-check"/></svg><svg class="icon i-no"><use href="#i-cross"/></svg></span><span>Never falling ill</span><span class="why">Health is the ability to stay in, and return to, balance. Falling ill sometimes is normal.</span></button>
+          </div>
+          <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+          <button type="button" class="btn btn-quiet" id="quiz-reset" hidden>Try this question again</button>
+        </div>
+
+        <!-- Takeaways -->
+        <div class="takeaways">
+          <h4 style="font-size:1.1rem">Key takeaways</h4>
+          <ul>
+            <li>Ayurveda's first aim is protecting health; healing comes second.</li>
+            <li>Health is a living balance, not "never ill".</li>
+            <li><span class="iast" lang="sa-Latn">Svastha</span> means "established in oneself".</li>
+          </ul>
+        </div>
+
+        <!-- Safety -->
+        <aside class="safety" aria-label="Safety note">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div>
+            <h4>Before you try Kapālabhāti</h4>
+            <p>Skip it if you are pregnant, or have high blood pressure, heart disease, a hernia, recent abdominal surgery, epilepsy or glaucoma; it is also traditionally avoided during menstruation. Stop if you feel dizzy. If unsure, ask your doctor or a qualified yoga teacher.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Simulator -->
+    <h3 class="sub">Simulator pattern: visible cause → effect</h3>
+    <div class="sim" id="sim">
+      <p class="label" style="margin:0">Dosha meters · a tiny version of the Dosha Balance Simulator</p>
+      <div class="sim-controls" role="group" aria-label="Today's conditions">
+        <label class="toggle-chip"><input type="checkbox" value="wind"> A cold, dry, windy day</label>
+        <label class="toggle-chip"><input type="checkbox" value="spicy"> A spicy, sour lunch</label>
+        <label class="toggle-chip"><input type="checkbox" value="nap"> No exercise and a long nap</label>
+        <label class="toggle-chip"><input type="checkbox" value="warm"> A warm, oily, cooked dinner</label>
+      </div>
+      <div class="meters">
+        <figure class="meter d-vata" data-dosha="vata">
+          <svg viewBox="0 0 120 112" aria-hidden="true">
+            <path class="track" d="M20.16 83A46 46 0 1 1 99.84 83"/>
+            <path class="band" d="M38.04 10.67A54 54 0 0 1 81.96 10.67"/>
+            <path class="fill" d="M20.16 83A46 46 0 1 1 99.84 83" pathLength="100" style="stroke-dashoffset:50"/>
+            <use href="#i-vata" class="m-icon" x="40" y="40" width="40" height="40"/>
+          </svg>
+          <figcaption><strong>Vata</strong><span class="m-val">5.0</span> <span class="m-state">Balanced</span></figcaption>
+        </figure>
+        <figure class="meter d-pitta" data-dosha="pitta">
+          <svg viewBox="0 0 120 112" aria-hidden="true">
+            <path class="track" d="M20.16 83A46 46 0 1 1 99.84 83"/>
+            <path class="band" d="M38.04 10.67A54 54 0 0 1 81.96 10.67"/>
+            <path class="fill" d="M20.16 83A46 46 0 1 1 99.84 83" pathLength="100" style="stroke-dashoffset:50"/>
+            <use href="#i-pitta" class="m-icon" x="40" y="40" width="40" height="40"/>
+          </svg>
+          <figcaption><strong>Pitta</strong><span class="m-val">5.0</span> <span class="m-state">Balanced</span></figcaption>
+        </figure>
+        <figure class="meter d-kapha" data-dosha="kapha">
+          <svg viewBox="0 0 120 112" aria-hidden="true">
+            <path class="track" d="M20.16 83A46 46 0 1 1 99.84 83"/>
+            <path class="band" d="M38.04 10.67A54 54 0 0 1 81.96 10.67"/>
+            <path class="fill" d="M20.16 83A46 46 0 1 1 99.84 83" pathLength="100" style="stroke-dashoffset:50"/>
+            <use href="#i-kapha" class="m-icon" x="40" y="40" width="40" height="40"/>
+          </svg>
+          <figcaption><strong>Kapha</strong><span class="m-val">5.0</span> <span class="m-state">Balanced</span></figcaption>
+        </figure>
+      </div>
+      <ul class="why-list" id="why" aria-live="polite"><li>Choose a condition to see how the doshas respond. The fine arc above each meter marks the balanced zone.</li></ul>
+    </div>
+
+    <div class="grid comp-grid" style="margin-top:16px">
+      <!-- Course map -->
+      <div class="card">
+        <p class="level-label"><span class="label">Level 1 · Foundations</span><span class="deva" lang="sa">मूल</span></p>
+        <ol class="path">
+          <li class="node">
+            <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="r-track" cx="24" cy="24" r="20"/><circle class="r-prog" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="100 100"/><text x="24" y="29" text-anchor="middle">1</text></svg>
+            <div><strong>What Ayurveda Is</strong><span class="meta">4 of 4 lessons · mastered</span></div>
+          </li>
+          <li class="node current">
+            <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="r-track" cx="24" cy="24" r="20"/><circle class="r-prog" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="50 100"/><text x="24" y="29" text-anchor="middle">2</text></svg>
+            <div><strong>Five Elements &amp; Twenty Qualities</strong><span class="meta">2 of 4 lessons · continue</span></div>
+          </li>
+          <li class="node">
+            <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="r-track" cx="24" cy="24" r="20"/><text x="24" y="29" text-anchor="middle">3</text></svg>
+            <div><strong>The Three Doshas</strong><span class="meta">5 lessons · next</span></div>
+          </li>
+          <li class="node locked">
+            <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="r-track" cx="24" cy="24" r="20"/><g transform="translate(14 14) scale(.8333)" style="stroke:var(--ink-subtle);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round"><use href="#i-lock"/></g></svg>
+            <div><strong>Your Constitution</strong><span class="meta">Opens after Module 3 · or skip ahead</span></div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Inputs, buttons, plate -->
+      <div class="grid" style="gap:16px">
+        <div class="card">
+          <div class="field">
+            <span id="diet-l">Diet style</span>
+            <div class="seg" role="group" aria-labelledby="diet-l" id="diet">
+              <button type="button" aria-pressed="true">Vegetarian</button>
+              <button type="button" aria-pressed="false">Vegan</button>
+              <button type="button" aria-pressed="false">Jain</button>
+              <button type="button" aria-pressed="false">Non-veg</button>
+            </div>
+          </div>
+          <label class="field">
+            <span>Usual wake-up time</span>
+            <input type="range" id="wake" min="240" max="600" step="15" value="360" aria-valuetext="6:00 am">
+            <span class="range-out" id="wake-out">6:00 am · Kapha period begins at sunrise</span>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary">Start lesson</button>
+            <button type="button" class="btn btn-secondary">Review flashcards</button>
+            <button type="button" class="btn btn-quiet">Skip ahead</button>
+            <button type="button" class="btn btn-danger">Reset progress</button>
+          </div>
+        </div>
+        <figure class="plate">
+          <div class="plate-frame" role="img" aria-label="Photograph to be added: holy basil (tulsi), Ocimum tenuiflorum. An upright, branching herb with oval, slightly toothed leaves, green to purple, and slender spikes of small purple flowers.">
+            <svg viewBox="0 0 120 140" aria-hidden="true" style="stroke:currentColor;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round">
+              <path d="M60 136C60 110 58.5 80 60 30"/>
+              <path class="leaf-fill" d="M60 108Q44 110 30 96Q46 92 60 108Z"/><path d="M60 108 32 97" stroke-width=".7"/>
+              <path class="leaf-fill" d="M60 108Q76 110 90 96Q74 92 60 108Z"/><path d="M60 108 88 97" stroke-width=".7"/>
+              <path class="leaf-fill" d="M60 84Q46 86 35 74Q48 70 60 84Z"/><path d="M60 84 37 75" stroke-width=".7"/>
+              <path class="leaf-fill" d="M60 84Q74 86 85 74Q72 70 60 84Z"/><path d="M60 84 83 75" stroke-width=".7"/>
+              <path class="leaf-fill" d="M60 62Q50 63 42 54Q52 51 60 62Z"/>
+              <path class="leaf-fill" d="M60 62Q70 63 78 54Q68 51 60 62Z"/>
+              <g class="flower"><circle cx="60" cy="29" r="2"/><circle cx="57" cy="34.5" r="1.8"/><circle cx="63" cy="38" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="63" cy="46" r="1.8"/></g>
+            </svg>
+            <span>Photograph to be added (licensed)</span>
+          </div>
+          <figcaption><strong>Tulsi</strong> · holy basil · <i>Ocimum tenuiflorum</i></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Mobile frame -->
+    <h3 class="sub">Mobile shell at 375 px</h3>
+    <div class="phone">
+      <div class="phone-top"><strong>Svastha</strong><span class="muted" style="font-size:.875rem">Search · Profile</span></div>
+      <div class="phone-body">Lessons open as folios with Previous and Next in the thumb zone. The tab bar stays within reach.</div>
+      <ul class="tabbar" aria-label="Preview of the mobile tab bar">
+        <li class="current"><svg class="icon" aria-hidden="true"><use href="#i-path"/></svg>Learn<span class="visually-hidden">(current)</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Today</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-seated"/></svg>Practice</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>Glossary</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg>Me</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Ornament -->
+  <section class="block" aria-labelledby="h-ornament">
+    <div class="block-head">
+      <p class="label">6 · Ornament</p>
+      <h2 id="h-ornament">A small, fixed set of ornaments</h2>
+      <p>Drawn from palm-leaf folios and the borders of miniature paintings. Used sparingly, and hidden from screen readers.</p>
+    </div>
+    <div class="grid orn-row">
+      <div class="card"><svg class="divider" viewBox="0 0 400 28" aria-hidden="true"><path class="rule" d="M0 14H118M282 14H400"/><path class="leaf" d="M126 14c0-5 3-8 8-8h132c5 0 8 3 8 8s-3 8-8 8H134c-5 0-8-3-8-8Z"/><path class="leaf-lines" d="M146 10.5h108M146 17.5h108"/><circle class="hole" cx="168" cy="14" r="2.2"/><circle class="hole" cx="232" cy="14" r="2.2"/></svg><span class="muted">Palm-leaf section divider</span></div>
+      <div class="card"><svg width="60" height="60" viewBox="0 0 30 30" aria-hidden="true" style="color:var(--sandal-strong)"><use href="#o-corner"/></svg><span class="muted">Title-folio corner</span></div>
+      <div class="card"><svg class="vine" viewBox="0 0 260 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M4 20c20-14 40-14 60 0s40 14 60 0 40-14 60 0 40 14 60 0"/><path d="M34 12c4-6 10-7 14-4M94 28c4 6 10 7 14 4M154 12c4-6 10-7 14-4M214 28c4 6 10 7 14 4" stroke-width=".8"/><circle cx="64" cy="20" r="1.8" fill="currentColor"/><circle cx="124" cy="20" r="1.8" fill="currentColor"/><circle cx="184" cy="20" r="1.8" fill="currentColor"/></svg><span class="muted">Vine border for cheat sheets and the certificate</span></div>
+    </div>
+  </section>
+
+  <footer>
+    Svastha is an educational course, not medical advice. Please see a qualified Ayurvedic doctor (BAMS) and your own doctor before making changes, especially in pregnancy, for children, with a chronic illness or alongside medication.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  // ── Theme switch ─────────────────────────────────────────────
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function applyTheme(choice) {
+    var dark = choice === 'dark' || (choice === 'system' && mq && mq.matches);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-theme-choice', choice);
+    document.querySelectorAll('[data-theme-choice]').forEach(function (b) {
+      if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === choice));
+    });
+    try { localStorage.setItem('svastha-specimen-theme', choice); } catch (e) {}
+  }
+  document.querySelectorAll('button[data-theme-choice]').forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.getAttribute('data-theme-choice')); });
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+    if (root.getAttribute('data-theme-choice') === 'system') applyTheme('system');
+  });
+  applyTheme(root.getAttribute('data-theme-choice') || 'system');
+
+  // ── Speak buttons (Web Speech API; hidden where unsupported) ──
+  var canSpeak = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  document.querySelectorAll('.speak').forEach(function (btn) {
+    if (!canSpeak) { btn.hidden = true; return; }
+    btn.addEventListener('click', function () {
+      var voices = window.speechSynthesis.getVoices() || [];
+      var hindi = voices.filter(function (v) { return /^hi(-|_|$)/i.test(v.lang); })[0];
+      var u = new SpeechSynthesisUtterance(hindi ? btn.getAttribute('data-say') : btn.getAttribute('data-say-latin'));
+      if (hindi) { u.voice = hindi; u.lang = hindi.lang; } else { u.lang = 'en-IN'; }
+      u.rate = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  // ── Term popover toggle ───────────────────────────────────────
+  document.querySelectorAll('.term').forEach(function (t) {
+    var pop = document.getElementById(t.getAttribute('aria-controls'));
+    t.addEventListener('click', function () {
+      var open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', String(!open));
+      pop.hidden = open;
+    });
+  });
+
+  // ── "For you" tabs with arrow-key support ─────────────────────
+  var fy = document.getElementById('foryou');
+  var tabs = Array.prototype.slice.call(fy.querySelectorAll('[role="tab"]'));
+  function selectTab(tab) {
+    var d = tab.getAttribute('data-d');
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    fy.className = 'foryou d-' + d;
+    fy.querySelector('[role="tabpanel"]').setAttribute('aria-labelledby', tab.id);
+    fy.querySelectorAll('[data-for]').forEach(function (p) { p.hidden = p.getAttribute('data-for') !== d; });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') next = tabs[0];
+      if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); selectTab(next); next.focus(); }
+    });
+  });
+
+  // ── Quiz: every option explains itself after answering ────────
+  var quiz = document.getElementById('quiz');
+  var opts = Array.prototype.slice.call(quiz.querySelectorAll('.opt'));
+  var fb = document.getElementById('quiz-feedback');
+  var reset = document.getElementById('quiz-reset');
+  opts.forEach(function (o) {
+    o.addEventListener('click', function () {
+      if (quiz.classList.contains('answered')) return;
+      quiz.classList.add('answered');
+      var right = o.getAttribute('data-correct') === 'true';
+      opts.forEach(function (x) {
+        if (x.getAttribute('data-correct') === 'true') x.classList.add('is-correct');
+        else if (x === o) x.classList.add('is-wrong');
+        x.setAttribute('aria-disabled', 'true');
+      });
+      fb.className = 'quiz-feedback ' + (right ? 'good' : 'bad');
+      fb.textContent = right ? 'Correct. Each option now shows why.' : 'Not quite. The correct answer is "Never falling ill"; each option now shows why.';
+      reset.hidden = false;
+    });
+  });
+  reset.addEventListener('click', function () {
+    quiz.classList.remove('answered');
+    opts.forEach(function (x) { x.classList.remove('is-correct', 'is-wrong'); x.removeAttribute('aria-disabled'); });
+    fb.textContent = ''; fb.className = 'quiz-feedback';
+    reset.hidden = true; opts[0].focus();
+  });
+
+  // ── Mini dosha simulator ──────────────────────────────────────
+  var effects = {
+    wind:  { d: { vata: 2.5, pitta: -0.5, kapha: -0.5 }, why: 'Cold + dry + moving air share Vata’s qualities, so Vata rises.', main: 'vata', sign: '↑' },
+    spicy: { d: { vata: -0.5, pitta: 2.5, kapha: -0.5 }, why: 'Hot + sharp qualities and sour, pungent tastes feed Pitta.', main: 'pitta', sign: '↑' },
+    nap:   { d: { vata: -0.5, pitta: 0, kapha: 2.5 },   why: 'Heavy + slow + stable: stillness and daytime sleep build Kapha.', main: 'kapha', sign: '↑' },
+    warm:  { d: { vata: -2, pitta: 0.5, kapha: 0.5 },   why: 'Warm + oily + soft are the opposites of Vata, so Vata settles.', main: 'vata', sign: '↓' }
+  };
+  var names = { vata: 'Vata', pitta: 'Pitta', kapha: 'Kapha' };
+  function level(delta) { return 5 + 5 * Math.tanh(delta / 4); }
+  function state(v) { return v < 3.5 ? 'Low' : v < 6.5 ? 'Balanced' : v < 8 ? 'Raised' : 'High'; }
+  var sim = document.getElementById('sim');
+  var whyList = document.getElementById('why');
+  function updateSim() {
+    var on = Array.prototype.slice.call(sim.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+    var total = { vata: 0, pitta: 0, kapha: 0 };
+    on.forEach(function (k) { Object.keys(total).forEach(function (d) { total[d] += effects[k].d[d]; }); });
+    Object.keys(total).forEach(function (d) {
+      var v = level(total[d]);
+      var fig = sim.querySelector('.meter[data-dosha="' + d + '"]');
+      fig.querySelector('.fill').style.strokeDashoffset = String(100 - v * 10);
+      fig.querySelector('.m-val').textContent = v.toFixed(1);
+      fig.querySelector('.m-state').textContent = state(v);
+      fig.classList.toggle('raised', v >= 6.5);
+    });
+    whyList.innerHTML = '';
+    if (!on.length) {
+      var li0 = document.createElement('li');
+      li0.textContent = 'Choose a condition to see how the doshas respond. The fine arc above each meter marks the balanced zone.';
+      whyList.appendChild(li0);
+      return;
+    }
+    on.forEach(function (k) {
+      var e = effects[k];
+      var li = document.createElement('li');
+      var a = document.createElement('span');
+      a.className = 'arrow up-' + e.main;
+      a.textContent = names[e.main] + ' ' + e.sign;
+      var t = document.createElement('span');
+      t.textContent = e.why;
+      li.appendChild(a); li.appendChild(t);
+      whyList.appendChild(li);
+    });
+  }
+  sim.addEventListener('change', updateSim);
+
+  // ── Inputs ────────────────────────────────────────────────────
+  document.querySelectorAll('#diet button').forEach(function (b, _, all) {
+    b.addEventListener('click', function () { all.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
+  });
+  var wake = document.getElementById('wake'), wakeOut = document.getElementById('wake-out');
+  function fmt(mins) { var h = Math.floor(mins / 60), m = mins % 60; return h + ':' + (m < 10 ? '0' : '') + m + ' am'; }
+  function updWake() {
+    var m = Number(wake.value), t = fmt(m);
+    var note = m < 360 ? 'before sunrise, in the Vata period: light and alert, as Ayurveda recommends' : m <= 390 ? 'around sunrise, as the Kapha period begins' : 'well into the Kapha period: mornings may feel heavier';
+    wake.setAttribute('aria-valuetext', t);
+    wakeOut.textContent = t + ' · waking ' + note;
+  }
+  wake.addEventListener('input', updWake); updWake();
+})();
+</script>
+</body>
+</html>

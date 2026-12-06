@@ -320,7 +320,7 @@ export const PROFILE_TEXT = {
   adapts: { en: 'How the course adapts to you' } as LText,
   adaptItems: {
     forYou: { en: 'Every lesson’s “For you” box speaks to {{type}}.' },
-    focus: { en: 'For now the focus is on calming {{dosha}}, because your Vikriti shows it running high.' },
+    focus: { en: 'For now, every lesson’s “For you” box speaks to calming {{dosha}}, because your Vikriti shows it running high. Once it settles, the box returns to your constitution.' },
     dual: { en: 'As a dual type, you see advice for both of your doshas, not just one.' },
     tri: { en: 'As a three-dosha type, the advice follows whichever dosha the current season raises.' },
     sheets: { en: 'Your Module 4 cheat sheet carries your own result, ready to print.' },

@@ -31,9 +31,11 @@ export function ForYouBox({ lesson }: { lesson: Lesson }) {
   return (
     <div className="foryou-stack">
       <p className="muted">
-        {focus.basis && focus.type
-          ? t('lesson.forYouBasis', { basis: t(`lesson.basis.${focus.basis}`), type: typeName(focus.type, focus.order, names) })
-          : t('lesson.forYouUnassessed')}
+        {focus.basis === 'vikriti' && focus.focus
+          ? t('lesson.forYouVikriti', { dosha: names[focus.focus] })
+          : focus.basis && focus.type
+            ? t('lesson.forYouBasis', { basis: t(`lesson.basis.${focus.basis}`), type: typeName(focus.type, focus.order, names) })
+            : t('lesson.forYouUnassessed')}
       </p>
       {picked.texts.map((x, i) => (
         <div key={i} className={`foryou${x.dosha ? ` d-${x.dosha}` : ''}`}>

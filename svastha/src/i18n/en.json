@@ -177,6 +177,7 @@
     "whatToTry": "What to try",
     "forYou": "For you",
     "forYouBasis": "Based on your {{basis}}: {{type}}",
+    "forYouVikriti": "Based on your current state: {{dosha}} is running high, so this calms it first.",
     "basis": {
       "quick": "Quick Dosha Quiz (provisional)",
       "prakriti": "constitution",

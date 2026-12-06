@@ -30,10 +30,12 @@ export default function DoshaProfile() {
   const pr = prioritiesFor(focus);
   const typeLabel = focus.type ? typeName(focus.type, focus.order, names) : '';
   const adapt: string[] = [];
-  if (focus.type) adapt.push(fill(l(PROFILE_TEXT.adaptItems.forYou), { type: typeLabel }));
   if (focus.basis === 'vikriti' && focus.focus) adapt.push(fill(l(PROFILE_TEXT.adaptItems.focus), { dosha: names[focus.focus] }));
-  else if (focus.type && focus.type.length === 2) adapt.push(l(PROFILE_TEXT.adaptItems.dual));
-  else if (focus.type === 'VPK') adapt.push(l(PROFILE_TEXT.adaptItems.tri));
+  else if (focus.type) {
+    adapt.push(fill(l(PROFILE_TEXT.adaptItems.forYou), { type: typeLabel }));
+    if (focus.type.length === 2) adapt.push(l(PROFILE_TEXT.adaptItems.dual));
+    else if (focus.type === 'VPK') adapt.push(l(PROFILE_TEXT.adaptItems.tri));
+  }
   adapt.push(l(PROFILE_TEXT.adaptItems.sheets), l(PROFILE_TEXT.adaptItems.nothingHidden));
 
   return (

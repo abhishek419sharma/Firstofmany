@@ -22,6 +22,7 @@ const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
   'dosha-simulator': lazy(() => import('@/interactives/m03/DoshaSimulator')),
   assessment: lazy(() => import('@/interactives/m04/Assessment')),
   'dosha-profile': lazy(() => import('@/interactives/m04/DoshaProfile')),
+  'agni-simulator': lazy(() => import('@/interactives/m05/AgniSimulator')),
 };
 
 export default function PracticeTool() {

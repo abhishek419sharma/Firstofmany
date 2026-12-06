@@ -8,6 +8,7 @@ const m01 = () => import('./m01');
 const m02 = () => import('./m02');
 const m03 = () => import('./m03');
 const m04 = () => import('./m04');
+const m05 = () => import('./m05');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -28,6 +29,10 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'nature-and-now': lazy(() => m04().then((m) => ({ default: m.NatureAndNow }))),
   'score-weights': lazy(() => m04().then((m) => ({ default: m.ScoreWeights }))),
   'your-triangle': lazy(() => m04().then((m) => ({ default: m.YourTriangle }))),
+  'agni-cascade': lazy(() => m05().then((m) => ({ default: m.AgniCascade }))),
+  'four-flames': lazy(() => m05().then((m) => ({ default: m.FourFlames }))),
+  'ama-forms': lazy(() => m05().then((m) => ({ default: m.AmaForms }))),
+  'spice-agni': lazy(() => m05().then((m) => ({ default: m.SpiceAgni }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

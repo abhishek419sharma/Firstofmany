@@ -42,9 +42,9 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     text: { en: 'Change the season, weather, food, sleep, mood, exercise and travel, and watch how each dosha responds, with the reason for every change.' },
   },
   {
-    id: 'agni-simulator', module: 5, built: false,
+    id: 'agni-simulator', module: 5, lesson: '5.2', built: true,
     title: { en: 'Digestive Fire Simulator' },
-    text: { en: 'See how meal timing, quantity and the qualities of food strengthen or weaken digestion.' },
+    text: { en: 'Set up a meal, from its size and warmth to when you eat it and in what mood, and watch the digestive fire respond, with the reason for every push and what would help most.' },
   },
   {
     id: 'food-explorer', module: 9, built: false,

@@ -3,6 +3,7 @@ export const BUILT_INTERACTIVES = [
   'kitchen-ayurveda', 'history-timeline', 'health-mandala', 'pillars-tripod', 'quick-dosha-quiz',
   'chai-elements', 'guna-sliders', 'rebalance-it', 'element-combiner', 'signs-sort', 'body-map', 'dosha-simulator',
   'seven-types-triangle', 'nature-to-now', 'assessment', 'dosha-profile',
+  'thirteen-fires', 'agni-simulator', 'ama-day', 'agni-toolkit',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 

@@ -216,6 +216,13 @@ export const REFERENCES: Reference[] = [
     checked: '2026-12-06',
   },
   {
+    id: 'westerterp-2004', kind: 'review', authors: 'Klaas R. Westerterp', year: 2004,
+    title: 'Diet induced thermogenesis',
+    venue: 'Nutrition & Metabolism 1: 5', doi: '10.1186/1743-7075-1-5',
+    why: { en: 'A review of how much energy the body spends digesting, absorbing and storing food, energy that leaves the body as heat.' },
+    checked: '2026-12-06',
+  },
+  {
     id: 'nice-cg184', kind: 'guideline', authors: 'National Institute for Health and Care Excellence (NICE)', year: 2014,
     title: 'Gastro-oesophageal reflux disease and dyspepsia in adults: investigation and management (CG184)',
     url: 'https://www.nice.org.uk/guidance/cg184',

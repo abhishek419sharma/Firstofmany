@@ -8,6 +8,7 @@ import * as V from './visuals/m01';
 import * as V2 from './visuals/m02';
 import * as V3 from './visuals/m03';
 import * as V4 from './visuals/m04';
+import * as V5 from './visuals/m05';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
 import { CLOCK_TOOL_TEXT, PRACTICE_TOOLS, TOOL_BY_ID } from './practice';
 import { splitTakeaway } from './flashcards';
@@ -20,6 +21,8 @@ import { lintRich, parseRich, type Token } from '@/engine/richtext';
 import { normalizeTerm, type SearchDoc } from '@/engine/search';
 import { cycleIn, SIX } from '@/engine/seasons';
 import { classify } from '@/engine/scoring';
+import { AGNI_RULES, DEFAULT_INPUTS, simulateAgni } from '@/engine/agni';
+import { SUPPER_TIMES } from '@/engine/ama';
 import en from '@/i18n/en.json';
 
 const known = { terms: new Set(GLOSSARY.map((t) => t.id)), refs: new Set(REFERENCES.map((r) => r.id)) };
@@ -78,12 +81,19 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     PROFILE_TITLE: V4.PROFILE_TITLE, PRIORITIES: V4.PRIORITIES, CALM_PRIORITIES: V4.CALM_PRIORITIES, PROFILE_TEXT: V4.PROFILE_TEXT,
     YOUR_TRIANGLE: V4.YOUR_TRIANGLE, SHEET_TEXT: V4.SHEET_TEXT,
   },
+  '5.1': { FIRES_TITLE: V5.FIRES_TITLE, FIRE_GROUPS: V5.FIRE_GROUPS, FIRES: V5.FIRES, FIRES_TEXT: V5.FIRES_TEXT, AGNI_CASCADE: V5.AGNI_CASCADE },
+  '5.2': {
+    AGNI_SIM_TITLE: V5.AGNI_SIM_TITLE, AGNI_INPUTS: V5.AGNI_INPUTS, AGNI_HABITS: V5.AGNI_HABITS, AGNI_STATES: V5.AGNI_STATES,
+    AGNI_RULE_TEXT: V5.AGNI_RULE_TEXT, AGNI_PRESETS: V5.AGNI_PRESETS, AGNI_SIM_TEXT: V5.AGNI_SIM_TEXT, FOUR_FLAMES: V5.FOUR_FLAMES,
+  },
+  '5.3': { AMA_DAY_TITLE: V5.AMA_DAY_TITLE, AMA_DAY_TEXT: V5.AMA_DAY_TEXT, AMA_FORMS: V5.AMA_FORMS },
+  '5.4': { TOOLKIT_TITLE: V5.TOOLKIT_TITLE, TOOLKIT: V5.TOOLKIT, TOOLKIT_TEXT: V5.TOOLKIT_TEXT, SPICE_AGNI: V5.SPICE_AGNI },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -226,6 +236,9 @@ describe('interactive data (Modules 2–3)', () => {
       [V4.ASSESSMENT_TEXT.page, ['{{domain}}', '{{n}}', '{{total}}']], [V4.ASSESSMENT_TEXT.answered, ['{{n}}', '{{total}}']],
       [V4.ASSESSMENT_TEXT.vikritiAbove, ['{{dosha}}', '{{n}}']], [V4.PROFILE_TEXT.why.vikriti, ['{{dosha}}']],
       [V4.PROFILE_TEXT.adaptItems.forYou, ['{{type}}']], [V4.PROFILE_TEXT.adaptItems.focus, ['{{dosha}}']], [V4.PROFILE_TEXT.takenOn, ['{{date}}']],
+      [V5.AGNI_SIM_TEXT.tie, ['{{a}}', '{{b}}']], [V5.AGNI_SIM_TEXT.startMine, ['{{type}}']], [V5.AMA_DAY_TEXT.onTop, ['{{n}}']],
+      [V5.AMA_DAY_TEXT.fullHours, ['{{n}}']], [V5.AMA_DAY_TEXT.chartAlt, ['{{day}}', '{{morning}}']],
+      [V5.TOOLKIT_TEXT.fromType, ['{{type}}']], [V5.TOOLKIT_TEXT.fromState, ['{{dosha}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });
@@ -271,6 +284,56 @@ describe('interactive data (Module 4)', () => {
     }
     expect(V4.ASSESSMENT_TEXT.tips).toHaveLength(4);
     expect(V4.SCORE_WEIGHTS.rules).toHaveLength(3);
+  });
+});
+
+describe('interactive data (Module 5)', () => {
+  it('thirteen fires: one digestive, five elemental and seven tissue fires, each with its own id', () => {
+    const count = (g: string) => V5.FIRES.filter((f) => f.group === g).length;
+    expect([count('digestive'), count('elemental'), count('tissue')]).toEqual([1, 5, 7]);
+    expect(new Set(V5.FIRES.map((f) => f.id)).size).toBe(13);
+    expect(V5.AGNI_CASCADE.tissues).toHaveLength(7);
+    expect(V5.FIRES.filter((f) => f.group === 'tissue').map((f) => f.short.en)).toEqual(V5.AGNI_CASCADE.tissues.map((t) => t.en));
+  });
+
+  it('each ready-made meal lands in the state its lesson describes, starting level', () => {
+    for (const p of V5.AGNI_PRESETS) expect(simulateAgni({ ...DEFAULT_INPUTS, ...p.inputs }).state, p.id).toBe(p.expect);
+    expect(new Set(V5.AGNI_PRESETS.map((p) => p.expect)).size).toBe(4);
+  });
+
+  it('every rule is explained, and every rule that can be a tip has one', () => {
+    expect(Object.keys(V5.AGNI_RULE_TEXT).sort()).toEqual(AGNI_RULES.map((r) => r.id).sort());
+    for (const r of AGNI_RULES) {
+      const harmful = Object.values(r.add).some((v) => v > 0);
+      expect(!!V5.AGNI_RULE_TEXT[r.id].tip, `${r.id} tip`).toBe(harmful);
+      expect(V5.AGNI_RULE_TEXT[r.id].tags.length, r.id).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('the simulator’s options are the engine’s, and the day’s labels match its times', () => {
+    for (const input of V5.AGNI_INPUTS) expect(input.options.map((o) => o.id), input.id).toContain(DEFAULT_INPUTS[input.id]);
+    expect(V5.AMA_DAY_TEXT.times).toHaveLength(SUPPER_TIMES.length);
+    expect(V5.AMA_DAY_TEXT.axis).toHaveLength(5);
+  });
+
+  it('every kit has its parts, and habit ids a tracker can store', () => {
+    for (const [id, kit] of Object.entries(V5.TOOLKIT)) {
+      expect(kit.timing, id).toHaveLength(2);
+      expect(kit.easy, id).toHaveLength(3);
+      expect(kit.habits, id).toHaveLength(3);
+      for (const h of kit.habits) expect(h.id, h.id).toMatch(/^[a-z0-9-]+$/);
+    }
+    const labels = new Map<string, string>();
+    for (const h of Object.values(V5.TOOLKIT).flatMap((k) => k.habits)) {
+      if (labels.has(h.id)) expect(h.label.en, `${h.id} has one label`).toBe(labels.get(h.id));
+      labels.set(h.id, h.label.en);
+    }
+  });
+
+  it('the spice chart has unique rows and scores of 0, 1 or 2', () => {
+    expect(new Set(V5.SPICE_AGNI.rows.map((r) => r.id)).size).toBe(V5.SPICE_AGNI.rows.length);
+    for (const r of V5.SPICE_AGNI.rows) for (const k of ['irregular', 'sharp', 'slow'] as const) expect([0, 1, 2]).toContain(r[k]);
+    expect(V5.SPICE_AGNI.legend).toHaveLength(3);
   });
 });
 
@@ -350,7 +413,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['assessment', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'quick-dosha-quiz']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'quick-dosha-quiz']);
   });
 
   it('the clock text lints cleanly', () => {

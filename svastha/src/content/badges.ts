@@ -26,6 +26,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 4, Your Constitution.' },
   },
   {
+    id: 'fire-keeper', emblem: 'flame', rule: { kind: 'module-complete', module: 'm5' },
+    title: { en: 'Fire Keeper' },
+    description: { en: 'Completed Module 5, Agni & Ama.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

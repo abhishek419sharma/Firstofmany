@@ -9,6 +9,7 @@ import { KITCHEN_TITLE, MANDALA_TITLE, PILLARS_TITLE, TIMELINE_TITLE } from '@/c
 import { CHAI_TITLE, COMBINER_TITLE, GUNA_SLIDERS_TITLE, REBALANCE_TITLE } from '@/content/visuals/m02';
 import { BODY_MAP_TITLE, SIGNS_TITLE, SIMULATOR_TITLE } from '@/content/visuals/m03';
 import { ASSESSMENT_TITLE, NATURE_TITLE, PROFILE_TITLE, SEVEN_TYPES_TITLE } from '@/content/visuals/m04';
+import { AGNI_SIM_TITLE, AMA_DAY_TITLE, FIRES_TITLE, TOOLKIT_TITLE } from '@/content/visuals/m05';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -34,6 +35,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'nature-to-now': { C: lazy(() => import('./m04/NatureToNow')), title: NATURE_TITLE },
   assessment: { C: lazy(() => import('./m04/Assessment')), title: ASSESSMENT_TITLE },
   'dosha-profile': { C: lazy(() => import('./m04/DoshaProfile')), title: PROFILE_TITLE },
+  'thirteen-fires': { C: lazy(() => import('./m05/ThirteenFires')), title: FIRES_TITLE },
+  'agni-simulator': { C: lazy(() => import('./m05/AgniSimulator')), title: AGNI_SIM_TITLE },
+  'ama-day': { C: lazy(() => import('./m05/AmaDay')), title: AMA_DAY_TITLE },
+  'agni-toolkit': { C: lazy(() => import('./m05/AgniToolkit')), title: TOOLKIT_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

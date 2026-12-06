@@ -1,6 +1,6 @@
 # Svastha — Learn Ayurveda, Step by Step
 
-**Status: Phase 3 is done. Modules 1–3 (lessons 1.1–3.5) are complete. Modules 4–19 show their outline and are marked "in preparation" until their phase.**
+**Status: Phase 4 is done. Modules 1–5 (lessons 1.1–5.4) are complete. Modules 6–19 show their outline and are marked "in preparation" until their phase.**
 
 Svastha is an interactive, illustrated course that takes a complete beginner to confident everyday practice of Ayurveda: 7 levels, 19 modules and 83 lessons of 8–12 minutes, each with a custom diagram, a hands-on interactive, a "For you" box personalised to the learner's dosha, a small action for today, an honest "Tradition vs Evidence" panel and a 5-question quiz that explains every answer. It ends with a personal daily routine, seasonal guide and 7-day food plan.
 
@@ -22,6 +22,8 @@ The preview build routes in memory, because the claude.ai viewer keeps the page 
 Phase 2 contains the app shell (light and dark, three text sizes, reduced motion), Today (live dosha clock from your sunrise, the current season, next lesson, habits, flashcards), the course map, module pages and printable cheat sheets, the lesson template with all its parts, setup, My Ayurveda (constitution, badges, habits, settings, place and seasons, export, import and erase), the glossary, search, spaced-repetition flashcards, the practice tools that exist so far (Live Dosha Clock, Quick Dosha Quiz), and the Sources, Disclaimer and About pages.
 
 Phase 3 adds Module 2, *The Five Elements and Twenty Qualities* (lessons 2.1–2.4), and Module 3, *The Three Doshas* (lessons 3.1–3.5), each with its one-page cheat sheet. Their interactives: Elements in a Cup of Chai, Guna Sliders, Rebalance It, Element Combiner, a Signs Sort for each dosha, the Layered Body Map (with a Find-it game for the fifteen sub-doshas) and the Dosha Balance Simulator, which is also a practice tool. Their diagrams: the element yantras with their senses, the ten pairs of qualities, like increases like on a see-saw, elements to doshas, the seats of each dosha on the body, the fifteen sub-doshas as three rings, and cause to quality to dosha.
+
+Phase 4 adds Module 4, *Your Constitution* (lessons 4.1–4.4), and Module 5, *Agni & Ama* (lessons 5.1–5.4). Module 4 brings the full Prakriti and Vikriti assessment (36 and 24 questions, answers kept as you go, results saved on the device), the Seven Types triangle with a portrait of each type, From Nature to Now (a learner's year on the triangle) and My Dosha Profile (constitution, state, three priorities and how the course adapts); its cheat sheet carries the learner's own result. From here on every "For you" box follows the saved result. Module 5's interactives are the Thirteen Fires, the Digestive Fire Simulator (also a practice tool, and it can start from your constitution), Ama Through the Day (two days compared, meal by meal, to the next morning) and the Agni Toolkit, which adds a habit to the tracker. Its diagrams: from a meal to the tissues, the four states of agni as four flames, how ama forms, and spices for each kind of fire. A safety note lists the digestive warning signs that need a doctor.
 
 ## The plan
 
@@ -56,7 +58,7 @@ Re-planned during Phase 3 to two modules per phase, so that every module ships c
 | 1 · Plan | Curriculum, design system and specimen, data schemas, architecture ✔ |
 | 2 · Foundation | App shell, design system in code, course map, lesson template, onboarding, profile and progress, glossary, search, flashcards, badges, export and import, sources and disclaimer pages, quick dosha quiz, and **Module 1 complete** ✔ |
 | 3 | Modules 2–3: the five elements and twenty qualities; the three doshas (body map, Dosha Balance Simulator) ✔ |
-| 4 | Modules 4–5: your constitution (the full Prakriti and Vikriti assessment); agni and ama (Digestive Fire Simulator) |
+| 4 | Modules 4–5: your constitution (the full Prakriti and Vikriti assessment); agni and ama (Digestive Fire Simulator) ✔ |
 | 5 | Modules 6–7: tissues, wastes, channels and ojas; how imbalance becomes disease (pulse and tongue illustrations) |
 | 6 | Modules 8–9: six tastes and food energetics (Thali Builder); what to eat for your body type (the full food database of about 180 foods, Food Explorer and My Plate) |
 | 7 | Modules 10–11: when and how to eat (meal timing, incompatible foods); dinacharya, the ideal day (Routine Builder, abhyanga guide) |

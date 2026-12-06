@@ -172,27 +172,42 @@ s_d    = 0.7 + 0.9 × (prakriti share of d)      → 1.0 for everyone until asse
 
 ### 7.3 Digestive Fire Simulator
 
-**Inputs:** meal size (small, right, large), heaviness (light, medium, heavy), temperature (iced, room, warm), timing (hungry and on time, before the last meal is digested, late at night, skipped then feasted), mood (calm, anxious, angry, low) and four habits (fresh ginger before the meal, sipping warm water, screens while eating, a short walk after).
+Code: `src/engine/agni.ts` (tested in `agni.test.ts`), words and tags in `src/content/visuals/m05.ts`.
 
-**Model.** Three tendency scores (irregular = *viṣama*, sharp = *tīkṣṇa*, slow = *manda*) start from the learner's prakriti shares, and an ama score starts at 0. Each `AgniRule` adds to them when its condition is met. Examples:
+**Inputs:** meal size (small, right, large), heaviness (light, medium, heavy), temperature (iced, room, warm), timing (hungry and on time, before the last meal is digested, late at night, skipped then feasted), mood (calm, anxious, angry, low) and four extras (fresh ginger before the meal, sipping warm water, screens while eating, a short walk after).
+
+**Model.** Three tendency scores (irregular = *viṣama*, sharp = *tīkṣṇa*, slow = *manda*) start from the learner's saved constitution, 1.5 × each dosha's share (Vata feeds irregular, Pitta sharp, Kapha slow), or 0.5 each with no result or with "Start from my constitution" switched off. An ama score starts at 0. Every rule whose condition is met adds its numbers:
 
 | Condition | Irregular | Sharp | Slow | Ama | Tag |
 |---|---|---|---|---|---|
-| Eating before the last meal is digested (*adhyaśana*) | +1 | | +1 | +3 | Classical |
-| Large meal | | | +1 | +2 | Classical (right quantity: Charaka Samhita, Vimana Sthana ch. 2) |
+| Eating before the last meal is digested (*adhyaśana*) | +1.5 | | +1.5 | +3 | Classical |
+| Large meal | | | +1 | +2 | Classical (the right quantity: Charaka Samhita, Vimana Sthana ch. 2) |
 | Heavy and large together | | | +1 | +1 | Classical |
-| Iced food or drink | | −½ | +1 | +1.5 | Modern, based on the classical advice to eat warm food |
+| Heavy, not large | | | +½ | +½ | Classical |
+| Iced food or drink | | −½ | +1 | +1.5 | Classical (eat warm food: Charaka Samhita, Vimana Sthana ch. 1) |
+| Warm food | | | | −½ | Classical (as above) |
 | Late-night meal | | | +1 | +1.5 | Modern |
 | Skipped, then feasted | +1.5 | +1 | | +1.5 | Modern |
-| Anxious while eating | +2 | | | +1 | Classical: worry, fear, anger and grief disturb the digestion of even wholesome food in the right amount (Charaka Samhita, Vimana Sthana ch. 2) |
+| Hungry and on time | | | | −½ | Classical (eat once the last meal is digested) |
+| Anxious while eating | +2 | | | +1 | Classical: anxiety, fear, grief and anger impair the digestion of even wholesome food in the right amount (Charaka Samhita, Vimana Sthana ch. 2) |
 | Angry while eating | | +2 | | +½ | Classical (as above) |
-| Low or grieving while eating | | | +1.5 | +1 | Classical (as above) |
-| Screens while eating | +½ | | | +½ | Modern application of the classical rule to eat with attention (Charaka Samhita, Vimana Sthana ch. 1) |
-| Fresh ginger before the meal | | | −1 | −½ | Classical |
-| Sipping warm water | | | −½ | −½ | Classical |
+| Low or grieving while eating | | | +1.5 | +1 | Classical and Modern |
+| Screens while eating | +½ | | | +½ | Classical: eat with attention (Charaka Samhita, Vimana Sthana ch. 1) |
+| Fresh ginger before the meal | | | −1 | −½ | Classical (ginger is among the appetisers of Charaka Samhita, Sutra Sthana ch. 4) and Modern (the slice before a meal) |
+| Sipping warm water | | | −½ | −½ | Modern |
 | A short walk after | | | −½ | −½ | Modern |
 
-**Result:** balanced (*sama*) agni when every tendency is below 2 and ama is below 3; otherwise the highest tendency names the state (ties show both). The flame's height, steadiness and colour follow the scores: steady and golden when balanced, flickering when irregular, tall with a white core when sharp, low and smoky when slow. Ama appears as a sticky dark film on the clay pot, its opacity set by the ama score. The three rules contributing most to ama or to the main tendency show their tips.
+**Result:** balanced (*sama*) agni when every tendency is below 2 and ama is below 3; otherwise the highest tendency names the state (scores within 0.05 count as a tie, and both are shown). The flame follows the state: steady and golden when balanced, leaning and flickering when irregular, tall and fast when sharp, low and smoky when slow. Ama appears as a dull film on the pot, its opacity set by the ama score. Every rule that fired is listed with its numbers, its reason and its tag, and the three that pushed hardest away from balance show a tip. Four ready-made meals give one state each (tested): a calm, timely lunch → balanced; exam night → irregular; missed lunch, big dinner → sharp; Sunday feast → slow.
+
+### 7.3.1 Ama Through the Day
+
+Code: `src/engine/ama.ts` (tested in `ama.test.ts`). A teaching model of one day, 7 am to 7 am, in quarter-hour steps. It is not physiology.
+
+- **Meals** add food to the stomach: light 2, regular 4, heavy 7 (breakfast at 8, lunch at 1, a snack at 4, supper at a time the learner chooses from 6 to 11 pm).
+- **The fire digests** at a rate set by the clock: strongest from 10 to 2 (Pitta's time), lowest in the small hours, and a little slower asleep (bedtime is 11 pm). A rushed day slows it to 0.85 and an upset day to 0.7.
+- **Ama builds** when a meal is eaten with more than 1.5 still undigested (0.4 × what is left), while the stomach holds more than 6, while asleep on a full stomach, and a little with every meal eaten rushed or upset.
+- **Ama clears** slowly once the stomach is nearly empty, five times faster overnight.
+- **The morning** is clear (ama below 0.5), a little ama (up to 2) or heavy. A steady day wakes clear and a rushed day heavy (tested), and the learner compares two days side by side on one scale.
 
 ### 7.4 Assessment scoring
 

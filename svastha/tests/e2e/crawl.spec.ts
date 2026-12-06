@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { answerQuestion, BUILT_LESSONS, lessonPath, layoutProblems, ROUTES, seed, watchErrors } from './helpers';
+import { answerQuestion, BUILT_LESSONS, lessonPath, layoutProblems, RESULTS, ROUTES, seed, watchErrors } from './helpers';
 
 /** Every page and every folio of every built lesson. */
 async function allUrls(page: Page): Promise<string[]> {
@@ -14,14 +14,15 @@ async function allUrls(page: Page): Promise<string[]> {
   return urls;
 }
 
+// Light without a saved result, dark with one, so the pages that adapt to the learner are seen both ways.
 for (const scheme of ['light', 'dark'] as const) {
   test(`every page at 375 px (${scheme}): no console errors, no sideways scroll, no raw markup`, async ({ page, context }) => {
-    test.setTimeout(600_000);
+    test.setTimeout(1_200_000);
     await page.emulateMedia({ colorScheme: scheme });
-    await seed(context, { profile: { name: 'Asha' }, settings: { skipAhead: true } });
+    await seed(context, { profile: { name: 'Asha', ...(scheme === 'dark' ? { results: RESULTS } : {}) }, settings: { skipAhead: true } });
     const errors = watchErrors(page);
     const urls = await allUrls(page);
-    expect(urls.length).toBeGreaterThan(220);
+    expect(urls.length).toBeGreaterThan(340);
     const problems: string[] = [];
     for (const url of urls) {
       await page.goto(url);
@@ -41,11 +42,16 @@ const AXE_PAGES = [
   '/learn/2/3/concept', '/learn/2/4/concept', '/learn/3/1/concept', '/learn/3/4/concept', '/learn/3/5/concept', '/learn/2/1/interactive',
   '/learn/2/2/interactive', '/learn/2/3/interactive', '/learn/2/4/interactive', '/learn/3/1/interactive', '/learn/3/2/interactive',
   '/learn/3/3/interactive', '/learn/3/4/interactive', '/learn/3/5/interactive', '/learn/3/3/evidence', '/practice/dosha-simulator',
+  '/learn/4', '/learn/5', '/learn/4/cheat-sheet', '/learn/5/cheat-sheet', '/learn/4/1/hook', '/learn/4/1/concept', '/learn/4/2/concept',
+  '/learn/4/3/concept', '/learn/4/4/concept', '/learn/5/1/hook', '/learn/5/1/concept', '/learn/5/2/concept', '/learn/5/3/concept',
+  '/learn/5/4/concept', '/learn/5/4/concept-2', '/learn/4/1/interactive', '/learn/4/2/interactive', '/learn/4/3/interactive',
+  '/learn/4/4/interactive', '/learn/5/1/interactive', '/learn/5/2/interactive', '/learn/5/3/interactive', '/learn/5/4/interactive',
+  '/learn/5/3/evidence', '/learn/5/4/for-you', '/practice/assessment', '/practice/dosha-profile', '/practice/agni-simulator',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`accessibility (axe, WCAG 2.1 AA) on the main pages (${scheme})`, async ({ page, context }) => {
-    test.setTimeout(300_000);
+    test.setTimeout(480_000);
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await seed(context, { settings: { skipAhead: true } });
     const found: string[] = [];
@@ -60,7 +66,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3]) {
+for (const module of [1, 2, 3, 4, 5]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -74,6 +80,19 @@ for (const module of [1, 2, 3]) {
   });
 }
 
+test('the Module 4 cheat sheet with a saved result still prints on one page', async ({ page, context }) => {
+  await seed(context, { profile: { results: RESULTS } });
+  await page.goto('/learn/4/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('main')).toContainText('Pitta-Kapha');
+  await page.emulateMedia({ media: 'print' });
+  for (const format of ['A4', 'Letter'] as const) {
+    const pdf = await page.pdf({ format, printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+    expect(pages, `${format} pages`).toBe(1);
+  }
+});
+
 test('on a wide screen the top bar keeps its height on a short page', async ({ page, context }) => {
   await seed(context);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -86,7 +105,7 @@ test('on a wide screen the top bar keeps its height on a short page', async ({ p
 });
 
 test('accessibility of interactive states: feedback, open panels, popover, dialog', async ({ page, context }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
   await seed(context, { settings: { skipAhead: true } });
   const found: string[] = [];
   const axe = async (label: string) => {
@@ -125,6 +144,24 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.locator('.bodymap-panel .quiz-feedback').waitFor();
     }],
     ['simulator preset', '/learn/3/5/interactive', async () => { await page.locator('.sim-presets .chip-btn').first().click(); await page.locator('.meter-pushes').first().waitFor(); }],
+    ['type portrait', '/learn/4/1/interactive', async () => { await page.getByRole('button', { name: 'Pitta-Kapha type' }).click(); await page.locator('.portrait').waitFor(); }],
+    ['nature to now', '/learn/4/2/interactive', async () => { await page.locator('#nature-when').fill('2'); await page.locator('.ix-panel-title').waitFor(); }],
+    ['assessment page', '/learn/4/3/interactive', async () => {
+      await page.getByRole('button', { name: 'Begin' }).first().click();
+      await page.locator('.assess-q input[type=radio]').first().check();
+    }],
+    ['fires faltering', '/learn/5/1/interactive', async () => {
+      await page.getByRole('button', { name: /Fire of blood/ }).click();
+      await page.getByLabel('Let the digestive fire falter').check();
+      await page.locator('.fire-panel dt').nth(2).waitFor();
+    }],
+    ['agni preset', '/learn/5/2/interactive', async () => { await page.getByRole('button', { name: 'Sunday feast' }).click(); await page.locator('.agni-moved li').first().waitFor(); }],
+    ['ama day edited', '/learn/5/3/interactive', async () => { await page.locator('#ama-0-dinner').selectOption('heavy'); await page.locator('#ama-0-at').selectOption({ index: 3 }); }],
+    ['toolkit habit added', '/learn/5/4/interactive', async () => {
+      await page.getByRole('button', { name: 'Slow', exact: true }).click();
+      await page.locator('.toolkit-habits button').first().click();
+      await page.locator('.toolkit-habits .added').first().waitFor();
+    }],
   ];
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });

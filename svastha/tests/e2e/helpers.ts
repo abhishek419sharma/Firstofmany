@@ -58,10 +58,26 @@ export async function layoutProblems(page: Page): Promise<string[]> {
 }
 
 export const ROUTES = [
-  '/', '/learn', '/learn/1', '/learn/2', '/learn/3', '/learn/4', '/learn/1/cheat-sheet', '/learn/2/cheat-sheet', '/learn/3/cheat-sheet',
-  '/learn/4/cheat-sheet', '/practice', '/practice/dosha-clock', '/practice/quick-dosha-quiz', '/practice/dosha-simulator', '/practice/agni-simulator',
-  '/glossary', '/glossary/dosha', '/glossary/trayopastambha', '/glossary/prana-vayu', '/search?q=dosha', '/search?q=prana', '/search?q=zzzz',
-  '/cards', '/me', '/sources', '/disclaimer', '/about', '/no-such-page', '/welcome', '/learn/4/1',
+  '/', '/learn', '/learn/1', '/learn/2', '/learn/3', '/learn/4', '/learn/5', '/learn/6', '/learn/1/cheat-sheet', '/learn/2/cheat-sheet',
+  '/learn/3/cheat-sheet', '/learn/4/cheat-sheet', '/learn/5/cheat-sheet', '/practice', '/practice/dosha-clock', '/practice/quick-dosha-quiz',
+  '/practice/dosha-simulator', '/practice/assessment', '/practice/dosha-profile', '/practice/agni-simulator', '/practice/food-explorer',
+  '/glossary', '/glossary/dosha', '/glossary/trayopastambha', '/glossary/prana-vayu', '/glossary/agni', '/glossary/ama', '/search?q=dosha',
+  '/search?q=prana', '/search?q=agni', '/search?q=zzzz', '/cards', '/me', '/sources', '/disclaimer', '/about', '/no-such-page', '/welcome',
+  '/learn/6/1',
 ];
-export const BUILT_LESSONS = ['1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3', '3.4', '3.5'];
+export const BUILT_LESSONS = [
+  '1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3', '3.4', '3.5', '4.1', '4.2', '4.3', '4.4', '5.1', '5.2', '5.3', '5.4',
+];
 export const lessonPath = (id: string, folio = '') => `/learn/${id.replace('.', '/')}${folio ? `/${folio}` : ''}`;
+
+/** A saved Prakriti (Pitta-Kapha) and Vikriti (Vata running high) result, for pages that adapt to the learner. */
+export const RESULTS = {
+  prakriti: {
+    set: 'prakriti', version: 1, takenAt: '2026-11-20T09:00:00.000Z', answers: {}, percent: { vata: 22, pitta: 41, kapha: 37 },
+    type: 'PK', order: ['pitta', 'kapha', 'vata'], closeCall: false,
+  },
+  vikriti: {
+    set: 'vikriti', version: 1, takenAt: '2026-12-01T09:00:00.000Z', answers: {}, percent: { vata: 48, pitta: 32, kapha: 20 },
+    type: 'V', order: ['vata', 'pitta', 'kapha'], closeCall: false, steady: false,
+  },
+};

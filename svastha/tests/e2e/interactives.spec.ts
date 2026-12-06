@@ -107,3 +107,79 @@ test('simulator: the monsoon journey sends Vata high, with a reason for each pus
   await expect(page.locator('.sim-why')).toContainText('Staying put');
   expect(errors).toEqual([]);
 });
+
+// ── Module 4 ──────────────────────────────────────────────────────────
+test('seven types: choosing a type from the list or the chart shows its portrait', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/4/1/interactive');
+  await page.getByRole('button', { name: 'Pitta-Kapha type' }).click();
+  await expect(page.locator('#portrait-name')).toHaveText('Pitta-Kapha type');
+  await expect(page.getByRole('button', { name: 'Pitta-Kapha type' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Three-dosha type' }).click();
+  await expect(page.locator('#portrait-name')).toHaveText('Three-dosha type');
+  expect(errors).toEqual([]);
+});
+
+test('nature to now: the ring drifts in exam month and the panel says why', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/4/2/interactive');
+  await expect(page.locator('.nature-now .ix-panel')).toContainText('Close to nature');
+  await page.locator('#nature-when').fill('1');
+  await expect(page.locator('.nature-now .ix-panel-title')).toContainText('March');
+  await expect(page.locator('.nature-now .ix-panel')).toContainText('Well away from nature');
+  expect(errors).toEqual([]);
+});
+
+// ── Module 5 ──────────────────────────────────────────────────────────
+test('thirteen fires: every fire can be chosen, and a faltering digestive fire dims the rest', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/5/1/interactive');
+  await expect(page.locator('.fire-btn')).toHaveCount(13);
+  await expect(page.locator('.fire-title')).toContainText('Digestive fire');
+  await page.getByRole('button', { name: /^Fire of blood/ }).click();
+  await expect(page.locator('.fire-title')).toContainText('Fire of blood');
+  await expect(page.locator('.fire-panel dt')).toHaveCount(2);
+  // Keyboard: each fire is a button that Enter chooses.
+  await page.getByRole('button', { name: /^Fire of earth/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.fire-title')).toContainText('Fire of earth');
+  await page.getByLabel('Let the digestive fire falter').check();
+  await expect(page.locator('.fires-svg')).toHaveClass(/is-faltering/);
+  await expect(page.locator('.fire-panel dt')).toHaveCount(3);
+  expect(errors).toEqual([]);
+});
+
+test('digestive fire simulator: each ready-made meal gives its own state, with reasons and tips', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/5/2/interactive');
+  await expect(page.locator('.agni-state-name strong')).toHaveText('Balanced');
+  const meals: [string, string][] = [['A calm, timely lunch', 'Balanced'], ['Exam night', 'Irregular'], ['Missed lunch, big dinner', 'Sharp'], ['Sunday feast', 'Slow']];
+  for (const [meal, state] of meals) {
+    await page.getByRole('button', { name: meal }).click();
+    await expect(page.getByRole('button', { name: meal })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.agni-state-name strong')).toHaveText(state);
+  }
+  await expect(page.locator('.agni-moved li')).toHaveCount(4);
+  await expect(page.locator('.agni-tips li')).toHaveCount(3);
+  // Changing one choice leaves the ready-made meal behind.
+  await page.getByLabel('When').selectOption('hungry');
+  await expect(page.getByRole('button', { name: 'Sunday feast' })).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.locator('.agni-state-name strong')).toHaveText('Balanced');
+  expect(errors).toEqual([]);
+});
+
+test('ama through the day: a steady day wakes clear, a rushed one heavy, and a late heavy supper changes the morning', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/5/3/interactive');
+  const [dayA, dayB] = [page.locator('.ama-day').nth(0), page.locator('.ama-day').nth(1)];
+  await expect(dayA.locator('.ama-morning')).toContainText('Wakes clear');
+  await expect(dayB.locator('.ama-morning')).toContainText('Wakes heavy');
+  await page.locator('#ama-0-dinner').selectOption('heavy');
+  await page.locator('#ama-0-at').selectOption({ index: 3 });
+  await expect(dayA.locator('.ama-morning')).not.toContainText('Wakes clear');
+  await expect(dayA.getByRole('button', { name: 'A steady day' })).toHaveAttribute('aria-pressed', 'false');
+  await dayA.getByRole('button', { name: 'A steady day' }).click();
+  await expect(dayA.locator('.ama-morning')).toContainText('Wakes clear');
+  expect(errors).toEqual([]);
+});

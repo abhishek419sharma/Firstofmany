@@ -87,3 +87,17 @@ test('the quick dosha quiz saves a result that the For you box uses', async ({ p
   await expect(page.getByText(/Based on your/)).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('a page chosen from the lesson contents list opens in view, with the list folded away', async ({ page, context }) => {
+  await seed(context, { settings: { skipAhead: true } });
+  const errors = watchErrors(page);
+  await page.goto('/learn/3/4');
+  const toc = page.locator('details.folio-toc');
+  await toc.locator('summary').click();
+  await expect(toc).toHaveJSProperty('open', true);
+  await toc.getByRole('link', { name: 'Try it', exact: true }).click();
+  await expect(page).toHaveURL(/\/learn\/3\/4\/interactive$/);
+  await expect(toc).toHaveJSProperty('open', false);
+  await expect(page.locator('#folio-title')).toBeInViewport();
+  expect(errors).toEqual([]);
+});

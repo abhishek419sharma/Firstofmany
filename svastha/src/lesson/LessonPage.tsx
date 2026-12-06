@@ -96,6 +96,12 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
     prevIndex.current = index;
   }, [index]);
 
+  // A page chosen from the Lesson pages list opens below it: fold the list away so the page is in view.
+  const toc = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (toc.current) toc.current.open = false;
+  }, [index, lesson.id]);
+
   useEffect(() => {
     ensure(lesson.id, attempts);
   }, [ensure, lesson.id, attempts]);
@@ -307,7 +313,7 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
           {plan.map((f) => <span key={f.slug || 'title'} className={f.index < index ? 'done' : f.index === index ? 'now' : undefined} />)}
         </div>
       </div>
-      <details className="folio-toc no-print">
+      <details ref={toc} className="folio-toc no-print">
         <summary><Icon name="menu" className="icon-md" /> {t('lesson.folios')}</summary>
         <ol>
           {plan.map((f) => (

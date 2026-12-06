@@ -15,7 +15,7 @@ Versions are the current releases as of December 2026 and will be pinned in `pac
 | React + React DOM | 19.3 | UI |
 | TypeScript | 7.0 | Strict mode everywhere, including content files |
 | Vite | 8.4 | Dev server and static build; one lazy chunk per module |
-| Tailwind CSS | 4.3 | Utility styles generated from the design tokens (CSS-first `@theme`); dark mode keyed to `data-theme` |
+| Tailwind CSS | 4.3 | Utility styles generated from the design tokens (CSS-first `@theme`); dark mode keyed to `data-theme`. Classes are scanned from `src/` only, so words in docs and tests never become CSS |
 | React Router | 8.5 | Client routing with lazy route modules; every folio has its own URL |
 | Motion (formerly Framer Motion) | 15.0 | Animation through `motion/react`, loaded with `LazyMotion` to keep it small; follows reduced-motion settings |
 | d3-shape, d3-scale | 3.2, 4.0 | Arcs, curves and scales for the ternary chart, wheels, clock and meters. React draws the SVG, so the DOM-manipulating parts of D3 are not used |

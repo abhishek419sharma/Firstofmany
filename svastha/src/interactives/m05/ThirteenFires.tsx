@@ -8,7 +8,9 @@ import { FIRE_GROUPS, FIRES, FIRES_TEXT, type Fire } from '@/content/visuals/m05
 import { Flame } from '@/art/flame';
 import { useL } from '@/app/hooks';
 
-const CX = 180, CY = 160;
+const CX = 180, CY = 156;
+/** The flame is drawn 38 units tall at scale 1 (art/flame.tsx). */
+const FLAME_H = 38;
 const RING = { elemental: 74, tissue: 128 } as const;
 
 function place(f: Fire): { x: number; y: number } {
@@ -41,7 +43,7 @@ export default function ThirteenFires() {
         <span>{l(FIRES_TEXT.falter)}</span>
         <input type="checkbox" checked={falter} onChange={(e) => setFalter(e.target.checked)} />
       </label>
-      <svg className={`fires-svg${falter ? ' is-faltering' : ''}`} viewBox="0 0 360 300" role="group" aria-label={l(FIRES_TEXT.list)}>
+      <svg className={`fires-svg${falter ? ' is-faltering' : ''}`} viewBox="0 0 360 306" role="group" aria-label={l(FIRES_TEXT.list)}>
         <circle cx={CX} cy={CY} r={RING.elemental} fill="none" stroke="var(--line)" strokeWidth="1" />
         <circle cx={CX} cy={CY} r={RING.tissue} fill="none" stroke="var(--line)" strokeWidth="1" />
         {FIRES.filter((f) => f.group !== 'digestive').map((f) => {
@@ -55,7 +57,9 @@ export default function ThirteenFires() {
           const dim = falter && !centre;
           const scale = centre ? (falter ? 0.7 : 1.25) : f.group === 'elemental' ? 0.55 : 0.5;
           const outer = centre ? (falter ? 'var(--sandal)' : 'var(--turmeric)') : f.group === 'elemental' ? 'var(--sandal)' : 'var(--kumkum-tint)';
-          const base = p.y + (centre ? 18 : 9);
+          // Centre each flame on its point, ring it, and set its name just below the ring.
+          const half = (FLAME_H * scale) / 2;
+          const ring = Math.max(15, half + 6);
           return (
             <g
               key={f.id}
@@ -67,14 +71,14 @@ export default function ThirteenFires() {
               onClick={() => setSelected(f.id)}
               onKeyDown={key(f.id)}
             >
-              <circle cx={p.x} cy={p.y} r={centre ? 34 : 21} fill="transparent" />
-              {on && <circle cx={p.x} cy={p.y} r={centre ? 32 : 19} fill="none" stroke="var(--indigo)" strokeWidth="2" strokeDasharray="4 3" />}
-              <Flame x={p.x} y={base} height={scale} width={scale} outer={outer} inner={dim ? 'var(--paper-sunk)' : 'var(--turmeric-tint)'} opacity={dim ? 0.38 : 1} className={falter ? undefined : centre ? 'flicker' : 'flicker flicker-small'} />
-              <text x={p.x} y={base + 12} textAnchor="middle" className="fire-name" opacity={dim ? 0.6 : 1}>{l(f.short)}</text>
+              <circle cx={p.x} cy={p.y} r={ring + 2} fill="transparent" />
+              {on && <circle cx={p.x} cy={p.y} r={ring} fill="none" stroke="var(--indigo)" strokeWidth="2" strokeDasharray="4 3" />}
+              <Flame x={p.x} y={p.y + half} height={scale} width={scale} outer={outer} inner={dim ? 'var(--paper-sunk)' : 'var(--turmeric-tint)'} opacity={dim ? 0.38 : 1} className={falter ? undefined : centre ? 'flicker' : 'flicker flicker-small'} />
+              <text x={p.x} y={p.y + ring + 11} textAnchor="middle" className="fire-name" opacity={dim ? 0.6 : 1}>{l(f.short)}</text>
             </g>
           );
         })}
-        {falter && <path d={`M${CX - 6} ${CY - 18}c-6-6 6-10 0-16M${CX + 8} ${CY - 16}c-6-6 6-10 0-16`} fill="none" stroke="var(--ink-subtle)" strokeWidth="1.3" strokeLinecap="round" />}
+        {falter && <path d={`M${CX - 6} ${CY - 16}c-6-6 6-10 0-16M${CX + 8} ${CY - 14}c-6-6 6-10 0-16`} fill="none" stroke="var(--ink-subtle)" strokeWidth="1.3" strokeLinecap="round" />}
       </svg>
 
       <section className="fire-panel" aria-live="polite">

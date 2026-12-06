@@ -11,11 +11,11 @@ import { useL } from '@/app/hooks';
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(vars[k] ?? ''));
 const SIZES: MealSize[] = ['skip', 'light', 'regular', 'heavy'];
 const MOODS: DayMood[] = ['calm', 'rushed', 'upset'];
-const W = 340, H = 130, PAD = { l: 8, r: 8, t: 10, b: 22 };
+const W = 340, H = 138, PAD = { l: 8, r: 8, t: 18, b: 22 };
 
-function DayChart({ result, alt }: { result: DayResult; alt: string }) {
+/** Both charts share one scale, `top`, so the two days can be compared at a glance. */
+function DayChart({ result, top, alt }: { result: DayResult; top: number; alt: string }) {
   const l = useL();
-  const top = Math.max(8, ...result.points.map((p) => Math.max(p.load, p.ama)));
   const x = (t: number) => PAD.l + (t / 24) * (W - PAD.l - PAD.r);
   const y = (v: number) => PAD.t + (1 - v / top) * (H - PAD.t - PAD.b);
   const line = (key: 'load' | 'ama') => result.points.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)} ${y(p[key]).toFixed(1)}`).join('');
@@ -23,7 +23,7 @@ function DayChart({ result, alt }: { result: DayResult; alt: string }) {
   return (
     <svg className="ama-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt}>
       <rect x={x(sleepFrom)} y={PAD.t} width={x(24) - x(sleepFrom)} height={H - PAD.t - PAD.b} fill="var(--indigo-tint)" />
-      <text x={x(sleepFrom) + 4} y={PAD.t + 12} className="ama-chart-note">{l(AMA_DAY_TEXT.asleep)}</text>
+      <text x={x(sleepFrom) + 2} y={PAD.t - 5} className="ama-chart-note">{l(AMA_DAY_TEXT.asleep)}</text>
       <path d={`${line('load')}L${x(24)} ${y(0)}L${x(0)} ${y(0)}Z`} fill="var(--sandal-tint)" stroke="none" />
       <path d={line('load')} fill="none" stroke="var(--sandal-strong)" strokeWidth="1.5" />
       <path d={line('ama')} fill="none" stroke="var(--kumkum)" strokeWidth="2.5" strokeLinejoin="round" />
@@ -35,9 +35,8 @@ function DayChart({ result, alt }: { result: DayResult; alt: string }) {
   );
 }
 
-function DayEditor({ index, plan, onChange }: { index: number; plan: DayPlan; onChange: (p: DayPlan) => void }) {
+function DayEditor({ index, plan, result, top, onChange }: { index: number; plan: DayPlan; result: DayResult; top: number; onChange: (p: DayPlan) => void }) {
   const l = useL();
-  const result = simulateDay(plan);
   const id = (s: string) => `ama-${index}-${s}`;
   const morning = l(AMA_DAY_TEXT.morning[result.morning.level]);
   const preset = plan === STEADY_DAY ? 'steady' : plan === RUSHED_DAY ? 'rushed' : null;
@@ -73,7 +72,7 @@ function DayEditor({ index, plan, onChange }: { index: number; plan: DayPlan; on
           </select>
         </div>
       </div>
-      <DayChart result={result} alt={fill(l(AMA_DAY_TEXT.chartAlt), { day: l(AMA_DAY_TEXT.days[index]!), morning })} />
+      <DayChart result={result} top={top} alt={fill(l(AMA_DAY_TEXT.chartAlt), { day: l(AMA_DAY_TEXT.days[index]!), morning })} />
       <p className="ama-legend" aria-hidden="true">
         <span className="ama-key ama-key-food" /> {l(AMA_DAY_TEXT.food)}
         <span className="ama-key ama-key-ama" /> {l(AMA_DAY_TEXT.ama)}
@@ -93,11 +92,13 @@ function DayEditor({ index, plan, onChange }: { index: number; plan: DayPlan; on
 export default function AmaDay() {
   const l = useL();
   const [days, setDays] = useState<[DayPlan, DayPlan]>([STEADY_DAY, RUSHED_DAY]);
+  const results = days.map(simulateDay);
+  const top = Math.max(8, ...results.flatMap((r) => r.points.map((p) => Math.max(p.load, p.ama))));
   return (
     <div className="ama-ix">
       <div className="ama-days">
         {days.map((plan, i) => (
-          <DayEditor key={i} index={i} plan={plan} onChange={(p) => setDays(i === 0 ? [p, days[1]] : [days[0], p])} />
+          <DayEditor key={i} index={i} plan={plan} result={results[i]!} top={top} onChange={(p) => setDays(i === 0 ? [p, days[1]] : [days[0], p])} />
         ))}
       </div>
       <p className="hint sim-model">{l(AMA_DAY_TEXT.model)}</p>

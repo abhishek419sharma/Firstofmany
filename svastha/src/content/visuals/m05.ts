@@ -356,7 +356,7 @@ export const AMA_DAY_TEXT = {
   sizes: { skip: { en: 'Skip' }, light: { en: 'Light' }, regular: { en: 'Regular' }, heavy: { en: 'Heavy' } } as Record<MealSize, LText>,
   supperAt: { en: 'Supper at' } as LText,
   times: [{ en: '6 pm' }, { en: '7 pm' }, { en: '8 pm' }, { en: '9 pm' }, { en: '10 pm' }, { en: '11 pm' }] as LText[],
-  mood: { en: 'Mood through the day' } as LText,
+  mood: { en: 'Mood' } as LText,
   moods: { calm: { en: 'Calm' }, rushed: { en: 'Rushed' }, upset: { en: 'Upset' } } as Record<DayMood, LText>,
   food: { en: 'Food in the stomach' } as LText,
   ama: { en: 'Ama' } as LText,
@@ -395,6 +395,8 @@ export const AMA_FORMS = {
 export type KitId = 'irregular' | 'sharp' | 'slow' | 'balanced';
 export type Kit = {
   name: LText;
+  /** The kit's name on the picker. */
+  short: LText;
   who: LText;
   appetiser: LText;
   spices: LText;
@@ -409,6 +411,7 @@ export const TOOLKIT_TITLE: LText = { en: 'Agni toolkit' };
 export const TOOLKIT: Record<KitId, Kit> = {
   irregular: {
     name: { en: 'Irregular fire' },
+    short: { en: 'Irregular' },
     who: { en: 'Hungry one day and not the next, with wind or bloating. Linked with Vata.' },
     appetiser: { en: 'A thin slice of fresh ginger with a pinch of salt, a little before lunch.' },
     spices: { en: 'Cumin, ajwain, hing and fresh ginger, cooked into warm food.' },
@@ -423,6 +426,7 @@ export const TOOLKIT: Record<KitId, Kit> = {
   },
   sharp: {
     name: { en: 'Sharp fire' },
+    short: { en: 'Sharp' },
     who: { en: 'Fierce hunger that will not wait, with heartburn or a short temper when a meal is late. Linked with Pitta.' },
     appetiser: { en: 'None needed: this fire is already strong. A few fennel seeds after the meal soothe it instead.' },
     spices: { en: 'Coriander, fennel, cumin, cardamom and a little turmeric: mild and cooling.' },
@@ -437,6 +441,7 @@ export const TOOLKIT: Record<KitId, Kit> = {
   },
   slow: {
     name: { en: 'Slow fire' },
+    short: { en: 'Slow' },
     who: { en: 'Little appetite, and heavy or sleepy after meals. Linked with Kapha.' },
     appetiser: { en: 'A thin slice of fresh ginger with a pinch of rock salt before meals, or a cup of hot ginger tea.' },
     spices: { en: 'Black pepper, dry ginger, ajwain, cumin, hing and turmeric: warming and sharp.' },
@@ -451,6 +456,7 @@ export const TOOLKIT: Record<KitId, Kit> = {
   },
   balanced: {
     name: { en: 'Balanced fire' },
+    short: { en: 'Balanced' },
     who: { en: 'Hungry at mealtimes and light after eating. The aim is to keep it that way.' },
     appetiser: { en: 'None needed: keep doing what works.' },
     spices: { en: 'A little of many: cumin, coriander, fennel, ginger and turmeric.' },

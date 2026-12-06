@@ -26,12 +26,12 @@ export const lesson: Lesson = {
     {
       type: 'table',
       caption: { en: 'The four states of agni' },
-      columns: [{ en: 'State' }, { en: 'Pushed by' }, { en: 'An ordinary meal' }, { en: 'How it feels' }],
+      columns: [{ en: 'State' }, { en: 'An ordinary meal' }, { en: 'How it feels' }],
       rows: [
-        [{ en: '**Balanced**, [[samagni|samagni]]' }, { en: 'None: the doshas in balance' }, { en: 'Digested fully, on time' }, { en: 'Hungry at mealtimes, light afterwards' }],
-        [{ en: '**Irregular**, [[vishamagni|vishamagni]]' }, { en: 'Vata' }, { en: 'Sometimes digested well, sometimes not' }, { en: 'Appetite comes and goes; wind, bloating, constipation' }],
-        [{ en: '**Sharp**, [[tikshnagni|tikshnagni]]' }, { en: 'Pitta' }, { en: 'Digested fast, even a large meal' }, { en: 'Fierce hunger; irritable when a meal is late; heartburn, thirst, loose stools' }],
-        [{ en: '**Slow**, [[mandagni|mandagni]]' }, { en: 'Kapha' }, { en: 'Digested slowly, even a small meal' }, { en: 'Little appetite; heavy and sleepy after eating' }],
+        [{ en: '**Balanced** ([[samagni|samagni]]): the doshas in balance' }, { en: 'Digested fully, on time' }, { en: 'Hungry at mealtimes, light afterwards' }],
+        [{ en: '**Irregular** ([[vishamagni|vishamagni]]): pushed by Vata' }, { en: 'Sometimes digested well, sometimes not' }, { en: 'Appetite comes and goes; wind, bloating, constipation' }],
+        [{ en: '**Sharp** ([[tikshnagni|tikshnagni]]): pushed by Pitta' }, { en: 'Digested fast, even a large meal' }, { en: 'Fierce hunger; irritable when a meal is late; heartburn, thirst, loose stools' }],
+        [{ en: '**Slow** ([[mandagni|mandagni]]): pushed by Kapha' }, { en: 'Digested slowly, even a small meal' }, { en: 'Little appetite; heavy and sleepy after eating' }],
       ],
     },
     {

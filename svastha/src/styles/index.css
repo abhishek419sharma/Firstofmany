@@ -207,6 +207,8 @@ html[data-theme="dark"] {
   .dbar-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 
   /* Sanskrit terms */
+  .nowrap { white-space: nowrap; }
+  .nowrap > .term { white-space: normal; }
   .term { font: inherit; color: inherit; background: none; border: 0; padding: 0; border-bottom: 1.5px dotted var(--sandal-strong); cursor: help; text-align: inherit; }
   .term[aria-expanded="true"] { background: var(--sandal-tint); border-radius: 3px 3px 0 0; }
   .term-pop { position: fixed; z-index: 60; width: min(340px, calc(100vw - 24px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--shadow); padding: 14px 16px; }
@@ -222,7 +224,7 @@ html[data-theme="dark"] {
   .term-card .tc-say { font-size: .875rem; color: var(--ink-muted); margin: .1em 0 .6em; }
 
   /* Lesson: folio frame */
-  .folio { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 30px 22px 24px; }
+  .folio { position: relative; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 30px 22px 24px; }
   .folio::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); border-radius: 6px; pointer-events: none; }
   .corner { position: absolute; width: 30px; height: 30px; color: var(--sandal-strong); pointer-events: none; }
   .corner.tl { top: 10px; left: 10px; } .corner.tr { top: 10px; right: 10px; transform: scaleX(-1); }
@@ -1049,7 +1051,7 @@ html[data-theme="dark"] {
   .fires-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 8px; }
   .fire-btn { cursor: pointer; outline: none; }
   .fire-btn:focus-visible circle:first-child { stroke: var(--indigo); stroke-width: 3; }
-  .fire-name { font: 600 10.5px var(--f-body); fill: var(--ink); }
+  .fire-name { font: 600 12px var(--f-body); fill: var(--ink); }
   .fire-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 10px; }
   .fire-panel .label { margin: 0 0 2px; }
   .fire-title { font-size: 1.2rem; margin: 0 0 6px; }
@@ -1070,7 +1072,7 @@ html[data-theme="dark"] {
   .agni-tikshna { border-top-color: var(--pitta); }
   .agni-manda { border-top-color: var(--kapha); }
   .agni-result > .label { margin: 0 0 6px; }
-  .agni-result-body { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .agni-result-body { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; align-items: center; }
   @media (min-width: 560px) { .agni-result-body { grid-template-columns: 170px minmax(0, 1fr); } }
   .agni-pot { width: 100%; height: auto; display: block; }
   .agni-state p { margin: 0 0 4px; }
@@ -1103,11 +1105,11 @@ html[data-theme="dark"] {
   .ama-day-head { font-size: 1.15rem; margin: 0 0 6px; }
   .ama-start .label { display: block; margin: 0 0 4px; }
   .ama-start .chip-row { margin-bottom: 10px; }
-  .ama-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .ama-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: end; }
   .ama-fields .field { margin-bottom: 10px; min-width: 0; }
   .ama-chart { display: block; width: 100%; height: auto; margin: 4px 0 0; }
-  .ama-chart-axis { font: 600 10px var(--f-body); fill: var(--ink-muted); }
-  .ama-chart-note { font: italic 10.5px var(--f-display); fill: var(--indigo); }
+  .ama-chart-axis { font: 600 12px var(--f-body); fill: var(--ink-muted); }
+  .ama-chart-note { font: italic 12px var(--f-display); fill: var(--indigo); }
   .ama-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .8125rem; color: var(--ink-muted); margin: 4px 0 8px; }
   .ama-key { display: inline-block; width: 18px; height: 10px; border-radius: 2px; margin-left: 6px; }
   .ama-key:first-child { margin-left: 0; }
@@ -1125,7 +1127,7 @@ html[data-theme="dark"] {
   .toolkit-facts dd { margin: 2px 0 0; }
   .toolkit-facts ul { margin: 0; padding-left: 1.2em; }
   .toolkit-habits { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; }
-  .toolkit-habits li { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; flex-wrap: wrap; }
+  .toolkit-habits li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 0; }
   .toolkit-habits .added { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--neem); }
 
   /* Narrow phones: give the content the width */

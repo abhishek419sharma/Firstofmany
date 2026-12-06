@@ -41,7 +41,7 @@ export default function AgniToolkit() {
 
   return (
     <div className="toolkit">
-      <Segmented label={l(TOOLKIT_TEXT.pick)} value={kitId} options={KITS.map((k) => ({ value: k, label: l(TOOLKIT[k].name) }))} onChange={setKitId} />
+      <Segmented label={l(TOOLKIT_TEXT.pick)} value={kitId} options={KITS.map((k) => ({ value: k, label: l(TOOLKIT[k].short) }))} onChange={setKitId} />
       <p className="hint">{reason}</p>
       <section className="toolkit-kit" aria-live="polite" aria-labelledby="toolkit-name">
         <h3 id="toolkit-name" className="toolkit-name">{l(kit.name)}</h3>

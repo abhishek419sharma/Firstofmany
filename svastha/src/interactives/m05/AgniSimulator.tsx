@@ -50,7 +50,7 @@ function Bar({ label, value, max, limit, tone, limitText }: { label: string; val
         <span className="agni-bar-value">{value.toFixed(1)}</span>
       </div>
       <div className="agni-bar-track" role="img" aria-label={`${label}: ${value.toFixed(1)}. ${limitText}`}>
-        <div className="agni-bar-fill" style={{ width: `${pct.toFixed(1)}%`, background: tone }} />
+        {pct > 0 && <div className="agni-bar-fill" style={{ width: `${pct.toFixed(1)}%`, background: tone }} />}
         <div className="agni-bar-limit" style={{ left: `${((limit / max) * 100).toFixed(1)}%` }} />
       </div>
     </div>
@@ -76,7 +76,8 @@ export default function AgniSimulator() {
       .map(([k, v]) => `${k === 'ama' ? l(AGNI_SIM_TEXT.ama) : stateName(k)} ${v > 0 ? '+' : '−'}${Math.abs(v)}`)
       .join(' · ');
 
-  const apply = (p: AgniPreset) => setInputs({ ...DEFAULT_INPUTS, ...p.inputs });
+  const presetInputs = (p: AgniPreset): AgniInputs => ({ ...DEFAULT_INPUTS, ...p.inputs });
+  const isPreset = (p: AgniPreset) => (Object.keys(inputs) as (keyof AgniInputs)[]).every((k) => inputs[k] === presetInputs(p)[k]);
 
   return (
     <div className="agni-ix">
@@ -84,7 +85,7 @@ export default function AgniSimulator() {
         <span className="label">{l(AGNI_SIM_TEXT.presets)}</span>
         <div className="chip-row">
           {AGNI_PRESETS.map((p) => (
-            <button key={p.id} type="button" className="chip chip-btn" onClick={() => apply(p)}>{l(p.label)}</button>
+            <button key={p.id} type="button" className="chip chip-btn" aria-pressed={isPreset(p)} onClick={() => setInputs(presetInputs(p))}>{l(p.label)}</button>
           ))}
           <button type="button" className="chip chip-btn" onClick={() => setInputs(DEFAULT_INPUTS)}><Icon name="undo" className="icon-sm" /> {l(AGNI_SIM_TEXT.reset)}</button>
         </div>

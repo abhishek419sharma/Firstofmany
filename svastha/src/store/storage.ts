@@ -71,4 +71,6 @@ export const KEYS = {
   progress: 'svastha:progress',
   cards: 'svastha:cards',
   habits: 'svastha:habits',
+  /** Unfinished assessment answers (store/draft.ts). Not part of a backup. */
+  draft: 'svastha:draft',
 } as const;

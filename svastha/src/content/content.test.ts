@@ -12,6 +12,8 @@ import { CITIES } from './time/cities';
 import { SIX_SEASONS, TEMPERATE_SEASONS } from './time/seasons';
 import { CLOCK_NOTES } from './time/clock';
 import { QUICK_QUIZ } from './assessment/quick';
+import { PRAKRITI_QUESTIONS } from './assessment/prakriti';
+import { STEADY_OPTION, VIKRITI_QUESTIONS } from './assessment/vikriti';
 import { LESSON_ORDER, MODULE_BY_ID, MODULES, BUILT_MODULES, loadModule } from './course';
 import { COURSE_OUTLINE } from './course-outline';
 import { DOSHA_CYCLE } from '@/engine/seasons';
@@ -107,6 +109,41 @@ describe('quick quiz', () => {
     for (const q of QUICK_QUIZ) S.AssessmentQuestion.parse(q);
     expect(new Set(QUICK_QUIZ.map((q) => q.domain)).size).toBe(10);
     for (const q of QUICK_QUIZ) for (const o of q.options) expect(Object.values(o.score).filter(Boolean).length, q.id).toBeGreaterThan(0);
+  });
+});
+
+describe('full assessment (lesson 4.3)', () => {
+  const DOMAINS = S.AssessmentQuestion.shape.domain.options;
+  const scoredDoshas = (o: S.AssessmentQuestion['options'][number]) => Object.entries(o.score).filter(([, v]) => v).map(([d]) => d);
+
+  it('Prakriti: 36 questions over all ten domains, one option for each dosha', () => {
+    expect(PRAKRITI_QUESTIONS).toHaveLength(36);
+    for (const q of PRAKRITI_QUESTIONS) {
+      S.AssessmentQuestion.parse(q);
+      expect(q.set).toBe('prakriti');
+      expect(q.options.map(scoredDoshas).map((d) => d.join()).sort(), q.id).toEqual(['kapha', 'pitta', 'vata']);
+    }
+    expect(new Set(PRAKRITI_QUESTIONS.map((q) => q.domain))).toEqual(new Set(DOMAINS));
+  });
+
+  it('Vikriti: 24 questions over all ten domains, a sign of each dosha and a steady option that scores nothing', () => {
+    expect(VIKRITI_QUESTIONS).toHaveLength(24);
+    for (const q of VIKRITI_QUESTIONS) {
+      S.AssessmentQuestion.parse(q);
+      expect(q.set).toBe('vikriti');
+      expect(q.options.map(scoredDoshas).map((d) => d.join()).sort(), q.id).toEqual(['', 'kapha', 'pitta', 'vata']);
+      expect(q.options.find((o) => scoredDoshas(o).length === 0)?.id, q.id).toBe(STEADY_OPTION);
+    }
+    expect(new Set(VIKRITI_QUESTIONS.map((q) => q.domain))).toEqual(new Set(DOMAINS));
+  });
+
+  it('has unique ids across the three sets, and plain text with no claim words', () => {
+    const all = [...QUICK_QUIZ, ...PRAKRITI_QUESTIONS, ...VIKRITI_QUESTIONS];
+    expect(new Set(all.map((q) => q.id)).size).toBe(all.length);
+    for (const { path, s } of strings([...PRAKRITI_QUESTIONS, ...VIKRITI_QUESTIONS], 'assessment')) {
+      expect(MARKUP_IN_PLAIN.test(s), `${path} has markup`).toBe(false);
+      expect(/\b(cure|cures|cured|guaranteed|miracle)\b/i.test(s), `${path} claim word`).toBe(false);
+    }
   });
 });
 

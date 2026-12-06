@@ -3,6 +3,7 @@
  * Import validates the file, shows a summary, replaces data only after confirmation and keeps one-step undo.
  */
 import { pickCards, useCards } from './cards';
+import { useDraft } from './draft';
 import { pickHabits, useHabits } from './habits';
 import { pickProfile, useProfile } from './profile';
 import { pickProgress, useProgress } from './progress';
@@ -104,4 +105,5 @@ export function resetAll() {
   useCards.getState().reset();
   useHabits.getState().reset();
   useSettings.getState().reset();
+  useDraft.getState().reset();
 }

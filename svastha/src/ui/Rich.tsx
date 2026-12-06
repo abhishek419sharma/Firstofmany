@@ -8,10 +8,9 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { GlossaryTerm, LText } from '@/content/schema';
-import { TERMS } from '@/content/glossary';
-import { REF_BY_ID } from '@/content/references';
 import { parseRich, type Token } from '@/engine/richtext';
 import { canSpeak, useL } from '@/app/hooks';
+import { useLibrary } from '@/app/library';
 import { termUrl } from '@/app/urls';
 import { useSettings } from '@/store/settings';
 import { Icon } from './Icon';
@@ -38,7 +37,7 @@ export function CiteScope({ ids, children }: { ids: string[]; children: ReactNod
 
 function CiteMark({ id }: { id: string }) {
   const ids = useContext(CiteContext);
-  const ref = REF_BY_ID[id];
+  const ref = useLibrary().REF_BY_ID[id];
   const n = ids ? ids.indexOf(id) + 1 : 0;
   const label = ref ? `${ref.authors.split(/[,(]/)[0]!.trim()}, ${ref.year}` : id;
   if (n > 0) {
@@ -57,7 +56,7 @@ function CiteMark({ id }: { id: string }) {
 
 /** "Saper RB, Phillips RS, et al. (2008). Title. Venue." with DOI or link. */
 export function ReferenceText({ id }: { id: string }) {
-  const r = REF_BY_ID[id];
+  const r = useLibrary().REF_BY_ID[id];
   if (!r) return <>{id}</>;
   return (
     <>
@@ -162,7 +161,7 @@ export function ListenButton({ term, className = 'btn btn-quiet' }: { term: Pick
 
 // ── Terms ─────────────────────────────────────────────────────────────
 export function Term({ id, label }: { id: string; label?: string }) {
-  const term = TERMS[id];
+  const term = useLibrary().TERMS[id];
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const popId = useId();
@@ -285,7 +284,7 @@ function TermPopover({ id, term, anchor, onClose }: { id: string; term: Glossary
 export function TermCard({ id }: { id: string }) {
   const { t } = useTranslation();
   const l = useL();
-  const term = TERMS[id];
+  const term = useLibrary().TERMS[id];
   if (!term) return null;
   return (
     <aside className="term-card" aria-label={term.sa.iast}>

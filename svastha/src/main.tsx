@@ -10,6 +10,7 @@ import './i18n';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { prefetchLibrary } from './app/library';
 
 // Devanagari only: the browser downloads this file only on pages that show Devanagari text.
 const face = document.createElement('style');
@@ -21,3 +22,4 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+prefetchLibrary();

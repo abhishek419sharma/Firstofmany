@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CERTAINTY, TIMELINE, TIMELINE_MYTH, type Certainty } from '@/content/visuals/m01';
-import { REF_BY_ID } from '@/content/references';
+import { REF_BY_ID } from '@/content/library';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 

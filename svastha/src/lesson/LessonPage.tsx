@@ -7,7 +7,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { m } from 'motion/react';
 import type { Lesson } from '@/content/schema';
-import { TERMS } from '@/content/glossary';
+import { TERMS } from '@/content/library';
 import { LESSON_ORDER, LESSON_OUTLINE, MODULE_BY_ID } from '@/content/course';
 import { SAFETY_BY_ID } from '@/content/safety';
 import { useL, useLessonState, useModuleContent, useTimeZone, useTitle } from '@/app/hooks';

@@ -1,7 +1,7 @@
 /** One glossary entry: Devanagari, IAST, how to say it, meaning, the lesson that teaches it, related terms. */
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { TERMS } from '@/content/glossary';
+import { TERMS } from '@/content/library';
 import { BUILT_LESSONS, LESSON_OUTLINE } from '@/content/course';
 import { useL, useTitle } from '@/app/hooks';
 import { lessonUrl, termUrl } from '@/app/urls';

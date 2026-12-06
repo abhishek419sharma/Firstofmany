@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { TERMS } from '@/content/glossary';
+import { TERMS } from '@/content/library';
 import { splitTakeaway, type Flashcard } from '@/content/flashcards';
 import { newCard, preview, type Grade } from '@/engine/srs';
 import { useL, useNow, useTitle } from '@/app/hooks';

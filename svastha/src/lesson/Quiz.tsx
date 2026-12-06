@@ -10,7 +10,7 @@ import { Rich } from '@/ui/Rich';
 import { Icon } from '@/ui/Icon';
 import { displayOrder, isCorrect, isPartly, type Answer } from './quiz-logic';
 import { toPlain } from '@/engine/richtext';
-import { TERMS } from '@/content/glossary';
+import { TERMS } from '@/content/library';
 
 type Props = {
   q: QuizQuestion;

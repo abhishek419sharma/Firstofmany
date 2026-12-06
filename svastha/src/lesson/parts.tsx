@@ -7,7 +7,7 @@ import { BUILT_LESSONS, LESSON_ORDER, LESSON_OUTLINE, MODULE_BY_ID } from '@/con
 import { lessonCards } from '@/content/flashcards';
 import { pickForYou } from '@/engine/focus';
 import { toPlain } from '@/engine/richtext';
-import { TERMS } from '@/content/glossary';
+import { TERMS } from '@/content/library';
 import { typeName } from '@/engine/scoring';
 import { MASTERY } from '@/engine/unlock';
 import { useFocus, useL } from '@/app/hooks';

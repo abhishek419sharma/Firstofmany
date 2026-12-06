@@ -107,7 +107,7 @@ Navigation is a bottom tab bar on phones (Learn · Today · Practice · Glossary
 3. Rich text is parsed by a small tokenizer into React elements; `innerHTML` is never used. The content check parses all of it, so malformed markup fails in CI, not in a learner's browser.
 4. Derived fields (diet tags from `contains`, each food's incompatible list, flashcards from takeaways and terms) are computed when content loads, by pure, memoised functions. Authors never type them.
 5. The search index is built in the browser on the first search (`src/content/search-docs.ts`) and kept for the session. With one module built it takes a few milliseconds; if it grows past the budget it will move to a build step.
-6. Lessons load per module: `import.meta.glob` gives one chunk per module, prefetched when the learner opens the previous module's last lesson.
+6. Lessons load per module: `src/content/course.ts` maps each built module to a dynamic import, one chunk per module. The glossary and the reference list, which grow with every module, load as one more chunk (`src/content/library.ts`), fetched when the browser is idle after start-up; a page that needs them first waits for them once (`src/app/library.ts`).
 
 ---
 
@@ -296,7 +296,7 @@ The MiniSearch index covers lesson titles, objectives and text; glossary terms (
 
 | Measure | Budget |
 |---|---|
-| JavaScript on first load (shell, router, stores, Today) | ≤ 170 KB gzipped |
+| JavaScript on first load (shell, router, stores, Today) | ≤ 620 kB minified, about 200 kB gzipped, checked on every build by `scripts/check-bundle.mjs`. React, React Router, Motion and i18next make up most of it, so the Phase 1 target of 170 KB gzipped is out of reach without changing libraries; everything that grows with each module loads lazily instead |
 | Each module chunk (content + its interactives) | ≤ 120 KB gzipped; any interactive over 40 KB gets its own chunk |
 | Fonts on a lesson page | about 180 KB of Literata (Latin + Latin-Extended) + 87 KB Source Sans 3 roman (its italic only where used); Devanagari (124 KB) only where Devanagari appears; all cached by the service worker |
 | Images | none: all inline SVG |
@@ -304,7 +304,7 @@ The MiniSearch index covers lesson titles, objectives and text; glossary terms (
 | Cumulative Layout Shift | < 0.05 (metric-matched fallback fonts) |
 | Lighthouse mobile (Performance · Accessibility · Best practices) | ≥ 90 · 100 · 100 |
 
-Lighthouse CI enforces the budgets on the Today page, a lesson folio and the Food Explorer.
+Only the first-load budget is enforced automatically; the others are targets, checked by hand at the end of each phase.
 
 ---
 

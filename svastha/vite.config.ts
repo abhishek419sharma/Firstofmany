@@ -10,7 +10,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  build: { target: 'es2022', chunkSizeWarningLimit: 400 },
+  // The start-up chunk has its own budget (scripts/check-bundle.mjs); this warns about any other chunk that grows large.
+  build: { target: 'es2022', chunkSizeWarningLimit: 620 },
   server: { port: 5173 },
   test: {
     include: ['src/**/*.test.{ts,tsx}'],

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LText, ModuleContent } from '@/content/schema';
 import { getLoadedModule, isBuilt, loadModule, LESSON_ORDER } from '@/content/course';
+import { getLibrary, loadLibrary } from './library';
 import { deviceTimeZone, todayISO, ymdFromISO, zonedParts } from '@/engine/dates';
 import { flaringIn, seasonToday } from '@/engine/seasons';
 import { personalFocus } from '@/engine/focus';
@@ -64,9 +65,12 @@ export function useLessonState() {
 
 export type ModuleLoad = { status: 'loading' | 'ready' | 'preparing' | 'error'; module?: ModuleContent };
 
-/** Loads a built module's content (cached after the first load). */
+/** A module's content once both it and the glossary it links to have loaded. */
+const readyModule = (id: string) => (getLibrary() ? getLoadedModule(id) : undefined);
+
+/** Loads a built module's content, and the glossary and references alongside it (both cached after the first load). */
 export function useModuleContent(moduleId: string | undefined): ModuleLoad {
-  const cached = moduleId ? getLoadedModule(moduleId) : undefined;
+  const cached = moduleId ? readyModule(moduleId) : undefined;
   const [state, setState] = useState<ModuleLoad>(() =>
     cached ? { status: 'ready', module: cached } : moduleId && isBuilt(moduleId) ? { status: 'loading' } : { status: 'preparing' },
   );
@@ -75,15 +79,15 @@ export function useModuleContent(moduleId: string | undefined): ModuleLoad {
       setState({ status: 'preparing' });
       return;
     }
-    const hit = getLoadedModule(moduleId);
+    const hit = readyModule(moduleId);
     if (hit) {
       setState({ status: 'ready', module: hit });
       return;
     }
     let live = true;
     setState({ status: 'loading' });
-    loadModule(moduleId).then(
-      (m) => live && setState({ status: 'ready', module: m }),
+    Promise.all([loadModule(moduleId), loadLibrary()]).then(
+      ([m]) => live && setState({ status: 'ready', module: m }),
       () => live && setState({ status: 'error' }),
     );
     return () => {

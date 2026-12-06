@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { EvidenceLevel, SourceTag } from '@/content/schema';
-import { REFERENCES } from '@/content/references';
+import { REFERENCES } from '@/content/library';
 import { SOURCE_GROUPS, SOURCES_INTRO } from '@/content/pages';
 import { useL, useTitle } from '@/app/hooks';
 import { Blocks } from '@/lesson/Blocks';

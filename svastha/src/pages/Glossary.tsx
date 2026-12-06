@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { GlossaryTerm } from '@/content/schema';
-import { GLOSSARY } from '@/content/glossary';
+import { GLOSSARY } from '@/content/library';
 import { BUILT_LESSONS } from '@/content/course';
 import { normalizeTerm } from '@/engine/search';
 import { useL, useTitle } from '@/app/hooks';

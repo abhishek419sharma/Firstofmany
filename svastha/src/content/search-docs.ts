@@ -4,7 +4,7 @@
  */
 import type { Block, Lesson, LText, ModuleContent } from './schema';
 import { MODULES } from './course';
-import { GLOSSARY, TERMS } from './glossary';
+import { GLOSSARY, TERMS } from './library';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO } from './pages';
 import { PRACTICE_TOOLS } from './practice';
 import { toPlain } from '@/engine/richtext';

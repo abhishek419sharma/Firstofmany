@@ -20,6 +20,8 @@ import NotFound from './NotFound';
 const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
   'quick-dosha-quiz': lazy(() => import('@/interactives/m01/QuickDoshaQuiz')),
   'dosha-simulator': lazy(() => import('@/interactives/m03/DoshaSimulator')),
+  assessment: lazy(() => import('@/interactives/m04/Assessment')),
+  'dosha-profile': lazy(() => import('@/interactives/m04/DoshaProfile')),
 };
 
 export default function PracticeTool() {

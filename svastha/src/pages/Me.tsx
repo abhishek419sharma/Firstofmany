@@ -23,6 +23,7 @@ import { BadgeEmblem, Dialog, PageHead, Segmented } from '@/ui/kit';
 import { PlacePicker, SeasonPicker, TimesPicker } from '@/ui/PlaceSettings';
 
 const QuickResult = lazy(() => import('@/interactives/m01/QuickDoshaQuiz').then((m) => ({ default: m.QuickResult })));
+const MyResults = lazy(() => import('@/interactives/m04/MyResults'));
 
 const longDate = (iso: string) => formatDate(iso.slice(0, 10), 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -80,14 +81,24 @@ function ConstitutionSection() {
   const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha') };
   return (
     <Section id="constitution" title={t('me.constitution')}>
-      {results.quick ? (
+      {results.prakriti || results.vikriti ? (
+        <Suspense fallback={<p className="muted">{t('app.loading')}</p>}>
+          <MyResults />
+        </Suspense>
+      ) : results.quick ? (
         <Suspense fallback={<p className="muted">{t('app.loading')}</p>}>
           <QuickResult result={results.quick} onRetake={() => navigate('/practice/quick-dosha-quiz')} />
+          <p style={{ marginTop: 12 }}>
+            {t('me.fullNext')} <Link to="/practice/assessment">{t('me.takeFull')}</Link>
+          </p>
         </Suspense>
       ) : (
         <>
           <p>{t('me.noResult')}</p>
-          <Link className="btn btn-primary" to="/practice/quick-dosha-quiz">{t('today.quizCta')}</Link>
+          <div className="btn-row">
+            <Link className="btn btn-primary" to="/practice/quick-dosha-quiz">{t('today.quizCta')}</Link>
+            <Link className="btn btn-secondary" to="/practice/assessment">{t('me.takeFull')}</Link>
+          </div>
         </>
       )}
       {history.length > 0 && (
@@ -95,7 +106,9 @@ function ConstitutionSection() {
           <summary>{t('me.history')}</summary>
           <ul>
             {history.map((r) => (
-              <li key={r.takenAt}>{longDate(r.takenAt)}: {typeName(r.type, r.order, names)} ({r.percent.vata}/{r.percent.pitta}/{r.percent.kapha})</li>
+              <li key={`${r.set}-${r.takenAt}`}>
+                {longDate(r.takenAt)}, {t(`me.sets.${r.set}`)}: {r.steady ? t('me.steady') : typeName(r.type, r.order, names)} ({r.percent.vata}/{r.percent.pitta}/{r.percent.kapha})
+              </li>
             ))}
           </ul>
         </details>

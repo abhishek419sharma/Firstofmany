@@ -26,6 +26,8 @@ export function ForYouBox({ lesson }: { lesson: Lesson }) {
   const focus = useFocus();
   const picked = pickForYou(lesson.forYou, focus);
   const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha') };
+  // Every dosha's guidance stays one tap away: you also cook for, live with and look after other types.
+  const rest = (['vata', 'pitta', 'kapha'] as const).filter((d) => !picked.texts.some((x) => x.dosha === d));
   return (
     <div className="foryou-stack">
       <p className="muted">
@@ -43,6 +45,21 @@ export function ForYouBox({ lesson }: { lesson: Lesson }) {
           <div className="foryou-body"><p><Rich text={x.text} /></p></div>
         </div>
       ))}
+      {rest.length > 0 && (
+        <details className="foryou-more">
+          <summary>{t(rest.length === 3 ? 'lesson.forYouEach' : 'lesson.forYouOthers')}</summary>
+          <div className="foryou-stack">
+            {rest.map((d) => (
+              <div key={d} className={`foryou d-${d}`}>
+                <div className="foryou-head">
+                  <h3><Icon name={d} />{names[d]}</h3>
+                </div>
+                <div className="foryou-body"><p><Rich text={lesson.forYou[d]} /></p></div>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
       {picked.mode === 'unassessed' && (
         <Link className="btn btn-secondary" to={lessonUrl('1.4', 'interactive-2')}>
           {t('lesson.takeQuiz')}

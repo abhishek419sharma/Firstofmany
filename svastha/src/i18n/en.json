@@ -182,7 +182,9 @@
       "prakriti": "constitution",
       "vikriti": "current imbalance"
     },
-    "forYouUnassessed": "General guidance, until you take the Quick Dosha Quiz.",
+    "forYouUnassessed": "General guidance, until you take the Quick Dosha Quiz or the full assessment in Lesson 4.3.",
+    "forYouEach": "Guidance for each dosha",
+    "forYouOthers": "Guidance for the other doshas",
     "takeQuiz": "Take the Quick Dosha Quiz",
     "tryToday": "Try it today",
     "addHabit": "Add to my habits",
@@ -407,7 +409,17 @@
   "me": {
     "title": "My Ayurveda",
     "constitution": "Your constitution",
-    "noResult": "You have not taken the Quick Dosha Quiz yet.",
+    "noResult": "You have no result yet. Start with the two-minute Quick Dosha Quiz, or take the full assessment from Lesson 4.3.",
+    "takeFull": "Take the full assessment",
+    "retakeFull": "Take or retake the assessment",
+    "fullNext": "This is a provisional result.",
+    "openProfile": "Open my dosha profile",
+    "steady": "no clear imbalance",
+    "sets": {
+      "quick": "Quick Dosha Quiz",
+      "prakriti": "Prakriti",
+      "vikriti": "Vikriti"
+    },
     "takenOn": "Quick Dosha Quiz, {{date}}",
     "badges": "Badges",
     "earned": "Earned {{date}}",

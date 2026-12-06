@@ -27,6 +27,16 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     text: { en: 'Ten questions about your lifelong tendencies. Your provisional result shapes every “For you” box until the full assessment.' },
   },
   {
+    id: 'assessment', module: 4, lesson: '4.3', built: true,
+    title: { en: 'Prakriti & Vikriti Assessment' },
+    text: { en: 'The full assessment: 36 questions on your lifelong nature and 24 on the last 30 days, giving percentages, a triangle chart and a portrait. Saved on this device.' },
+  },
+  {
+    id: 'dosha-profile', module: 4, lesson: '4.4', built: true,
+    title: { en: 'My Dosha Profile' },
+    text: { en: 'Your constitution and current state on one card, with your top three balancing priorities and how the course adapts to you.' },
+  },
+  {
     id: 'dosha-simulator', module: 3, lesson: '3.5', built: true,
     title: { en: 'Dosha Balance Simulator' },
     text: { en: 'Change the season, weather, food, sleep, mood, exercise and travel, and watch how each dosha responds, with the reason for every change.' },

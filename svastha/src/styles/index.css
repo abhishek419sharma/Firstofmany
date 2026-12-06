@@ -312,8 +312,10 @@ html[data-theme="dark"] {
   /* For you, try it, tradition vs evidence, takeaways */
   .foryou { border-radius: 10px; background: var(--d-tint, var(--paper-sunk)); border: 1px solid color-mix(in srgb, var(--d, var(--line-strong)) 40%, transparent); padding: 16px 18px; }
   .foryou-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .foryou-head h2 { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 1.15rem; color: var(--d-text, var(--ink)); }
-  .foryou-head h2 .icon { --wash: var(--surface); }
+  .foryou-head :is(h2, h3) { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 1.15rem; color: var(--d-text, var(--ink)); }
+  .foryou-head :is(h2, h3) .icon { --wash: var(--surface); }
+  .foryou-more summary { cursor: pointer; color: var(--indigo); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+  .foryou-more[open] summary { margin-bottom: 8px; }
   .foryou-body p:last-child { margin-bottom: 0; }
   .tryit { display: flex; gap: 14px; background: var(--neem-tint); border-radius: 10px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--neem) 35%, transparent); }
   .tryit > .icon { color: var(--neem); width: 32px; height: 32px; --wash: var(--surface); }

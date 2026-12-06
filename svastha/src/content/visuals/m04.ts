@@ -114,8 +114,8 @@ export const TRIANGLE_READING = {
   point: { en: 'One point' } as LText,
   steps: [
     { en: 'The nearer a corner, the more of that dosha.' },
-    { en: 'Each corner is 100% of one dosha; the opposite side is 0%.' },
-    { en: 'This point reads Vata 50%, Pitta 30%, Kapha 20%.' },
+    { en: 'A corner is 100% of its dosha; the far side, 0%.' },
+    { en: 'This point: Vata 50%, Pitta 30%, Kapha 20%.' },
   ] as LText[],
 };
 
@@ -152,13 +152,13 @@ export const LEARNERS: Learner[] = [
   },
   {
     id: 'rahul', name: { en: 'Rahul' }, about: { en: 'A Pitta-Kapha chef in Chennai' },
-    nature: { vata: 15, pitta: 49, kapha: 36 },
+    nature: { vata: 15, pitta: 45, kapha: 40 },
     steps: [
-      { when: { en: 'January' }, event: { en: 'Pleasant weather and regular shifts' }, now: { vata: 15, pitta: 49, kapha: 36 }, why: { en: 'A comfortable season and a steady routine: his state matches his nature.' } },
-      { when: { en: 'April' }, event: { en: 'Peak heat and long hours at the stove' }, now: { vata: 12, pitta: 63, kapha: 25 }, why: { en: 'Heat from the season and the kitchen is hot and sharp, so Pitta climbs.' } },
-      { when: { en: 'June' }, event: { en: 'Late, heavy meals after work, and no exercise' }, now: { vata: 11, pitta: 46, kapha: 43 }, why: { en: 'Heavy food late at night and sitting still are heavy and slow, so Kapha builds.' } },
-      { when: { en: 'September' }, event: { en: 'Night shifts for a festival rush' }, now: { vata: 26, pitta: 49, kapha: 25 }, why: { en: 'Working through the night and broken sleep raise Vata.' } },
-      { when: { en: 'November' }, event: { en: 'The rainy season: lighter work and a daily walk' }, now: { vata: 16, pitta: 49, kapha: 35 }, why: { en: 'Rest, regular meals and walking bring him back toward his nature.' } },
+      { when: { en: 'January' }, event: { en: 'Pleasant weather and regular shifts' }, now: { vata: 15, pitta: 45, kapha: 40 }, why: { en: 'A comfortable season and a steady routine: his state matches his nature.' } },
+      { when: { en: 'April' }, event: { en: 'Peak heat and long hours at the stove' }, now: { vata: 12, pitta: 60, kapha: 28 }, why: { en: 'Heat from the season and the kitchen is hot and sharp, so Pitta climbs.' } },
+      { when: { en: 'June' }, event: { en: 'Late, heavy meals after work, and no exercise' }, now: { vata: 10, pitta: 40, kapha: 50 }, why: { en: 'Heavy food late at night and sitting still are heavy and slow, so Kapha builds.' } },
+      { when: { en: 'September' }, event: { en: 'Night shifts for a festival rush' }, now: { vata: 26, pitta: 45, kapha: 29 }, why: { en: 'Working through the night and broken sleep raise Vata.' } },
+      { when: { en: 'November' }, event: { en: 'The rainy season: lighter work and a daily walk' }, now: { vata: 16, pitta: 45, kapha: 39 }, why: { en: 'Rest, regular meals and walking bring him back toward his nature.' } },
     ],
   },
 ];
@@ -169,7 +169,7 @@ export const NATURE_TEXT = {
   nature: { en: 'Prakriti: their nature, which stays put' } as LText,
   now: { en: 'Vikriti: their state this month' } as LText,
   trail: { en: 'Faint dots show the months before.' } as LText,
-  drift: { en: 'Furthest from nature' } as LText,
+  drift: { en: 'Well away from nature' } as LText,
   close: { en: 'Close to nature' } as LText,
   chart: { en: 'Triangle chart: {{name}}’s prakriti and this month’s vikriti' } as LText,
   reading: { en: '{{name}} in {{when}}: Vata {{v}}%, Pitta {{p}}%, Kapha {{k}}% (nature: Vata {{nv}}%, Pitta {{np}}%, Kapha {{nk}}%).' } as LText,
@@ -321,9 +321,9 @@ export const PROFILE_TEXT = {
   adaptItems: {
     forYou: { en: 'Every lesson’s “For you” box speaks to {{type}}.' },
     focus: { en: 'For now the focus is on calming {{dosha}}, because your Vikriti shows it running high.' },
-    dual: { en: 'As a dual type, you see the advice for both of your doshas, weighted by your shares.' },
+    dual: { en: 'As a dual type, you see advice for both of your doshas, not just one.' },
     tri: { en: 'As a three-dosha type, the advice follows whichever dosha the current season raises.' },
-    sheets: { en: 'Your cheat sheets for Modules 4, 10, 11, 16 and 19 carry your own result.' },
+    sheets: { en: 'Your Module 4 cheat sheet carries your own result, ready to print.' },
     nothingHidden: { en: 'Nothing is hidden: every dosha’s guidance stays one tap away.' },
   } as Record<'forYou' | 'focus' | 'dual' | 'tri' | 'sheets' | 'nothingHidden', LText>,
   none: { en: 'You have no result yet. Take the full assessment in lesson 4.3, or the quick quiz, and your profile appears here.' } as LText,
@@ -348,5 +348,8 @@ export const YOUR_TRIANGLE = {
 // ── Cheat sheet (Module 4, personal block) ────────────────────────────
 export const SHEET_TEXT = {
   yours: { en: 'Your result' } as LText,
+  nature: { en: 'Constitution' } as LText,
+  quick: { en: 'Constitution (provisional, from the quick quiz)' } as LText,
+  now: { en: 'State now' } as LText,
   none: { en: 'Take the assessment in lesson 4.3 and this space shows your percentages, triangle chart and top three priorities.' } as LText,
 };

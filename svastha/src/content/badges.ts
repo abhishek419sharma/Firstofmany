@@ -21,9 +21,19 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 3, The Three Doshas.' },
   },
   {
+    id: 'self-knowledge', emblem: 'seal', rule: { kind: 'module-complete', module: 'm4' },
+    title: { en: 'Self-Knowledge' },
+    description: { en: 'Completed Module 4, Your Constitution.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },
+  },
+  {
+    id: 'true-measure', emblem: 'drop', rule: { kind: 'assessment-complete', set: 'full' },
+    title: { en: 'True Measure' },
+    description: { en: 'Took the full Prakriti assessment.' },
   },
   {
     id: 'three-dawns', emblem: 'sun', rule: { kind: 'streak', days: 3 },

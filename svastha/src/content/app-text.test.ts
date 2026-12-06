@@ -7,6 +7,7 @@ import MiniSearch from 'minisearch';
 import * as V from './visuals/m01';
 import * as V2 from './visuals/m02';
 import * as V3 from './visuals/m03';
+import * as V4 from './visuals/m04';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
 import { CLOCK_TOOL_TEXT, PRACTICE_TOOLS, TOOL_BY_ID } from './practice';
 import { splitTakeaway } from './flashcards';
@@ -18,6 +19,7 @@ import type { Dosha, Lesson, LText, Season } from './schema';
 import { lintRich, parseRich, type Token } from '@/engine/richtext';
 import { normalizeTerm, type SearchDoc } from '@/engine/search';
 import { cycleIn, SIX } from '@/engine/seasons';
+import { classify } from '@/engine/scoring';
 import en from '@/i18n/en.json';
 
 const known = { terms: new Set(GLOSSARY.map((t) => t.id)), refs: new Set(REFERENCES.map((r) => r.id)) };
@@ -68,12 +70,20 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     SIMULATOR_TITLE: V3.SIMULATOR_TITLE, SIM_SEASON_EFFECT: V3.SIM_SEASON_EFFECT, SIM_SEASON_WHY: V3.SIM_SEASON_WHY, SIM_INPUTS: V3.SIM_INPUTS,
     SIM_PRESETS: V3.SIM_PRESETS, SIM_TEXT: V3.SIM_TEXT, CAUSE_FLOW: V3.CAUSE_FLOW,
   },
+  '4.1': { SEVEN_TYPES_TITLE: V4.SEVEN_TYPES_TITLE, TYPE_PORTRAITS: V4.TYPE_PORTRAITS, SEVEN_TYPES_TEXT: V4.SEVEN_TYPES_TEXT, TRIANGLE_READING: V4.TRIANGLE_READING },
+  '4.2': { NATURE_TITLE: V4.NATURE_TITLE, LEARNERS: V4.LEARNERS, NATURE_TEXT: V4.NATURE_TEXT, NATURE_DIAGRAM: V4.NATURE_DIAGRAM },
+  '4.3': { ASSESSMENT_TITLE: V4.ASSESSMENT_TITLE, DOMAIN_NAMES: V4.DOMAIN_NAMES, ASSESSMENT_TEXT: V4.ASSESSMENT_TEXT, SCORE_WEIGHTS: V4.SCORE_WEIGHTS },
+  // The profile's text also prints on the Module 4 cheat sheet (SHEET_TEXT).
+  '4.4': {
+    PROFILE_TITLE: V4.PROFILE_TITLE, PRIORITIES: V4.PRIORITIES, CALM_PRIORITIES: V4.CALM_PRIORITIES, PROFILE_TEXT: V4.PROFILE_TEXT,
+    YOUR_TRIANGLE: V4.YOUR_TRIANGLE, SHEET_TEXT: V4.SHEET_TEXT,
+  },
 };
 
-describe('interactive and diagram text (Modules 1–3)', () => {
+describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -212,8 +222,55 @@ describe('interactive data (Modules 2–3)', () => {
       [V3.BODY_MAP_TEXT.wrong, ['{{name}}', '{{seat}}']], [V3.BODY_MAP_TEXT.score, ['{{n}}', '{{total}}']], [V3.SIGNS_TEXT.score, ['{{n}}', '{{total}}']],
       [V3.SIGNS_TEXT.progress, ['{{n}}', '{{total}}']], [V2.CHAI_TEXT.explored, ['{{n}}', '{{total}}']], [V2.GUNA_SLIDERS_TEXT.pair, ['{{left}}', '{{right}}']],
       [V2.REBALANCE_TEXT.tipped, ['{{n}}']], [V2.COMBINER_TEXT.taste, ['{{taste}}']],
+      [V4.NATURE_TEXT.chart, ['{{name}}']], [V4.NATURE_TEXT.reading, ['{{name}}', '{{when}}', '{{v}}', '{{p}}', '{{k}}', '{{nv}}', '{{np}}', '{{nk}}']],
+      [V4.ASSESSMENT_TEXT.page, ['{{domain}}', '{{n}}', '{{total}}']], [V4.ASSESSMENT_TEXT.answered, ['{{n}}', '{{total}}']],
+      [V4.ASSESSMENT_TEXT.vikritiAbove, ['{{dosha}}', '{{n}}']], [V4.PROFILE_TEXT.why.vikriti, ['{{dosha}}']],
+      [V4.PROFILE_TEXT.adaptItems.forYou, ['{{type}}']], [V4.PROFILE_TEXT.adaptItems.focus, ['{{dosha}}']], [V4.PROFILE_TEXT.takenOn, ['{{date}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
+  });
+});
+
+describe('interactive data (Module 4)', () => {
+  const sum = (p: { vata: number; pitta: number; kapha: number }) => p.vata + p.pitta + p.kapha;
+
+  it('every example point adds up to 100%', () => {
+    const points = [
+      V4.TRIANGLE_READING.example, V4.NATURE_DIAGRAM.example.nature, V4.NATURE_DIAGRAM.example.now,
+      V4.YOUR_TRIANGLE.example.nature, V4.YOUR_TRIANGLE.example.now,
+      ...V4.LEARNERS.flatMap((x) => [x.nature, ...x.steps.map((s) => s.now)]),
+    ];
+    for (const p of points) expect(sum(p), JSON.stringify(p)).toBe(100);
+  });
+
+  it('the learners are the types their descriptions name, and each year ends near their nature', () => {
+    const expected: Record<string, string> = { ananya: 'VP', tom: 'K', rahul: 'PK' };
+    expect(V4.LEARNERS.map((x) => x.id).sort()).toEqual(Object.keys(expected).sort());
+    for (const x of V4.LEARNERS) {
+      expect(classify(x.nature).type, x.id).toBe(expected[x.id]);
+      expect(x.steps.length, x.id).toBeGreaterThanOrEqual(5);
+      const last = x.steps[x.steps.length - 1]!.now;
+      for (const d of ['vata', 'pitta', 'kapha'] as const) expect(Math.abs(last[d] - x.nature[d]), `${x.id} ${d}`).toBeLessThan(5);
+    }
+  });
+
+  it('the diagrams’ examples are the types the lessons say they are', () => {
+    expect(classify(V4.NATURE_DIAGRAM.example.nature).type).toBe('P');
+    expect(classify(V4.YOUR_TRIANGLE.example.nature).type).toBe('VP');
+    const e = V4.TRIANGLE_READING.example;
+    expect(V4.TRIANGLE_READING.steps[2]!.en).toContain(`Vata ${e.vata}%, Pitta ${e.pitta}%, Kapha ${e.kapha}%`);
+  });
+
+  it('seven portraits and three priorities for every type', () => {
+    const types = ['V', 'P', 'K', 'VP', 'PK', 'VK', 'VPK'] as const;
+    expect(Object.keys(V4.TYPE_PORTRAITS).sort()).toEqual([...types].sort());
+    for (const t of types) {
+      expect(V4.PRIORITIES[t], t).toHaveLength(3);
+      expect(V4.TYPE_PORTRAITS[t].build, t).toBeGreaterThanOrEqual(0);
+      expect(V4.TYPE_PORTRAITS[t].build, t).toBeLessThanOrEqual(1);
+    }
+    expect(V4.ASSESSMENT_TEXT.tips).toHaveLength(4);
+    expect(V4.SCORE_WEIGHTS.rules).toHaveLength(3);
   });
 });
 
@@ -293,7 +350,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['dosha-clock', 'dosha-simulator', 'quick-dosha-quiz']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['assessment', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'quick-dosha-quiz']);
   });
 
   it('the clock text lints cleanly', () => {

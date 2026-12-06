@@ -184,7 +184,14 @@ export const REFERENCES: Reference[] = [
     id: 'shilpa-2011', kind: 'observational', authors: 'S. Shilpa and C. G. Venkatesha Murthy', year: 2011,
     title: 'Development and standardization of Mysore Tridosha scale',
     venue: 'AYU 32(3): 308–314', doi: '10.4103/0974-8520.93905',
-    why: { en: 'How one research team built a questionnaire on Vata, Pitta and Kapha traits and tested whether it measured them consistently.' },
+    why: { en: 'How one research team built a questionnaire on the mental traits of Vata, Pitta and Kapha and tested whether it measured them consistently.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'dopico-2015', kind: 'observational', authors: 'X. C. Dopico and colleagues', year: 2015,
+    title: 'Widespread seasonal gene expression reveals annual differences in human immunity and physiology',
+    venue: 'Nature Communications 6: 7000', doi: '10.1038/ncomms8000',
+    why: { en: 'A study of gene activity in blood and fat tissue from people in several countries, which found that thousands of genes change their activity with the seasons.' },
     checked: '2026-12-06',
   },
   {

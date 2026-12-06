@@ -173,6 +173,48 @@ export const REFERENCES: Reference[] = [
     why: { en: 'The official summary of how Jeffrey C. Hall, Michael Rosbash and Michael W. Young uncovered the molecular clock behind the body’s daily rhythm.' },
     checked: '2026-12-05',
   },
+  {
+    id: 'rotti-2014', kind: 'observational', authors: 'H. Rotti and colleagues', year: 2014,
+    title: 'Determinants of prakriti, the human constitution types of Indian traditional medicine and its correlation with contemporary science',
+    venue: 'Journal of Ayurveda and Integrative Medicine 5(3): 167–175', doi: '10.4103/0975-9476.140478',
+    why: { en: 'A study that assessed the constitution of 3,416 healthy young men in two ways, by Ayurvedic doctors and with a computer questionnaire, and looked at what the types were linked with.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'shilpa-2011', kind: 'observational', authors: 'S. Shilpa and C. G. Venkatesha Murthy', year: 2011,
+    title: 'Development and standardization of Mysore Tridosha scale',
+    venue: 'AYU 32(3): 308–314', doi: '10.4103/0974-8520.93905',
+    why: { en: 'How one research team built a questionnaire on Vata, Pitta and Kapha traits and tested whether it measured them consistently.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'wu-2008', kind: 'trial', authors: 'Keng-Liang Wu, Christopher K. Rayner, Seng-Kee Chuah and colleagues', year: 2008,
+    title: 'Effects of ginger on gastric emptying and motility in healthy humans',
+    venue: 'European Journal of Gastroenterology & Hepatology 20(5): 436–440', doi: '10.1097/MEG.0b013e3282f4b224',
+    why: { en: 'A small randomised, double-blind trial: 24 healthy volunteers took 1.2 g of ginger or a placebo before a bowl of soup, and scans timed how fast their stomachs emptied.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'nikkhah-bodagh-2019', kind: 'systematic-review', authors: 'Nikkhah Bodagh, Maleki and Hekmatdoost', year: 2019,
+    title: 'Ginger in gastrointestinal disorders: a systematic review of clinical trials',
+    venue: 'Food Science & Nutrition 7(1)', doi: '10.1002/fsn3.807',
+    why: { en: 'A review of clinical trials of ginger for digestive complaints. The clearest support was for nausea; other problems had too few studies to say much.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'vujovic-2022', kind: 'trial', authors: 'Nina Vujović, Frank A. J. L. Scheer and colleagues', year: 2022,
+    title: 'Late isocaloric eating increases hunger, decreases energy expenditure, and modifies metabolic pathways in adults with overweight and obesity',
+    venue: 'Cell Metabolism 34(10): 1486–1498', doi: '10.1016/j.cmet.2022.09.007',
+    why: { en: 'A tightly controlled crossover trial in 16 adults with overweight or obesity, who ate the same meals early in the day and, at another time, late.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'nice-cg184', kind: 'guideline', authors: 'National Institute for Health and Care Excellence (NICE)', year: 2014,
+    title: 'Gastro-oesophageal reflux disease and dyspepsia in adults: investigation and management (CG184)',
+    url: 'https://www.nice.org.uk/guidance/cg184',
+    why: { en: 'The guideline doctors in England follow for indigestion and reflux, including when to refer someone urgently. Last updated in 2019.' },
+    checked: '2026-12-06',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

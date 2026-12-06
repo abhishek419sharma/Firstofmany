@@ -990,6 +990,48 @@ html[data-theme="dark"] {
   .meter-none { font-size: .875rem; margin: 0; }
   .sim-model { margin: 12px 0 0; }
 
+  /* ── Module 4: triangle chart, assessment, portraits, profile ── */
+  .tri-chart { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+  .tri-region-pick { cursor: pointer; }
+  .tri-region-pick:hover { filter: brightness(.97); }
+  .tri-figure { margin: 12px 0; }
+  .tri-figure figcaption { margin-top: 6px; }
+  .tri-key { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: .875rem; color: var(--ink-muted); }
+  .tri-key li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+  .seven-chart { margin: 0 0 8px; }
+  .seven-types .chip-row { justify-content: center; }
+  .portrait-head { display: flex; gap: 14px; align-items: center; }
+  .portrait-figure { width: 96px; height: auto; flex: none; }
+  .portrait-head .lede { margin: 0; font-size: 1rem; }
+  .portrait-list { margin: 10px 0 0; }
+  .portrait-list dt { margin-top: 10px; }
+  .portrait-list dd { margin: 2px 0 0; }
+  .range-ends { display: flex; justify-content: space-between; }
+  .assess { scroll-margin-top: 80px; }
+  .assess-parts { display: grid; gap: 12px; margin: 8px 0 12px; }
+  @media (min-width: 640px) { .assess-parts { grid-template-columns: 1fr 1fr; } }
+  .assess-part h4 { margin: 0 0 4px; font-size: 1.1rem; }
+  .assess-part p { margin: 0 0 8px; }
+  .assess-tips { margin-top: 8px; }
+  .assess-tips summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .assess-page-title { font-size: 1.2rem; margin: 2px 0 8px; }
+  .assess-progress { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+  .assess-progress progress { flex: 1; height: 8px; accent-color: var(--indigo); }
+  .assess-q { margin: 0 0 18px; }
+  .assess-q legend { margin-bottom: 8px; }
+  .assess-restart { margin-top: 10px; }
+  .quick-type-sm { font-weight: 600; margin: 4px 0 8px; }
+  .profile-grid { display: grid; gap: 16px; align-items: start; }
+  @media (min-width: 700px) { .profile-grid { grid-template-columns: 1fr 1fr; } }
+  .profile-grid .note-box { margin-top: 12px; }
+  .priority-list { margin: 6px 0 8px; padding-left: 1.4em; }
+  .priority-list li { margin: 4px 0; }
+  .sheet-personal { display: grid; gap: 12px; align-items: center; margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-sunk); }
+  @media (min-width: 640px) { .sheet-personal { grid-template-columns: 1.1fr 1fr; } }
+  .sheet-personal h2 { font-size: 1rem; margin: 0 0 4px; }
+  .sheet-personal ol { margin: 4px 0 0; padding-left: 1.3em; font-size: .9375rem; }
+  .sheet-personal .tri-chart { max-width: 260px; }
+
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {
     .page { padding-inline: 12px; }
@@ -1023,5 +1065,9 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   .sheet-sec { break-inside: avoid; }
   .sheet-sec h2 { font-size: 11pt; }
   .sheet-sec ul { font-size: 9pt; line-height: 1.35; }
+  .sheet-personal { grid-template-columns: 1.2fr 1fr; gap: 8pt; padding: 6pt 8pt; margin: 0 0 6pt; background: none; break-inside: avoid; }
+  .sheet-personal .tri-chart { max-width: 46mm; }
+  .sheet-personal .dbars { font-size: 8.5pt; }
+  .sheet-personal ol, .sheet-personal p { font-size: 8.5pt; line-height: 1.3; margin: 2pt 0 0; }
   a { color: inherit; text-decoration: none; }
 }

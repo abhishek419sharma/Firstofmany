@@ -3,5 +3,6 @@ export const DIAGRAM_IDS = [
   'four-strands', 'eight-branches', 'health-verse-map', 'pillars-tripod', 'source-tags',
   'element-yantras', 'guna-beams', 'like-and-opposite', 'elements-to-doshas',
   'vata-seats', 'pitta-seats', 'kapha-seats', 'subdosha-rings', 'cause-quality-dosha',
+  'triangle-reading', 'nature-and-now', 'score-weights', 'your-triangle',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

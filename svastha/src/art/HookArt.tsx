@@ -4,6 +4,8 @@ import type { HookArt as HookArtId } from './ids';
 import { ink } from './ink';
 import { ChaiPan, Potter, StoneAndCotton, WindyWindow } from './hooks-m02';
 import { AutumnWind, DeadlineDesk, PlaneWindow, RiverDelta, Snooze } from './hooks-m03';
+import { RiverFlood, Sailboat, TailorTape, ThreeSiblings } from './hooks-m04';
+import { Chulha, GingerSalt, StickyPot, ThaliFour } from './hooks-m05';
 
 function TurmericMilk() {
   return (
@@ -104,6 +106,14 @@ const ART: Record<HookArtId, () => JSX.Element> = {
   snooze: Snooze,
   'river-delta': RiverDelta,
   'plane-window': PlaneWindow,
+  'three-siblings': ThreeSiblings,
+  'river-flood': RiverFlood,
+  'tailor-tape': TailorTape,
+  sailboat: Sailboat,
+  chulha: Chulha,
+  'thali-four': ThaliFour,
+  'sticky-pot': StickyPot,
+  'ginger-salt': GingerSalt,
 };
 
 export function HookArt({ id }: { id: string }) {

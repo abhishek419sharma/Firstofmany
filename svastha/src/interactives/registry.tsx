@@ -8,6 +8,7 @@ import type { Dosha, InteractiveRef, LText } from '@/content/schema';
 import { KITCHEN_TITLE, MANDALA_TITLE, PILLARS_TITLE, TIMELINE_TITLE } from '@/content/visuals/m01';
 import { CHAI_TITLE, COMBINER_TITLE, GUNA_SLIDERS_TITLE, REBALANCE_TITLE } from '@/content/visuals/m02';
 import { BODY_MAP_TITLE, SIGNS_TITLE, SIMULATOR_TITLE } from '@/content/visuals/m03';
+import { ASSESSMENT_TITLE, NATURE_TITLE, PROFILE_TITLE, SEVEN_TYPES_TITLE } from '@/content/visuals/m04';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -29,6 +30,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'signs-sort': { C: lazy(() => import('./m03/SignsSort')), title: (p) => SIGNS_TITLE[(p.dosha as Dosha) ?? 'vata'] },
   'body-map': { C: lazy(() => import('./m03/BodyMap')), title: BODY_MAP_TITLE },
   'dosha-simulator': { C: lazy(() => import('./m03/DoshaSimulator')), title: SIMULATOR_TITLE },
+  'seven-types-triangle': { C: lazy(() => import('./m04/SevenTypesTriangle')), title: SEVEN_TYPES_TITLE },
+  'nature-to-now': { C: lazy(() => import('./m04/NatureToNow')), title: NATURE_TITLE },
+  assessment: { C: lazy(() => import('./m04/Assessment')), title: ASSESSMENT_TITLE },
+  'dosha-profile': { C: lazy(() => import('./m04/DoshaProfile')), title: PROFILE_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

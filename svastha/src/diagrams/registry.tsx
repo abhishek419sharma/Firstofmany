@@ -7,6 +7,7 @@ export type DiagramProps = { alt: string };
 const m01 = () => import('./m01');
 const m02 = () => import('./m02');
 const m03 = () => import('./m03');
+const m04 = () => import('./m04');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -23,6 +24,10 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'kapha-seats': lazy(() => m03().then((m) => ({ default: m.KaphaSeats }))),
   'subdosha-rings': lazy(() => m03().then((m) => ({ default: m.SubdoshaRings }))),
   'cause-quality-dosha': lazy(() => m03().then((m) => ({ default: m.CauseQualityDosha }))),
+  'triangle-reading': lazy(() => m04().then((m) => ({ default: m.TriangleReading }))),
+  'nature-and-now': lazy(() => m04().then((m) => ({ default: m.NatureAndNow }))),
+  'score-weights': lazy(() => m04().then((m) => ({ default: m.ScoreWeights }))),
+  'your-triangle': lazy(() => m04().then((m) => ({ default: m.YourTriangle }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

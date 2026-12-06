@@ -528,6 +528,101 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
 
   // ── Terms shown on the Today screen, taught fully in Modules 11–12 ──
+  // ── Module 4 ──
+  {
+    id: 'prakriti', sa: { deva: 'प्रकृति', iast: 'prakṛti' }, say: 'PRUH-kri-tee',
+    meaning: { en: 'Your constitution: the blend of the three doshas you are born with, which stays the same through life.' },
+    literal: { en: 'nature' },
+    detail: { en: 'Charaka says it is set at conception, shaped by the parents’ seed, the season and the state of the womb, the mother’s food and habits, and the elements (Charaka Samhita, Vimana Sthana ch. 8). It describes tendencies, not destiny.' },
+    category: 'doshas', introducedIn: '4.1', seeAlso: ['vikriti', 'dosha'],
+  },
+  {
+    id: 'vikriti', sa: { deva: 'विकृति', iast: 'vikṛti' }, say: 'VI-kri-tee',
+    meaning: { en: 'Your current state: how far the doshas have moved away from your prakriti right now.' },
+    literal: { en: 'altered' },
+    detail: { en: 'In the classical texts the word also means a disorder, the change that an illness makes. Modern teachers use it for your present balance, which shifts with the season, food, sleep and stress.' },
+    category: 'doshas', introducedIn: '4.2', seeAlso: ['prakriti', 'vriddhi'],
+  },
+  {
+    id: 'prashna', sa: { deva: 'प्रश्न', iast: 'praśna' }, say: 'PRUSH-nuh',
+    meaning: { en: 'Questioning: one of the three classical ways of examining a person, with looking and touching.' },
+    literal: { en: 'question' },
+    detail: { en: 'Vagbhata names three ways to examine a patient: looking ({sa|darśana}), touching ({sa|sparśana}) and asking ({sa|praśna}) (Ashtanga Hridayam, Sutrasthana ch. 1). A questionnaire is a careful form of asking.' },
+    category: 'practices', introducedIn: '4.3', seeAlso: ['vaidya'],
+  },
+  {
+    id: 'dashavidha-pariksha', sa: { deva: 'दशविध परीक्षा', iast: 'daśavidha parīkṣā' }, say: 'DUSH-uh-vi-dhuh puh-REEK-shaa',
+    meaning: { en: 'The tenfold examination: the ten things a physician assesses before treating, including prakriti and vikriti.' },
+    literal: { en: 'examination of ten kinds' },
+    detail: { en: 'Charaka’s ten are constitution, the disorder, the quality of the tissues, build, body proportions, what suits the person, strength of mind, capacity for food, capacity for exercise, and age (Charaka Samhita, Vimana Sthana ch. 8).' },
+    category: 'practices', introducedIn: '4.4', seeAlso: ['prakriti', 'vikriti', 'vaidya'],
+  },
+  // ── Module 5 ──
+  {
+    id: 'jatharagni', sa: { deva: 'जाठराग्नि', iast: 'jāṭharāgni' }, say: 'JAA-tuh-RAAG-nee',
+    meaning: { en: 'The digestive fire of the stomach and gut, chief of the thirteen agnis.' },
+    literal: { en: 'fire of the belly' },
+    detail: { en: 'Charaka counts thirteen agnis: this one, five elemental fires and seven tissue fires, and the other twelve depend on it (Charaka Samhita, Chikitsa Sthana ch. 15).' },
+    category: 'body', introducedIn: '5.1', seeAlso: ['agni', 'bhutagni', 'dhatvagni'],
+  },
+  {
+    id: 'bhutagni', sa: { deva: 'भूताग्नि', iast: 'bhūtāgni' }, say: 'BHOO-taag-nee',
+    meaning: { en: 'The five elemental fires, which turn the five elements in food into the body’s own.' },
+    literal: { en: 'fire of the elements' },
+    category: 'body', introducedIn: '5.1', seeAlso: ['jatharagni', 'pancha-mahabhuta'],
+  },
+  {
+    id: 'dhatvagni', sa: { deva: 'धात्वग्नि', iast: 'dhātvagni' }, say: 'DHAAT-vug-nee',
+    meaning: { en: 'The seven tissue fires, one in each tissue, which build it from the nourishment it receives.' },
+    literal: { en: 'fire of the tissue' },
+    category: 'body', introducedIn: '5.1', seeAlso: ['jatharagni', 'dhatu'],
+  },
+  {
+    id: 'samagni', sa: { deva: 'समाग्नि', iast: 'samāgni' }, say: 'suh-MAAG-nee',
+    meaning: { en: 'Balanced agni: a normal meal is digested fully and on time, without discomfort.' },
+    category: 'body', introducedIn: '5.2', seeAlso: ['vishamagni', 'tikshnagni', 'mandagni'],
+  },
+  {
+    id: 'vishamagni', sa: { deva: 'विषमाग्नि', iast: 'viṣamāgni' }, say: 'vi-shuh-MAAG-nee',
+    meaning: { en: 'Irregular agni, linked with Vata: strong one day and weak the next, with wind and bloating.' },
+    category: 'body', introducedIn: '5.2', seeAlso: ['samagni', 'vata'],
+  },
+  {
+    id: 'tikshnagni', sa: { deva: 'तीक्ष्णाग्नि', iast: 'tīkṣṇāgni' }, say: 'teek-SHNAAG-nee',
+    meaning: { en: 'Sharp agni, linked with Pitta: fast digestion and strong hunger, which can tip into heartburn or loose stools.' },
+    category: 'body', introducedIn: '5.2', seeAlso: ['samagni', 'pitta'],
+  },
+  {
+    id: 'mandagni', sa: { deva: 'मन्दाग्नि', iast: 'mandāgni' }, say: 'mun-DAAG-nee',
+    meaning: { en: 'Slow agni, linked with Kapha: slow digestion, with heaviness and sleepiness after meals.' },
+    category: 'body', introducedIn: '5.2', seeAlso: ['samagni', 'kapha'],
+  },
+  {
+    id: 'ama', sa: { deva: 'आम', iast: 'āma' }, say: 'AA-muh',
+    meaning: { en: 'The heavy, sticky residue of incomplete digestion, which Ayurveda sees as the start of many disorders.' },
+    literal: { en: 'unripe, uncooked' },
+    detail: { en: 'Described in Ashtanga Hridayam, Sutrasthana ch. 13. Its traditional signs include a thick coating on the tongue, heaviness, a dull appetite and sluggishness.' },
+    category: 'body', introducedIn: '5.3', seeAlso: ['agni', 'adhyashana'],
+  },
+  {
+    id: 'adhyashana', sa: { deva: 'अध्यशन', iast: 'adhyaśana' }, say: 'udh-YUSH-uh-nuh',
+    meaning: { en: 'Eating again before the last meal has been digested: a chief cause of ama.' },
+    literal: { en: 'eating on top' },
+    category: 'food', introducedIn: '5.3', seeAlso: ['ama'],
+  },
+  {
+    id: 'deepana', sa: { deva: 'दीपन', iast: 'dīpana' }, say: 'DEE-puh-nuh',
+    meaning: { en: 'Kindling: a food or spice that wakes up appetite and agni.' },
+    literal: { en: 'lighting' },
+    category: 'food', introducedIn: '5.4', seeAlso: ['pachana', 'agni'],
+  },
+  {
+    id: 'pachana', sa: { deva: 'पाचन', iast: 'pācana' }, say: 'PAA-chuh-nuh',
+    meaning: { en: 'Digestive: a food or spice that helps digest ama.' },
+    literal: { en: 'cooking' },
+    detail: { en: 'Modern teachers describe many kitchen spices, such as ginger, black pepper and cumin, as both kindling ({sa|dīpana}) and digestive ({sa|pācana}).' },
+    category: 'food', introducedIn: '5.4', seeAlso: ['deepana', 'ama'],
+  },
   {
     id: 'dinacharya', sa: { deva: 'दिनचर्या', iast: 'dinacaryā' }, say: 'di-nuh-CHUR-yaa',
     meaning: { en: 'Daily routine: the rhythm of a healthy day.' },

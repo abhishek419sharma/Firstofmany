@@ -1,3 +1,14 @@
 /** Interactives that are built. Lessons may only reference these (checked in content.test.ts). */
-export const BUILT_INTERACTIVES = ['kitchen-ayurveda', 'history-timeline', 'health-mandala', 'pillars-tripod', 'quick-dosha-quiz'] as const;
+export const BUILT_INTERACTIVES = [
+  'kitchen-ayurveda', 'history-timeline', 'health-mandala', 'pillars-tripod', 'quick-dosha-quiz',
+  'chai-elements', 'guna-sliders', 'rebalance-it', 'element-combiner', 'signs-sort', 'body-map', 'dosha-simulator',
+] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
+
+/**
+ * The props a lesson may pass to each interactive: a list of allowed values per prop name, or nothing for an
+ * interactive that takes none (checked in content.test.ts).
+ */
+export const INTERACTIVE_PROPS: Partial<Record<BuiltInteractive, Record<string, readonly string[]>>> = {
+  'signs-sort': { dosha: ['vata', 'pitta', 'kapha'] },
+};

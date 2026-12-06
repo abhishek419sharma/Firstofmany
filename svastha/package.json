@@ -1,7 +1,7 @@
 {
   "name": "svastha",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Svastha — Learn Ayurveda, Step by Step. An interactive, illustrated course.",
   "type": "module",
   "scripts": {

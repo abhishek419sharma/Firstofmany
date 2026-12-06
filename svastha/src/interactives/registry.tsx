@@ -1,13 +1,20 @@
-/** Every built interactive, loaded on demand. Lessons reference interactives by id. */
+/**
+ * Every built interactive, loaded on demand. Lessons reference interactives by id, and may pass props
+ * (validated in content.test.ts), such as which dosha a Signs Sort is about.
+ */
 import { lazy, Suspense, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { InteractiveRef, LText } from '@/content/schema';
+import type { Dosha, InteractiveRef, LText } from '@/content/schema';
 import { KITCHEN_TITLE, MANDALA_TITLE, PILLARS_TITLE, TIMELINE_TITLE } from '@/content/visuals/m01';
+import { CHAI_TITLE, COMBINER_TITLE, GUNA_SLIDERS_TITLE, REBALANCE_TITLE } from '@/content/visuals/m02';
+import { BODY_MAP_TITLE, SIGNS_TITLE, SIMULATOR_TITLE } from '@/content/visuals/m03';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
 
-type Entry = { C: ComponentType; title: LText | 'quick-quiz' };
+type Props = Record<string, unknown>;
+// Each entry's component takes the props its lessons pass (checked against INTERACTIVE_PROPS in content.test.ts).
+type Entry = { C: ComponentType<any>; title: LText | 'quick-quiz' | ((props: Props) => LText) };
 
 const REGISTRY: Record<BuiltInteractive, Entry> = {
   'kitchen-ayurveda': { C: lazy(() => import('./m01/KitchenAyurveda')), title: KITCHEN_TITLE },
@@ -15,6 +22,13 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'health-mandala': { C: lazy(() => import('./m01/HealthMandala')), title: MANDALA_TITLE },
   'pillars-tripod': { C: lazy(() => import('./m01/PillarsTripod')), title: PILLARS_TITLE },
   'quick-dosha-quiz': { C: lazy(() => import('./m01/QuickDoshaQuiz')), title: 'quick-quiz' },
+  'chai-elements': { C: lazy(() => import('./m02/ChaiElements')), title: CHAI_TITLE },
+  'guna-sliders': { C: lazy(() => import('./m02/GunaSliders')), title: GUNA_SLIDERS_TITLE },
+  'rebalance-it': { C: lazy(() => import('./m02/RebalanceIt')), title: REBALANCE_TITLE },
+  'element-combiner': { C: lazy(() => import('./m02/ElementCombiner')), title: COMBINER_TITLE },
+  'signs-sort': { C: lazy(() => import('./m03/SignsSort')), title: (p) => SIGNS_TITLE[(p.dosha as Dosha) ?? 'vata'] },
+  'body-map': { C: lazy(() => import('./m03/BodyMap')), title: BODY_MAP_TITLE },
+  'dosha-simulator': { C: lazy(() => import('./m03/DoshaSimulator')), title: SIMULATOR_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;
@@ -23,10 +37,11 @@ export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in 
 export function useInteractiveTitle() {
   const { t } = useTranslation();
   const l = useL();
-  return (id: string) => {
-    const e = REGISTRY[id as BuiltInteractive];
+  return (ref: Pick<InteractiveRef, 'id' | 'props'>) => {
+    const e = REGISTRY[ref.id as BuiltInteractive];
     if (!e) return t('lesson.names.interactive');
-    return e.title === 'quick-quiz' ? t('quickQuiz.title') : l(e.title);
+    if (e.title === 'quick-quiz') return t('quickQuiz.title');
+    return l(typeof e.title === 'function' ? e.title(ref.props ?? {}) : e.title);
   };
 }
 
@@ -42,7 +57,7 @@ export function InteractiveView({ iref }: { iref: InteractiveRef }) {
       </p>
       {e ? (
         <Suspense fallback={<p className="muted" role="status">{t('app.loading')}</p>}>
-          <e.C />
+          <e.C {...(iref.props ?? {})} />
         </Suspense>
       ) : (
         <p className="muted">{t('app.inPreparation')}</p>

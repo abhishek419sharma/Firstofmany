@@ -139,8 +139,8 @@ interface Citation {
 /** Papers, translations and books, shown on the Sources page. */
 interface Reference {
   id: ReferenceId;             // 'jamshidi-cohen-2017'
-  kind: 'edition' | 'translation' | 'systematic-review' | 'meta-analysis' | 'trial'
-      | 'observational' | 'case-series' | 'book' | 'guideline' | 'website';
+  kind: 'edition' | 'translation' | 'systematic-review' | 'meta-analysis' | 'review' | 'trial'
+      | 'observational' | 'case-series' | 'laboratory' | 'book' | 'guideline' | 'website' | 'document';
   authors: string;
   year: number;
   title: string;
@@ -228,6 +228,8 @@ interface Module {
 /** A printable one-page summary at the end of each module. */
 interface CheatSheet {
   title: LText;
+  intro?: LRich;
+  columns?: 3;  // three columns on wide screens and in print (e.g. one per dosha); two by default
   sections: { heading: LText; items: LRich[]; diagram?: DiagramId }[];
   personal?: 'dosha-profile' | 'meal-times' | 'routine' | 'plan';  // filled from the learner's data
   // The page footer (educational-use disclaimer and date) is added by the template.
@@ -411,7 +413,7 @@ type InteractiveId =
   // Level 7
   | 'concept-map' | 'plan-generator' | 'habit-tracker' | 'final-exam' | 'certificate';
 
-/** How a lesson places an interactive. Props are checked against that interactive's own schema. */
+/** How a lesson places an interactive. Props are checked against the values listed for it in INTERACTIVE_PROPS (src/interactives/ids.ts). */
 interface InteractiveRef {
   id: InteractiveId;
   props?: Record<string, unknown>;  // e.g. { dosha: 'vata' } for signs-sort, { layers: ['marma'] } for body-map
@@ -997,7 +999,7 @@ Import validates the file with the same zod schemas, runs any migrations, shows 
 - A lesson has no `diagram` block, no interactive, fewer than 2 or more than 3 objectives, fewer than 3 or more than 5 takeaways, or a quiz without exactly 5 questions (19.4 excepted).
 - A `single` question has anything other than exactly one correct option; any option lacks a `why`; a `match` or `order` item lacks a `why`.
 - Any ID reference is broken: a lesson, term, food, herb, diagram, interactive, art key, reference or safety note that doesn't exist.
-- An interactive's `props` don't match its `propsSchema`.
+- An interactive's `props` aren't among the values listed for it in `INTERACTIVE_PROPS`, or an interactive that takes no props is given some.
 
 **Language and text**
 - Placeholder text appears anywhere ("lorem", "TODO", "TBD", "coming soon", "xxx").

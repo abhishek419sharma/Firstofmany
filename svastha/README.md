@@ -1,6 +1,6 @@
 # Svastha — Learn Ayurveda, Step by Step
 
-**Status: Phase 2 is done. The app runs, and Module 1 (lessons 1.1–1.4) is complete. Modules 2–19 show their outline and are marked "in preparation" until their phase.**
+**Status: Phase 3 is done. Modules 1–3 (lessons 1.1–3.5) are complete. Modules 4–19 show their outline and are marked "in preparation" until their phase.**
 
 Svastha is an interactive, illustrated course that takes a complete beginner to confident everyday practice of Ayurveda: 7 levels, 19 modules and 83 lessons of 8–12 minutes, each with a custom diagram, a hands-on interactive, a "For you" box personalised to the learner's dosha, a small action for today, an honest "Tradition vs Evidence" panel and a 5-question quiz that explains every answer. It ends with a personal daily routine, seasonal guide and 7-day food plan.
 
@@ -13,13 +13,15 @@ cd svastha
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # type check, unit and content tests, font check, then a static build in dist/
-npm run e2e        # after a build. Playwright: setup → lesson → quiz → unlock, backup round trip, 375 px crawl, axe, print
+npm run e2e        # after a build. Playwright: setup → lesson → quiz → unlock, every interactive played, backup round trip, 375 px crawl, axe, print
 npm run build:preview  # the same app for a claude.ai preview page, in dist-preview/ (see below)
 ```
 
 The preview build routes in memory, because the claude.ai viewer keeps the page at one address. That viewer runs pages in a sandboxed frame, so the preview switches off what the frame refuses: printing and export (each replaced by a short note), device location (the city picker stays) and, where the browser blocks storage there, saving progress (a banner says so). Everything else is the same code as the website build.
 
 Phase 2 contains the app shell (light and dark, three text sizes, reduced motion), Today (live dosha clock from your sunrise, the current season, next lesson, habits, flashcards), the course map, module pages and printable cheat sheets, the lesson template with all its parts, setup, My Ayurveda (constitution, badges, habits, settings, place and seasons, export, import and erase), the glossary, search, spaced-repetition flashcards, the practice tools that exist so far (Live Dosha Clock, Quick Dosha Quiz), and the Sources, Disclaimer and About pages.
+
+Phase 3 adds Module 2, *The Five Elements and Twenty Qualities* (lessons 2.1–2.4), and Module 3, *The Three Doshas* (lessons 3.1–3.5), each with its one-page cheat sheet. Their interactives: Elements in a Cup of Chai, Guna Sliders, Rebalance It, Element Combiner, a Signs Sort for each dosha, the Layered Body Map (with a Find-it game for the fifteen sub-doshas) and the Dosha Balance Simulator, which is also a practice tool. Their diagrams: the element yantras with their senses, the ten pairs of qualities, like increases like on a see-saw, elements to doshas, the seats of each dosha on the body, the fifteen sub-doshas as three rings, and cause to quality to dosha.
 
 ## The plan
 
@@ -47,18 +49,21 @@ Phase 2 contains the app shell (light and dark, three text sizes, reduced motion
 
 ## Build phases
 
+Re-planned during Phase 3 to two modules per phase, so that every module ships complete.
+
 | Phase | Scope |
 |---|---|
 | 1 · Plan | Curriculum, design system and specimen, data schemas, architecture ✔ |
 | 2 · Foundation | App shell, design system in code, course map, lesson template, onboarding, profile and progress, glossary, search, flashcards, badges, export and import, sources and disclaimer pages, quick dosha quiz, and **Module 1 complete** ✔ |
-| 3 | Modules 2–4: elements and qualities, the three doshas (body map, Dosha Balance Simulator), the full Prakriti and Vikriti assessment |
-| 4 | Modules 5–7: agni and ama (Digestive Fire Simulator), tissues, channels and ojas, how imbalance becomes disease (pulse and tongue illustrations) |
-| 5 | Modules 8–9: six tastes and food energetics (Thali Builder), the full food database (about 180 foods), Food Explorer and My Plate |
-| 6 | Modules 10–11: dosha clock, meal timing, incompatible foods, the ideal day (Routine Builder, abhyanga guide) |
-| 7 | Modules 12–14: seasons (Season Wheel), mind and the three gunas, prana, nadis and marma |
-| 8 | Modules 15–16: the seven chakras, yoga, pranayama (Breath Pacer) and meditation |
-| 9 | Modules 17–18: herbs, spices and formulas; cleansing and rejuvenation |
-| Final | Module 19 capstone (Plan Generator, habit tracker, final exam, certificate), then a full QA pass: mobile, accessibility, performance, broken links and content accuracy |
+| 3 | Modules 2–3: the five elements and twenty qualities; the three doshas (body map, Dosha Balance Simulator) ✔ |
+| 4 | Modules 4–5: your constitution (the full Prakriti and Vikriti assessment); agni and ama (Digestive Fire Simulator) |
+| 5 | Modules 6–7: tissues, wastes, channels and ojas; how imbalance becomes disease (pulse and tongue illustrations) |
+| 6 | Modules 8–9: six tastes and food energetics (Thali Builder); what to eat for your body type (the full food database of about 180 foods, Food Explorer and My Plate) |
+| 7 | Modules 10–11: when and how to eat (meal timing, incompatible foods); dinacharya, the ideal day (Routine Builder, abhyanga guide) |
+| 8 | Modules 12–13: ritucharya, the seasons (Season Wheel); mind and the three gunas |
+| 9 | Modules 14–15: prana, nadis and marma; the seven chakras |
+| 10 | Modules 16–17: yoga, pranayama (Breath Pacer) and meditation by dosha; herbs, spices and the kitchen pharmacy |
+| 11 | Modules 18–19: cleansing and rejuvenation; the capstone (Plan Generator, habit tracker, final exam, certificate), then a full QA pass: mobile, accessibility, performance, broken links and content accuracy |
 
 After each phase: a report of what's done, what's next and anything uncertain, then a pause until you say "next".
 

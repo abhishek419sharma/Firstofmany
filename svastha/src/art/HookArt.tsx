@@ -1,8 +1,9 @@
 /** Hook illustrations: ink line work with pigment washes. Decorative; the hook text tells the story. */
 import type { JSX } from 'react';
 import type { HookArt as HookArtId } from './ids';
-
-const ink = { fill: 'none', stroke: 'var(--ink)', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+import { ink } from './ink';
+import { ChaiPan, Potter, StoneAndCotton, WindyWindow } from './hooks-m02';
+import { AutumnWind, DeadlineDesk, PlaneWindow, RiverDelta, Snooze } from './hooks-m03';
 
 function TurmericMilk() {
   return (
@@ -94,6 +95,15 @@ const ART: Record<HookArtId, () => JSX.Element> = {
   'tea-label': TeaLabel,
   'report-card': ReportCard,
   stool: Stool,
+  'chai-pan': ChaiPan,
+  'stone-and-cotton': StoneAndCotton,
+  'windy-window': WindyWindow,
+  potter: Potter,
+  'autumn-wind': AutumnWind,
+  'deadline-desk': DeadlineDesk,
+  snooze: Snooze,
+  'river-delta': RiverDelta,
+  'plane-window': PlaneWindow,
 };
 
 export function HookArt({ id }: { id: string }) {

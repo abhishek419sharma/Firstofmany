@@ -58,10 +58,10 @@ export async function layoutProblems(page: Page): Promise<string[]> {
 }
 
 export const ROUTES = [
-  '/', '/learn', '/learn/1', '/learn/2', '/learn/1/cheat-sheet', '/learn/2/cheat-sheet',
-  '/practice', '/practice/dosha-clock', '/practice/quick-dosha-quiz', '/practice/dosha-simulator',
-  '/glossary', '/glossary/dosha', '/glossary/trayopastambha', '/search?q=dosha', '/search?q=zzzz',
-  '/cards', '/me', '/sources', '/disclaimer', '/about', '/no-such-page', '/welcome', '/learn/2/1',
+  '/', '/learn', '/learn/1', '/learn/2', '/learn/3', '/learn/4', '/learn/1/cheat-sheet', '/learn/2/cheat-sheet', '/learn/3/cheat-sheet',
+  '/learn/4/cheat-sheet', '/practice', '/practice/dosha-clock', '/practice/quick-dosha-quiz', '/practice/dosha-simulator', '/practice/agni-simulator',
+  '/glossary', '/glossary/dosha', '/glossary/trayopastambha', '/glossary/prana-vayu', '/search?q=dosha', '/search?q=prana', '/search?q=zzzz',
+  '/cards', '/me', '/sources', '/disclaimer', '/about', '/no-such-page', '/welcome', '/learn/4/1',
 ];
-export const BUILT_LESSONS = ['1.1', '1.2', '1.3', '1.4'];
+export const BUILT_LESSONS = ['1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3', '3.4', '3.5'];
 export const lessonPath = (id: string, folio = '') => `/learn/${id.replace('.', '/')}${folio ? `/${folio}` : ''}`;

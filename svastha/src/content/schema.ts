@@ -57,7 +57,7 @@ export type Citation = z.infer<typeof Citation>;
 export const Reference = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
-    kind: z.enum(['edition', 'translation', 'systematic-review', 'meta-analysis', 'trial', 'observational', 'case-series', 'book', 'guideline', 'website', 'document']),
+    kind: z.enum(['edition', 'translation', 'systematic-review', 'meta-analysis', 'review', 'trial', 'observational', 'case-series', 'laboratory', 'book', 'guideline', 'website', 'document']),
     authors: z.string().min(1),
     year: z.number().int(),
     title: z.string().min(1),
@@ -216,6 +216,8 @@ export const CheatSheet = z
   .object({
     title: LText,
     intro: LRich.optional(),
+    /** 3 lays the sections out in three columns on wide screens and in print (e.g. one per dosha); the default is two. */
+    columns: z.literal(3).optional(),
     sections: z.array(z.object({ heading: LText, items: z.array(LRich).min(1) }).strict()).min(3).max(8),
   })
   .strict();

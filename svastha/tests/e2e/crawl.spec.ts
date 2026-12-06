@@ -16,12 +16,12 @@ async function allUrls(page: Page): Promise<string[]> {
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`every page at 375 px (${scheme}): no console errors, no sideways scroll, no raw markup`, async ({ page, context }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(600_000);
     await page.emulateMedia({ colorScheme: scheme });
     await seed(context, { profile: { name: 'Asha' }, settings: { skipAhead: true } });
     const errors = watchErrors(page);
     const urls = await allUrls(page);
-    expect(urls.length).toBeGreaterThan(80);
+    expect(urls.length).toBeGreaterThan(220);
     const problems: string[] = [];
     for (const url of urls) {
       await page.goto(url);
@@ -37,11 +37,15 @@ const AXE_PAGES = [
   '/learn/1/1/interactive', '/learn/1/2/interactive', '/learn/1/3/interactive', '/learn/1/4/interactive', '/learn/1/4/interactive-2',
   '/learn/1/2/evidence', '/learn/1/1/for-you', '/learn/1/1/try-today', '/learn/1/1/takeaways', '/learn/1/1/quiz-1', '/learn/1/1/complete',
   '/practice', '/practice/dosha-clock', '/glossary', '/glossary/dosha', '/search?q=agni', '/cards', '/me', '/sources', '/disclaimer', '/about',
+  '/learn/2', '/learn/3', '/learn/2/cheat-sheet', '/learn/3/cheat-sheet', '/learn/2/1/hook', '/learn/2/1/concept', '/learn/2/2/concept',
+  '/learn/2/3/concept', '/learn/2/4/concept', '/learn/3/1/concept', '/learn/3/4/concept', '/learn/3/5/concept', '/learn/2/1/interactive',
+  '/learn/2/2/interactive', '/learn/2/3/interactive', '/learn/2/4/interactive', '/learn/3/1/interactive', '/learn/3/2/interactive',
+  '/learn/3/3/interactive', '/learn/3/4/interactive', '/learn/3/5/interactive', '/learn/3/3/evidence', '/practice/dosha-simulator',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`accessibility (axe, WCAG 2.1 AA) on the main pages (${scheme})`, async ({ page, context }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(300_000);
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await seed(context, { settings: { skipAhead: true } });
     const found: string[] = [];
@@ -56,17 +60,19 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-test('the Module 1 cheat sheet prints on one page (A4 and Letter)', async ({ page, context }) => {
-  await seed(context);
-  await page.goto('/learn/1/cheat-sheet');
-  await page.waitForLoadState('networkidle');
-  await page.emulateMedia({ media: 'print' });
-  for (const format of ['A4', 'Letter'] as const) {
-    const pdf = await page.pdf({ format, printBackground: true });
-    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
-    expect(pages, `${format} pages`).toBe(1);
-  }
-});
+for (const module of [1, 2, 3]) {
+  test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
+    await seed(context);
+    await page.goto(`/learn/${module}/cheat-sheet`);
+    await page.waitForLoadState('networkidle');
+    await page.emulateMedia({ media: 'print' });
+    for (const format of ['A4', 'Letter'] as const) {
+      const pdf = await page.pdf({ format, printBackground: true });
+      const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+      expect(pages, `${format} pages`).toBe(1);
+    }
+  });
+}
 
 test('on a wide screen the top bar keeps its height on a short page', async ({ page, context }) => {
   await seed(context);
@@ -80,7 +86,7 @@ test('on a wide screen the top bar keeps its height on a short page', async ({ p
 });
 
 test('accessibility of interactive states: feedback, open panels, popover, dialog', async ({ page, context }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   await seed(context, { settings: { skipAhead: true } });
   const found: string[] = [];
   const axe = async (label: string) => {
@@ -95,6 +101,30 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
     ['tripod slider', '/learn/1/4/interactive', async () => { await page.locator('input[type=range]').first().fill('1'); }],
     ['term popover', '/learn/1/1/concept', async () => { await page.locator('button.term').first().click(); await page.locator('.term-pop').waitFor(); }],
     ['erase dialog', '/me', async () => { await page.getByRole('button', { name: 'Erase all my data' }).click(); await page.getByRole('dialog').waitFor(); }],
+    ['chai step and senses', '/learn/2/1/interactive', async () => {
+      await page.locator('.step-btn').first().click();
+      await page.locator('.match-set select').first().selectOption({ index: 2 });
+      await page.locator('.match-mark .icon').first().waitFor();
+    }],
+    ['guna sliders matched', '/learn/2/2/interactive', async () => { await page.getByRole('button', { name: /Try heavy/ }).click(); await page.locator('.gs-results').waitFor(); }],
+    ['rebalance remedy', '/learn/2/3/interactive', async () => { await page.locator('.choice-btn').first().click(); await page.locator('.verdict').waitFor(); }],
+    ['combiner dosha', '/learn/2/4/interactive', async () => {
+      await page.locator('.element-btn').nth(0).click();
+      await page.locator('.element-btn').nth(1).click();
+      await page.locator('#combiner-result .dosha-word').waitFor();
+    }],
+    ['signs sort answer', '/learn/3/2/interactive', async () => { await page.getByRole('button', { name: 'Out of balance' }).click(); await page.locator('.sign-card .quiz-feedback').waitFor(); }],
+    ['body map seat', '/learn/3/4/interactive', async () => {
+      await page.getByRole('button', { name: 'Sub-doshas' }).click();
+      await page.locator('.place-btn').nth(3).click();
+      await page.locator('.bm-subs').waitFor();
+    }],
+    ['body map find', '/learn/3/4/interactive', async () => {
+      await page.getByRole('button', { name: 'Find it' }).click();
+      await page.locator('.place-btn').first().click();
+      await page.locator('.bodymap-panel .quiz-feedback').waitFor();
+    }],
+    ['simulator preset', '/learn/3/5/interactive', async () => { await page.locator('.sim-presets .chip-btn').first().click(); await page.locator('.meter-pushes').first().waitFor(); }],
   ];
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });

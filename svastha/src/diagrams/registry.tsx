@@ -5,6 +5,8 @@ import type { DiagramId } from './ids';
 export type DiagramProps = { alt: string };
 
 const m01 = () => import('./m01');
+const m02 = () => import('./m02');
+const m03 = () => import('./m03');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -12,6 +14,15 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'health-verse-map': lazy(() => m01().then((m) => ({ default: m.HealthVerseMap }))),
   'pillars-tripod': lazy(() => m01().then((m) => ({ default: m.PillarsTripodDiagram }))),
   'source-tags': lazy(() => m01().then((m) => ({ default: m.SourceTagsDiagram }))),
+  'element-yantras': lazy(() => m02().then((m) => ({ default: m.ElementYantras }))),
+  'guna-beams': lazy(() => m02().then((m) => ({ default: m.GunaBeams }))),
+  'like-and-opposite': lazy(() => m02().then((m) => ({ default: m.LikeAndOpposite }))),
+  'elements-to-doshas': lazy(() => m02().then((m) => ({ default: m.ElementsToDoshas }))),
+  'vata-seats': lazy(() => m03().then((m) => ({ default: m.VataSeats }))),
+  'pitta-seats': lazy(() => m03().then((m) => ({ default: m.PittaSeats }))),
+  'kapha-seats': lazy(() => m03().then((m) => ({ default: m.KaphaSeats }))),
+  'subdosha-rings': lazy(() => m03().then((m) => ({ default: m.SubdoshaRings }))),
+  'cause-quality-dosha': lazy(() => m03().then((m) => ({ default: m.CauseQualityDosha }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

@@ -15,6 +15,8 @@ export const LESSON_OUTLINE: Record<string, LessonOutline & { module: string }> 
 
 const loaders: Record<string, () => Promise<{ default: ModuleContent }>> = {
   m1: () => import('./lessons/m01'),
+  m2: () => import('./lessons/m02'),
+  m3: () => import('./lessons/m03'),
 };
 
 export const BUILT_MODULES = Object.keys(loaders);

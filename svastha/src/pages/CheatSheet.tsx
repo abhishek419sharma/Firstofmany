@@ -53,7 +53,7 @@ export default function CheatSheet() {
         <p className="label">{t('app.module', { n: mod.number })} · {mod.title}</p>
         <h1>{l(sheet.title)}</h1>
         {sheet.intro && <p className="sheet-intro"><Rich text={sheet.intro} /></p>}
-        <div className="sheet-grid">
+        <div className={sheet.columns === 3 ? 'sheet-grid sheet-grid-3' : 'sheet-grid'}>
           {sheet.sections.map((sec, i) => (
             <section key={i} className="sheet-sec" aria-labelledby={`sheet-${i}`}>
               <h2 id={`sheet-${i}`}><Rich text={sec.heading} /></h2>

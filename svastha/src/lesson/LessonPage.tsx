@@ -118,7 +118,7 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
     switch (f.kind) {
       case 'title': case 'hook': return l(lesson.title);
       case 'concept': return f.blocks?.[0]?.type === 'heading' ? l(f.blocks[0].text) : t('lesson.names.concept');
-      case 'interactive': return interactiveTitle(f.interactive!.id);
+      case 'interactive': return interactiveTitle(f.interactive!);
       case 'quiz': return toPlain(l(lesson.quiz[f.q!]!.prompt), (id) => TERMS[id]?.sa.iast ?? id);
       default: return t(`lesson.names.${f.kind}`);
     }

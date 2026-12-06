@@ -214,6 +214,319 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'doshas', introducedIn: '1.4', seeAlso: ['dosha', 'vata', 'pitta'],
   },
 
+  // ── Lesson 2.1 ─────────────────────────────────────────────
+  {
+    id: 'pancha-mahabhuta', sa: { deva: 'पञ्चमहाभूत', iast: 'pañcamahābhūta' }, say: 'PUN-chuh-muh-HAA-bhoo-tuh',
+    meaning: { en: 'The five great elements, space, air, fire, water and earth, of which everything is made.' },
+    literal: { en: 'the five great elements' },
+    detail: { en: 'Not chemical elements but five states and qualities of matter: what makes room, what moves, what heats, what flows and what is solid. Every substance contains all five, with one or two in the lead.' },
+    category: 'foundations', introducedIn: '2.1', seeAlso: ['akasha', 'vayu', 'tejas', 'jala', 'prithvi'],
+  },
+  {
+    id: 'akasha', sa: { deva: 'आकाश', iast: 'ākāśa' }, say: 'aa-KAA-shuh',
+    meaning: { en: 'Space, the first element: what makes room. It is linked with sound and the ears.' },
+    literal: { en: 'open space, the sky' },
+    category: 'foundations', introducedIn: '2.1', seeAlso: ['pancha-mahabhuta', 'vayu'],
+  },
+  {
+    id: 'vayu', sa: { deva: 'वायु', iast: 'vāyu' }, say: 'VAA-yoo',
+    meaning: { en: 'Air, the second element: what moves. It is linked with touch and the skin.' },
+    literal: { en: 'wind, air' },
+    detail: { en: 'In the medical texts {sa|vāyu} is also a common name for the Vata dosha; the context shows which is meant.' },
+    category: 'foundations', introducedIn: '2.1', seeAlso: ['pancha-mahabhuta', 'akasha', 'tejas'],
+  },
+  {
+    id: 'tejas', sa: { deva: 'तेजस्', iast: 'tejas' }, say: 'TAY-jus',
+    meaning: { en: 'Fire, the third element: what heats and transforms. It is linked with sight and the eyes.' },
+    literal: { en: 'brilliance, heat' },
+    detail: { en: 'The fire element is also called {sa|agni}, the same word as the digestive fire.' },
+    category: 'foundations', introducedIn: '2.1', seeAlso: ['pancha-mahabhuta', 'agni', 'jala'],
+  },
+  {
+    id: 'jala', sa: { deva: 'जल', iast: 'jala' }, say: 'JUH-luh',
+    meaning: { en: 'Water, the fourth element: what flows and binds. It is linked with taste and the tongue.' },
+    literal: { en: 'water' },
+    detail: { en: 'Also called {sa|āpas} or {sa|ap}, the waters.' },
+    category: 'foundations', introducedIn: '2.1', seeAlso: ['pancha-mahabhuta', 'tejas', 'prithvi'],
+  },
+  {
+    id: 'prithvi', sa: { deva: 'पृथ्वी', iast: 'pṛthvī' }, say: 'PRITH-vee',
+    meaning: { en: 'Earth, the fifth element: what is solid and steady. It is linked with smell and the nose.' },
+    literal: { en: 'the broad one; the earth' },
+    category: 'foundations', introducedIn: '2.1', seeAlso: ['pancha-mahabhuta', 'jala'],
+  },
+
+  // ── Lesson 2.2 ─────────────────────────────────────────────
+  {
+    id: 'guna', sa: { deva: 'गुण', iast: 'guṇa' }, say: 'GOO-nuh',
+    meaning: { en: 'A quality or property. Ayurveda describes twenty physical qualities, in ten pairs of opposites.' },
+    literal: { en: 'a strand; a quality' },
+    detail: { en: 'The same word names the three qualities of the mind, {sa|sattva}, {sa|rajas} and {sa|tamas}, which Module 13 explores. In this module {sa|guṇa} always means the twenty physical qualities.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['guru', 'laghu'],
+  },
+  {
+    id: 'guru', sa: { deva: 'गुरु', iast: 'guru' }, say: 'GOO-roo',
+    meaning: { en: 'Heavy: slow to digest, nourishing and steadying. The opposite of light.' },
+    detail: { en: 'The same word means a teacher: someone “heavy” with knowledge.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['laghu', 'guna'],
+  },
+  {
+    id: 'laghu', sa: { deva: 'लघु', iast: 'laghu' }, say: 'LUH-ghoo',
+    meaning: { en: 'Light: easy to digest, quick and airy. The opposite of heavy.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['guru', 'guna'],
+  },
+  {
+    id: 'manda', sa: { deva: 'मन्द', iast: 'manda' }, say: 'MUN-duh',
+    meaning: { en: 'Slow or dull: acting gently and gradually. The opposite of sharp.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['tikshna', 'guna'],
+  },
+  {
+    id: 'tikshna', sa: { deva: 'तीक्ष्ण', iast: 'tīkṣṇa' }, say: 'TEEK-shnuh',
+    meaning: { en: 'Sharp: quick, intense and penetrating, like garlic. The opposite of slow.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['manda', 'guna'],
+  },
+  {
+    id: 'shita', sa: { deva: 'शीत', iast: 'śīta' }, say: 'SHEE-tuh',
+    meaning: { en: 'Cold: cooling, calming and slowing. The opposite of hot.' },
+    detail: { en: 'Vagbhata’s list of the twenty qualities uses {sa|hima}, another word for cold.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['ushna', 'guna'],
+  },
+  {
+    id: 'ushna', sa: { deva: 'उष्ण', iast: 'uṣṇa' }, say: 'OOSH-nuh',
+    meaning: { en: 'Hot: warming and stimulating, and a help to digestion. The opposite of cold.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['shita', 'guna'],
+  },
+  {
+    id: 'snigdha', sa: { deva: 'स्निग्ध', iast: 'snigdha' }, say: 'SNIG-dhuh',
+    meaning: { en: 'Oily or unctuous: moistening and softening, like ghee. The opposite of dry.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['ruksha', 'guna'],
+  },
+  {
+    id: 'ruksha', sa: { deva: 'रूक्ष', iast: 'rūkṣa' }, say: 'ROOK-shuh',
+    meaning: { en: 'Dry: absorbing moisture and roughening, like crackers or a desert wind. The opposite of oily.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['snigdha', 'guna'],
+  },
+  {
+    id: 'shlakshna', sa: { deva: 'श्लक्ष्ण', iast: 'ślakṣṇa' }, say: 'SHLUK-shnuh',
+    meaning: { en: 'Smooth: slippery and even, like butter or silk. The opposite of rough.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['khara', 'guna'],
+  },
+  {
+    id: 'khara', sa: { deva: 'खर', iast: 'khara' }, say: 'KHUH-ruh',
+    meaning: { en: 'Rough: coarse and scratchy, like raw vegetables. The opposite of smooth.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['shlakshna', 'guna'],
+  },
+  {
+    id: 'sandra', sa: { deva: 'सान्द्र', iast: 'sāndra' }, say: 'SAAN-druh',
+    meaning: { en: 'Dense: thick and solid, like fudge or thick yoghurt. The opposite of liquid.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['drava', 'guna'],
+  },
+  {
+    id: 'drava', sa: { deva: 'द्रव', iast: 'drava' }, say: 'DRUH-vuh',
+    meaning: { en: 'Liquid: flowing and spreading, like soup or juice. The opposite of dense.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['sandra', 'guna'],
+  },
+  {
+    id: 'mridu', sa: { deva: 'मृदु', iast: 'mṛdu' }, say: 'MRI-doo',
+    meaning: { en: 'Soft: yielding and gentle, like a ripe banana. The opposite of hard.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['kathina', 'guna'],
+  },
+  {
+    id: 'kathina', sa: { deva: 'कठिन', iast: 'kaṭhina' }, say: 'KUH-thi-nuh',
+    meaning: { en: 'Hard: firm and rigid, like almonds or bone. The opposite of soft.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['mridu', 'guna'],
+  },
+  {
+    id: 'sthira', sa: { deva: 'स्थिर', iast: 'sthira' }, say: 'STHI-ruh',
+    meaning: { en: 'Stable: steady and still, like a mountain. The opposite of mobile.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['chala', 'guna'],
+  },
+  {
+    id: 'chala', sa: { deva: 'चल', iast: 'cala' }, say: 'CHUH-luh',
+    meaning: { en: 'Mobile: moving and changeable, like the wind. The opposite of stable.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['sthira', 'guna'],
+  },
+  {
+    id: 'sukshma', sa: { deva: 'सूक्ष्म', iast: 'sūkṣma' }, say: 'SOOK-shmuh',
+    meaning: { en: 'Subtle: fine and penetrating, reaching the smallest channels, like a fragrance. The opposite of gross.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['sthula', 'guna'],
+  },
+  {
+    id: 'sthula', sa: { deva: 'स्थूल', iast: 'sthūla' }, say: 'STHOO-luh',
+    meaning: { en: 'Gross: bulky and coarse, like a lump of dough. The opposite of subtle.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['sukshma', 'guna'],
+  },
+  {
+    id: 'vishada', sa: { deva: 'विशद', iast: 'viśada' }, say: 'VI-shuh-duh',
+    meaning: { en: 'Clear: clean and not sticky, so that it clears things away. The opposite of sticky.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['picchila', 'guna'],
+  },
+  {
+    id: 'picchila', sa: { deva: 'पिच्छिल', iast: 'picchila' }, say: 'PICH-chi-luh',
+    meaning: { en: 'Sticky or slimy: binding and coating, like okra. The opposite of clear.' },
+    category: 'foundations', introducedIn: '2.2', seeAlso: ['vishada', 'guna'],
+  },
+
+  // ── Lesson 2.3 ─────────────────────────────────────────────
+  {
+    id: 'samanya', sa: { deva: 'सामान्य', iast: 'sāmānya' }, say: 'SAA-maan-yuh',
+    meaning: { en: 'Likeness. Similar things increase each other: the first half of Ayurveda’s master rule.' },
+    literal: { en: 'sameness, what is shared' },
+    detail: { en: 'Charaka Samhita, Sutrasthana ch. 1: likeness is always the cause of increase, and difference the cause of decrease.' },
+    category: 'foundations', introducedIn: '2.3', seeAlso: ['vishesha', 'guna'],
+  },
+  {
+    id: 'vishesha', sa: { deva: 'विशेष', iast: 'viśeṣa' }, say: 'vi-SHAY-shuh',
+    meaning: { en: 'Difference. Opposite things decrease each other: the second half of the master rule.' },
+    literal: { en: 'distinction, difference' },
+    category: 'foundations', introducedIn: '2.3', seeAlso: ['samanya', 'guna'],
+  },
+
+  // ── Lesson 2.4 ─────────────────────────────────────────────
+  {
+    id: 'tridosha', sa: { deva: 'त्रिदोष', iast: 'tridoṣa' }, say: 'tri-DOH-shuh',
+    meaning: { en: 'The three doshas together, Vata, Pitta and Kapha; also the theory of health built on them.' },
+    literal: { en: 'the three doshas' },
+    category: 'doshas', introducedIn: '2.4', seeAlso: ['dosha', 'vata', 'pitta', 'kapha'],
+  },
+
+  // ── Lesson 3.1 ─────────────────────────────────────────────
+  {
+    id: 'pakvashaya', sa: { deva: 'पक्वाशय', iast: 'pakvāśaya' }, say: 'PUK-vaa-shuh-yuh',
+    meaning: { en: 'The large intestine, or colon: the main seat of Vata.' },
+    literal: { en: 'the container of what has been digested' },
+    category: 'body', introducedIn: '3.1', seeAlso: ['vata', 'amashaya'],
+  },
+  {
+    id: 'vriddhi', sa: { deva: 'वृद्धि', iast: 'vṛddhi' }, say: 'VRID-dhee',
+    meaning: { en: 'Increase: a dosha grown beyond its healthy measure, showing as signs of excess.' },
+    category: 'doshas', introducedIn: '3.1', seeAlso: ['kshaya', 'dosha'],
+  },
+  {
+    id: 'kshaya', sa: { deva: 'क्षय', iast: 'kṣaya' }, say: 'KSHUH-yuh',
+    meaning: { en: 'Decrease: a dosha fallen below its healthy measure, so that its work is not done.' },
+    category: 'doshas', introducedIn: '3.1', seeAlso: ['vriddhi', 'dosha'],
+  },
+
+  // ── Lesson 3.2 ─────────────────────────────────────────────
+  {
+    id: 'nabhi', sa: { deva: 'नाभि', iast: 'nābhi' }, say: 'NAA-bhee',
+    meaning: { en: 'The navel, and the region around it: the main seat of Pitta.' },
+    detail: { en: 'Many modern teachers read the navel region as the small intestine, where most digestion happens.' },
+    category: 'body', introducedIn: '3.2', seeAlso: ['pitta', 'amashaya'],
+  },
+  {
+    id: 'amashaya', sa: { deva: 'आमाशय', iast: 'āmāśaya' }, say: 'AA-maa-shuh-yuh',
+    meaning: { en: 'The stomach and upper digestive tract, where food is first received: a seat of both Pitta and Kapha.' },
+    literal: { en: 'the container of what is not yet digested' },
+    category: 'body', introducedIn: '3.2', seeAlso: ['pakvashaya', 'nabhi'],
+  },
+
+  // ── Lesson 3.3 ─────────────────────────────────────────────
+  {
+    id: 'uras', sa: { deva: 'उरस्', iast: 'uras' }, say: 'OO-rus',
+    meaning: { en: 'The chest: the main seat of Kapha.' },
+    category: 'body', introducedIn: '3.3', seeAlso: ['kapha'],
+  },
+  {
+    id: 'bala', sa: { deva: 'बल', iast: 'bala' }, say: 'BUH-luh',
+    meaning: { en: 'Strength, including the strength to resist illness. Balanced Kapha gives it.' },
+    category: 'body', introducedIn: '3.3', seeAlso: ['kapha'],
+  },
+
+  // ── Lesson 3.4 ─────────────────────────────────────────────
+  {
+    id: 'prana-vayu', sa: { deva: 'प्राण वायु', iast: 'prāṇa vāyu' }, say: 'PRAA-nuh VAA-yoo',
+    meaning: { en: 'Vata in the head: breathing in and swallowing; it steadies the heart, the senses and the mind.' },
+    literal: { en: 'the forward breath' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['vata', 'udana-vayu'],
+  },
+  {
+    id: 'udana-vayu', sa: { deva: 'उदान वायु', iast: 'udāna vāyu' }, say: 'oo-DAA-nuh VAA-yoo',
+    meaning: { en: 'Vata in the chest: speech, effort, energy, strength and memory.' },
+    literal: { en: 'the upward breath' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['vata', 'prana-vayu'],
+  },
+  {
+    id: 'vyana-vayu', sa: { deva: 'व्यान वायु', iast: 'vyāna vāyu' }, say: 'VYAA-nuh VAA-yoo',
+    meaning: { en: 'Vata seated in the heart and moving through the whole body: almost every movement you make.' },
+    literal: { en: 'the pervading breath' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['vata', 'samana-vayu'],
+  },
+  {
+    id: 'samana-vayu', sa: { deva: 'समान वायु', iast: 'samāna vāyu' }, say: 'suh-MAA-nuh VAA-yoo',
+    meaning: { en: 'Vata beside the digestive fire: takes in food, aids digestion and separates nourishment from waste.' },
+    literal: { en: 'the balancing breath' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['vata', 'agni'],
+  },
+  {
+    id: 'apana-vayu', sa: { deva: 'अपान वायु', iast: 'apāna vāyu' }, say: 'uh-PAA-nuh VAA-yoo',
+    meaning: { en: 'Vata in the lowest part of the gut: moves stool, urine, menstrual blood and a baby down and out.' },
+    literal: { en: 'the downward breath' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['vata', 'pakvashaya'],
+  },
+  {
+    id: 'pachaka-pitta', sa: { deva: 'पाचक पित्त', iast: 'pācaka pitta' }, say: 'PAA-chuh-kuh PIT-tuh',
+    meaning: { en: 'Pitta between the stomach and the large intestine: digests food and supports the other four forms.' },
+    literal: { en: 'the digester' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['pitta', 'agni'],
+  },
+  {
+    id: 'ranjaka-pitta', sa: { deva: 'रञ्जक पित्त', iast: 'rañjaka pitta' }, say: 'RUN-juh-kuh PIT-tuh',
+    meaning: { en: 'Pitta that colours the nourishing fluid red, turning it into blood.' },
+    literal: { en: 'the colourer' },
+    detail: { en: 'Vagbhata places it in the stomach; Sushruta places it in the liver and spleen.' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['pitta'],
+  },
+  {
+    id: 'sadhaka-pitta', sa: { deva: 'साधक पित्त', iast: 'sādhaka pitta' }, say: 'SAA-dhuh-kuh PIT-tuh',
+    meaning: { en: 'Pitta in the heart: understanding, intelligence and self-respect, which help you reach your goals.' },
+    literal: { en: 'the accomplisher' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['pitta'],
+  },
+  {
+    id: 'alochaka-pitta', sa: { deva: 'आलोचक पित्त', iast: 'ālocaka pitta' }, say: 'AA-loh-chuh-kuh PIT-tuh',
+    meaning: { en: 'Pitta in the eyes: sight.' },
+    literal: { en: 'the seer' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['pitta', 'tejas'],
+  },
+  {
+    id: 'bhrajaka-pitta', sa: { deva: 'भ्राजक पित्त', iast: 'bhrājaka pitta' }, say: 'BHRAA-juh-kuh PIT-tuh',
+    meaning: { en: 'Pitta in the skin: its colour and lustre.' },
+    literal: { en: 'the brightener' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['pitta'],
+  },
+  {
+    id: 'avalambaka-kapha', sa: { deva: 'अवलम्बक कफ', iast: 'avalambaka kapha' }, say: 'uh-vuh-LUM-buh-kuh KUH-fuh',
+    meaning: { en: 'Kapha in the chest: supports the heart and the other seats of Kapha.' },
+    literal: { en: 'the supporter' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['kapha', 'uras'],
+  },
+  {
+    id: 'kledaka-kapha', sa: { deva: 'क्लेदक कफ', iast: 'kledaka kapha' }, say: 'KLAY-duh-kuh KUH-fuh',
+    meaning: { en: 'Kapha in the stomach: moistens food so that it can be digested.' },
+    literal: { en: 'the moistener' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['kapha', 'amashaya'],
+  },
+  {
+    id: 'bodhaka-kapha', sa: { deva: 'बोधक कफ', iast: 'bodhaka kapha' }, say: 'BOH-dhuh-kuh KUH-fuh',
+    meaning: { en: 'Kapha in the tongue: perceiving taste.' },
+    literal: { en: 'the perceiver' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['kapha', 'jala'],
+  },
+  {
+    id: 'tarpaka-kapha', sa: { deva: 'तर्पक कफ', iast: 'tarpaka kapha' }, say: 'TUR-puh-kuh KUH-fuh',
+    meaning: { en: 'Kapha in the head: nourishes the senses.' },
+    literal: { en: 'the nourisher' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['kapha', 'indriya'],
+  },
+  {
+    id: 'shleshaka-kapha', sa: { deva: 'श्लेषक कफ', iast: 'śleṣaka kapha' }, say: 'SHLAY-shuh-kuh KUH-fuh',
+    meaning: { en: 'Kapha in the joints: binds and lubricates them.' },
+    literal: { en: 'the binder' },
+    category: 'doshas', introducedIn: '3.4', seeAlso: ['kapha'],
+  },
+
   // ── Terms shown on the Today screen, taught fully in Modules 11–12 ──
   {
     id: 'dinacharya', sa: { deva: 'दिनचर्या', iast: 'dinacaryā' }, say: 'di-nuh-CHUR-yaa',

@@ -27,9 +27,9 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     text: { en: 'Ten questions about your lifelong tendencies. Your provisional result shapes every “For you” box until the full assessment.' },
   },
   {
-    id: 'dosha-simulator', module: 3, built: false,
+    id: 'dosha-simulator', module: 3, lesson: '3.5', built: true,
     title: { en: 'Dosha Balance Simulator' },
-    text: { en: 'Change food, weather, sleep and stress, and watch how each dosha responds.' },
+    text: { en: 'Change the season, weather, food, sleep, mood, exercise and travel, and watch how each dosha responds, with the reason for every change.' },
   },
   {
     id: 'agni-simulator', module: 5, built: false,

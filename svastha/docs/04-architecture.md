@@ -52,9 +52,11 @@ svastha/
     engine/              pure logic, no React: gunas · simulator · agni · scoring · advice · sun · clock
                          seasons · meals · plan · srs · unlock · badges · exam · rich-text · search · random
     store/               profile · settings · progress · cards · habits · plan · backup · migrations
-    interactives/        one folder per interactive + registry.ts
-    diagrams/            one SVG component per diagram + registry.ts
-    art/                 icon sprite, element and dosha marks, food and herb drawings, line figures, ornaments
+    interactives/        one component per interactive, grouped by module (m01/, m02/…), pure rules in a logic
+                         file beside them (unit-tested); ids.ts (built ids, allowed props) · registry.tsx
+    diagrams/            SVG components grouped by module (m01.tsx…), shared drawing styles in kit.ts · registry.tsx
+    art/                 icon sprite, element yantras and dosha marks (symbols.tsx), the body figure (body.tsx),
+                         hook illustrations (hooks-mNN.tsx), food and herb drawings, ornaments
     ui/                  design-system components (Button, Card, Tag, EvidenceDots, Term, Popover, Tabs,
                          Dialog, Meter, Slider, Segmented, Toggle, Wheel, TernaryChart, Flame, ProgressRing, PhotoSlot…)
     i18n/                en.json (hi.json later) and setup
@@ -111,7 +113,7 @@ Navigation is a bottom tab bar on phones (Learn · Today · Practice · Glossary
 
 ## 6. Interactives
 
-Every interactive is a lazy component in `src/interactives/<id>/` registered in `registry.ts` (type `InteractiveDef` in 03). Each one must:
+Every interactive is a lazy component in `src/interactives/<module>/` registered in `registry.tsx` (type `InteractiveDef` in 03). The rules behind it (matching, balancing, simulating) live in a plain logic file beside it, so they can be unit-tested without the UI. Each one must:
 
 - **Work with keyboard alone.** Sliders and wheels use arrow keys (fine steps) and Page Up / Page Down (big steps), Home returns to "now", and drag and drop always has a tap-to-place alternative.
 - **Announce changes** through a polite live region in words ("Vata rose to 7.3, Raised, because of cold, dry wind").

@@ -54,6 +54,6 @@ export const SOURCES_INTRO: Block[] = [
 export const SOURCE_GROUPS: { id: string; title: LText; kinds: string[] }[] = [
   { id: 'classical', title: { en: 'Classical texts in translation' }, kinds: ['edition', 'translation'] },
   { id: 'scholarship', title: { en: 'History and scholarship' }, kinds: ['book', 'document'] },
-  { id: 'research', title: { en: 'Research' }, kinds: ['systematic-review', 'meta-analysis', 'trial', 'observational', 'case-series', 'guideline'] },
+  { id: 'research', title: { en: 'Research' }, kinds: ['systematic-review', 'meta-analysis', 'review', 'trial', 'observational', 'case-series', 'laboratory', 'guideline'] },
   { id: 'official', title: { en: 'Official bodies' }, kinds: ['website'] },
 ];

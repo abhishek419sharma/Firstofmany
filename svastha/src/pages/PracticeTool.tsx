@@ -1,5 +1,5 @@
 /** One practice tool, full size. */
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { CLOCK_NOTES } from '@/content/time/clock';
@@ -16,7 +16,11 @@ import { usePlaceLabel } from '@/ui/PlaceSettings';
 import { Rich } from '@/ui/Rich';
 import NotFound from './NotFound';
 
-const QuickDoshaQuiz = lazy(() => import('@/interactives/m01/QuickDoshaQuiz'));
+/** Tools that are interactives from a lesson, shown full size. */
+const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
+  'quick-dosha-quiz': lazy(() => import('@/interactives/m01/QuickDoshaQuiz')),
+  'dosha-simulator': lazy(() => import('@/interactives/m03/DoshaSimulator')),
+};
 
 export default function PracticeTool() {
   const { t } = useTranslation();
@@ -41,13 +45,19 @@ export default function PracticeTool() {
       ) : (
         <>
           <Suspense fallback={<p className="muted" role="status">{t('app.loading')}</p>}>
-            <section className="interactive"><QuickDoshaQuiz /></section>
+            <section className="interactive"><ToolView id={tool.id} /></section>
           </Suspense>
           {tool.lesson && <p className="hint" style={{ marginTop: 16 }}><Link to={lessonUrl(tool.lesson)}>{t('practice.from', { id: tool.lesson })}</Link></p>}
         </>
       )}
     </div>
   );
+}
+
+function ToolView({ id }: { id: string }) {
+  const { t } = useTranslation();
+  const View = TOOL_VIEWS[id];
+  return View ? <View /> : <p className="muted">{t('app.inPreparation')}</p>;
 }
 
 function ClockTool() {

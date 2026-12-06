@@ -11,6 +11,16 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 1, What Ayurveda Is.' },
   },
   {
+    id: 'five-elements', emblem: 'star', rule: { kind: 'module-complete', module: 'm2' },
+    title: { en: 'Five Elements' },
+    description: { en: 'Completed Module 2, Five Elements & Twenty Qualities.' },
+  },
+  {
+    id: 'tridosha', emblem: 'wheel', rule: { kind: 'module-complete', module: 'm3' },
+    title: { en: 'Tridosha' },
+    description: { en: 'Completed Module 3, The Three Doshas.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

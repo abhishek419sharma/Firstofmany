@@ -17,7 +17,7 @@ import { COURSE_OUTLINE } from './course-outline';
 import { DOSHA_CYCLE } from '@/engine/seasons';
 import { lintRich, parseRich, type Token } from '@/engine/richtext';
 import { DIAGRAM_IDS } from '@/diagrams/ids';
-import { BUILT_INTERACTIVES } from '@/interactives/ids';
+import { BUILT_INTERACTIVES, INTERACTIVE_PROPS, type BuiltInteractive } from '@/interactives/ids';
 import { HOOK_ART } from '@/art/ids';
 
 const termIds = new Set(GLOSSARY.map((t) => t.id));
@@ -118,10 +118,20 @@ describe.each(lessons.map((l) => [l.id, l] as const))('lesson %s', (id, lesson) 
     const diagrams = lesson.core.filter((b) => b.type === 'diagram');
     expect(diagrams.length).toBeGreaterThanOrEqual(1);
     for (const d of diagrams) expect(DIAGRAM_IDS as readonly string[], `diagram ${d.type === 'diagram' && d.id}`).toContain(d.type === 'diagram' ? d.id : '');
+    expect(lesson.interactives.length).toBeGreaterThanOrEqual(1);
     for (const i of lesson.interactives) expect(BUILT_INTERACTIVES as readonly string[], `interactive ${i.id}`).toContain(i.id);
     expect(HOOK_ART as readonly string[]).toContain(lesson.hook.art);
     for (const s of lesson.safety ?? []) expect(SAFETY_BY_ID[s], `safety ${s}`).toBeTruthy();
     for (const b of lesson.core) if (b.type === 'term') expect(termIds.has(b.term), `term block ${b.term}`).toBe(true);
+  });
+
+  it('passes each interactive only the props it takes', () => {
+    for (const i of lesson.interactives) {
+      const allowed = INTERACTIVE_PROPS[i.id as BuiltInteractive];
+      const props = Object.entries(i.props ?? {});
+      if (!allowed) expect(props, `${i.id} takes no props`).toEqual([]);
+      else for (const [k, v] of props) expect(allowed[k] ?? [], `${i.id} prop ${k}`).toContain(v);
+    }
   });
 
   it('has a well-formed quiz', () => {

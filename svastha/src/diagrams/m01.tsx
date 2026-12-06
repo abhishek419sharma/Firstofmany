@@ -8,25 +8,7 @@ import type { SourceTag } from '@/content/schema';
 import { SourceTagChip } from '@/ui/kit';
 import { deg, MANDALA_LAYOUT, ringSegment } from '@/ui/geometry';
 import type { DiagramProps } from './registry';
-
-const INK = 'var(--ink)';
-const label = { fontFamily: 'var(--f-body)', fontWeight: 600, fill: INK } as const;
-const iast = { fontFamily: 'var(--f-display)', fontStyle: 'italic', fill: 'var(--ink-muted)' } as const;
-const note = { fontFamily: 'var(--f-display)', fontStyle: 'italic', fill: 'var(--ink-muted)' } as const;
-
-/** Splits a label into lines of at most `max` characters, at spaces. */
-function wrap(text: string, max: number): string[] {
-  const lines: string[] = [];
-  let cur = '';
-  for (const w of text.split(' ')) {
-    if (cur && (cur + ' ' + w).length > max) {
-      lines.push(cur);
-      cur = w;
-    } else cur = cur ? `${cur} ${w}` : w;
-  }
-  if (cur) lines.push(cur);
-  return lines;
-}
+import { iast, INK, label, note, wrap } from './kit';
 
 // ── 1.1 Four strands of life ──────────────────────────────────────────
 const STRAND_COLOURS = ['var(--sandal-strong)', 'var(--turmeric-strong)', 'var(--indigo)', 'var(--kumkum)'];

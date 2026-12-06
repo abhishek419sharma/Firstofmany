@@ -5,6 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import MiniSearch from 'minisearch';
 import * as V from './visuals/m01';
+import * as V2 from './visuals/m02';
+import * as V3 from './visuals/m03';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
 import { CLOCK_TOOL_TEXT, PRACTICE_TOOLS, TOOL_BY_ID } from './practice';
 import { splitTakeaway } from './flashcards';
@@ -12,9 +14,10 @@ import { searchDocs } from './search-docs';
 import { GLOSSARY } from './glossary';
 import { REFERENCES } from './references';
 import { BUILT_MODULES, LESSON_ORDER, MODULES, MODULE_BY_ID, loadModule } from './course';
-import type { Lesson, LText } from './schema';
+import type { Dosha, Lesson, LText, Season } from './schema';
 import { lintRich, parseRich, type Token } from '@/engine/richtext';
 import { normalizeTerm, type SearchDoc } from '@/engine/search';
+import { cycleIn, SIX } from '@/engine/seasons';
 import en from '@/i18n/en.json';
 
 const known = { terms: new Set(GLOSSARY.map((t) => t.id)), refs: new Set(REFERENCES.map((r) => r.id)) };
@@ -51,13 +54,29 @@ const VISUALS: Record<string, Record<string, unknown>> = {
   '1.2': { TIMELINE_TITLE: V.TIMELINE_TITLE, TIMELINE_MYTH: V.TIMELINE_MYTH, CERTAINTY: V.CERTAINTY, TIMELINE: V.TIMELINE, EIGHT_BRANCHES: V.EIGHT_BRANCHES },
   '1.3': { MANDALA_TITLE: V.MANDALA_TITLE, MANDALA_CENTRE: V.MANDALA_CENTRE, MANDALA: V.MANDALA, MANDALA_RATINGS: V.MANDALA_RATINGS, HEALTH_VERSE: V.HEALTH_VERSE },
   '1.4': { PILLARS_TITLE: V.PILLARS_TITLE, PILLARS: V.PILLARS, PILLARS_TEXT: V.PILLARS_TEXT, TRIPOD: V.TRIPOD, SOURCE_TAG_PROMISES: V.SOURCE_TAG_PROMISES },
+  '2.1': { ELEMENTS: V2.ELEMENTS, ELEMENT_BY_ID: V2.ELEMENT_BY_ID, CHAI_TITLE: V2.CHAI_TITLE, CHAI_STEPS: V2.CHAI_STEPS, CHAI_TEXT: V2.CHAI_TEXT, YANTRA_DIAGRAM: V2.YANTRA_DIAGRAM },
+  '2.2': {
+    GUNA_PAIRS: V2.GUNA_PAIRS, QUALITY_BY_ID: V2.QUALITY_BY_ID, OPPOSITE: V2.OPPOSITE, GUNA_SLIDERS_TITLE: V2.GUNA_SLIDERS_TITLE,
+    GUNA_KINDS: V2.GUNA_KINDS, GUNA_MATCHES: V2.GUNA_MATCHES, GUNA_SLIDERS_TEXT: V2.GUNA_SLIDERS_TEXT, GUNA_PRESET: V2.GUNA_PRESET,
+  },
+  '2.3': { REBALANCE_TITLE: V2.REBALANCE_TITLE, SCENARIOS: V2.SCENARIOS, REBALANCE_TEXT: V2.REBALANCE_TEXT, SEESAW: V2.SEESAW },
+  '2.4': { COMBINER_TITLE: V2.COMBINER_TITLE, COMBINATIONS: V2.COMBINATIONS, COMBINER_TEXT: V2.COMBINER_TEXT, ELEMENT_DOSHA_MAP: V2.ELEMENT_DOSHA_MAP },
+  // The signs sort and the seats diagram appear in all three dosha lessons, 3.1 to 3.3.
+  '3.1': { SIGNS_TITLE: V3.SIGNS_TITLE, SIGNS: V3.SIGNS, SIGNS_TEXT: V3.SIGNS_TEXT, SEATS: V3.SEATS, DOSHA_SEATS: V3.DOSHA_SEATS, SEATS_DIAGRAM: V3.SEATS_DIAGRAM },
+  '3.4': { SUBDOSHAS: V3.SUBDOSHAS, SUBDOSHA_RINGS: V3.SUBDOSHA_RINGS, BODY_MAP_TITLE: V3.BODY_MAP_TITLE, BODY_MAP_TEXT: V3.BODY_MAP_TEXT },
+  '3.5': {
+    SIMULATOR_TITLE: V3.SIMULATOR_TITLE, SIM_SEASON_EFFECT: V3.SIM_SEASON_EFFECT, SIM_SEASON_WHY: V3.SIM_SEASON_WHY, SIM_INPUTS: V3.SIM_INPUTS,
+    SIM_PRESETS: V3.SIM_PRESETS, SIM_TEXT: V3.SIM_TEXT, CAUSE_FLOW: V3.CAUSE_FLOW,
+  },
 };
 
-describe('interactive and diagram text (Module 1)', () => {
+describe('interactive and diagram text (Modules 1–3)', () => {
   it('every export is assigned to a lesson', () => {
-    const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.keys(g)));
-    const exported = Object.entries(V).filter(([, v]) => typeof v === 'object').map(([k]) => k);
-    expect(exported.filter((k) => !assigned.has(k))).toEqual([]);
+    const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3 })) {
+      const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
+      expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
+    }
   });
 
   it('is plain text: no markup; Sanskrit only in its own fields, which render with a language tag', () => {
@@ -104,6 +123,97 @@ describe('interactive and diagram text (Module 1)', () => {
   it('the pillars each have five levels, and the start text names its slot', () => {
     for (const p of V.PILLARS) expect(p.levels, p.id).toHaveLength(5);
     expect(V.PILLARS_TEXT.start.en).toContain('{{pillar}}');
+  });
+});
+
+describe('interactive data (Modules 2–3)', () => {
+  const DOSHAS: Dosha[] = ['vata', 'pitta', 'kapha'];
+  const gunas = new Set(Object.keys(V2.QUALITY_BY_ID));
+
+  it('ten pairs of opposite qualities, each the other’s opposite', () => {
+    expect(V2.GUNA_PAIRS).toHaveLength(10);
+    expect(gunas.size).toBe(20);
+    for (const [q, o] of Object.entries(V2.OPPOSITE)) expect(V2.OPPOSITE[o], q).toBe(q);
+    for (const m of V2.GUNA_MATCHES) for (const q of m.qualities) expect(gunas.has(q), `${m.id} ${q}`).toBe(true);
+    for (const q of V2.GUNA_PRESET) expect(gunas.has(q), q).toBe(true);
+  });
+
+  it('every remedy and scenario uses real qualities', () => {
+    for (const sc of V2.SCENARIOS) {
+      for (const q of sc.qualities) expect(gunas.has(q), `${sc.id} ${q}`).toBe(true);
+      for (const r of sc.remedies) for (const q of r.qualities) expect(gunas.has(q), `${sc.id}.${r.id} ${q}`).toBe(true);
+      expect(new Set(sc.remedies.map((r) => r.id)).size, sc.id).toBe(sc.remedies.length);
+    }
+  });
+
+  it('the combiner covers all ten pairs of elements once, and the three dosha pairs are the classical ones', () => {
+    const key = (p: readonly string[]) => [...p].sort().join('+');
+    const keys = V2.COMBINATIONS.map((c) => key(c.pair));
+    expect(new Set(keys).size).toBe(10);
+    expect(V2.COMBINATIONS.every((c) => c.pair[0] !== c.pair[1])).toBe(true);
+    const doshaPairs = Object.fromEntries(V2.COMBINATIONS.filter((c) => c.dosha).map((c) => [c.dosha!, key(c.pair)]));
+    expect(doshaPairs).toEqual({ vata: key(['space', 'air']), pitta: key(['fire', 'water']), kapha: key(['water', 'earth']) });
+  });
+
+  it('each dosha has nine signs, at least four on each side, with real qualities', () => {
+    for (const d of DOSHAS) {
+      const signs = V3.SIGNS[d];
+      expect(signs, d).toHaveLength(9);
+      expect(new Set(signs.map((s) => s.id)).size, d).toBe(9);
+      expect(signs.filter((s) => s.balanced).length, `${d} in balance`).toBeGreaterThanOrEqual(4);
+      expect(signs.filter((s) => !s.balanced).length, `${d} out of balance`).toBeGreaterThanOrEqual(4);
+      for (const s of signs) for (const q of s.qualities) expect(gunas.has(q), `${d}.${s.id} ${q}`).toBe(true);
+    }
+  });
+
+  it('each dosha’s main seat is one of its seats', () => {
+    for (const d of DOSHAS) expect(V3.DOSHA_SEATS[d].seats, d).toContain(V3.DOSHA_SEATS[d].main);
+  });
+
+  it('fifteen sub-doshas, five for each dosha, each a glossary term introduced in 3.4', () => {
+    expect(V3.SUBDOSHAS).toHaveLength(15);
+    expect(new Set(V3.SUBDOSHAS.map((s) => s.id)).size).toBe(15);
+    for (const d of DOSHAS) expect(V3.SUBDOSHAS.filter((s) => s.dosha === d), d).toHaveLength(5);
+    for (const s of V3.SUBDOSHAS) {
+      const term = GLOSSARY.find((t) => t.id === s.term);
+      expect(term, s.term).toBeTruthy();
+      expect(term!.introducedIn, s.term).toBe('3.4');
+    }
+  });
+
+  it('the simulator’s seasons follow the build, flare and settle cycle, and say so', () => {
+    const verb = { builds: 'build', flares: 'flare', settles: 'settle' } as const;
+    expect(V3.SIM_SEASON_EFFECT).toEqual({ builds: 1, flares: 2, settles: -1 });
+    for (const season of SIX) {
+      const why = V3.SIM_SEASON_WHY[season as Season].en.toLowerCase();
+      for (const [d, stage] of Object.entries(cycleIn(season))) {
+        expect(why, `${season}: ${d}`).toContain(en.dosha[d as Dosha].toLowerCase());
+        expect(why, `${season}: ${d} ${stage}`).toContain(verb[stage]);
+      }
+    }
+  });
+
+  it('the simulator’s presets choose real options', () => {
+    for (const p of V3.SIM_PRESETS) {
+      if (p.season) expect(SIX, p.id).toContain(p.season);
+      for (const [input, option] of Object.entries(p.choices)) {
+        const found = V3.SIM_INPUTS.find((i) => i.id === input);
+        expect(found, `${p.id}: ${input}`).toBeTruthy();
+        expect(found!.options.map((o) => o.id), `${p.id}: ${input}`).toContain(option);
+      }
+    }
+    for (const i of V3.SIM_INPUTS) expect(new Set(i.options.map((o) => o.id)).size, i.id).toBe(i.options.length);
+    expect(V3.SIM_TEXT.levels).toHaveLength(4);
+  });
+
+  it('templates name the slots the interactives fill', () => {
+    const slots: [LText, string[]][] = [
+      [V3.SIM_TEXT.presetWhy, ['{{day}}']], [V3.BODY_MAP_TEXT.where, ['{{name}}']], [V3.BODY_MAP_TEXT.right, ['{{name}}', '{{seat}}']],
+      [V3.BODY_MAP_TEXT.wrong, ['{{name}}', '{{seat}}']], [V3.BODY_MAP_TEXT.score, ['{{n}}', '{{total}}']], [V3.SIGNS_TEXT.score, ['{{n}}', '{{total}}']],
+      [V3.SIGNS_TEXT.progress, ['{{n}}', '{{total}}']], [V2.CHAI_TEXT.explored, ['{{n}}', '{{total}}']], [V2.GUNA_SLIDERS_TEXT.pair, ['{{left}}', '{{right}}']],
+      [V2.REBALANCE_TEXT.tipped, ['{{n}}']], [V2.COMBINER_TEXT.taste, ['{{taste}}']],
+    ];
+    for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });
 });
 
@@ -183,7 +293,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['dosha-clock', 'quick-dosha-quiz']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['dosha-clock', 'dosha-simulator', 'quick-dosha-quiz']);
   });
 
   it('the clock text lints cleanly', () => {

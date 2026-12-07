@@ -31,6 +31,16 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 5, Agni & Ama.' },
   },
   {
+    id: 'seven-tissues', emblem: 'drop', rule: { kind: 'module-complete', module: 'm6' },
+    title: { en: 'Seven Tissues' },
+    description: { en: 'Completed Module 6, Tissues, Wastes, Channels & Ojas.' },
+  },
+  {
+    id: 'early-watcher', emblem: 'sun', rule: { kind: 'module-complete', module: 'm7' },
+    title: { en: 'Early Watcher' },
+    description: { en: 'Completed Module 7, How Imbalance Becomes Disease.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

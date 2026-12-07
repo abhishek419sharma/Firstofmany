@@ -229,6 +229,79 @@ export const REFERENCES: Reference[] = [
     why: { en: 'The guideline doctors in England follow for indigestion and reflux, including when to refer someone urgently. Last updated in 2019.' },
     checked: '2026-12-06',
   },
+  // ── Module 6 ──
+  {
+    id: 'sender-milo-2021', kind: 'review', authors: 'Ron Sender and Ron Milo', year: 2021,
+    title: 'The distribution of cellular turnover in the human body',
+    venue: 'Nature Medicine 27(1): 45–48', doi: '10.1038/s41591-020-01182-9',
+    why: { en: 'An estimate of how many cells the body replaces each day, about 330 billion, and which tissues they come from.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'nhs-constipation', kind: 'website', authors: 'NHS', year: 2026,
+    title: 'Constipation: causes',
+    url: 'https://www.nhs.uk/conditions/constipation/causes/',
+    why: { en: 'The NHS lists often ignoring the urge to go to the toilet among the common causes of constipation in adults.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'yang-2018', kind: 'case-series', authors: 'W. Yang and colleagues', year: 2018,
+    title: 'Snap, crackle and pop: when sneezing leads to crackling in the neck',
+    venue: 'BMJ Case Reports', doi: '10.1136/bcr-2016-218906',
+    url: 'https://casereports.bmj.com/content/2018/bcr-2016-218906',
+    why: { en: 'A single case: a man who stopped a sneeze by pinching his nose and closing his mouth tore the back of his throat.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'nhs-bowel-symptoms', kind: 'website', authors: 'NHS', year: 2026,
+    title: 'Bowel cancer: symptoms',
+    url: 'https://www.nhs.uk/conditions/bowel-cancer/symptoms/',
+    why: { en: 'The NHS advises seeing a GP for bleeding from the bottom, blood in stool or a change in bowel habit lasting three weeks or more.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'nhs-blood-in-urine', kind: 'website', authors: 'NHS', year: 2026,
+    title: 'Blood in urine',
+    url: 'https://www.nhs.uk/conditions/blood-in-urine/',
+    why: { en: 'Blood in urine is not usually serious, says the NHS, but it must always be checked by a doctor.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'prather-2015', kind: 'observational', authors: 'Aric A. Prather, Denise Janicki-Deverts, Martica H. Hall and Sheldon Cohen', year: 2015,
+    title: 'Behaviorally assessed sleep and susceptibility to the common cold',
+    venue: 'Sleep 38(9): 1353–1359', doi: '10.5665/sleep.4968',
+    why: { en: '164 adults wore sleep monitors for a week and were then given a cold virus: the shortest sleepers were the most likely to fall ill.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'segerstrom-miller-2004', kind: 'meta-analysis', authors: 'Suzanne C. Segerstrom and Gregory E. Miller', year: 2004,
+    title: 'Psychological stress and the human immune system: a meta-analytic study of 30 years of inquiry',
+    venue: 'Psychological Bulletin 130(4): 601–630', doi: '10.1037/0033-2909.130.4.601',
+    why: { en: 'About 300 studies combined: brief stress can sharpen some immune responses, but long-lasting stress dampens them.' },
+    checked: '2026-12-06',
+  },
+  // ── Module 7 ──
+  {
+    id: 'kurande-interrater-2013', kind: 'observational', authors: 'Vrinda H. Kurande and colleagues', year: 2013,
+    title: 'Interrater reliability of diagnostic methods in traditional Indian Ayurvedic medicine',
+    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3803118/',
+    why: { en: 'Fifteen Ayurvedic doctors assessed the same people’s pulse, tongue and constitution. Their agreement with one another was low.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'kurande-2012', kind: 'observational', authors: 'Vrinda H. Kurande and colleagues', year: 2012,
+    title: 'Repeatability of pulse diagnosis and body constitution diagnosis in traditional Indian Ayurveda medicine',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4890095/',
+    why: { en: 'One expert examined the pulse of 17 healthy people twice, without seeing them, to test whether the same reading came back.' },
+    checked: '2026-12-06',
+  },
+  {
+    id: 'wang-2020', kind: 'observational', authors: 'Zhi Chun Wang, Shi Ping Zhang, Pong Chi Yuen and colleagues', year: 2020,
+    title: 'Intra-rater and inter-rater reliability of tongue coating diagnosis in traditional Chinese medicine using smartphones: quasi-Delphi study',
+    venue: 'JMIR mHealth and uHealth 8(7): e16018', doi: '10.2196/16018',
+    why: { en: 'Practitioners of Chinese medicine rated the same tongue photographs. They agreed moderately on the coating and only fairly on the colour of the tongue.' },
+    checked: '2026-12-06',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

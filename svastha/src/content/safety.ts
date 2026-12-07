@@ -32,6 +32,24 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'See a doctor promptly for **difficulty swallowing**, **weight loss you cannot explain**, **repeated vomiting**, **pain or heartburn that keeps coming back**, or **a lasting change in your bowel habit**. Get help the same day for **vomiting blood** or for **black, tarry or bloody stools**. Kitchen spices and habits are for everyday niggles, not for these.' },
     placement: 'inline',
   },
+  {
+    id: 'waste-changes',
+    title: { en: 'When a change in stool, urine or sweat needs a doctor' },
+    text: { en: 'See a doctor for **blood in your stool or urine**, even once[^nhs-blood-in-urine], for **a change in your bowel habit that lasts three weeks or more**[^nhs-bowel-symptoms], for **pale stools with dark urine or yellowing of the skin or eyes**, for **great thirst with much more urine than usual**, for **pain or burning when passing urine, with fever**, or for **night sweats that soak your bedding**. Get emergency help for **heavy bleeding from the bottom** or **black, tarry stools with dizziness**. Reading your wastes the Ayurvedic way is for everyday balance, not for these.' },
+    placement: 'inline',
+  },
+  {
+    id: 'persistent-signs',
+    title: { en: 'Signs that need a doctor, not a diet change' },
+    text: { en: 'Early signals are for gentle self-care. See a doctor instead when a symptom **lasts more than two or three weeks or keeps coming back**, gets **steadily worse**, or comes with **weight loss you cannot explain**, **a new lump**, **unusual bleeding**, **a fever that will not settle**, or **pain that wakes you at night**. Reading the doshas cannot rule out an illness that needs treatment.' },
+    placement: 'inline',
+  },
+  {
+    id: 'illustration-only',
+    title: { en: 'Illustration only' },
+    text: { en: 'Pulse and tongue reading take years of supervised training, and even trained practitioners often disagree. Nothing in this lesson can tell you what is wrong with you. For any symptom, see a qualified practitioner and your own doctor.' },
+    placement: 'banner',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

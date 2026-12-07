@@ -140,3 +140,20 @@ describe('layered body map', () => {
     for (let i = 1; i < FIND_ORDER.length; i++) expect(FIND_ORDER[i]!.dosha).not.toBe(FIND_ORDER[i - 1]!.dosha);
   });
 });
+
+describe('natural urges (Module 6)', () => {
+  it('each urge offers three different choices, one of them its own', async () => {
+    const { URGES } = await import('@/content/visuals/m06');
+    const { urgeChoices } = await import('./m06/urges');
+    const positions = new Set<number>();
+    URGES.forEach((u, i) => {
+      const c = urgeChoices(i);
+      expect(c).toHaveLength(3);
+      expect(new Set(c.map((x) => x.from)).size, u.id).toBe(3);
+      expect(c.filter((x) => x.correct).map((x) => x.from), u.id).toEqual([u.id]);
+      positions.add(c.findIndex((x) => x.correct));
+    });
+    expect(positions.size).toBe(3);
+    expect(new Set(URGES.map((u) => u.held.en)).size).toBe(URGES.length);
+  });
+});

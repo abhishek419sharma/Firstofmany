@@ -84,6 +84,9 @@ export const CASCADE_TEXT = {
   note: { en: 'These pictures come from later commentators, not from Charaka or Sushruta themselves. The commentators debated which one fits best, and some combined them.' } as LText,
   source: { en: 'Functions: Ashtanga Hridayam, Sutrasthana ch. 11. By-products: Charaka Samhita, Chikitsa Sthana ch. 15.' } as LText,
   list: { en: 'The seven tissues' } as LText,
+  pause: { en: 'Pause the flow' } as LText,
+  play: { en: 'Play the flow' } as LText,
+  flowAlt: { en: 'Nourishment reaching the seven tissues: {{picture}}' } as LText,
 };
 
 /** 6.1 diagram: the seven-step cascade with its secondary tissues and wastes. */
@@ -175,7 +178,7 @@ export const WASTE_CHART = {
   cells: {
     stool: { balanced: { en: 'Formed, easy, daily' }, vata: { en: 'Dry, hard, irregular' }, pitta: { en: 'Loose, frequent, hot' }, kapha: { en: 'Heavy, sticky, slow' } },
     urine: { balanced: { en: 'Pale straw, clear' }, vata: { en: 'Scanty, frequent' }, pitta: { en: 'Dark yellow, burning' }, kapha: { en: 'Pale, cloudy' } },
-    sweat: { balanced: { en: 'Some, with heat or effort' }, vata: { en: 'Little; dry skin' }, pitta: { en: 'Plenty, strong-smelling' }, kapha: { en: 'Slow to start, clammy' } },
+    sweat: { balanced: { en: 'Some, with heat or effort' }, vata: { en: 'Little; dry skin' }, pitta: { en: 'Plenty, with a strong smell' }, kapha: { en: 'Slow to start, clammy' } },
   } as Record<WasteId, Record<WasteCol, LText>>,
   note: { en: 'Modern teaching built on classical descriptions' } as LText,
 };
@@ -215,8 +218,6 @@ export const CHANNEL_MAP = {
 };
 
 export type FlowId = 'healthy' | 'flood' | 'block' | 'knot' | 'divert';
-export type Disturbance = Exclude<FlowId, 'healthy'>;
-export const DISTURBANCES: Disturbance[] = ['flood', 'block', 'knot', 'divert'];
 
 export const FLOWS: Record<FlowId, { sa?: Sanskrit; name: LText; verb: LText; what: LText }> = {
   healthy: { name: { en: 'Healthy flow' }, verb: { en: 'Healthy' }, what: { en: 'A steady flow, in the right amount, along the right path.' } },
@@ -289,7 +290,9 @@ export const FLOW_TEXT = {
   carries: { en: 'Carries' } as LText,
   modern: { en: 'Everyday examples, read in a modern way. Several of them, such as heavy bleeding, a swelling in the gut or a change in urine, need a doctor.' } as LText,
   source: { en: 'The four disturbances: Charaka Samhita, Vimana Sthana ch. 5' } as LText,
-  pictureAlt: { en: 'A channel with {{state}}' } as LText,
+  pictureAlt: { en: '{{channel}}: {{state}}' } as LText,
+  pause: { en: 'Pause the flow' } as LText,
+  play: { en: 'Play the flow' } as LText,
 };
 
 // ── 6.4 Ojas ──────────────────────────────────────────────────────────

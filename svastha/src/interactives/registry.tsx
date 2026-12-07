@@ -10,6 +10,7 @@ import { CHAI_TITLE, COMBINER_TITLE, GUNA_SLIDERS_TITLE, REBALANCE_TITLE } from 
 import { BODY_MAP_TITLE, SIGNS_TITLE, SIMULATOR_TITLE } from '@/content/visuals/m03';
 import { ASSESSMENT_TITLE, NATURE_TITLE, PROFILE_TITLE, SEVEN_TYPES_TITLE } from '@/content/visuals/m04';
 import { AGNI_SIM_TITLE, AMA_DAY_TITLE, FIRES_TITLE, TOOLKIT_TITLE } from '@/content/visuals/m05';
+import { CASCADE_TITLE, FLOW_TITLE, OJAS_TITLE, URGES_TITLE } from '@/content/visuals/m06';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -39,6 +40,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'agni-simulator': { C: lazy(() => import('./m05/AgniSimulator')), title: AGNI_SIM_TITLE },
   'ama-day': { C: lazy(() => import('./m05/AmaDay')), title: AMA_DAY_TITLE },
   'agni-toolkit': { C: lazy(() => import('./m05/AgniToolkit')), title: TOOLKIT_TITLE },
+  'nourishment-cascade': { C: lazy(() => import('./m06/NourishmentCascade')), title: CASCADE_TITLE },
+  'natural-urges': { C: lazy(() => import('./m06/NaturalUrges')), title: URGES_TITLE },
+  'channel-flow': { C: lazy(() => import('./m06/ChannelFlow')), title: FLOW_TITLE },
+  'ojas-meter': { C: lazy(() => import('./m06/OjasMeter')), title: OJAS_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

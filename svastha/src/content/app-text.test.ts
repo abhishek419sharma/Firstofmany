@@ -9,6 +9,7 @@ import * as V2 from './visuals/m02';
 import * as V3 from './visuals/m03';
 import * as V4 from './visuals/m04';
 import * as V5 from './visuals/m05';
+import * as V6 from './visuals/m06';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
 import { CLOCK_TOOL_TEXT, PRACTICE_TOOLS, TOOL_BY_ID } from './practice';
 import { splitTakeaway } from './flashcards';
@@ -88,12 +89,19 @@ const VISUALS: Record<string, Record<string, unknown>> = {
   },
   '5.3': { AMA_DAY_TITLE: V5.AMA_DAY_TITLE, AMA_DAY_TEXT: V5.AMA_DAY_TEXT, AMA_FORMS: V5.AMA_FORMS },
   '5.4': { TOOLKIT_TITLE: V5.TOOLKIT_TITLE, TOOLKIT: V5.TOOLKIT, TOOLKIT_TEXT: V5.TOOLKIT_TEXT, SPICE_AGNI: V5.SPICE_AGNI },
+  '6.1': { TISSUES: V6.TISSUES, CASCADE_TITLE: V6.CASCADE_TITLE, ANALOGIES: V6.ANALOGIES, CASCADE_TEXT: V6.CASCADE_TEXT, TISSUE_CASCADE: V6.TISSUE_CASCADE },
+  '6.2': { URGES: V6.URGES, URGES_TITLE: V6.URGES_TITLE, URGES_TEXT: V6.URGES_TEXT, WASTE_CHART: V6.WASTE_CHART },
+  '6.3': {
+    CHANNELS: V6.CHANNELS, CHANNEL_GROUPS: V6.CHANNEL_GROUPS, CHANNEL_MAP: V6.CHANNEL_MAP, FLOWS: V6.FLOWS,
+    FLOW_CHANNELS: V6.FLOW_CHANNELS, FLOW_TITLE: V6.FLOW_TITLE, FLOW_TEXT: V6.FLOW_TEXT,
+  },
+  '6.4': { OJAS_HABITS: V6.OJAS_HABITS, OJAS_TITLE: V6.OJAS_TITLE, OJAS_TEXT: V6.OJAS_TEXT, OJAS_HONEY: V6.OJAS_HONEY },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -239,6 +247,8 @@ describe('interactive data (Modules 2–3)', () => {
       [V5.AGNI_SIM_TEXT.tie, ['{{a}}', '{{b}}']], [V5.AGNI_SIM_TEXT.startMine, ['{{type}}']], [V5.AMA_DAY_TEXT.onTop, ['{{n}}']],
       [V5.AMA_DAY_TEXT.fullHours, ['{{n}}']], [V5.AMA_DAY_TEXT.chartAlt, ['{{day}}', '{{morning}}']],
       [V5.TOOLKIT_TEXT.fromType, ['{{type}}']], [V5.TOOLKIT_TEXT.fromState, ['{{dosha}}']],
+      [V6.CASCADE_TEXT.flowAlt, ['{{picture}}']], [V6.URGES_TEXT.progress, ['{{n}}', '{{total}}']], [V6.URGES_TEXT.score, ['{{n}}', '{{total}}']],
+      [V6.FLOW_TEXT.pictureAlt, ['{{channel}}', '{{state}}']], [V6.OJAS_TEXT.meter, ['{{level}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });

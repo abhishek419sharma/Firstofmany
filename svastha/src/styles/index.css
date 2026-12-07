@@ -156,7 +156,7 @@ html[data-theme="dark"] {
   .btn-block { width: 100%; }
 
   /* Segmented control and chips */
-  .seg { display: inline-flex; flex-wrap: wrap; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 2px; gap: 2px; }
+  .seg { display: inline-flex; flex-wrap: wrap; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 22px; padding: 2px; gap: 2px; }
   .seg button { font: 600 .875rem var(--f-body); background: none; border: 0; color: var(--ink-muted); border-radius: 999px; padding: .4em .9em; min-height: 36px; cursor: pointer; }
   /* Inside a dosha-tinted card the selected segment takes the dosha's text colour: dark enough for white text. */
   .seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--d-text, var(--indigo)); color: var(--on-solid); }
@@ -1129,6 +1129,66 @@ html[data-theme="dark"] {
   .toolkit-habits { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; }
   .toolkit-habits li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 0; }
   .toolkit-habits .added { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--neem); }
+
+  /* ── Module 6: cascade, urges, channel flow, ojas meter ── */
+  .cascade-ix .seg, .flow-ix .seg { margin: 0 0 8px; }
+  .cascade-svg, .flow-svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 4px auto 6px; }
+  .cascade-bowl { cursor: pointer; outline: none; }
+  .cascade-bowl:focus-visible > rect { stroke: var(--indigo); stroke-width: 2.5; }
+  .cascade-name { font: 600 12px var(--f-body); fill: var(--ink); }
+  .cascade-source { font: 600 13px var(--f-body); fill: var(--ink); }
+  .cascade-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; }
+  .cascade-controls .hint { margin: 0; }
+  .cascade-picture { background: var(--paper-sunk); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .cascade-picture-name { font-size: 1.1rem; margin: 0 0 6px; }
+  .cascade-picture-name .iast { font-weight: 400; color: var(--ink-muted); }
+  .cascade-picture p { margin: 0 0 6px; }
+  .urge-card { background: var(--sandal-tint); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 8px; }
+  .urge-card > .label { color: var(--sandal-text); margin: 0 0 2px; }
+  .urge-name { font-size: 1.25rem; margin: 0 0 4px; }
+  .urge-name .iast, .urge-name .deva { font-weight: 400; color: var(--ink-muted); font-size: .95em; }
+  .urge-card > .hint { margin: 0 0 8px; }
+  .urge-choices { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+  .urge-choices li { margin: 0; }
+  .urge-choice { display: flex; gap: 8px; align-items: flex-start; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; min-height: 44px; cursor: pointer; }
+  .urge-choice:hover:not([aria-disabled]) { border-color: var(--indigo); }
+  .urge-choice[aria-disabled] { cursor: default; }
+  .urge-choice .icon { flex: none; margin-top: .2em; }
+  .urge-choice.is-right { border-color: var(--neem); background: var(--neem-tint); }
+  .urge-choice.is-wrong { border-color: var(--kumkum); background: var(--kumkum-tint); }
+  .urge-choice.is-other { opacity: .7; }
+  .urge-card .quiz-feedback { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 6px; }
+  .urge-modern { margin: 0 0 6px; }
+  .urge-modern .label { display: block; margin: 0 0 2px; }
+  .urges-summary { font-size: 1.2rem; margin: 0 0 10px; }
+  .urges-summary:focus { outline: none; }
+  .urges-list { list-style: none; padding: 0; margin: 4px 0 12px; display: grid; gap: 8px; font-size: .9375rem; }
+  .urges-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; margin: 0; align-items: start; }
+  .urges-list .icon { margin-top: .2em; }
+  .urges-hold { background: var(--paper-sunk); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+  .urges-hold h4 { margin: 0 0 4px; }
+  .urges-hold p { margin: 0; }
+  .flow-ix .btn-row { margin: 0 0 10px; }
+  .flow-what { margin: 0 0 4px; }
+  .ojas-body { display: grid; gap: 12px; align-items: start; grid-template-columns: 104px minmax(0, 1fr); }
+  @media (min-width: 560px) { .ojas-body { grid-template-columns: 150px minmax(0, 1fr); } }
+  .ojas-meter { text-align: center; min-width: 0; }
+  .ojas-jar { display: block; width: 100%; height: auto; }
+  .ojas-honey { transition: y .5s var(--ease), height .5s var(--ease), d .5s var(--ease); }
+  .ojas-band { font-weight: 700; font-size: .9375rem; margin: 4px 0 0; }
+  .ojas-low { color: var(--kumkum); }
+  .ojas-steady { color: var(--turmeric-text); }
+  .ojas-full { color: var(--neem); }
+  .ojas-choices { min-width: 0; display: grid; gap: 6px; }
+  .ojas-group { border: 0; padding: 0; margin: 0; }
+  .ojas-group legend { padding: 0; margin: 0 0 2px; }
+  .ojas-reasons { margin: 12px 0 8px; }
+  .ojas-reasons h3 { margin: 0 0 6px; }
+  .ojas-reasons ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .9375rem; }
+  .ojas-reasons li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; margin: 0; }
+  .ojas-sign { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 700; color: var(--on-solid); }
+  .ojas-sign.up { background: var(--neem); }
+  .ojas-sign.down { background: var(--kumkum); }
 
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {

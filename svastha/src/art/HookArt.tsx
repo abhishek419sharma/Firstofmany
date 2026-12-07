@@ -6,6 +6,7 @@ import { ChaiPan, Potter, StoneAndCotton, WindyWindow } from './hooks-m02';
 import { AutumnWind, DeadlineDesk, PlaneWindow, RiverDelta, Snooze } from './hooks-m03';
 import { RiverFlood, Sailboat, TailorTape, ThreeSiblings } from './hooks-m04';
 import { Chulha, GingerSalt, StickyPot, ThaliFour } from './hooks-m05';
+import { CurdPot, Honeycomb, LakeChannels, SchoolClock } from './hooks-m06';
 
 function TurmericMilk() {
   return (
@@ -114,6 +115,10 @@ const ART: Record<HookArtId, () => JSX.Element> = {
   'thali-four': ThaliFour,
   'sticky-pot': StickyPot,
   'ginger-salt': GingerSalt,
+  'curd-pot': CurdPot,
+  'school-clock': SchoolClock,
+  'lake-channels': LakeChannels,
+  honeycomb: Honeycomb,
 };
 
 export function HookArt({ id }: { id: string }) {

@@ -109,3 +109,40 @@ export function useTitle(title: string | undefined) {
 export function canSpeak() {
   return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
 }
+
+/** True when the learner asked for less motion, in the app's settings or in their system. Animations then rest. */
+export function useReducedMotion() {
+  const setting = useSettings((s) => s.motion);
+  const query = '(prefers-reduced-motion: reduce)';
+  const [system, setSystem] = useState(() => typeof matchMedia === 'function' && matchMedia(query).matches);
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return;
+    const m = matchMedia(query);
+    const on = () => setSystem(m.matches);
+    m.addEventListener?.('change', on);
+    return () => m.removeEventListener?.('change', on);
+  }, []);
+  return setting === 'reduce' || system;
+}
+
+/**
+ * A looping clock for teaching animations: seconds since start, wrapping at `period`, advanced on animation
+ * frames while `running` is true. When it stops, the time stays where it was.
+ */
+export function useLoopTime(period: number, running: boolean) {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!running || typeof requestAnimationFrame !== 'function') return;
+    let frame = 0;
+    let last = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      setT((v) => (v + dt) % period);
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [period, running]);
+  return [t, setT] as const;
+}

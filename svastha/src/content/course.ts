@@ -19,6 +19,7 @@ const loaders: Record<string, () => Promise<{ default: ModuleContent }>> = {
   m3: () => import('./lessons/m03'),
   m4: () => import('./lessons/m04'),
   m5: () => import('./lessons/m05'),
+  m6: () => import('./lessons/m06'),
 };
 
 export const BUILT_MODULES = Object.keys(loaders);

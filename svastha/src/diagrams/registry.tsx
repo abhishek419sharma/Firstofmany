@@ -9,6 +9,7 @@ const m02 = () => import('./m02');
 const m03 = () => import('./m03');
 const m04 = () => import('./m04');
 const m05 = () => import('./m05');
+const m06 = () => import('./m06');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -33,6 +34,10 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-flames': lazy(() => m05().then((m) => ({ default: m.FourFlames }))),
   'ama-forms': lazy(() => m05().then((m) => ({ default: m.AmaForms }))),
   'spice-agni': lazy(() => m05().then((m) => ({ default: m.SpiceAgni }))),
+  'tissue-cascade': lazy(() => m06().then((m) => ({ default: m.TissueCascade }))),
+  'waste-chart': lazy(() => m06().then((m) => ({ default: m.WasteChart }))),
+  'channel-map': lazy(() => m06().then((m) => ({ default: m.ChannelMap }))),
+  'ojas-honey': lazy(() => m06().then((m) => ({ default: m.OjasHoney }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

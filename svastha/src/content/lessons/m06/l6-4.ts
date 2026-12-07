@@ -38,7 +38,7 @@ export const lesson: Lesson = {
       type: 'diagram',
       id: 'ojas-honey',
       alt: { en: 'Above, bees carry nectar from flowers to a honeycomb labelled ojas: a classical simile. Below, a triangle joins prana, tejas and ojas, labelled as the subtle sides of Vata, Pitta and Kapha: a modern interpretation.' },
-      longDesc: { en: 'The top half shows seven flowers in a row and bees flying from them to a honeycomb, whose central cell glows and is labelled ojas. The caption reads: “As bees gather honey from flowers, ojas gathers from all the tissues”, marked as a classical simile. A dashed line separates the bottom half, which is marked as a modern interpretation. It shows a triangle with a corner for each of three words: prana, life-force, the subtle side of Vata; tejas, radiance, the subtle side of Pitta; and ojas, vitality, the subtle side of Kapha.' },
+      longDesc: { en: 'The top half shows seven flowers in a row, one for each tissue from plasma to reproductive tissue, and bees flying from them to a honeycomb, whose central cell glows and is labelled ojas. The caption reads: “As bees gather honey from flowers, ojas gathers from all the tissues”, marked as a classical simile. A dashed line separates the bottom half, which is marked as a modern interpretation. It shows a triangle with a corner for each of three words: prana, life-force, the subtle side of Vata; tejas, radiance, the subtle side of Pitta; and ojas, vitality, the subtle side of Kapha.' },
       caption: { en: 'Above: a classical simile (Charaka Samhita). Below: a modern pairing that the classical texts do not make.' },
     },
     { type: 'heading', text: { en: 'Ten qualities' } },

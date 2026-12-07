@@ -27,8 +27,8 @@ export const lesson: Lesson = {
     {
       type: 'diagram',
       id: 'channel-map',
-      alt: { en: 'A map of Charaka’s thirteen channels in three groups: three that bring things in (breath, water, food), seven that carry the tissues, and three that take wastes out (urine, stool, sweat).' },
-      longDesc: { en: 'A body outline, drawn simply, with channels running through it in three colours. At the top, three channels bring things in: breath, water and food. Through the middle, seven channels carry nourishment for the seven tissues: plasma, blood, muscle, fat, bone, marrow and reproductive tissue. At the bottom, three channels take wastes out: urine, stool and sweat. A line at the foot reads 3 + 7 + 3 = 13 channels, and a small note adds the mind’s own channels.' },
+      alt: { en: 'Charaka’s thirteen channels in three bands: three that bring things in (breath, water, food), seven that carry nourishment to the tissues, and three that take wastes out (urine, stool, sweat).' },
+      longDesc: { en: 'Three bands, read from top to bottom. The first, what comes in, has three arrows pointing inward: the channels of breath, water and food, each with its Sanskrit name. The second, the seven tissues, shows seven upright channels side by side, labelled plasma, blood, muscle, fat, bone, marrow and reproductive tissue. The third, what goes out, has three arrows pointing outward: the channels of urine, stool and sweat. At the foot: 3 + 7 + 3 = 13 channels, and a note: and the mind’s own channels, {sa|manovaha}.' },
       caption: { en: 'Thirteen channels: three in, seven for the tissues, three out (Charaka Samhita, Vimana Sthana ch. 5).' },
     },
     {
@@ -57,10 +57,10 @@ export const lesson: Lesson = {
     {
       type: 'steps',
       steps: [
-        { title: { en: 'Too much flow ({sa|atipravṛtti})' }, text: { en: 'More flows than should, or faster: diarrhoea, a heavy nosebleed, passing far more urine than usual.' } },
-        { title: { en: 'Blockage ({sa|saṅga})' }, text: { en: 'The flow slows or stops and builds up behind the block: constipation, a blocked nose, difficulty passing urine.' } },
-        { title: { en: 'Knots and swelling ({sa|sirāgranthi})' }, text: { en: 'The channel’s wall swells or forms knots: varicose veins, piles, a lump along a channel.' } },
-        { title: { en: 'Flow out of its path ({sa|vimārgagamana})' }, text: { en: 'The contents leave their proper path: acid rising into the throat, a bruise, a sip of water going down the wrong way.' } },
+        { title: { en: 'Too much flow' }, text: { en: '{sa|Atipravṛtti}. More flows than should, or faster: diarrhoea, a heavy nosebleed, passing far more urine than usual.' } },
+        { title: { en: 'Blockage' }, text: { en: '{sa|Saṅga}. The flow slows or stops and builds up behind the block: constipation, a blocked nose, difficulty passing urine.' } },
+        { title: { en: 'Knots and swelling' }, text: { en: '{sa|Sirāgranthi}. The channel’s wall swells or forms knots: varicose veins, piles, a lump along a channel.' } },
+        { title: { en: 'Flow out of its path' }, text: { en: '{sa|Vimārgagamana}. The contents leave their proper path: acid rising into the throat, a bruise, a sip of water going down the wrong way.' } },
       ],
     },
     {

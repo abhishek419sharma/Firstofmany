@@ -5,6 +5,7 @@ export const BUILT_INTERACTIVES = [
   'seven-types-triangle', 'nature-to-now', 'assessment', 'dosha-profile',
   'thirteen-fires', 'agni-simulator', 'ama-day', 'agni-toolkit',
   'nourishment-cascade', 'natural-urges', 'channel-flow', 'ojas-meter',
+  'six-stage-scrubber', 'early-signals-radar', 'consultation-walkthrough', 'pulse-demo', 'tongue-map',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 

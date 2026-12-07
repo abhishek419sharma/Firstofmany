@@ -39,6 +39,7 @@ export const ProfileSchema = z.object({
   sleep: hm,
   results: z.object({ quick: Result.optional(), prakriti: Result.optional(), vikriti: Result.optional() }),
   history: z.array(Result).max(50),
+  checkins: z.array(z.object({ week: day, signals: z.array(z.string().max(40)).max(40) })).max(60).optional(),
   createdAt: iso,
   updatedAt: iso,
 });

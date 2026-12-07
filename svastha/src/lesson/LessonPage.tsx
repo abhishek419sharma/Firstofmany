@@ -16,7 +16,7 @@ import { useProgress } from '@/store/progress';
 import { HookArt } from '@/art/HookArt';
 import { InteractiveView, useInteractiveTitle } from '@/interactives/registry';
 import { CiteScope, collectCites, RefList, Rich } from '@/ui/Rich';
-import { Loading, SafetyNoteView, Tags } from '@/ui/kit';
+import { Loading, SafetyBanner, SafetyNoteView, Tags } from '@/ui/kit';
 import { Corners, Icon, type IconName } from '@/ui/Icon';
 import { toPlain } from '@/engine/richtext';
 import { Blocks } from './Blocks';
@@ -151,6 +151,8 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
     navigate(lessonUrl(lesson.id, 'quiz-1'));
   };
 
+  // Banner notes (such as "Illustration only") open every folio of the lesson; the others close its last concept folio.
+  const banners = (lesson.safety ?? []).filter((id) => SAFETY_BY_ID[id]?.placement === 'banner');
   let content: ReactNode;
   switch (folio.kind) {
     case 'title':
@@ -197,7 +199,7 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
     case 'concept': {
       const [head, ...rest] = folio.blocks!;
       const blocks = head?.type === 'heading' ? rest : folio.blocks!;
-      const safety = folio.lastConcept ? (lesson.safety ?? []) : [];
+      const safety = folio.lastConcept ? (lesson.safety ?? []).filter((id) => SAFETY_BY_ID[id]?.placement !== 'banner') : [];
       const strings: string[] = [];
       const walk = (v: unknown) => {
         if (typeof v === 'string') strings.push(v);
@@ -344,6 +346,7 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
               <Icon name={KICKER_ICON[folio.kind]} />
               {kicker(folio)}
             </p>
+            {banners.map((id) => <SafetyBanner key={id} id={id} />)}
             {content}
           </div>
         </m.article>

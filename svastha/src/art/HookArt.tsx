@@ -7,6 +7,7 @@ import { AutumnWind, DeadlineDesk, PlaneWindow, RiverDelta, Snooze } from './hoo
 import { RiverFlood, Sailboat, TailorTape, ThreeSiblings } from './hooks-m04';
 import { Chulha, GingerSalt, StickyPot, ThaliFour } from './hooks-m05';
 import { CurdPot, Honeycomb, LakeChannels, SchoolClock } from './hooks-m06';
+import { ClinicDesk, DampCeiling, WeatherVane, WristFingers } from './hooks-m07';
 
 function TurmericMilk() {
   return (
@@ -119,6 +120,10 @@ const ART: Record<HookArtId, () => JSX.Element> = {
   'school-clock': SchoolClock,
   'lake-channels': LakeChannels,
   honeycomb: Honeycomb,
+  'damp-ceiling': DampCeiling,
+  'weather-vane': WeatherVane,
+  'clinic-desk': ClinicDesk,
+  'wrist-fingers': WristFingers,
 };
 
 export function HookArt({ id }: { id: string }) {

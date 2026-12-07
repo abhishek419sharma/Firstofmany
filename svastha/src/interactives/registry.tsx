@@ -11,6 +11,7 @@ import { BODY_MAP_TITLE, SIGNS_TITLE, SIMULATOR_TITLE } from '@/content/visuals/
 import { ASSESSMENT_TITLE, NATURE_TITLE, PROFILE_TITLE, SEVEN_TYPES_TITLE } from '@/content/visuals/m04';
 import { AGNI_SIM_TITLE, AMA_DAY_TITLE, FIRES_TITLE, TOOLKIT_TITLE } from '@/content/visuals/m05';
 import { CASCADE_TITLE, FLOW_TITLE, OJAS_TITLE, URGES_TITLE } from '@/content/visuals/m06';
+import { PULSE_TITLE, RADAR_TITLE, SCRUBBER_TITLE, TONGUE_TITLE, WALK_TITLE } from '@/content/visuals/m07';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -44,6 +45,11 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'natural-urges': { C: lazy(() => import('./m06/NaturalUrges')), title: URGES_TITLE },
   'channel-flow': { C: lazy(() => import('./m06/ChannelFlow')), title: FLOW_TITLE },
   'ojas-meter': { C: lazy(() => import('./m06/OjasMeter')), title: OJAS_TITLE },
+  'six-stage-scrubber': { C: lazy(() => import('./m07/SixStageScrubber')), title: SCRUBBER_TITLE },
+  'early-signals-radar': { C: lazy(() => import('./m07/EarlySignalsRadar')), title: RADAR_TITLE },
+  'consultation-walkthrough': { C: lazy(() => import('./m07/ConsultationWalkthrough')), title: WALK_TITLE },
+  'pulse-demo': { C: lazy(() => import('./m07/PulseDemo')), title: PULSE_TITLE },
+  'tongue-map': { C: lazy(() => import('./m07/TongueMap')), title: TONGUE_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

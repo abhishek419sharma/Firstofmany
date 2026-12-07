@@ -177,6 +177,21 @@ export function SafetyNoteView({ id }: { id: string }) {
   return <Safety title={note.title} text={note.text} />;
 }
 
+/** A compact safety note for the top of every folio of a lesson: no heading, so it never breaks the outline. */
+export function SafetyBanner({ id }: { id: string }) {
+  const l = useL();
+  const note: SafetyNote | undefined = SAFETY_BY_ID[id];
+  if (!note) return null;
+  return (
+    <aside className="safety safety-banner" role="note">
+      <Icon name="alert" />
+      <p>
+        <strong>{l(note.title)}.</strong> <Rich text={note.text} />
+      </p>
+    </aside>
+  );
+}
+
 // ── Badge emblems ─────────────────────────────────────────────────────
 const EMBLEM_TINT: Record<Badge['emblem'], string> = {
   leaf: 'var(--neem-tint)', mandala: 'var(--indigo-tint)', seal: 'var(--kumkum-tint)', flame: 'var(--pitta-tint)', drop: 'var(--kapha-tint)',

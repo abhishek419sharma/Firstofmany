@@ -302,6 +302,34 @@ export const REFERENCES: Reference[] = [
     why: { en: 'Practitioners of Chinese medicine rated the same tongue photographs. They agreed moderately on the coating and only fairly on the colour of the tongue.' },
     checked: '2026-12-06',
   },
+  {
+    id: 'dpp-2002', kind: 'trial', authors: 'Diabetes Prevention Program Research Group', year: 2002,
+    title: 'Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin',
+    venue: 'New England Journal of Medicine 346(6): 393–403', doi: '10.1056/NEJMoa012512',
+    why: { en: '3,234 adults with raised blood sugar: over about three years, a programme of diet and exercise cut the number who developed type 2 diabetes by 58% compared with placebo.' },
+    checked: '2026-12-07',
+  },
+  {
+    id: 'nccih-ayurveda', kind: 'website', authors: 'National Center for Complementary and Integrative Health (US)', year: 2026,
+    title: 'Ayurvedic medicine: in depth',
+    url: 'https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth',
+    why: { en: 'The US government’s health research agency notes that no US state requires Ayurvedic practitioners to be licensed.' },
+    checked: '2026-12-07',
+  },
+  {
+    id: 'nhs-white-tongue', kind: 'website', authors: 'NHS', year: 2026,
+    title: 'Sore or white tongue',
+    url: 'https://www.nhs.uk/conditions/sore-or-white-tongue/',
+    why: { en: 'The NHS advises seeing a GP or dentist for white patches on the tongue, or a sore tongue that does not go away or gets worse.' },
+    checked: '2026-12-07',
+  },
+  {
+    id: 'nhs-mouth-ulcers', kind: 'website', authors: 'NHS', year: 2026,
+    title: 'Mouth ulcers',
+    url: 'https://www.nhs.uk/conditions/mouth-ulcers/',
+    why: { en: 'The NHS advises seeing a dentist or GP for a mouth ulcer that lasts longer than three weeks.' },
+    checked: '2026-12-07',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

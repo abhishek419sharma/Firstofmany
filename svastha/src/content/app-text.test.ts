@@ -10,6 +10,7 @@ import * as V3 from './visuals/m03';
 import * as V4 from './visuals/m04';
 import * as V5 from './visuals/m05';
 import * as V6 from './visuals/m06';
+import * as V7 from './visuals/m07';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
 import { CLOCK_TOOL_TEXT, PRACTICE_TOOLS, TOOL_BY_ID } from './practice';
 import { splitTakeaway } from './flashcards';
@@ -96,12 +97,22 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     FLOW_CHANNELS: V6.FLOW_CHANNELS, FLOW_TITLE: V6.FLOW_TITLE, FLOW_TEXT: V6.FLOW_TEXT,
   },
   '6.4': { OJAS_HABITS: V6.OJAS_HABITS, OJAS_TITLE: V6.OJAS_TITLE, OJAS_TEXT: V6.OJAS_TEXT, OJAS_HONEY: V6.OJAS_HONEY },
+  '7.1': { STAGES: V7.STAGES, STAGE_STORIES: V7.STAGE_STORIES, TIMELINE: V7.TIMELINE, SCRUBBER_TITLE: V7.SCRUBBER_TITLE, SCRUBBER_TEXT: V7.SCRUBBER_TEXT },
+  '7.2': {
+    SIGNAL_GROUPS: V7.SIGNAL_GROUPS, SIGNALS: V7.SIGNALS, CORRECTIONS: V7.CORRECTIONS, RADAR_TITLE: V7.RADAR_TITLE, RADAR_TEXT: V7.RADAR_TEXT,
+    WEATHER: V7.WEATHER,
+  },
+  '7.3': { EXAMS: V7.EXAMS, WALK_TITLE: V7.WALK_TITLE, WALK_TEXT: V7.WALK_TEXT },
+  '7.4': {
+    PULSES: V7.PULSES, PULSE_TITLE: V7.PULSE_TITLE, PULSE_TEXT: V7.PULSE_TEXT, TONGUE_ZONES: V7.TONGUE_ZONES, COATINGS: V7.COATINGS,
+    TONGUE_TITLE: V7.TONGUE_TITLE, TONGUE_TEXT: V7.TONGUE_TEXT,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -249,6 +260,12 @@ describe('interactive data (Modules 2–3)', () => {
       [V5.TOOLKIT_TEXT.fromType, ['{{type}}']], [V5.TOOLKIT_TEXT.fromState, ['{{dosha}}']],
       [V6.CASCADE_TEXT.flowAlt, ['{{picture}}']], [V6.URGES_TEXT.progress, ['{{n}}', '{{total}}']], [V6.URGES_TEXT.score, ['{{n}}', '{{total}}']],
       [V6.FLOW_TEXT.pictureAlt, ['{{channel}}', '{{state}}']], [V6.OJAS_TEXT.meter, ['{{level}}']],
+      [V7.SCRUBBER_TEXT.stageOf, ['{{n}}', '{{name}}']], [V7.SCRUBBER_TEXT.pictureAlt, ['{{dosha}}', '{{n}}', '{{name}}', '{{example}}']],
+      [V7.RADAR_TEXT.likely, ['{{dosha}}']], [V7.RADAR_TEXT.tie, ['{{doshas}}']], [V7.RADAR_TEXT.and, ['{{a}}', '{{b}}']],
+      [V7.RADAR_TEXT.saved, ['{{week}}']], [V7.RADAR_TEXT.weekOf, ['{{week}}']], [V7.RADAR_TEXT.counts, ['{{v}}', '{{p}}', '{{k}}']],
+      [V7.RADAR_TEXT.chartAlt, ['{{v}}', '{{p}}', '{{k}}']], [V7.WALK_TEXT.card, ['{{n}}', '{{total}}']], [V7.WALK_TEXT.jump, ['{{n}}', '{{name}}']],
+      [V7.PULSE_TEXT.waveAlt, ['{{dosha}}', '{{finger}}', '{{gait}}']], [V7.PULSE_TEXT.own.counting, ['{{s}}']], [V7.PULSE_TEXT.own.result, ['{{bpm}}']],
+      [V7.TONGUE_TEXT.tongueAlt, ['{{coating}}']], [V7.TONGUE_TEXT.zoneAlt, ['{{zone}}', '{{region}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });

@@ -6,6 +6,10 @@ import type { AssessmentResult } from '@/engine/scoring';
 import { jsonStorage, KEYS, wholesale } from './storage';
 
 export type Location = { cityId?: string; label: string; lat: number; lon: number; tz: string; source: 'city' | 'device' };
+/** One weekly early-signals check-in (Lesson 7.2): the Monday that starts the week, and the signals ticked. */
+export type Checkin = { week: string; signals: string[] };
+/** How many weeks of check-ins are kept, newest first. */
+export const MAX_CHECKINS = 26;
 
 export type Profile = {
   onboarded: boolean;
@@ -19,6 +23,7 @@ export type Profile = {
   sleep: string;
   results: { quick?: AssessmentResult; prakriti?: AssessmentResult; vikriti?: AssessmentResult };
   history: AssessmentResult[];
+  checkins?: Checkin[];
   createdAt: string;
   updatedAt: string;
 };
@@ -44,6 +49,8 @@ type Actions = {
   update: (patch: Partial<Profile>) => void;
   saveResult: (r: AssessmentResult) => void;
   clearResult: (set: AssessmentResult['set']) => void;
+  saveCheckin: (c: Checkin) => void;
+  clearCheckins: () => void;
   reset: () => void;
   replace: (p: Profile) => void;
 };
@@ -66,6 +73,12 @@ export const useProfile = create<Profile & Actions>()(
         delete results[which];
         set({ results, updatedAt: new Date().toISOString() });
       },
+      saveCheckin: (c) => {
+        const rest = (get().checkins ?? []).filter((x) => x.week !== c.week);
+        const checkins = [c, ...rest].sort((a, b) => (a.week < b.week ? 1 : -1)).slice(0, MAX_CHECKINS);
+        set({ checkins, updatedAt: new Date().toISOString() });
+      },
+      clearCheckins: () => set({ checkins: undefined, updatedAt: new Date().toISOString() }),
       reset: () => set((s) => wholesale(s, defaultProfile())),
       replace: (p) => set((s) => wholesale(s, { ...defaultProfile(), ...p })),
     }),
@@ -80,6 +93,6 @@ export const useProfile = create<Profile & Actions>()(
 );
 
 export function pickProfile(s: Profile): Profile {
-  const { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, createdAt, updatedAt } = s;
-  return { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, createdAt, updatedAt };
+  const { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, createdAt, updatedAt } = s;
+  return { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, createdAt, updatedAt };
 }

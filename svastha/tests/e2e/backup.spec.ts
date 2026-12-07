@@ -32,3 +32,21 @@ test('a file that is not a Svastha backup is refused with a message', async ({ p
   await expect(page.locator('.form-error')).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
+
+test('saved early-signal weeks go into the backup and come back from it', async ({ page, context }) => {
+  await seed(context, { profile: { checkins: [{ week: '2026-11-30', signals: ['dry-skin', 'gas', 'heartburn'] }] }, settings: { skipAhead: true } });
+  const errors = watchErrors(page);
+  await page.goto('/me');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export my data' }).click()]);
+  const file = await download.path();
+  await page.getByRole('button', { name: 'Erase all my data' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Erase' }).click();
+  await page.locator('input[type=file]').setInputFiles(file);
+  await page.getByRole('dialog').getByRole('button', { name: 'Replace my data' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.goto('/learn/7/2/interactive');
+  await expect(page.locator('.radar-history li')).toHaveCount(1);
+  await expect(page.locator('.radar-history li')).toContainText('Week of 30 Nov');
+  await expect(page.locator('.radar-history li')).toContainText('Vata 2, Pitta 1, Kapha 0');
+  expect(errors).toEqual([]);
+});

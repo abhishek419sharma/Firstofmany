@@ -101,3 +101,21 @@ test('a page chosen from the lesson contents list opens in view, with the list f
   await expect(page.locator('#folio-title')).toBeInViewport();
   expect(errors).toEqual([]);
 });
+
+test('lesson 7.4 opens every page with its illustration-only note; inline notes close the last concept page', async ({ page, context }) => {
+  await seed(context, { settings: { skipAhead: true } });
+  const errors = watchErrors(page);
+  for (const folio of ['', '/hook', '/concept', '/concept-2', '/interactive-2', '/quiz-1']) {
+    await page.goto(`/learn/7/4${folio}`);
+    await expect(page.locator('.safety-banner')).toHaveCount(1);
+    await expect(page.locator('.safety-banner')).toContainText('Illustration only.');
+    await expect(page.locator('.safety:not(.safety-banner)')).toHaveCount(0);
+  }
+  // Lesson 7.3's notes are inline: on its last concept page only.
+  await page.goto('/learn/7/3/concept');
+  await expect(page.locator('.safety')).toHaveCount(0);
+  await page.goto('/learn/7/3/concept-2');
+  await expect(page.locator('.safety-banner')).toHaveCount(0);
+  await expect(page.locator('.safety')).toHaveCount(2);
+  expect(errors).toEqual([]);
+});

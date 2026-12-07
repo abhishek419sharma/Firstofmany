@@ -47,6 +47,13 @@ const AXE_PAGES = [
   '/learn/5/4/concept', '/learn/5/4/concept-2', '/learn/4/1/interactive', '/learn/4/2/interactive', '/learn/4/3/interactive',
   '/learn/4/4/interactive', '/learn/5/1/interactive', '/learn/5/2/interactive', '/learn/5/3/interactive', '/learn/5/4/interactive',
   '/learn/5/3/evidence', '/learn/5/4/for-you', '/practice/assessment', '/practice/dosha-profile', '/practice/agni-simulator',
+  '/learn/6', '/learn/7', '/learn/6/cheat-sheet', '/learn/7/cheat-sheet', '/learn/6/1/hook', '/learn/6/1/concept', '/learn/6/1/concept-2',
+  '/learn/6/1/concept-3', '/learn/6/2/concept', '/learn/6/2/concept-2', '/learn/6/3/concept', '/learn/6/3/concept-2', '/learn/6/4/concept',
+  '/learn/6/4/concept-2', '/learn/6/1/interactive', '/learn/6/2/interactive', '/learn/6/3/interactive', '/learn/6/4/interactive',
+  '/learn/6/2/evidence', '/learn/6/4/evidence', '/learn/7/1/hook', '/learn/7/1/concept', '/learn/7/1/concept-2', '/learn/7/2/concept',
+  '/learn/7/2/concept-2', '/learn/7/3/concept', '/learn/7/3/concept-2', '/learn/7/4/hook', '/learn/7/4/concept', '/learn/7/4/concept-2',
+  '/learn/7/1/interactive', '/learn/7/2/interactive', '/learn/7/3/interactive', '/learn/7/4/interactive', '/learn/7/4/interactive-2',
+  '/learn/7/1/evidence', '/learn/7/4/evidence', '/learn/7/4/quiz-1', '/learn/8', '/learn/8/1', '/glossary/kriyakala',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -66,7 +73,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -161,6 +168,38 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.getByRole('button', { name: 'Slow', exact: true }).click();
       await page.locator('.toolkit-habits button').first().click();
       await page.locator('.toolkit-habits .added').first().waitFor();
+    }],
+    ['cascade tissue', '/learn/6/1/interactive', async () => {
+      await page.getByRole('button', { name: 'Pigeons at the threshing floor' }).click();
+      await page.getByRole('button', { name: /^Bone/ }).click();
+      await expect(page.locator('.fire-panel .fire-title')).toContainText('Bone');
+    }],
+    ['urge answered', '/learn/6/2/interactive', async () => { await page.locator('.urge-choice').first().click(); await page.locator('.urge-card .quiz-feedback').waitFor(); }],
+    ['channel blocked', '/learn/6/3/interactive', async () => { await page.getByRole('button', { name: 'Block', exact: true }).click(); await expect(page.locator('.fire-panel .fire-title')).toContainText('Blockage'); }],
+    ['ojas reasons', '/learn/6/4/interactive', async () => {
+      await page.getByLabel('Seven or more hours of sleep').check();
+      await page.getByLabel('An angry quarrel').check();
+      await page.locator('.ojas-reasons li').nth(1).waitFor();
+    }],
+    ['scrubber stage 4', '/learn/7/1/interactive', async () => { await page.locator('#scrub-stage').fill('4'); await expect(page.locator('.zone-badge')).toHaveText('Professional care'); }],
+    ['radar saved', '/learn/7/2/interactive', async () => {
+      await page.getByLabel('Wind or bloating').check();
+      await page.getByLabel('Acid or heartburn').check();
+      // The second pass finds this week already saved.
+      const save = page.getByRole('button', { name: /this week$/ });
+      if (await save.isEnabled()) await save.click();
+      await page.locator('.radar-history li').first().waitFor();
+    }],
+    ['walk-through visit', '/learn/7/3/interactive', async () => { await page.getByRole('button', { name: 'Card 9: The visit' }).click(); await page.locator('.walk-steps').waitFor(); }],
+    ['pulse counting', '/learn/7/4/interactive', async () => {
+      await page.getByRole('button', { name: 'Kapha' }).click();
+      await page.getByRole('button', { name: 'Start 30 seconds' }).click();
+      await page.locator('.pulse-timer').waitFor();
+    }],
+    ['tongue coating', '/learn/7/4/interactive-2', async () => {
+      await page.getByRole('button', { name: 'Coatings' }).click();
+      await page.getByLabel('A yellowish coating').check();
+      await expect(page.locator('.tongue-panel .fire-title')).toHaveText('A yellowish coating');
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

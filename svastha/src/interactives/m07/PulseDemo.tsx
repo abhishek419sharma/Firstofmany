@@ -18,29 +18,29 @@ const DOSHAS: Dosha[] = ['vata', 'pitta', 'kapha'];
 const PERIOD = 4;
 /** The trace repeats every 360 units, the width of the picture, so it scrolls without a seam. */
 const SPAN = 360;
-const BASE = 84;
+const BASE = 82;
 const COUNT_SECONDS = 30;
 
 type Beat = { x: number; a: number };
 /** Where the beats fall in one span, and how tall each is: irregular for Vata, even for Pitta and Kapha. */
 const BEATS: Record<Dosha, Beat[]> = {
-  vata: [0, 38, 92, 126, 180, 228, 262, 316].map((x, k) => ({ x, a: [24, 16, 27, 18, 22, 14, 26, 19][k]! })),
-  pitta: [0, 60, 120, 180, 240, 300].map((x) => ({ x, a: 50 })),
-  kapha: [0, 90, 180, 270].map((x) => ({ x, a: 36 })),
+  vata: [0, 38, 92, 126, 180, 228, 262, 316].map((x, k) => ({ x, a: [34, 22, 38, 25, 31, 20, 36, 27][k]! })),
+  pitta: [0, 60, 120, 180, 240, 300].map((x) => ({ x, a: 58 })),
+  kapha: [0, 90, 180, 270].map((x) => ({ x, a: 46 })),
 };
 
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? '');
 
 /** The height of the trace at x: thin peaks on a wavy line for Vata, a sharp rise and a slower fall for Pitta, broad swells for Kapha. */
 function height(d: Dosha, x: number) {
-  let y = d === 'vata' ? 4 * Math.sin((2 * Math.PI * x) / 60) : 0;
+  let y = d === 'vata' ? 5 * Math.sin((2 * Math.PI * x) / 60) : 0;
   for (const b of BEATS[d]) {
     for (const shift of [-SPAN, 0, SPAN]) {
       const dx = x - b.x - shift;
       if (Math.abs(dx) > 70) continue;
       if (d === 'vata') y += b.a * Math.exp(-((dx / 6) ** 2));
       else if (d === 'pitta') y += b.a * (dx < 0 ? Math.exp(-((dx / 3.5) ** 2)) : Math.exp(-((dx / 10) ** 2))) + 0.22 * b.a * Math.exp(-(((dx - 22) / 5) ** 2));
-      else y += b.a * Math.exp(-((dx / 26) ** 2));
+      else y += b.a * Math.exp(-((dx / 19) ** 2));
     }
   }
   return y;

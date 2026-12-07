@@ -912,6 +912,7 @@ interface Profile {
   sleep: string;                           // "22:30"
   results: { quick?: AssessmentResult; prakriti?: AssessmentResult; vikriti?: AssessmentResult };
   history: AssessmentResult[];             // earlier attempts, newest first, capped at 10
+  checkins?: { week: string; signals: string[] }[];   // Lesson 7.2: early signals by week (the Monday, "YYYY-MM-DD"), newest first, capped at 26
   createdAt: string; updatedAt: string;
 }
 

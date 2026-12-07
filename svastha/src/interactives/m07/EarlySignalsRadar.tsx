@@ -20,7 +20,7 @@ const GROUPS = Object.keys(SIGNAL_GROUPS) as SignalGroup[];
 const NONE: Checkin[] = [];
 const KNOWN = new Set(SIGNALS.map((s) => s.id));
 /** The radar: Vata at the top, Pitta bottom left, Kapha bottom right, six signals each. */
-const C = { x: 180, y: 124 }, R = 92, MAX = 6;
+const C = { x: 180, y: 134 }, R = 100, MAX = 6;
 const ANGLE: Record<Dosha, number> = { vata: -90, pitta: 150, kapha: 30 };
 const SHOWN_WEEKS = 8;
 
@@ -85,9 +85,9 @@ export default function EarlySignalsRadar() {
           ))}
         </div>
         <div className="radar-side">
-          <svg className="radar-svg" viewBox="0 0 360 236" role="img" aria-label={fill(l(RADAR_TEXT.chartAlt), nums)}>
-            {[2, 4, 6].map((k) => <polygon key={k} points={ring((R * k) / MAX)} fill={k === 6 ? 'var(--surface)' : 'none'} stroke="var(--line)" strokeWidth="1" />)}
-            {DOSHAS.map((d) => { const p = at(d, R); return <path key={d} d={`M${C.x} ${C.y}L${p.x.toFixed(1)} ${p.y.toFixed(1)}`} stroke="var(--line)" strokeWidth="1" />; })}
+          <svg className="radar-svg" viewBox="0 0 360 214" role="img" aria-label={fill(l(RADAR_TEXT.chartAlt), nums)}>
+            {[6, 4, 2].map((k) => <polygon key={k} points={ring((R * k) / MAX)} fill={k === 6 ? 'var(--surface)' : 'none'} stroke={k === 6 ? 'var(--line-strong)' : 'var(--line)'} strokeWidth={k === 6 ? 1.4 : 1} />)}
+            {DOSHAS.map((d) => { const p = at(d, R); return <path key={d} d={`M${C.x} ${C.y}L${p.x.toFixed(1)} ${p.y.toFixed(1)}`} stroke="var(--line-strong)" strokeWidth="1" opacity=".7" />; })}
             {earlier.map((c, i) => (
               <polygon key={c.week} points={shape(signalCounts(c.signals, SIGNALS))} fill="none" stroke="var(--ink-muted)" strokeWidth="1.3" strokeDasharray="4 3" opacity={[0.7, 0.45, 0.25][i]} />
             ))}

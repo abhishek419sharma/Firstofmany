@@ -18,20 +18,31 @@ const PINK = '#E9A3A0';
 const PALE = '#F0C2BC';
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? '');
 
-/** A coating over the back and middle of the tongue, thinning towards the tip. */
-const COAT = 'M30 30C30 18 52 12 80 12S130 18 130 30L132 118C132 150 110 168 80 168S28 150 28 118Z';
+/** Coating colours: a faint film for a healthy tongue, thick white, or yellowish. */
+const COAT_COLOUR: Partial<Record<CoatingId, { c: string; o: number }>> = {
+  clear: { c: '#FFFFFF', o: 0.3 },
+  white: { c: '#F7F4EE', o: 0.95 },
+  yellow: { c: '#E3BC4E', o: 0.9 },
+};
 
-function Coating({ id }: { id: CoatingId }) {
-  if (id === 'clear') return <path d={COAT} fill="#FFFFFF" opacity=".22" />;
-  if (id === 'white' || id === 'yellow') {
-    const c = id === 'white' ? '#F7F4EE' : '#E7C35A';
+/** A coating over the back and middle of the tongue that fades towards the edges and the tip; for a dry tongue, cracks. */
+function Coating({ id, gradient }: { id: CoatingId; gradient: string }) {
+  const coat = COAT_COLOUR[id];
+  if (coat) {
     return (
       <g>
-        <path d={COAT} fill={c} opacity=".88" />
-        {[[52, 50, 14], [104, 64, 12], [70, 104, 16], [110, 124, 10], [46, 132, 9]].map(([x, y, r], k) => (
-          <circle key={k} cx={x} cy={y} r={r} fill={c} opacity=".9" />
-        ))}
-        <path d="M30 150C46 172 62 180 80 180S114 172 130 150" fill="none" stroke={c} strokeWidth="6" strokeLinecap="round" opacity=".45" />
+        <defs>
+          <radialGradient id={gradient} cx="80" cy="78" r="96" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 78) scale(0.72 1) translate(-80 -78)">
+            <stop offset="0" stopColor={coat.c} stopOpacity={coat.o} />
+            <stop offset=".62" stopColor={coat.c} stopOpacity={coat.o * 0.85} />
+            <stop offset="1" stopColor={coat.c} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="160" height="200" fill={`url(#${gradient})`} />
+        {id !== 'clear' &&
+          [[56, 54, 9], [102, 66, 8], [74, 104, 10], [100, 120, 6], [52, 120, 6]].map(([x, y, r], k) => (
+            <circle key={k} cx={x} cy={y} r={r} fill={coat.c} opacity={coat.o * 0.6} />
+          ))}
       </g>
     );
   }
@@ -109,7 +120,7 @@ export default function TongueMap() {
             ) : (
               <>
                 <TongueOutline fill={coat === 'dry' ? PALE : PINK} />
-                <g clipPath={`url(#${clip}-t)`}><Coating id={coat} /></g>
+                <g clipPath={`url(#${clip}-t)`}><Coating id={coat} gradient={`${clip}-coat`} /></g>
                 <TongueOutline fill="none" />
               </>
             )}

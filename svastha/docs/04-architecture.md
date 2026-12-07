@@ -209,6 +209,20 @@ Code: `src/engine/ama.ts` (tested in `ama.test.ts`). A teaching model of one day
 - **Ama clears** slowly once the stomach is nearly empty, five times faster overnight.
 - **The morning** is clear (ama below 0.5), a little ama (up to 2) or heavy. A steady day wakes clear and a rushed day heavy (tested), and the learner compares two days side by side on one scale.
 
+### 7.3.2 Ojas Meter
+
+Code: `src/engine/ojas.ts` (tested in `ojas.test.ts`). A teaching picture, not a measurement: nobody can measure ojas.
+
+- **The jar starts half full** (50 of 100). Each habit the learner says the day held moves it by its effect times 8: sleep and regular warm meals +2; milk or ghee, quiet time and time with loved ones +1; late screens, a quarrel and skipped meals −1; a day of worry, overwork and several drinks −2. The level stays between 0 and 100.
+- **Three bands:** below 30 is running low, above 70 is well stocked, and anything between is steady. Every move is listed with its reason; the drainers come from Charaka and Sushruta, and some builders are modern teaching (said on screen).
+
+### 7.3.3 Early signals check-ins
+
+Code: `src/engine/signals.ts` (tested in `signals.test.ts`). Lesson 7.2's radar: six early signals per dosha (eighteen, grouped by area of life rather than by dosha, so the list does not lead the answer).
+
+- **The leading dosha** is the one with the most ticked signals. A tie names every tied dosha, in Vata–Pitta–Kapha order, each with its gentle correction; nothing ticked is "a steady week". It shows a pattern, not a cause, and says so.
+- **Weeks** run Monday to Sunday by the device's date. Saving replaces this week's entry; the profile keeps the 26 newest (`checkins`), which go into the backup file (validated on import, up to 60). The radar draws this week's shape over faint outlines of the last three saved weeks, and lists up to eight.
+
 ### 7.4 Assessment scoring
 
 - Each answer adds its option's dosha scores × the domain weight (frame 1.5; body and digestion 1.0; mind, emotions, speech and memory 0.75). The weights are shown openly in lesson 4.3.

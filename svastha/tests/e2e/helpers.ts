@@ -58,15 +58,16 @@ export async function layoutProblems(page: Page): Promise<string[]> {
 }
 
 export const ROUTES = [
-  '/', '/learn', '/learn/1', '/learn/2', '/learn/3', '/learn/4', '/learn/5', '/learn/6', '/learn/1/cheat-sheet', '/learn/2/cheat-sheet',
-  '/learn/3/cheat-sheet', '/learn/4/cheat-sheet', '/learn/5/cheat-sheet', '/practice', '/practice/dosha-clock', '/practice/quick-dosha-quiz',
+  '/', '/learn', '/learn/1', '/learn/2', '/learn/3', '/learn/4', '/learn/5', '/learn/6', '/learn/7', '/learn/8', '/learn/1/cheat-sheet',
+  '/learn/2/cheat-sheet', '/learn/3/cheat-sheet', '/learn/4/cheat-sheet', '/learn/5/cheat-sheet', '/learn/6/cheat-sheet', '/learn/7/cheat-sheet', '/practice', '/practice/dosha-clock', '/practice/quick-dosha-quiz',
   '/practice/dosha-simulator', '/practice/assessment', '/practice/dosha-profile', '/practice/agni-simulator', '/practice/food-explorer',
   '/glossary', '/glossary/dosha', '/glossary/trayopastambha', '/glossary/prana-vayu', '/glossary/agni', '/glossary/ama', '/search?q=dosha',
   '/search?q=prana', '/search?q=agni', '/search?q=zzzz', '/cards', '/me', '/sources', '/disclaimer', '/about', '/no-such-page', '/welcome',
-  '/learn/6/1',
+  '/glossary/ojas', '/glossary/kriyakala', '/glossary/nadi-pariksha', '/search?q=ojas', '/search?q=pulse', '/learn/8/1',
 ];
 export const BUILT_LESSONS = [
   '1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3', '3.4', '3.5', '4.1', '4.2', '4.3', '4.4', '5.1', '5.2', '5.3', '5.4',
+  '6.1', '6.2', '6.3', '6.4', '7.1', '7.2', '7.3', '7.4',
 ];
 export const lessonPath = (id: string, folio = '') => `/learn/${id.replace('.', '/')}${folio ? `/${folio}` : ''}`;
 

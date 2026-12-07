@@ -183,3 +183,189 @@ test('ama through the day: a steady day wakes clear, a rushed one heavy, and a l
   await expect(dayA.locator('.ama-morning')).toContainText('Wakes clear');
   expect(errors).toEqual([]);
 });
+
+test('nourishment cascade: every picture and every tissue can be chosen, by pointer or keyboard', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/6/1/interactive');
+  for (const name of ['Irrigation channels', 'Pigeons at the threshing floor', 'Milk into curd']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.locator('.cascade-picture-name')).toContainText(name);
+  }
+  for (const tissue of ['Plasma', 'Blood', 'Muscle', 'Fat', 'Bone', 'Marrow', 'Reproductive tissue']) {
+    const bowl = page.getByRole('button', { name: new RegExp(`^${tissue},`) });
+    await bowl.click();
+    await expect(bowl).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.fire-panel .fire-title')).toContainText(tissue);
+  }
+  await page.getByRole('button', { name: /^Fat,/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.fire-panel .fire-title')).toContainText('Fat');
+  expect(errors).toEqual([]);
+});
+
+test('natural urges: thirteen answers end in a score and the full list, and it can start again', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/6/2/interactive');
+  for (let i = 1; i <= 13; i++) {
+    await expect(page.locator('.urge-card > .label')).toHaveText(`Urge ${i} of 13`);
+    await page.locator('.urge-choice').first().click();
+    await expect(page.locator('.urge-card .quiz-feedback')).toBeVisible();
+    await page.getByRole('button', { name: i < 13 ? 'Next urge' : 'See all thirteen' }).click();
+  }
+  await expect(page.locator('.urges-summary')).toHaveText(/^You matched \d+ of 13\.$/);
+  await expect(page.locator('.urges-list li')).toHaveCount(13);
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(page.locator('.urge-card > .label')).toHaveText('Urge 1 of 13');
+  expect(errors).toEqual([]);
+});
+
+test('channel flow: every channel shows every disturbance, each with an everyday example', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/6/3/interactive');
+  const channels = page.getByRole('group', { name: 'Channel', exact: true }).getByRole('button');
+  const states = page.getByRole('group', { name: 'What happens to the flow', exact: true });
+  const names: [string, string][] = [['Flood', 'Too much flow'], ['Block', 'Blockage'], ['Knot', 'Knots and swelling'], ['Divert', 'Flow out of its path'], ['Healthy', 'Healthy flow']];
+  await expect(channels).toHaveCount(5);
+  for (const channel of await channels.all()) {
+    await channel.click();
+    await expect(channel).toHaveAttribute('aria-pressed', 'true');
+    for (const [verb, name] of names) {
+      await states.getByRole('button', { name: verb, exact: true }).click();
+      await expect(page.locator('.fire-panel .fire-title')).toContainText(name);
+      await expect(page.locator('.fire-facts dd').first()).not.toBeEmpty();
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test('ojas meter: builders fill the jar, drainers empty it, with a reason for each', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/6/4/interactive');
+  await expect(page.locator('.ojas-band')).toHaveText('Ojas meter: Steady');
+  for (const b of ['Seven or more hours of sleep', 'Regular, warm meals', 'Milk or ghee with meals', 'Meditation or quiet time']) await page.getByLabel(b).check();
+  await expect(page.locator('.ojas-band')).toHaveText('Ojas meter: Well stocked');
+  await expect(page.locator('.ojas-reasons li')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Clear the day' }).click();
+  await expect(page.locator('.ojas-reasons li')).toHaveCount(0);
+  for (const d of ['A day of worry and stress', 'Overwork with no rest', 'Several alcoholic drinks']) await page.getByLabel(d).check();
+  await expect(page.locator('.ojas-band')).toHaveText('Ojas meter: Running low');
+  expect(errors).toEqual([]);
+});
+
+test('six-stage scrubber: the stages pass from self-care to professional care, with each dosha’s story', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/7/1/interactive');
+  const slider = page.locator('#scrub-stage');
+  const panel = page.locator('.scrub-panel');
+  await expect(panel.locator('.fire-title')).toContainText('Stage 1 of 6: Accumulation');
+  await expect(panel).toContainText('Signs Sushruta lists');
+  await slider.fill('3');
+  await expect(panel.locator('.fire-title')).toContainText('Stage 3 of 6: Spread');
+  await expect(page.locator('.zone-badge')).toHaveText('Self-care window');
+  await slider.fill('4');
+  await expect(page.locator('.zone-badge')).toHaveText('Professional care');
+  await expect(panel).not.toContainText('Signs Sushruta lists');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Stage 4 of 6: Localisation');
+  await page.getByRole('button', { name: 'Pitta', exact: true }).click();
+  await expect(page.locator('.scrub-where')).toContainText('around the navel');
+  await expect(panel).toContainText('It settles in the skin');
+  await page.getByRole('button', { name: 'Kapha', exact: true }).click();
+  await slider.fill('6');
+  await expect(page.locator('.scrub-svg')).toHaveAttribute('aria-label', /^Kapha at stage 6, Differentiation\. /);
+  expect(errors).toEqual([]);
+});
+
+test('early signals radar: ticks point to a dosha, a saved week comes back, and clearing can be undone', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/7/2/interactive');
+  const result = page.locator('.radar-result .ix-panel-title');
+  await expect(result).toHaveText('Nothing ticked yet. A steady week, or tick what you noticed.');
+  for (const s of ['Dry skin or chapped lips', 'Wind or bloating', 'Worry or a racing mind', 'Acid or heartburn']) await page.getByLabel(s).check();
+  await expect(result).toHaveText('Most of your signals point to Vata.');
+  await expect(page.locator('.radar-svg')).toHaveAttribute('aria-label', 'Signals this week: Vata 3, Pitta 1 and Kapha 0, out of 6 each.');
+  await page.getByLabel('Feeling hot or flushed').check();
+  await page.getByLabel('Loose stools').check();
+  await expect(result).toHaveText('Your signals are split between Vata and Pitta.');
+  await expect(page.locator('.radar-fix')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Save this week' }).click();
+  await expect(page.locator('.radar-history li')).toHaveCount(1);
+  await expect(page.locator('.radar-history li')).toContainText('Vata 3, Pitta 3, Kapha 0');
+  // A fresh visit brings this week's ticks back.
+  await page.reload();
+  await expect(page.getByLabel('Loose stools')).toBeChecked();
+  await expect(page.getByRole('button', { name: 'Update this week' })).toBeDisabled();
+  await page.getByLabel('Loose stools').uncheck();
+  await page.getByRole('button', { name: 'Update this week' }).click();
+  await expect(page.locator('.radar-history li')).toHaveCount(1);
+  await expect(page.locator('.radar-history li')).toContainText('Vata 3, Pitta 2, Kapha 0');
+  await page.getByRole('button', { name: 'Clear saved weeks' }).click();
+  await expect(page.locator('.radar-history')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.locator('.radar-history li')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('consultation walk-through: nine cards in order, and any card by its number', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/7/3/interactive');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  for (const [i, name] of ['Pulse', 'Urine', 'Stool', 'Tongue', 'Voice', 'Touch', 'Eyes', 'Overall appearance'].entries()) {
+    await expect(page.locator('.walk-head .label')).toHaveText(`Card ${i + 1} of 9`);
+    await expect(page.locator('.walk-title')).toContainText(name);
+    await next.click();
+  }
+  await expect(page.locator('.walk-title')).toHaveText('At a consultation today');
+  await expect(page.locator('.walk-steps li')).toHaveCount(5);
+  await expect(page.locator('.walk-questions li')).toHaveCount(3);
+  // Next stays in place on the last card (Playwright will not click a button marked disabled, so force it).
+  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await next.click({ force: true });
+  await expect(page.locator('.walk-head .label')).toHaveText('Card 9 of 9');
+  await page.getByRole('button', { name: 'Card 3: Stool' }).click();
+  await expect(page.locator('.walk-title')).toContainText('Stool');
+  await expect(page.getByRole('button', { name: 'Card 3: Stool' })).toHaveAttribute('aria-current', 'step');
+  expect(errors).toEqual([]);
+});
+
+test('pulse demo: each dosha has its finger and movement, and a 30-second count gives beats a minute', async ({ page }) => {
+  await page.clock.install();
+  const errors = watchErrors(page);
+  await page.goto('/learn/7/4/interactive');
+  for (const [dosha, finger, animal] of [['Vata', 'Index finger', 'Snake'], ['Pitta', 'Middle finger', 'Frog'], ['Kapha', 'Ring finger', 'Swan']]) {
+    await page.getByRole('button', { name: dosha, exact: true }).click();
+    await expect(page.locator('.pulse-panel')).toContainText(finger!);
+    await expect(page.locator('.pulse-panel')).toContainText(animal!);
+    await expect(page.locator('.pulse-finger')).toHaveText(finger!);
+  }
+  await page.getByRole('button', { name: 'Start 30 seconds' }).click();
+  await expect(page.locator('.pulse-timer')).toHaveText('Counting: 30 seconds left');
+  await page.clock.runFor(31_000);
+  const beats = page.getByLabel('Beats in 30 seconds');
+  await expect(beats).toBeFocused();
+  await beats.fill('36');
+  await expect(page.locator('.pulse-result')).toHaveText('That is 72 beats a minute.');
+  await page.getByRole('button', { name: 'Count again' }).click();
+  await expect(page.locator('.pulse-timer')).toHaveText('Counting: 30 seconds left');
+  await page.getByRole('button', { name: 'Stop' }).click();
+  await expect(page.getByRole('button', { name: 'Start 30 seconds' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('tongue map: each zone has its region and dosha, each coating its two readings, and when to see a doctor', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/7/4/interactive-2');
+  const zones = [['Back', 'The colon and lower belly', 'Vata'], ['Middle', 'The stomach and small intestine', 'Pitta'], ['Front', 'The chest: heart and lungs', 'Kapha']];
+  for (const [zone, region, dosha] of zones) {
+    await page.getByRole('button', { name: zone, exact: true }).click();
+    await expect(page.locator('.tongue-panel')).toContainText(region!);
+    await expect(page.locator('.tongue-panel .dosha-word')).toHaveText(dosha!);
+  }
+  await expect(page.locator('.tongue-svg')).toHaveAttribute('aria-label', 'Front of the tongue highlighted. The chest: heart and lungs.');
+  await page.getByRole('button', { name: 'Coatings', exact: true }).click();
+  for (const coating of ['A thick white coating', 'A yellowish coating', 'Dry, rough or cracked', 'Pink, with a thin, clear coat']) {
+    await page.getByLabel(coating).check();
+    await expect(page.locator('.tongue-panel .fire-title')).toHaveText(coating);
+  }
+  await expect(page.locator('.tongue-doctor')).toContainText('three weeks');
+  expect(errors).toEqual([]);
+});

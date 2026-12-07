@@ -94,7 +94,8 @@ export function SixStageTimeline({ alt }: DiagramProps) {
         </g>
       ))}
       <path d={`M30 ${rowY(0)}V${rowY(2)}M30 ${rowY(3)}V${rowY(5)}`} stroke="var(--ink-muted)" strokeWidth="1.3" />
-      <path d={`M30 ${rowY(2) + 14}V${rowY(3) - 14}`} stroke="var(--ink-muted)" strokeWidth="1.3" strokeDasharray="3 3" />
+      {/* The link from stage 3 to stage 4 breaks around the second band's heading */}
+      <path d={`M30 ${rowY(2) + 14}V${bands[1]!.top - 2}M30 ${bands[1]!.top + 46}V${rowY(3) - 14}`} stroke="var(--ink-muted)" strokeWidth="1.3" strokeDasharray="3 3" />
       {STAGES.map((s, i) => {
         const y = rowY(i);
         return (

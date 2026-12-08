@@ -88,7 +88,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -299,6 +299,29 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.getByRole('group', { name: 'Suggest a routine for' }).getByRole('button', { name: 'Vata' }).click();
       await page.getByRole('button', { name: 'Use this suggestion' }).click();
       await page.locator('.rb-dosha').first().waitFor();
+    }],
+    ['season wheel on another season', '/learn/12/1/interactive', async () => {
+      await page.getByRole('button', { name: 'Next season' }).click();
+      await page.getByRole('button', { name: 'Next season' }).click();
+      await page.locator('.sw-card').waitFor();
+    }],
+    ['dosha tides in the rains', '/learn/12/2/interactive', async () => {
+      await page.getByRole('slider', { name: 'Time of year' }).fill('13');
+      await expect(page.locator('.tides-when')).toContainText('The rains');
+    }],
+    ['seasonal menus, a dish picked', '/learn/12/3/interactive', async () => {
+      await page.getByLabel('Suits').selectOption('pitta');
+      await page.getByRole('group', { name: 'Cooking' }).getByRole('button', { name: 'Global' }).click();
+      await page.locator('.season-dish button').first().click();
+      await page.locator('.season-dish.picked').waitFor();
+    }],
+    ['junction planner, all four done', '/learn/12/4/interactive', async () => {
+      for (const box of await page.locator('.jp-steps input[type="checkbox"]').all()) await box.check();
+      await expect(page.locator('.jp-progress')).toContainText('All four quarters done');
+    }],
+    ['seasons of a life at 65', '/learn/12/4/interactive-2', async () => {
+      await page.getByRole('slider', { name: 'Age' }).fill('65');
+      await expect(page.locator('.life-dosha')).toContainText('Turning from Pitta to Vata');
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

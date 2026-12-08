@@ -67,6 +67,9 @@ export const SIX_SEASONS: SeasonInfo[] = [
   },
 ];
 
+/** The six seasons by id. */
+export const SEASON_BY_ID = Object.fromEntries(SIX_SEASONS.map((s) => [s.id, s])) as Record<SeasonInfo['id'], SeasonInfo>;
+
 export type TemperateSeason = {
   dosha: Dosha;
   name: LText;

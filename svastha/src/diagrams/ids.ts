@@ -11,5 +11,6 @@ export const DIAGRAM_IDS = [
   'vata-plate', 'pitta-plate', 'kapha-plate', 'dual-venn', 'my-plate-svg',
   'clock-overlay', 'three-part-stomach', 'eight-factor-wheel', 'combination-chart', 'place-setting',
   'ideal-day-ring', 'morning-strip', 'evening-lamps', 'routine-timeline',
+  'year-wheel', 'dosha-tide-curves', 'season-grid', 'junction-band', 'life-stage-arc',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

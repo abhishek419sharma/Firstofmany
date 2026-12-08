@@ -67,7 +67,7 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     text: { en: 'A daily routine timed from your wake and sleep times and suited to your dosha: choose the practices, move the times, and star three to start with.' },
   },
   {
-    id: 'season-wheel', module: 12, built: false,
+    id: 'season-wheel', module: 12, lesson: '12.1', built: true,
     title: { en: 'Season Wheel' },
     text: { en: 'The six seasons as a wheel: what builds, flares and settles in each, and how to adjust food and routine.' },
   },

@@ -988,3 +988,162 @@ test('routine builder: the suggestion, practices on and off, times, three to sta
   await expect(page.locator('.rb-ix')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+/** Module 12's tools read the date: pin it to 20 February 2027, in late winter by the classical north Indian calendar. */
+async function lateWinter(page: Page) {
+  await page.clock.setFixedTime(new Date('2027-02-20T10:00:00Z'));
+}
+
+test('season wheel: today’s season, the others by button, key and click, the cheat sheet and dates for the south', async ({ page }) => {
+  const errors = watchErrors(page);
+  await lateWinter(page);
+  await page.goto('/learn/12/1/interactive');
+  const chips = page.getByRole('group', { name: 'Choose a season' });
+  const card = page.locator('.sw-card');
+  await expect(chips.getByRole('button', { name: /śiśira/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card).toContainText('Where you live: 15 January to 14 March. Dates from the classical calendar for north India.');
+  await expect(card).toContainText('Today is day 37 of 59 of this season where you live.');
+  await expect(card.locator('.cycle-chips')).toContainText('Kapha builds');
+  await page.getByRole('button', { name: 'Next season' }).click();
+  await expect(chips.getByRole('button', { name: /vasanta/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card).toContainText('Where you live: 15 March to 14 May.');
+  await expect(card.locator('.cycle-chips')).toContainText('Kapha flares');
+  await chips.getByRole('button', { name: /vasanta/ }).press('End');
+  await expect(chips.getByRole('button', { name: /hemanta/ })).toBeFocused();
+  await expect(card).toContainText('Where you live: 15 November to 14 January.');
+  await page.locator('.sw-wheel svg text', { hasText: 'varṣā' }).click();
+  await expect(chips.getByRole('button', { name: /varṣā/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.sw-wheel > svg')).toHaveAttribute('aria-label', /Selected: varṣā, the rains\. Where you live: 15 July to 14 September\. Today’s season: śiśira, late winter\./);
+  await page.goto('/learn/12/cheat-sheet');
+  const sheet = page.locator('.sheet-seasons');
+  await expect(sheet).toContainText('Next junction: late winter to spring, from 8 March to 21 March.');
+  await expect(sheet).toContainText('Take the assessment in Module 4 to see your season to watch.');
+  await expect(sheet.locator('li')).toHaveCount(6);
+  await expect(sheet.locator('li.now')).toContainText('Late winter');
+  await page.goto('/practice/season-wheel');
+  await withProfile(page, { region: { seasonModel: 'indian-six', hemisphere: 'south' } });
+  await expect(chips.getByRole('button', { name: /varṣā/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card).toContainText('Where you live: 15 January to 14 March. South of the equator: the classical dates moved six months on.');
+  expect(errors).toEqual([]);
+});
+
+test('dosha tides: the marker starts at today, the slider and play move it, and the learner’s own seasons', async ({ page }) => {
+  const errors = watchErrors(page);
+  await lateWinter(page);
+  await page.goto('/learn/12/2/interactive');
+  const slider = page.getByRole('slider', { name: 'Time of year' });
+  const states = page.locator('.tides-states');
+  await expect(slider).toHaveValue('2');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Late winter, around 15 February');
+  await expect(states).toContainText('Kapha builds');
+  await expect(states).toContainText('Vata at rest');
+  await expect(states).toContainText('Pitta at rest');
+  await expect(page.locator('.tides-ix')).toContainText('Take the assessment in Module 4');
+  await slider.fill('5');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Spring, around 1 April');
+  await expect(page.locator('.tides-ix > svg')).toHaveAttribute('aria-label', /Spring, around 1 April: Kapha flares, Vata at rest, Pitta at rest\./);
+  await page.getByRole('button', { name: 'Play the year' }).click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(slider).toHaveValue('6');
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByRole('button', { name: 'Play the year' })).toHaveAttribute('aria-pressed', 'false');
+  await withProfile(page, { results: { prakriti: RESULTS.prakriti } });
+  await expect(page.locator('.tides-mine')).toHaveText('Your dominant dosha is Pitta: act in the rains, watch out in autumn.');
+  await slider.fill('12');
+  await expect(states).toContainText('Pitta builds (yours)');
+  await expect(page.locator('.tides-mine')).toContainText('This is your season to act');
+  await slider.fill('16');
+  await expect(page.locator('.tides-mine')).toContainText('This is your season to watch');
+  expect(errors).toEqual([]);
+});
+
+test('seasonal menus: the season under way, filters for diet, dosha and cooking, and a dish to try', async ({ page }) => {
+  const errors = watchErrors(page);
+  await lateWinter(page);
+  await page.goto('/learn/12/3/interactive');
+  // A select inside its label takes the chosen option into its name: match the start.
+  const season = page.getByRole('combobox', { name: /^Season/ });
+  const status = page.locator('.season-menus > p.hint[role="status"]');
+  await expect(season).toHaveValue('shishira');
+  await expect(season.locator('option:checked')).toHaveText('Late winter (now)');
+  await expect(status).toHaveText('8 dishes for late winter');
+  await page.getByLabel('Diet').selectOption('vegetarian');
+  await expect(status).toHaveText('7 dishes for late winter');
+  await page.getByLabel('Suits').selectOption('kapha');
+  await expect(status).toHaveText('5 dishes for late winter');
+  await page.getByRole('group', { name: 'Cooking' }).getByRole('button', { name: 'Global' }).click();
+  await expect(status).toHaveText('1 dish for late winter');
+  const dish = page.locator('.season-dish');
+  await expect(dish).toHaveCount(1);
+  await dish.getByRole('button', { name: /^Try .+ this week$/ }).click();
+  await expect(dish.getByRole('button')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.season-pick')).toHaveText(/^Your pick for this week: .+\.$/);
+  await season.selectOption('hemanta');
+  await page.getByRole('group', { name: 'Cooking' }).getByRole('button', { name: 'All' }).click();
+  await expect(status).toHaveText(/^\d+ dishes for early winter$/);
+  expect(errors).toEqual([]);
+});
+
+test('junction planner: the next junction with dated steps, the ones around it, steps ticked and a habit', async ({ page }) => {
+  const errors = watchErrors(page);
+  await lateWinter(page);
+  await page.goto('/learn/12/4/interactive');
+  const card = page.locator('.jp-card');
+  const progress = page.locator('.jp-progress');
+  const steps = page.locator('.jp-steps > li');
+  await expect(card).toContainText('Your next change of season');
+  await expect(card.getByRole('heading')).toContainText('Late winter to Spring');
+  await expect(card).toContainText('The junction runs from 8 March to 21 March. Spring begins on 15 March.');
+  await expect(steps).toHaveCount(4);
+  await expect(steps.nth(0)).toContainText('Step 1, from 8 March');
+  await expect(steps.nth(3)).toContainText('Step 4, from 19 March');
+  await steps.nth(0).getByRole('checkbox').check();
+  await expect(progress).toHaveText('1 of 4 steps done');
+  for (let i = 1; i < 4; i++) await steps.nth(i).getByRole('checkbox').check();
+  await expect(progress).toHaveText('All four quarters done: the new season’s regimen is now yours.');
+  await page.getByRole('button', { name: 'Later junction' }).click();
+  await expect(card.getByRole('heading')).toContainText('Spring to Summer');
+  await expect(card).toContainText('Another change of season');
+  await expect(progress).toHaveText('0 of 4 steps done');
+  await page.getByRole('button', { name: 'Earlier junction' }).click();
+  await page.getByRole('button', { name: 'Earlier junction' }).click();
+  await expect(card.getByRole('heading')).toContainText('Early winter to Late winter');
+  await expect(card).toContainText('This junction has passed.');
+  await page.getByRole('button', { name: 'Later junction' }).click();
+  await expect(progress).toContainText('All four quarters done');
+  await page.getByRole('button', { name: 'Add step 1 to my habits' }).click();
+  await expect(page.locator('.jp-ix .added')).toHaveText('Added to your habits.');
+  await page.goto('/me');
+  await expect(page.locator('#habits')).toContainText('Lighten one meal');
+  expect(errors).toEqual([]);
+});
+
+test('seasons of a life: each classic’s stage and the leading dosha by age, where they disagree, and energy use', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/12/4/interactive-2');
+  const slider = page.getByRole('slider', { name: 'Age' });
+  const facts = page.locator('.life-facts');
+  const dosha = page.locator('.life-dosha');
+  const energy = page.locator('.life-energy');
+  await expect(slider).toHaveValue('35');
+  await expect(facts).toContainText('the middle years (16 to 70)');
+  await expect(facts).toContainText('the middle years (30 to 60)');
+  await expect(dosha).toContainText('Leading dosha: Pitta');
+  await expect(energy).toContainText('about 100% of the adult level');
+  await slider.fill('10');
+  await expect(slider).toHaveAttribute('aria-valuetext', '10 years');
+  await expect(facts).toContainText('childhood (birth to 16)');
+  await expect(facts).toContainText('the young years (birth to 30)');
+  await expect(dosha).toContainText('Leading dosha: Kapha');
+  await expect(energy).toContainText('about 125% of the adult level');
+  await slider.fill('20');
+  await expect(dosha).toContainText('Turning from Kapha to Pitta: the two classics draw the line in different places.');
+  await slider.fill('65');
+  await expect(dosha).toContainText('Turning from Pitta to Vata');
+  await slider.fill('98');
+  await expect(energy).toContainText('The study’s oldest people were 95');
+  await slider.fill('0');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Birth');
+  await expect(page.locator('.life-ix > svg')).toHaveAttribute('aria-label', 'At Birth: Sushruta, childhood (birth to 16); Charaka, the young years (birth to 30)');
+  expect(errors).toEqual([]);
+});

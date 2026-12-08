@@ -15,6 +15,7 @@ const m08 = () => import('./m08');
 const m09 = () => import('./m09');
 const m10 = () => import('./m10');
 const m11 = () => import('./m11');
+const m12 = () => import('./m12');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -67,6 +68,11 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'morning-strip': lazy(() => m11().then((m) => ({ default: m.MorningStrip }))),
   'evening-lamps': lazy(() => m11().then((m) => ({ default: m.EveningLamps }))),
   'routine-timeline': lazy(() => m11().then((m) => ({ default: m.RoutineTimeline }))),
+  'year-wheel': lazy(() => m12().then((m) => ({ default: m.YearWheel }))),
+  'dosha-tide-curves': lazy(() => m12().then((m) => ({ default: m.DoshaTideCurves }))),
+  'season-grid': lazy(() => m12().then((m) => ({ default: m.SeasonGrid }))),
+  'junction-band': lazy(() => m12().then((m) => ({ default: m.JunctionBand }))),
+  'life-stage-arc': lazy(() => m12().then((m) => ({ default: m.LifeStageArc }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

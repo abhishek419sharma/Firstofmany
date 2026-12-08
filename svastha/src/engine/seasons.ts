@@ -67,7 +67,8 @@ export type SeasonNow<K extends string = string> = {
   junction: Junction | null;
 };
 
-function boundariesFor<K extends string>(keys: K[], starts: Record<K, { month: number; day: number }>, shift: number, year: number) {
+/** Every season start from two years back to next year, in date order. */
+export function boundariesFor<K extends string>(keys: K[], starts: Record<K, { month: number; day: number }>, shift: number, year: number) {
   const list: { key: K; day: number }[] = [];
   for (const y of [year - 2, year - 1, year, year + 1]) {
     for (const k of keys) {
@@ -115,3 +116,4 @@ export function seasonToday(today: YMD, region: RegionSettings) {
   const three = region.seasonModel === 'temperate-three' ? threeSeasonNow(today, region.hemisphere) : null;
   return { six, three };
 }
+

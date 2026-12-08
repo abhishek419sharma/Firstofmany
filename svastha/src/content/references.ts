@@ -485,6 +485,28 @@ export const REFERENCES: Reference[] = [
     why: { en: '17 studies of a warm bath or shower before bed. Water at about 40–42.5 °C, one to two hours before bedtime, went with better self-rated sleep and falling asleep sooner, even after a soak of about ten minutes. The studies were small, and the findings are preliminary.' },
     checked: '2026-12-08',
   },
+  // ── Module 12 (checked 2026-12-08; see docs/05-source-checks.md) ──
+  {
+    id: 'tamerius-2013', kind: 'observational', authors: 'Tamerius JD, Shaman J, Alonso WJ, et al.', year: 2013,
+    title: 'Environmental predictors of seasonal influenza epidemics across temperate and tropical climates',
+    venue: 'PLoS Pathogens 9(3): e1003194', doi: '10.1371/journal.ppat.1003194', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3591336',
+    why: { en: 'Flu records from 78 places around the world, set against the weather. Flu peaked in cold, dry conditions in temperate places and in the most humid, rainy months in places that stay warm and humid all year. It shows that illness can follow the seasons; it says nothing about the doshas.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'who-boil-2015', kind: 'guideline', authors: 'World Health Organization', year: 2015,
+    title: 'Boil water (technical brief WHO/FWC/WSH/15.02)',
+    venue: 'World Health Organization, Geneva', url: 'https://www.who.int/publications/i/item/WHO-FWC-WSH-15.02',
+    why: { en: 'The scientific basis for the WHO’s advice to boil drinking water: bringing water to a rolling boil is enough to inactivate the bacteria, viruses and protozoa that cause disease. It also advises letting the water cool without adding ice and storing it covered.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'pontzer-2021', kind: 'observational', authors: 'Pontzer H, Yamada Y, Sagayama H, et al.', year: 2021,
+    title: 'Daily energy expenditure through the human life course',
+    venue: 'Science 373(6556): 808–812', doi: '10.1126/science.abe5017', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8370708',
+    why: { en: 'Daily energy use measured in more than 6,000 people aged from eight days to 95 years. Adjusted for body size, it peaked at about one year of age, fell to adult levels by about 20, held steady from 20 to 60 and declined after 60.' },
+    checked: '2026-12-08',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

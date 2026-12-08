@@ -1735,6 +1735,92 @@ html[data-theme="dark"] {
   .routine-summary h3 { font-size: 1.05rem; margin: 0 0 6px; }
   .routine-summary p { margin: 0 0 6px; }
 
+  /* ── Module 12: season wheel, dosha tides, seasonal menus, junction planner, seasons of a life ── */
+  .sw-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 8px; }
+  @media (min-width: 640px) { .sw-chips { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .sw-chip { display: grid; justify-items: center; gap: 1px; min-height: 52px; padding: 6px 4px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; line-height: 1.2; }
+  .sw-chip .iast { font-size: .9375rem; }
+  .sw-chip-en { font-size: .75rem; color: var(--ink-muted); }
+  .sw-chip[aria-pressed="true"] { background: var(--turmeric-tint); border-color: var(--turmeric-strong); box-shadow: inset 0 0 0 1px var(--turmeric-strong); }
+  .sw-chip[aria-pressed="true"] .sw-chip-en { color: var(--ink); }
+  .sw-now { display: inline-block; margin-inline-start: 6px; padding: 1px 7px; border-radius: 999px; background: var(--kumkum); color: var(--on-solid); font: 700 .6875rem/1.4 var(--f-body); letter-spacing: .04em; vertical-align: 2px; }
+  .sw-chip .sw-now { margin: 2px 0 0; }
+  .sw-wheel { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 2px; margin: 0 0 8px; }
+  .sw-wheel svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+  .sw-card h3 { font-size: 1.2rem; margin: 0 0 4px; }
+  .sw-card-en { font-family: var(--f-body); font-size: 1rem; font-weight: 600; }
+  .sw-card p { margin: 0 0 8px; }
+  .sw-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px 12px; margin: 8px 0 10px; }
+  .sw-facts div { padding: 6px 10px; border-radius: 8px; background: var(--paper-sunk); }
+  .sw-facts dt { font: 600 .75rem/1.3 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--sandal-text); }
+  .sw-facts dd { margin: 0; font-weight: 600; }
+  .sw-card h4 { margin: 10px 0 4px; }
+  .sw-lists { display: grid; gap: 4px 16px; }
+  @media (min-width: 640px) { .sw-lists { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sw-lists ul { margin: 0 0 6px; padding-left: 1.2em; font-size: .9375rem; }
+
+  .tides-ix > svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto 8px; }
+  .tides-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 6px; }
+  .tides-slider { flex: 1 1 200px; display: grid; gap: 2px; min-width: 0; }
+  .tides-slider input { width: 100%; accent-color: var(--indigo); }
+  .tides-when { margin: 0 0 6px; }
+  .tides-states { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
+  .tides-states li { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--d); border-radius: 8px; background: var(--surface); }
+  .tides-states li .icon { flex: none; color: var(--d-text); margin-top: 3px; }
+  .tides-states li.tide-flares { background: var(--d-tint); }
+  .tides-mine { padding: 8px 12px; border-radius: 8px; background: var(--indigo-tint); }
+
+  .season-menu { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 10px; }
+  @media (min-width: 640px) { .season-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .season-dish { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .season-dish.picked { border-color: var(--turmeric-strong); box-shadow: inset 0 0 0 1px var(--turmeric-strong); }
+  .season-dish h3 { font-size: 1.05rem; margin: 0; }
+  .season-dish p { margin: 0; }
+  .season-dish .btn { align-self: flex-start; margin-top: auto; }
+  .season-dish-effects { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .875rem; }
+  .season-dish-effects .calms { color: var(--neem); font-weight: 600; }
+  .season-dish-effects .raises { color: var(--kumkum); font-weight: 600; }
+  .season-pick { font-weight: 600; margin: 0 0 6px; }
+  .season-pick:empty { display: none; }
+
+  .jp-card h3 { font-size: 1.2rem; margin: 2px 0 6px; }
+  .jp-sa { font-family: var(--f-body); font-size: .9375rem; font-weight: 400; color: var(--ink-muted); }
+  .jp-card p { margin: 0 0 8px; }
+  .jp-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jp-steps { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; gap: 8px; counter-reset: none; }
+  .jp-steps li { margin: 0; padding: 10px 14px 4px; border: 1px solid var(--line); border-left: 4px solid var(--neem); border-radius: 8px; background: var(--surface); }
+  .jp-steps li.done { background: var(--neem-tint); }
+  .jp-steps h4 { margin: 2px 0 2px; font-size: 1rem; }
+  .jp-steps p { margin: 0 0 4px; }
+  .jp-steps .label { margin: 0; }
+  .jp-progress { font-weight: 600; margin: 0 0 8px; }
+  .jp-ix .added { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--neem); margin: 0 0 8px; }
+  .jp-ix > .btn { margin: 0 0 8px; }
+
+  .life-ix > svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto 6px; }
+  .life-slider { display: grid; gap: 4px; margin: 0 0 10px; }
+  .life-slider .label b { color: var(--ink); letter-spacing: 0; text-transform: none; font-size: .9375rem; }
+  .life-slider input { width: 100%; accent-color: var(--indigo); }
+  .life-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 12px; margin: 0 0 10px; }
+  .life-facts div { padding: 6px 10px; border-radius: 8px; background: var(--paper-sunk); }
+  .life-facts dt { font: 600 .75rem/1.3 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--sandal-text); }
+  .life-facts dd { margin: 0; }
+  .life-dosha p { margin: 0 0 4px; display: flex; align-items: center; gap: 6px; }
+  .life-dosha p .icon { color: var(--d-text); }
+  .life-dosha ul { margin: 0 0 4px; padding-left: 1.2em; }
+  .life-dosha li b { color: var(--d-text); }
+  .life-energy { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .life-energy p { margin: 0 0 6px; }
+  .life-meter { position: relative; height: 8px; border-radius: 4px; background: var(--line); margin: 4px 0 8px; }
+  .life-meter span { display: block; height: 100%; border-radius: inherit; background: var(--indigo); }
+  /* The adult level, which the text's percentage is measured against. */
+  .life-meter i { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); }
+
+  .sheet-seasons h2 { margin: 0 0 4px; }
+  .sheet-personal .sheet-season-list { list-style: none; padding: 0; margin: 0; font-size: .9375rem; }
+  .sheet-season-list li { margin: 0 0 2px; }
+  .sheet-season-list li.now b { color: var(--kumkum); }
+
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {
     .page { padding-inline: 12px; }
@@ -1783,6 +1869,7 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   .sheet-foods-table th, .sheet-foods-table td { padding: 1.5pt 3pt; }
   .sheet-day { font-size: 8.5pt; }
   .sheet-personal .sheet-routine-list { columns: 2; column-gap: 10pt; }
+  .sheet-personal .sheet-season-list { font-size: 8.5pt; line-height: 1.3; }
   /* My Foods on a page of its own: the full width for the table, the sample day below it. */
   .print-only { display: block !important; }
   .sheet-own-page { display: block; break-before: page; border: 0; padding: 0; margin: 0; }

@@ -15,6 +15,7 @@ import * as V8 from './visuals/m08';
 import * as V9 from './visuals/m09';
 import * as V10 from './visuals/m10';
 import * as V11 from './visuals/m11';
+import * as V12 from './visuals/m12';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
@@ -158,12 +159,23 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     PRACTICE_TEXT: V11.PRACTICE_TEXT, ROUTINE_TITLE: V11.ROUTINE_TITLE, ROUTINE_TEXT: V11.ROUTINE_TEXT, ROUTINE_TIMELINE: V11.ROUTINE_TIMELINE,
     ROUTINE_SHEET: V11.ROUTINE_SHEET, ROUTINE_SUMMARY: V11.ROUTINE_SUMMARY,
   },
+  '12.1': {
+    SEASON_TASTE: V12.SEASON_TASTE, SEASON_STRENGTH: V12.SEASON_STRENGTH, SEASON_HALF: V12.SEASON_HALF, YEAR_WHEEL: V12.YEAR_WHEEL,
+    SEASON_WHEEL_TITLE: V12.SEASON_WHEEL_TITLE, SEASON_WHEEL_TEXT: V12.SEASON_WHEEL_TEXT, SEASON_SHEET: V12.SEASON_SHEET,
+  },
+  '12.2': { DOSHA_TIDE_CURVES: V12.DOSHA_TIDE_CURVES, TIDES_TITLE: V12.TIDES_TITLE, TIDES_TEXT: V12.TIDES_TEXT },
+  '12.3': { SEASON_GRID: V12.SEASON_GRID, SEASON_MENUS: V12.SEASON_MENUS, SEASON_MENUS_TITLE: V12.SEASON_MENUS_TITLE, SEASON_MENUS_TEXT: V12.SEASON_MENUS_TEXT },
+  '12.4': {
+    JUNCTION_BAND: V12.JUNCTION_BAND, JUNCTION_SWAPS_SIX: V12.JUNCTION_SWAPS_SIX, JUNCTION_SWAPS_THREE: V12.JUNCTION_SWAPS_THREE,
+    JUNCTION_TITLE: V12.JUNCTION_TITLE, JUNCTION_TEXT: V12.JUNCTION_TEXT, LIFE_STAGE_ARC: V12.LIFE_STAGE_ARC, LIFE_TITLE: V12.LIFE_TITLE,
+    LIFE_TEXT: V12.LIFE_TEXT,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -355,6 +367,20 @@ describe('interactive data (Modules 2–3)', () => {
       [V11.ROUTINE_TIMELINE.label, ['{{wake}}', '{{sleep}}', '{{items}}']], [V11.ROUTINE_SHEET.saved, ['{{wake}}', '{{sleep}}']],
       [V11.ROUTINE_SHEET.suggested, ['{{who}}']], [V11.ROUTINE_SUMMARY.practices, ['{{n}}', '{{wake}}', '{{sleep}}']],
       [V11.ROUTINE_SUMMARY.windDown, ['{{time}}', '{{steps}}']],
+      [V12.YEAR_WHEEL.from, ['{{date}}']], [V12.SEASON_WHEEL_TEXT.today, ['{{day}}', '{{length}}']],
+      [V12.SEASON_WHEEL_TEXT.dates, ['{{start}}', '{{end}}']], [V12.SEASON_WHEEL_TEXT.three, ['{{season}}']],
+      [V12.SEASON_WHEEL_TEXT.junction, ['{{day}}', '{{from}}', '{{to}}']], [V12.SEASON_WHEEL_TEXT.wheelLabel, ['{{season}}', '{{dates}}', '{{today}}']],
+      [V12.TIDES_TEXT.when, ['{{season}}', '{{date}}']], [V12.TIDES_TEXT.rest, ['{{dosha}}']], [V12.TIDES_TEXT.chartLabel, ['{{when}}', '{{states}}']],
+      [V12.TIDES_TEXT.mine, ['{{dosha}}', '{{act}}', '{{watch}}']], [V12.SEASON_MENUS_TEXT.now, ['{{season}}']],
+      [V12.SEASON_MENUS_TEXT.yours, ['{{dosha}}']], [V12.SEASON_MENUS_TEXT.count, ['{{n}}', '{{season}}']], [V12.SEASON_MENUS_TEXT.countOne, ['{{season}}']],
+      [V12.SEASON_MENUS_TEXT.tastes, ['{{tastes}}']], [V12.SEASON_MENUS_TEXT.calms, ['{{doshas}}']], [V12.SEASON_MENUS_TEXT.raises, ['{{doshas}}']],
+      [V12.SEASON_MENUS_TEXT.pickFor, ['{{dish}}']], [V12.SEASON_MENUS_TEXT.picked, ['{{dish}}']], [V12.JUNCTION_TEXT.inNow, ['{{day}}']],
+      [V12.JUNCTION_TEXT.heading, ['{{from}}', '{{to}}']], [V12.JUNCTION_TEXT.window, ['{{start}}', '{{end}}', '{{to}}', '{{boundary}}']],
+      [V12.JUNCTION_TEXT.step, ['{{n}}', '{{date}}']], [V12.JUNCTION_TEXT.doneFor, ['{{n}}', '{{title}}']], [V12.JUNCTION_TEXT.progress, ['{{n}}']],
+      [V12.LIFE_TEXT.years, ['{{n}}']], [V12.LIFE_TEXT.leads, ['{{dosha}}']], [V12.LIFE_TEXT.turning, ['{{from}}', '{{to}}']],
+      [V12.LIFE_TEXT.energy, ['{{pct}}']], [V12.LIFE_TEXT.figure, ['{{age}}', '{{stage}}']], [V12.SEASON_SHEET.from, ['{{date}}']],
+      [V12.SEASON_SHEET.nextJunction, ['{{from}}', '{{to}}', '{{start}}', '{{end}}']], [V12.SEASON_SHEET.inJunction, ['{{day}}', '{{from}}', '{{to}}']],
+      [V12.SEASON_SHEET.watch, ['{{dosha}}', '{{act}}', '{{watch}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });
@@ -716,7 +742,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'my-plate', 'quick-dosha-quiz', 'routine-builder']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'my-plate', 'quick-dosha-quiz', 'routine-builder', 'season-wheel']);
   });
 
   it('the clock text lints cleanly', () => {
@@ -906,5 +932,38 @@ describe('interactive data (Module 11)', () => {
 
   it('every practice in the routine engine has its text', () => {
     expect(Object.keys(V11.PRACTICE_TEXT).sort()).toEqual([...PRACTICE_IDS].sort());
+  });
+});
+
+describe('interactive data (Module 12)', () => {
+  const SEASONS = ['shishira', 'vasanta', 'grishma', 'varsha', 'sharad', 'hemanta'] as const;
+
+  it('each season names one of the six tastes, and the tastes go round the year once', () => {
+    expect(new Set(Object.values(V12.SEASON_TASTE)).size).toBe(6);
+    expect(Object.keys(V12.SEASON_TASTE).sort()).toEqual([...SEASONS].sort());
+    expect(SEASONS.filter((s) => V12.SEASON_HALF[s] === 'taking')).toEqual(['shishira', 'vasanta', 'grishma']);
+    expect(SEASONS.map((s) => V12.SEASON_STRENGTH[s])).toEqual(['high', 'middling', 'low', 'low', 'middling', 'high']);
+  });
+
+  it('every seasonal menu offers real dishes, enough for every diet', () => {
+    for (const s of SEASONS) {
+      const list = V12.SEASON_MENUS[s];
+      expect(new Set(list.map((d) => d.id)).size, s).toBe(list.length);
+      for (const d of list) expect(DISH_BY_ID[d.id], `${s} ${d.id}`).toBeTruthy();
+      expect(list.length, s).toBeGreaterThanOrEqual(8);
+      for (const diet of ['vegetarian', 'vegan', 'jain', 'eggetarian', 'non-veg'] as const) {
+        expect(list.filter((d) => DISH_BY_ID[d.id]!.diets.includes(diet)).length, `${s} ${diet}`).toBeGreaterThanOrEqual(5);
+      }
+      expect(list.some((d) => DISH_BY_ID[d.id]!.cuisine === 'global'), `${s} has a global dish`).toBe(true);
+    }
+  });
+
+  it('every junction has four quarter steps, for the six seasons and the three', () => {
+    for (const s of SEASONS) expect(V12.JUNCTION_SWAPS_SIX[s], s).toHaveLength(4);
+    for (const d of ['vata', 'pitta', 'kapha'] as const) expect(V12.JUNCTION_SWAPS_THREE[d], d).toHaveLength(4);
+  });
+
+  it('the season grid has a tile for every season', () => {
+    expect(Object.keys(V12.SEASON_GRID.tiles).sort()).toEqual([...SEASONS].sort());
   });
 });

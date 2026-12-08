@@ -1039,6 +1039,54 @@ export const GLOSSARY: GlossaryTerm[] = [
     meaning: { en: 'Early winter, from about mid-November to mid-January: cool, with strong digestion.' },
     category: 'time', introducedIn: '12.1', seeAlso: ['ritu'],
   },
+  {
+    id: 'adana-kala', sa: { deva: 'आदानकाल', iast: 'ādānakāla' }, say: 'aa-DAA-nuh-KAA-luh',
+    meaning: { en: 'The half-year of taking, late winter to summer, when sun and wind draw strength away.' },
+    literal: { en: 'the time of taking' },
+    detail: { en: 'Late winter, spring and summer, while the sun moves north ({sa|uttarāyaṇa}). The bitter, astringent and pungent tastes grow strong, and bodily strength falls (Ashtanga Hridayam, Sutrasthana ch. 3).' },
+    category: 'time', introducedIn: '12.1', seeAlso: ['visarga-kala', 'ritu'],
+  },
+  {
+    id: 'visarga-kala', sa: { deva: 'विसर्गकाल', iast: 'visargakāla' }, say: 'vi-SUR-guh-KAA-luh',
+    meaning: { en: 'The half-year of giving back, the rains to early winter, when the moon restores strength.' },
+    literal: { en: 'the time of release' },
+    detail: { en: 'The rains, autumn and early winter, while the sun moves south ({sa|dakṣiṇāyana}). The sour, salty and sweet tastes grow strong, and strength returns (Ashtanga Hridayam, Sutrasthana ch. 3).' },
+    category: 'time', introducedIn: '12.1', seeAlso: ['adana-kala', 'ritu'],
+  },
+  {
+    id: 'prashama', sa: { deva: 'प्रशम', iast: 'praśama' }, say: 'PRUH-shuh-muh',
+    meaning: { en: 'Settling: the season in which a flared dosha calms down and returns to its usual level.' },
+    literal: { en: 'calming' },
+    detail: { en: 'The third step of the yearly tide in the Ashtanga Hridayam (Sutrasthana ch. 12): a dosha builds, flares, then settles, one season after another.' },
+    category: 'time', introducedIn: '12.2', seeAlso: ['sanchaya', 'prakopa', 'ritu'],
+  },
+  {
+    id: 'udvartana', sa: { deva: 'उद्वर्तन', iast: 'udvartana' }, say: 'ood-VUR-tuh-nuh',
+    meaning: { en: 'A brisk massage with dry herbal powder, a classical spring practice to reduce Kapha.' },
+    literal: { en: 'rubbing upward' },
+    category: 'practices', introducedIn: '12.3', seeAlso: ['abhyanga', 'ritucharya'],
+  },
+  {
+    id: 'hamsodaka', sa: { deva: 'हंसोदक', iast: 'haṃsodaka' }, say: 'hum-SO-duh-kuh',
+    meaning: { en: 'Water warmed by the sun by day and cooled by the moon at night: autumn’s drinking water.' },
+    literal: { en: 'swan water' },
+    detail: { en: 'Given in the Charaka Samhita’s chapter on the seasons (Sutrasthana ch. 6) for autumn, the season when Pitta flares.' },
+    category: 'food', introducedIn: '12.3', seeAlso: ['sharad', 'ritucharya'],
+  },
+  {
+    id: 'padamshika-krama', sa: { deva: 'पादांशिक क्रम', iast: 'pādāṃśika krama' }, say: 'paa-DAAM-shi-kuh KRUH-muh',
+    meaning: { en: 'Changing a habit by quarters: giving up the old and taking up the new a step at a time.' },
+    literal: { en: 'the way of quarters' },
+    detail: { en: 'From the Charaka Samhita (Sutrasthana ch. 7), which warns that a sudden change, even a good one, can itself cause illness.' },
+    category: 'practices', introducedIn: '12.4', seeAlso: ['ritu-sandhi'],
+  },
+  {
+    id: 'vayas', sa: { deva: 'वयस्', iast: 'vayas' }, say: 'VUH-yus',
+    meaning: { en: 'Age, or a stage of life: childhood, the middle years and old age.' },
+    literal: { en: 'age' },
+    detail: { en: 'Kapha predominates in childhood, Pitta in the middle years and Vata in old age (Ashtanga Hridayam, Sutrasthana ch. 1). Sushruta starts old age at 70, Charaka at 60.' },
+    category: 'time', introducedIn: '12.4', seeAlso: ['ritu'],
+  },
 ];
 
 export const TERMS: Record<string, GlossaryTerm> = Object.fromEntries(GLOSSARY.map((t) => [t.id, t]));

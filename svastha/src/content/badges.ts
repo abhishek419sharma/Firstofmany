@@ -61,6 +61,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 11, Dinacharya, the Ideal Day.' },
   },
   {
+    id: 'turn-of-seasons', emblem: 'wheel', rule: { kind: 'module-complete', module: 'm12' },
+    title: { en: 'Turn of the Seasons' },
+    description: { en: 'Completed Module 12, Ritucharya, Living with the Seasons.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

@@ -110,6 +110,12 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'See a doctor if poor sleep lasts more than a few weeks, if you **snore loudly and stop breathing** in your sleep, or if you struggle to stay awake in the day. These can be signs of treatable conditions such as insomnia or sleep apnoea.' },
     placement: 'inline',
   },
+  {
+    id: 'seasonal-cleansing',
+    title: { en: 'Seasonal cleansing is medical treatment' },
+    text: { en: 'The classical seasonal cleanses, such as therapeutic vomiting, purging and medicated enemas, are **medical procedures**. They need a qualified Ayurvedic doctor to judge whether you are fit for them and to supervise them. **Never try them at home.** Module 18 explains what they involve. The everyday seasonal advice in these lessons, about food, routine and sleep, is safe for most healthy adults.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

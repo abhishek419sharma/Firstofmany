@@ -133,7 +133,9 @@ export function TasteDoshaMatrix({ alt }: DiagramProps) {
         <text x="34" y={rowY(6) - 2} style={{ ...label, fontSize: 12.5 }}>{l(MATRIX_DIAGRAM.calms)}</text>
         <Arrow x={108} y={rowY(6) - 6} up colour="var(--kumkum)" />
         <text x="120" y={rowY(6) - 2} style={{ ...label, fontSize: 12.5 }}>{l(MATRIX_DIAGRAM.raises)}</text>
-        <text x="8" y={rowY(6) + 20} style={{ ...note, fontSize: 12.5 }}>{l(MATRIX_DIAGRAM.legend)}</text>
+        <text x="8" y={rowY(6) + 20} style={{ ...note, fontSize: 12.5 }}>
+          {wrap(l(MATRIX_DIAGRAM.legend), 54).map((ln, k) => <tspan key={k} x="8" dy={k ? 15 : 0}>{ln}</tspan>)}
+        </text>
       </g>
     </svg>
   );
@@ -178,7 +180,7 @@ export function ViryaThermometer({ alt }: DiagramProps) {
       <text x="52" y="22" textAnchor="middle" style={{ ...label, fontSize: 13, fill: 'var(--kumkum)' }}>{l(THERMO_DIAGRAM.hot)}</text>
       {THERMO_BANDS.map((b, k) => {
         const y = TOP + k * BAND;
-        const lines = wrap(b.foods.map((x) => l(x.name) + (x.star ? ' ★' : '')).join(', '), 38);
+        const lines = wrap(b.foods.map((x) => l(x.name) + (x.star ? '\u00a0★' : '')).join(', '), 38);
         return (
           <g key={b.level}>
             <rect x="80" y={y + 2} width="276" height={BAND - 4} rx="10" fill={BAND_WASH[b.level]} />
@@ -242,14 +244,18 @@ export function DigestionTimeline({ alt }: DiagramProps) {
   const l = useL();
   const PX = [5, 130, 255];
   const prabhava = wrap(l(DIGESTION_DIAGRAM.prabhava), 44);
+  /** The cards grow to fit the longest "when" line; everything below moves down with them. */
+  const whenLines = Math.max(...JOURNEY_STAGES.map((s) => wrap(l(s.when), 15).length));
+  const cardH = 142 + whenLines * 13;
+  const dy = cardH - 168;
   return (
-    <svg viewBox={`0 0 360 ${336 + (prabhava.length - 1) * 15}`} role="img" aria-label={alt} style={{ maxWidth: 460, margin: '0 auto' }}>
+    <svg viewBox={`0 0 360 ${336 + dy + (prabhava.length - 1) * 15}`} role="img" aria-label={alt} style={{ maxWidth: 460, margin: '0 auto' }}>
       {JOURNEY_STAGES.map((s, i) => {
         const x = PX[i]!;
         const when = wrap(l(s.when), 15);
         return (
           <g key={s.id}>
-            <rect x={x} y="6" width="100" height="168" rx="12" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.1" />
+            <rect x={x} y="6" width="100" height={cardH} rx="12" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.1" />
             <StageIcon i={i} cx={x + 50} cy={56} />
             <text x={x + 50} y="112" textAnchor="middle" style={{ ...label, fontSize: 14 }}>{l(s.name)}</text>
             <text x={x + 50} y="128" textAnchor="middle" style={{ ...iast, fontSize: 12.5 }} lang="sa-Latn">{s.sa.iast}</text>
@@ -260,7 +266,8 @@ export function DigestionTimeline({ alt }: DiagramProps) {
           </g>
         );
       })}
-      <path d="M305 174V192" stroke="var(--ink-muted)" strokeWidth="1.2" strokeDasharray="3 3" />
+      <path d={`M305 ${6 + cardH}V${192 + dy}`} stroke="var(--ink-muted)" strokeWidth="1.2" strokeDasharray="3 3" />
+      <g transform={`translate(0 ${dy})`}>
       <rect x="5" y="192" width="350" height="92" rx="12" fill="var(--paper-sunk)" />
       {DIGESTION_DIAGRAM.rules.map((r, k) => {
         const y = 216 + k * 26;
@@ -279,6 +286,7 @@ export function DigestionTimeline({ alt }: DiagramProps) {
         {prabhava.map((ln, k) => <tspan key={k} x="42" dy={k ? 15 : 0}>{ln}</tspan>)}
       </text>
       <text x="42" y={326 + (prabhava.length - 1) * 15} style={{ ...iast, fontSize: 12 }} lang="sa-Latn">{DIGESTION_DIAGRAM.prabhavaSa.iast}</text>
+      </g>
     </svg>
   );
 }
@@ -333,8 +341,8 @@ export function ThaliAnatomy({ alt }: DiagramProps) {
       {[[-12, -10], [-2, 2], [-14, 6], [2, -14]].map(([dx, dy], k) => <circle key={k} cx={CX + dx!} cy={CY + dy!} r="1.8" fill="var(--sandal-strong)" opacity=".7" />)}
       <path d={`M${CX + 2} ${CY + 18}c2-22 34-22 36 0Z`} fill="var(--surface)" stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
       {[[12, 10], [20, 6], [27, 11], [17, 14], [24, 15]].map(([dx, dy], k) => <path key={k} d={`M${CX + dx!} ${CY + dy!}l2.4 -1.2`} stroke="var(--line-strong)" strokeWidth="1.2" strokeLinecap="round" />)}
-      <circle cx={CX - 34} cy={CY + 28} r="9" fill="var(--surface)" stroke={INK} strokeWidth="1.1" />
-      <text x={CX - 34} y={CY + 32} textAnchor="middle" style={{ ...label, fontSize: 11 }}>1</text>
+      <circle cx={CX - 10} cy={CY} r="9" fill="var(--surface)" stroke={INK} strokeWidth="1.1" />
+      <text x={CX - 10} y={CY + 4} textAnchor="middle" style={{ ...label, fontSize: 11 }}>1</text>
       {/* Six katoris round the rim */}
       {THALI_DIAGRAM.bowls.map((_, i) => {
         const [x, y] = polar(CX, CY, 66, -90 + i * 60);

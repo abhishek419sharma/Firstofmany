@@ -1417,7 +1417,7 @@ html[data-theme="dark"] {
   .thali-offdiet { color: var(--kumkum); }
   .thali-read { margin: 0 0 14px; }
   .thali-read > .label { margin: 0 0 6px; }
-  .thali-tastes { list-style: none; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .thali-tastes { list-style: none; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; }
   .thali-tastes li { display: flex; align-items: center; gap: 4px; margin: 0; padding: 5px 6px; border-radius: 8px; border: 1px dashed var(--line-strong); color: var(--ink-muted); font-size: .875rem; min-width: 0; }
   .thali-tastes li svg { width: 18px; height: 18px; flex: none; opacity: .45; }
   .thali-tastes li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

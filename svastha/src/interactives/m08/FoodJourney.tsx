@@ -31,7 +31,8 @@ export default function FoodJourney() {
   const viryaLabel = l(
     food.virya === 'heating' ? (food.strong ? JOURNEY_TEXT.stronglyHeating : JOURNEY_TEXT.heating) : food.strong ? JOURNEY_TEXT.stronglyCooling : JOURNEY_TEXT.cooling,
   );
-  const values = [food.tastes.map(tasteName).join(', '), viryaLabel, l(JOURNEY_TEXT.vipakaName[food.vipaka])];
+  const tastes = food.tastes.map(tasteName).join(', ');
+  const values = [tastes.charAt(0).toLocaleUpperCase() + tastes.slice(1), viryaLabel, l(JOURNEY_TEXT.vipakaName[food.vipaka])];
   /** Short labels for the track: the first taste, heating or cooling, and the after-effect. */
   const track = [l(TASTE_BY_ID[first].name), l(food.virya === 'heating' ? JOURNEY_TEXT.heating : JOURNEY_TEXT.cooling), l(TASTE_BY_ID[food.vipaka].name)];
   const s = JOURNEY_STAGES[stage]!;
@@ -73,7 +74,7 @@ export default function FoodJourney() {
         <h3 className="ix-panel-title">
           {values[stage]} <i className="iast" lang="sa-Latn">{s.sa.iast}</i>
         </h3>
-        <p className="journey-when">{l(s.when)}: {l(s.text)}</p>
+        <p className="journey-when">{l(s.when)}. {l(s.text)}</p>
         {stage === 0 && (
           <>
             <ul className="chip-list">

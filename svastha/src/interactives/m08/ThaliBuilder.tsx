@@ -281,7 +281,7 @@ export default function ThaliBuilder() {
             <h3 className="label">{l(THALI_TEXT.pairings)}</h3>
             <Segmented label={l(THALI_TEXT.meal)} value={meal} options={[{ value: 'lunch', label: l(THALI_TEXT.lunch) }, { value: 'dinner', label: l(THALI_TEXT.dinner) }]} onChange={setMeal} />
             {hits.length === 0 ? (
-              <p className="thali-all">{l(THALI_TEXT.noPairings)}</p>
+              items.length > 0 && <p className="thali-all">{l(THALI_TEXT.noPairings)}</p>
             ) : (
               <ul className="thali-hits">
                 {hits.map((h) => (

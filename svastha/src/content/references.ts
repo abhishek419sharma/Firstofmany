@@ -330,6 +330,62 @@ export const REFERENCES: Reference[] = [
     why: { en: 'The NHS advises seeing a dentist or GP for a mouth ulcer that lasts longer than three weeks.' },
     checked: '2026-12-07',
   },
+  {
+    id: 'chandrashekar-2006', kind: 'review', authors: 'Chandrashekar J, Hoon MA, Ryba NJP, Zuker CS', year: 2006,
+    title: 'The receptors and cells for mammalian taste',
+    venue: 'Nature 444(7117): 288–294', doi: '10.1038/nature05401',
+    why: { en: 'Review of taste biology: the tongue has dedicated receptor cells for five basic tastes, sweet, sour, salty, bitter and umami.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'caterina-1997', kind: 'laboratory', authors: 'Caterina MJ, Schumacher MA, Tominaga M, Rosen TA, Levine JD, Julius D', year: 1997,
+    title: 'The capsaicin receptor: a heat-activated ion channel in the pain pathway',
+    venue: 'Nature 389(6653): 816–824', doi: '10.1038/39807',
+    why: { en: 'Found the receptor that chilli’s capsaicin acts on: a channel on pain nerves that also responds to painful heat, which is why chilli feels hot.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'schobel-2014', kind: 'laboratory', authors: 'Schöbel N, Radtke D, Kyereme J, et al.', year: 2014,
+    title: 'Astringency is a trigeminal sensation that involves the activation of G protein-coupled signaling by phenolic compounds',
+    venue: 'Chemical Senses 39(6)', doi: '10.1093/chemse/bju014',
+    why: { en: 'People who could not taste on part of the tongue still felt astringency; it was lost only when the nerve of touch was blocked too. Astringency is carried mainly by the nerves of touch, not taste.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'ludy-2012', kind: 'meta-analysis', authors: 'Ludy MJ, Moore GE, Mattes RD', year: 2012,
+    title: 'The effects of capsaicin and capsiate on energy balance: critical review and meta-analyses of studies in humans',
+    venue: 'Chemical Senses 37(2): 103–121', doi: '10.1093/chemse/bjr100',
+    why: { en: 'Capsaicin from chilli slightly raises the body’s heat production and fat burning, especially at high doses; the authors call the effects small.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'rolls-1981-satiety', kind: 'trial', authors: 'Rolls BJ, Rolls ET, Rowe EA, Sweeney K', year: 1981,
+    title: 'Sensory specific satiety in man',
+    venue: 'Physiology & Behavior 27(1): 137–142', doi: '10.1016/0031-9384(81)90310-3',
+    why: { en: '32 adults: a food that had just been eaten became less pleasant than foods not eaten, and this shaped what they ate next.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'rolls-1981-variety', kind: 'trial', authors: 'Rolls BJ, Rowe EA, Rolls ET, Kingston B, Megson A, Gunary R', year: 1981,
+    title: 'Variety in a meal enhances food intake in man',
+    venue: 'Physiology & Behavior 26(2): 215–221', url: 'https://pure.psu.edu/en/publications/variety-in-a-meal-enhances-food-intake-in-man/',
+    why: { en: 'People ate more when a meal offered several foods in turn than when it offered one; the more different the foods, the bigger the effect.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'mariotti-2019', kind: 'review', authors: 'Mariotti F, Gardner CD', year: 2019,
+    title: 'Dietary protein and amino acids in vegetarian diets: a review',
+    venue: 'Nutrients 11(11): 2661', doi: '10.3390/nu11112661',
+    why: { en: 'Legumes, nuts and seeds give adults on vegetarian and vegan diets enough protein; worry about missing amino acids has been overstated.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'rioux-2014', kind: 'trial', authors: 'Rioux J, Thomson C, Howerter A', year: 2014,
+    title: 'A pilot feasibility study of whole-systems Ayurvedic medicine and yoga therapy for weight loss',
+    venue: 'Global Advances in Health and Medicine', url: 'https://pubmed.ncbi.nlm.nih.gov/24753993/',
+    why: { en: 'A small pilot with no comparison group: of 17 adults who began a three-month Ayurveda and yoga programme, 12 finished and lost about 3.5 kg on average.' },
+    checked: '2026-12-08',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

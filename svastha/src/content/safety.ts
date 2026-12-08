@@ -50,6 +50,30 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'Pulse and tongue reading take years of supervised training, and even trained practitioners often disagree. Nothing in this lesson can tell you what is wrong with you. For any symptom, see a qualified practitioner and your own doctor.' },
     placement: 'banner',
   },
+  {
+    id: 'food-first-aid',
+    title: { en: 'Your body’s answer comes first' },
+    text: { en: 'Food lists are guides, not rules. A **food allergy**, **coeliac disease** or a food that plainly disagrees with you outranks any dosha chart. If you have **diabetes, kidney disease, high blood pressure** or follow a diet your doctor or dietitian gave you, keep to it and ask before changing anything.' },
+    placement: 'inline',
+  },
+  {
+    id: 'food-worry',
+    title: { en: 'If food feels stressful' },
+    text: { en: 'No food is banned in Ayurveda, and these lessons are about adding good things, not cutting out whole groups. If you have, or have had, an **eating disorder**, or you notice yourself growing anxious or strict about food, put the food lists aside and talk to your doctor.' },
+    placement: 'inline',
+  },
+  {
+    id: 'iodised-salt',
+    title: { en: 'Rock salt has no added iodine' },
+    text: { en: 'Rock salt and most sea salts are not iodised, and iodised salt is a main source of iodine for many people. If you like rock salt, use it alongside iodised salt rather than instead of it, especially in **pregnancy** and for **children**.' },
+    placement: 'inline',
+  },
+  {
+    id: 'plant-diets',
+    title: { en: 'Planning a vegan or Jain menu' },
+    text: { en: 'Fully plant-based diets need a reliable source of **vitamin B12**, from fortified foods or a supplement, because plants do not provide it. Ask your doctor or a dietitian about B12, iron and iodine, especially for **children**, in **pregnancy** and in **older age**.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

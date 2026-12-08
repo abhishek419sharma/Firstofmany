@@ -809,6 +809,103 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail: { en: 'It is not described as a method by Charaka or Sushruta. It appears in later works, from the Sharngadhara Samhita onward.' },
     category: 'practices', introducedIn: '7.4', seeAlso: ['ashtavidha-pariksha'],
   },
+  // ── Lesson 8.1 ─────────────────────────────────────────────
+  {
+    id: 'rasa', sa: { deva: 'रस', iast: 'rasa' }, say: 'RUH-suh',
+    meaning: { en: 'Taste: the first thing you know about a food, felt on the tongue. Ayurveda counts six.' },
+    literal: { en: 'juice, essence, taste' },
+    detail: { en: 'The same word names rasa dhatu, the nourishing fluid made from digested food (Module 6). In food, rasa means taste: sweet, sour, salty, pungent, bitter or astringent.' },
+    category: 'food', introducedIn: '8.1', seeAlso: ['madhura', 'amla-rasa', 'lavana', 'katu', 'tikta', 'kashaya', 'rasa-dhatu'],
+  },
+  {
+    id: 'madhura', sa: { deva: 'मधुर', iast: 'madhura' }, say: 'MUD-hoo-ruh',
+    meaning: { en: 'Sweet taste: earth and water; heavy, oily and cool. The most nourishing taste.' },
+    category: 'food', introducedIn: '8.1', seeAlso: ['rasa'],
+  },
+  {
+    id: 'amla-rasa', sa: { deva: 'अम्ल', iast: 'amla' }, say: 'UM-luh',
+    meaning: { en: 'Sour taste: earth and fire; light, oily and hot. It wakes up the appetite.' },
+    detail: { en: 'Not to be confused with amla, the everyday Hindi name for amalaki, the sour fruit.' },
+    category: 'food', introducedIn: '8.1', seeAlso: ['rasa', 'amalaki'],
+  },
+  {
+    id: 'lavana', sa: { deva: 'लवण', iast: 'lavaṇa' }, say: 'LUH-vuh-nuh',
+    meaning: { en: 'Salty taste: water and fire; oily and hot. It softens and helps digestion.' },
+    category: 'food', introducedIn: '8.1', seeAlso: ['rasa'],
+  },
+  {
+    id: 'katu', sa: { deva: 'कटु', iast: 'kaṭu' }, say: 'kuh-TOO',
+    meaning: { en: 'Pungent taste: air and fire; light, dry and hot. It kindles digestion and clears congestion.' },
+    category: 'food', introducedIn: '8.1', seeAlso: ['rasa'],
+  },
+  {
+    id: 'tikta', sa: { deva: 'तिक्त', iast: 'tikta' }, say: 'TIK-tuh',
+    meaning: { en: 'Bitter taste: air and space; light, dry and cool. It cools and cleanses.' },
+    category: 'food', introducedIn: '8.1', seeAlso: ['rasa'],
+  },
+  {
+    id: 'kashaya', sa: { deva: 'कषाय', iast: 'kaṣāya' }, say: 'kuh-SHAA-yuh',
+    meaning: { en: 'Astringent taste: air and earth; dry, cool and binding. It dries and tightens.' },
+    category: 'food', introducedIn: '8.1', seeAlso: ['rasa'],
+  },
+  // ── Lesson 8.2 ─────────────────────────────────────────────
+  {
+    id: 'amalaki', sa: { deva: 'आमलकी', iast: 'āmalakī' }, say: 'AA-muh-luh-kee',
+    meaning: { en: 'Indian gooseberry, or amla: a sour fruit that, unusually, cools and does not raise Pitta.' },
+    detail: { en: 'Charaka names it as an exception to the rule that sour foods raise Pitta, and lists it among the foods fit for daily use.' },
+    category: 'herbs', introducedIn: '8.2', seeAlso: ['amla-rasa'],
+  },
+  // ── Lesson 8.3 ─────────────────────────────────────────────
+  {
+    id: 'virya', sa: { deva: 'वीर्य', iast: 'vīrya' }, say: 'VEER-yuh',
+    meaning: { en: 'Potency: a food’s active power, usually described as heating or cooling.' },
+    literal: { en: 'strength, power' },
+    category: 'food', introducedIn: '8.3', seeAlso: ['rasa', 'vipaka', 'ushna', 'shita'],
+  },
+  {
+    id: 'viruddha-ahara', sa: { deva: 'विरुद्ध आहार', iast: 'viruddha āhāra' }, say: 'vi-ROOD-duh aa-HAA-ruh',
+    meaning: { en: 'Incompatible food: a combination or preparation the texts say upsets the doshas, such as fish with milk.' },
+    literal: { en: 'opposed food' },
+    category: 'food', introducedIn: '8.3', seeAlso: ['virya', 'ahara'],
+  },
+  // ── Lesson 8.4 ─────────────────────────────────────────────
+  {
+    id: 'vipaka', sa: { deva: 'विपाक', iast: 'vipāka' }, say: 'vi-PAA-kuh',
+    meaning: { en: 'Post-digestive effect: what a food’s taste turns into after digestion, shaping its long-term action.' },
+    literal: { en: 'ripening, transformation' },
+    category: 'food', introducedIn: '8.4', seeAlso: ['rasa', 'virya', 'prabhava'],
+  },
+  {
+    id: 'prabhava', sa: { deva: 'प्रभाव', iast: 'prabhāva' }, say: 'pruh-BHAA-vuh',
+    meaning: { en: 'Special action: an effect that a substance’s taste, potency and vipaka cannot explain.' },
+    literal: { en: 'power, influence' },
+    category: 'food', introducedIn: '8.4', seeAlso: ['vipaka', 'virya'],
+  },
+  // ── Lesson 8.5 ─────────────────────────────────────────────
+  {
+    id: 'samskara', sa: { deva: 'संस्कार', iast: 'saṃskāra' }, say: 'sum-SKAA-ruh',
+    meaning: { en: 'Processing: cooking, soaking, grinding or mixing, which changes a food’s qualities.' },
+    literal: { en: 'preparing, refining' },
+    category: 'food', introducedIn: '8.5', seeAlso: ['guna'],
+  },
+  // ── Lesson 9.1 ─────────────────────────────────────────────
+  {
+    id: 'pathya', sa: { deva: 'पथ्य', iast: 'pathya' }, say: 'PUTH-yuh',
+    meaning: { en: 'Wholesome: what suits you and keeps you well at present.' },
+    literal: { en: 'fit for the path' },
+    category: 'food', introducedIn: '9.1', seeAlso: ['apathya', 'satmya'],
+  },
+  {
+    id: 'apathya', sa: { deva: 'अपथ्य', iast: 'apathya' }, say: 'uh-PUTH-yuh',
+    meaning: { en: 'Unwholesome: what does not suit you at present, though it may suit someone else.' },
+    category: 'food', introducedIn: '9.1', seeAlso: ['pathya'],
+  },
+  // ── Lesson 9.4 ─────────────────────────────────────────────
+  {
+    id: 'satmya', sa: { deva: 'सात्म्य', iast: 'sātmya' }, say: 'SAAT-myuh',
+    meaning: { en: 'What suits you by habit and nature: foods and routines your body has grown used to.' },
+    category: 'food', introducedIn: '9.4', seeAlso: ['pathya'],
+  },
   {
     id: 'dinacharya', sa: { deva: 'दिनचर्या', iast: 'dinacaryā' }, say: 'di-nuh-CHUR-yaa',
     meaning: { en: 'Daily routine: the rhythm of a healthy day.' },

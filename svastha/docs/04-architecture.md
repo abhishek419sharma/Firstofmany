@@ -270,6 +270,17 @@ Inputs: wake time, sleep time, sunrise and sunset, and the focus dosha. Output: 
 - **Snack:** offered to Vata and Pitta when lunch and dinner are more than 6 hours apart.
 - **Gentle flags:** sleeping after 22:00 ("the Pitta part of the night begins, when many people get a second wind"); waking well after sunrise ("the Kapha period can make mornings feel heavy").
 
+### 7.8.1 Daily routine, your day against the clock, and the wind-down
+
+Code: `src/engine/routine.ts` (tested in `routine.test.ts`).
+
+- **Eighteen practices,** each with its part of the day and usual length. The morning keeps the order of the Ashtanga Hridayam, Sutrasthana ch. 2 (wake, toilet, teeth and tongue, nasal drops, oil pulling, oil massage, exercise, bath), and each practice starts when the one before it ends. Warm water on waking and quiet time are later customs, tagged Modern.
+- **Suggested times:** breakfast waits until the morning is done (rounded up to the next quarter hour) and is never earlier than the meal planner's; lunch is at the meal planner's time but at least three hours after breakfast; the walks come 30 minutes after lunch and dinner; dinner is the meal planner's; the wind-down starts an hour before sleep and the foot massage 20 minutes before. Times round to 5 minutes, and anything after midnight but before waking counts as the same night (a 00:30 sleep is 1470 minutes).
+- **Suggestions by dosha** (modern teaching built on the classical routine): eleven to thirteen practices, with three to start with: Vata wake, oil massage and wind-down; Pitta lunch, the walk after dinner and wind-down; Kapha wake, exercise and dinner; anyone else wake, lunch and wind-down.
+- **The saved routine** holds each practice with an "HH:MM" time, up to three to start with and the date it was saved, in the profile and the backup. In the builder, moving the wake time carries the morning practices with it, and moving the sleep time carries the wind-down and foot massage; each time slider spans its own part of the day.
+- **Your day against the clock** (lesson 11.1) judges six times by today's sunrise and sunset: waking (by sunrise; within an hour after; later), exercise (before solar noon; later; none), the biggest meal (within two hours of solar noon; before sunset; after), dinner (three hours or more before sleep; two to three; less), screens away (an hour or more before sleep; half an hour to an hour; less) and sleep (by 10:30; by 11; later).
+- **The wind-down** (lesson 11.3) is a list of cards in the learner's order, timed back from the hour of sleep. Flags: under 45 minutes, over 90, no screens-off card, screens off less than an hour before sleep, and sleep after 11.
+
 ### 7.9 Plan generator (capstone)
 
 - **Inputs:** focus and type, diet, season, preferred cuisines, wake and sleep times, and the practices and habits the learner chose in earlier lessons.

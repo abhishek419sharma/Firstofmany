@@ -14,6 +14,7 @@ import * as V7 from './visuals/m07';
 import * as V8 from './visuals/m08';
 import * as V9 from './visuals/m09';
 import * as V10 from './visuals/m10';
+import * as V11 from './visuals/m11';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
@@ -30,6 +31,7 @@ import { cycleIn, SIX } from '@/engine/seasons';
 import { classify } from '@/engine/scoring';
 import { AGNI_RULES, DEFAULT_INPUTS, simulateAgni } from '@/engine/agni';
 import { SUPPER_TIMES } from '@/engine/ama';
+import { PRACTICE_IDS, windDown } from '@/engine/routine';
 import en from '@/i18n/en.json';
 
 const known = { terms: new Set(GLOSSARY.map((t) => t.id)), refs: new Set(REFERENCES.map((r) => r.id)) };
@@ -143,12 +145,25 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     PLACE_SETTING: V10.PLACE_SETTING, MINDFUL_TITLE: V10.MINDFUL_TITLE, MINDFUL_STEPS: V10.MINDFUL_STEPS, MINDFUL_TEXT: V10.MINDFUL_TEXT,
     FASTING_TITLE: V10.FASTING_TITLE, FASTING_CHECKS: V10.FASTING_CHECKS, FASTING_TEXT: V10.FASTING_TEXT, FASTING_BY_DOSHA: V10.FASTING_BY_DOSHA,
   },
+  '11.1': { IDEAL_DAY_RING: V11.IDEAL_DAY_RING, DAY_TITLE: V11.DAY_TITLE, DAY_TEXT: V11.DAY_TEXT, DAY_CHECKS: V11.DAY_CHECKS },
+  '11.2': {
+    MORNING_STRIP: V11.MORNING_STRIP, ABHYANGA_TITLE: V11.ABHYANGA_TITLE, ABHYANGA_CHECKS: V11.ABHYANGA_CHECKS, ABHYANGA_OILS: V11.ABHYANGA_OILS,
+    ABHYANGA_STEPS: V11.ABHYANGA_STEPS, ABHYANGA_TEXT: V11.ABHYANGA_TEXT,
+  },
+  '11.3': {
+    EVENING_LAMPS: V11.EVENING_LAMPS, WIND_DOWN_TITLE: V11.WIND_DOWN_TITLE, WIND_DOWN_CARDS: V11.WIND_DOWN_CARDS,
+    WIND_DOWN_SUGGESTED: V11.WIND_DOWN_SUGGESTED, WIND_DOWN_TEXT: V11.WIND_DOWN_TEXT, WIND_DOWN_FLAGS: V11.WIND_DOWN_FLAGS,
+  },
+  '11.4': {
+    PRACTICE_TEXT: V11.PRACTICE_TEXT, ROUTINE_TITLE: V11.ROUTINE_TITLE, ROUTINE_TEXT: V11.ROUTINE_TEXT, ROUTINE_TIMELINE: V11.ROUTINE_TIMELINE,
+    ROUTINE_SHEET: V11.ROUTINE_SHEET, ROUTINE_SUMMARY: V11.ROUTINE_SUMMARY,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -328,6 +343,18 @@ describe('interactive data (Modules 2–3)', () => {
       [V10.FACTORS_TEXT.wheelFixed, ['{{meal}}']], [V10.CHECKER_TEXT.remove, ['{{food}}']], [V10.CHECKER_TEXT.between, ['{{a}}', '{{b}}']],
       [V10.CHECKER_TEXT.found, ['{{n}}']], [V10.MINDFUL_TEXT.step, ['{{n}}', '{{total}}']], [V10.MINDFUL_TEXT.left, ['{{time}}']],
       [V10.MINDFUL_TEXT.total, ['{{time}}']], [V10.FASTING_TEXT.fit, ['{{dosha}}']],
+      [V11.DAY_TEXT.ringLabel, ['{{with}}', '{{close}}', '{{against}}']], [V11.DAY_TEXT.score, ['{{with}}']],
+      [V11.DAY_TEXT.sun, ['{{sunrise}}', '{{noon}}', '{{sunset}}']], [V11.ABHYANGA_TEXT.oilTitle, ['{{dosha}}']],
+      [V11.ABHYANGA_TEXT.step, ['{{n}}', '{{total}}']], [V11.ABHYANGA_TEXT.left, ['{{time}}']], [V11.ABHYANGA_TEXT.total, ['{{time}}']],
+      [V11.ABHYANGA_TEXT.figure, ['{{area}}']], [V11.WIND_DOWN_TEXT.add, ['{{card}}']], [V11.WIND_DOWN_TEXT.remove, ['{{card}}']],
+      [V11.WIND_DOWN_TEXT.up, ['{{card}}']], [V11.WIND_DOWN_TEXT.down, ['{{card}}']], [V11.WIND_DOWN_TEXT.minutes, ['{{n}}']],
+      [V11.WIND_DOWN_TEXT.total, ['{{n}}', '{{start}}', '{{sleep}}']], [V11.WIND_DOWN_TEXT.barLabel, ['{{start}}', '{{sleep}}', '{{steps}}']],
+      [V11.ROUTINE_TEXT.include, ['{{practice}}']], [V11.ROUTINE_TEXT.time, ['{{practice}}']], [V11.ROUTINE_TEXT.focusCount, ['{{n}}']],
+      [V11.ROUTINE_TEXT.forYou, ['{{dosha}}']], [V11.ROUTINE_TEXT.savedOn, ['{{date}}']], [V11.ROUTINE_TEXT.habitsAdded, ['{{n}}']],
+      [V11.ROUTINE_TEXT.habitLabel, ['{{practice}}', '{{time}}']], [V11.ROUTINE_TEXT.count, ['{{n}}']],
+      [V11.ROUTINE_TIMELINE.label, ['{{wake}}', '{{sleep}}', '{{items}}']], [V11.ROUTINE_SHEET.saved, ['{{wake}}', '{{sleep}}']],
+      [V11.ROUTINE_SHEET.suggested, ['{{who}}']], [V11.ROUTINE_SUMMARY.practices, ['{{n}}', '{{wake}}', '{{sleep}}']],
+      [V11.ROUTINE_SUMMARY.windDown, ['{{time}}', '{{steps}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });
@@ -689,7 +716,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'my-plate', 'quick-dosha-quiz']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'my-plate', 'quick-dosha-quiz', 'routine-builder']);
   });
 
   it('the clock text lints cleanly', () => {
@@ -841,5 +868,43 @@ describe('interactive data (Module 10)', () => {
     expect(V10.FASTING_CHECKS.some((x) => x.ask)).toBe(true);
     expect(V10.FASTING_CHECKS.some((x) => !x.ask)).toBe(true);
     for (const d of ['vata', 'pitta', 'kapha'] as const) expect(V10.FASTING_BY_DOSHA[d].how.length, d).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('interactive data (Module 11)', () => {
+  const inOrder = (xs: number[]) => expect([...xs].sort((a, b) => a - b)).toEqual(xs);
+
+  it('the ideal day and the evening lamps run in time order', () => {
+    inOrder(V11.IDEAL_DAY_RING.marks.map((m) => m.at));
+    inOrder(V11.EVENING_LAMPS.stops.map((s) => s.at));
+    expect(new Set(V11.IDEAL_DAY_RING.marks.map((m) => m.id)).size).toBe(V11.IDEAL_DAY_RING.marks.length);
+  });
+
+  it('the morning strip is in the classical order of the routine engine', () => {
+    const order = V11.MORNING_STRIP.steps.map((s) => PRACTICE_IDS.indexOf(s.id as never));
+    expect(order.every((i) => i >= 0), 'every step is a practice').toBe(true);
+    inOrder(order);
+  });
+
+  it('the abhyanga guide works every area once, thirteen minutes in all, after a check with both outcomes', () => {
+    expect(V11.ABHYANGA_STEPS.reduce((n, s) => n + s.seconds, 0)).toBe(780);
+    expect(V11.ABHYANGA_STEPS.map((s) => s.id).sort()).toEqual(['arms', 'back', 'face', 'feet', 'head', 'legs', 'neck', 'trunk']);
+    expect(new Set(V11.ABHYANGA_CHECKS.map((x) => x.id)).size).toBe(V11.ABHYANGA_CHECKS.length);
+    expect(V11.ABHYANGA_CHECKS.some((x) => x.ask)).toBe(true);
+    expect(V11.ABHYANGA_CHECKS.some((x) => !x.ask)).toBe(true);
+  });
+
+  it('the suggested wind-down is an hour of real cards, screens off first, with nothing to flag', () => {
+    const ids = V11.WIND_DOWN_CARDS.map((c) => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const cards = V11.WIND_DOWN_SUGGESTED.map((id) => V11.WIND_DOWN_CARDS.find((c) => c.id === id)!);
+    for (const [i, c] of cards.entries()) expect(c, V11.WIND_DOWN_SUGGESTED[i]).toBeTruthy();
+    expect(cards.reduce((n, c) => n + c.minutes, 0)).toBe(60);
+    expect(V11.WIND_DOWN_SUGGESTED[0]).toBe('screens-off');
+    expect(windDown(cards, 1320).flags).toEqual([]);
+  });
+
+  it('every practice in the routine engine has its text', () => {
+    expect(Object.keys(V11.PRACTICE_TEXT).sort()).toEqual([...PRACTICE_IDS].sort());
   });
 });

@@ -31,7 +31,6 @@ export const IDEAL_DAY_RING = {
 export const DAY_TITLE: LText = { en: 'Your day vs the dosha clock' };
 
 export const DAY_TEXT = {
-  intro: { en: 'Enter a usual weekday. Each time is checked against the dosha clock for today’s sunrise and sunset.' } as LText,
   wake: { en: 'I wake up at' } as LText,
   exercise: { en: 'I exercise at' } as LText,
   noExercise: { en: 'I do not exercise on most days' } as LText,
@@ -214,7 +213,7 @@ export const WIND_DOWN_CARDS: { id: string; minutes: number; text: LText; note: 
   { id: 'screens-off', minutes: 5, text: { en: 'Screens off and out of the bedroom' }, note: { en: 'Charge the phone in another room and use a simple alarm clock.' } },
   { id: 'dim-lights', minutes: 5, text: { en: 'Dim the lights' }, note: { en: 'Low lamps with warm bulbs instead of bright ceiling lights.' } },
   { id: 'tidy', minutes: 10, text: { en: 'Set out tomorrow' }, note: { en: 'Clothes, bag and a short list, so tomorrow stops running through your head.' } },
-  { id: 'shower', minutes: 15, text: { en: 'Warm bath or shower' }, note: { en: 'Best one to two hours before sleep: as the body cools afterwards, sleep comes more easily.' } },
+  { id: 'shower', minutes: 15, text: { en: 'Warm bath or shower' }, note: { en: 'Early in the wind-down: studies found one to two hours before bed works best, as the body cools afterwards.' } },
   { id: 'warm-drink', minutes: 10, text: { en: 'A warm drink, no caffeine' }, note: { en: 'Warm milk is the traditional choice; a herbal tea works too.' } },
   { id: 'foot-massage', minutes: 10, text: { en: 'Oil your feet' }, note: { en: 'A little warm oil rubbed into the soles: the classical foot massage, padabhyanga.' } },
   { id: 'stretch', minutes: 10, text: { en: 'Gentle stretches' }, note: { en: 'Slow and easy. Save hard exercise for the morning.' } },
@@ -407,7 +406,7 @@ export const ROUTINE_TIMELINE = {
   label: { en: 'Your routine from {{wake}} to {{sleep}}: {{items}}.' } as LText,
   focus: { en: 'one of your three' } as LText,
   key: { en: 'Starred: the three to start with' } as LText,
-  suggested: { en: 'A suggested routine. Build and save your own in Lesson 11.4.' } as LText,
+  suggested: { en: 'A suggested routine. Build and save your own with the Routine Builder in this lesson.' } as LText,
 };
 
 /** The block at the top of the Module 11 cheat sheet. */

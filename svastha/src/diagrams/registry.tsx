@@ -14,6 +14,7 @@ const m07 = () => import('./m07');
 const m08 = () => import('./m08');
 const m09 = () => import('./m09');
 const m10 = () => import('./m10');
+const m11 = () => import('./m11');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -62,6 +63,10 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'eight-factor-wheel': lazy(() => m10().then((m) => ({ default: m.EightFactorWheel }))),
   'combination-chart': lazy(() => m10().then((m) => ({ default: m.CombinationChart }))),
   'place-setting': lazy(() => m10().then((m) => ({ default: m.PlaceSetting }))),
+  'ideal-day-ring': lazy(() => m11().then((m) => ({ default: m.IdealDayRing }))),
+  'morning-strip': lazy(() => m11().then((m) => ({ default: m.MorningStrip }))),
+  'evening-lamps': lazy(() => m11().then((m) => ({ default: m.EveningLamps }))),
+  'routine-timeline': lazy(() => m11().then((m) => ({ default: m.RoutineTimeline }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

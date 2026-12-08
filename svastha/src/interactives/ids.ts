@@ -9,6 +9,7 @@ export const BUILT_INTERACTIVES = [
   'taste-wheel', 'taste-balancer', 'thermometer-sort', 'food-journey', 'thali-builder',
   'food-explorer', 'sample-menus', 'dual-type-resolver', 'my-plate',
   'dosha-clock', 'meal-timing-planner', 'eight-factors-wheel', 'combination-checker', 'mindful-bite', 'fasting-guide',
+  'day-vs-clock', 'abhyanga-guide', 'wind-down-planner', 'routine-builder',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 

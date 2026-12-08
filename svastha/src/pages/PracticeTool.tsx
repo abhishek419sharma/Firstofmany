@@ -26,6 +26,7 @@ const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
   'food-explorer': lazy(() => import('@/interactives/m09/FoodExplorer')),
   'my-plate': lazy(() => import('@/interactives/m09/MyPlate')),
   'combination-checker': lazy(() => import('@/interactives/m10/CombinationChecker')),
+  'routine-builder': lazy(() => import('@/interactives/m11/RoutineBuilder')),
 };
 
 export default function PracticeTool() {

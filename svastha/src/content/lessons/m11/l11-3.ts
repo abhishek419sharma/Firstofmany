@@ -36,8 +36,8 @@ export const lesson: Lesson = {
     {
       type: 'diagram',
       id: 'evening-lamps',
-      alt: { en: 'The evening as a row of seven oil lamps along a timeline from sunset to sleep, each smaller and dimmer than the last.' },
-      longDesc: { en: 'A timeline runs from 6:30 pm to 10 pm. Above it, seven lamps shrink from a tall, bright flame at sunset to an unlit lamp at lights out. The stops are: 6:30, sunset, lamps lit; 7:00, a light dinner; 7:45, a short walk; 9:00, screens off; 9:15, lamps low and a warm drink; 9:45, oil the feet; 10:00, lights out. An arrow under the timeline runs from brighter to dimmer.' },
+      alt: { en: 'The evening as seven oil lamps down a timeline from sunset to sleep, each smaller and dimmer than the last.' },
+      longDesc: { en: 'A timeline runs down the page from 6:30 pm to 10 pm. Beside it, on a band that shades from warm yellow (brighter) at the top to deep blue (dimmer) at the bottom, seven lamps shrink from a tall, bright flame to an unlit lamp with a wisp of smoke. The stops are: 6:30, sunset, lamps lit; 7:00, a light dinner; 7:45, a short walk; 9:00, screens off; 9:15, lamps low and a warm drink; 9:45, oil the feet; 10:00, lights out.' },
       caption: { en: 'An evening that grows steadily darker and quieter. The times are an example: count yours back from your own sleep time.' },
     },
     {

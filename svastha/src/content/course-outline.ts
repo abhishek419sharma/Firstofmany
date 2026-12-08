@@ -1032,7 +1032,7 @@ export const COURSE_OUTLINE: LevelOutline[] = [
             "interactives": [
               "Routine Builder"
             ],
-            "interactiveText": "Routine Builder: an editable personal timeline (drag practices; suggested times; dosha notes). It saves to \"My Ayurveda\" and feeds the capstone plan.",
+            "interactiveText": "Routine Builder: an editable personal timeline (choose practices and move their times with sliders; suggested times; dosha notes; star three to start with). It saves to \"My Ayurveda\" and feeds the capstone plan.",
             "diagram": "Your generated timeline."
           }
         ]

@@ -20,6 +20,8 @@ export default function MindfulBite() {
   const l = useL();
   const [elapsed, setElapsed] = useState(0);
   const [running, setRunning] = useState(false);
+  /** Whether the exercise has begun: a pause straight after Start still counts as begun. */
+  const [begun, setBegun] = useState(false);
   const started = useRef<{ at: number; from: number } | null>(null);
 
   useEffect(() => {
@@ -41,7 +43,7 @@ export default function MindfulBite() {
   const index = done ? MINDFUL_STEPS.length - 1 : ENDS.findIndex((e) => elapsed < e);
   const step = MINDFUL_STEPS[index]!;
   const stepLeft = ENDS[index]! - elapsed;
-  const fresh = elapsed === 0 && !running;
+  const fresh = !begun;
 
   const skip = () => {
     const to = Math.min(TOTAL, ENDS[index]!);
@@ -49,7 +51,7 @@ export default function MindfulBite() {
     if (started.current) started.current = { at: performance.now(), from: to };
     if (to >= TOTAL) setRunning(false);
   };
-  const restart = () => { setRunning(false); setElapsed(0); started.current = null; };
+  const restart = () => { setRunning(false); setBegun(false); setElapsed(0); started.current = null; };
 
   const R = 52, C = 2 * Math.PI * R;
   return (
@@ -76,7 +78,7 @@ export default function MindfulBite() {
       </div>
       <div className="mindful-actions">
         {!done && (
-          <button type="button" className="btn btn-primary" onClick={() => setRunning((r) => !r)}>
+          <button type="button" className="btn btn-primary" onClick={() => { setBegun(true); setRunning((r) => !r); }}>
             <Icon name="clock" /> {l(running ? MINDFUL_TEXT.pause : fresh ? MINDFUL_TEXT.start : MINDFUL_TEXT.resume)}
           </button>
         )}

@@ -65,6 +65,10 @@ const AXE_PAGES = [
   '/learn/10/4/concept', '/learn/10/4/concept-2', '/learn/10/5/concept', '/learn/10/5/concept-2', '/learn/10/1/interactive',
   '/learn/10/2/interactive', '/learn/10/3/interactive', '/learn/10/4/interactive', '/learn/10/5/interactive',
   '/learn/10/5/interactive-2', '/learn/10/4/evidence', '/learn/10/5/evidence', '/practice/combination-checker', '/glossary/samyoga',
+  '/learn/11', '/learn/11/1', '/learn/11/cheat-sheet', '/learn/11/1/hook', '/learn/11/1/concept', '/learn/11/1/concept-2',
+  '/learn/11/2/concept', '/learn/11/2/concept-2', '/learn/11/3/concept', '/learn/11/3/concept-2', '/learn/11/4/concept',
+  '/learn/11/1/interactive', '/learn/11/2/interactive', '/learn/11/3/interactive', '/learn/11/4/interactive',
+  '/learn/11/1/evidence', '/learn/11/3/evidence', '/practice/routine-builder', '/glossary/dinacharya',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -84,7 +88,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -125,6 +129,23 @@ test('the Module 9 cheat sheet with a saved result prints on one page, and My Fo
   }
 });
 
+test('the Module 11 cheat sheet with a saved routine and wind-down still prints on one page', async ({ page, context }) => {
+  const at = ['06:00', '06:05', '06:10', '06:20', '06:25', '06:35', '06:50', '07:15', '07:35', '08:00', '12:00', '12:30', '19:00', '19:30', '21:30', '22:10', '22:30'];
+  const ids = ['wake', 'water', 'elimination', 'teeth', 'nasya', 'oil-pulling', 'abhyanga', 'exercise', 'bath', 'breakfast', 'lunch', 'walk-lunch', 'dinner', 'walk-dinner', 'wind-down', 'foot-massage', 'sleep'];
+  const routine = { items: ids.map((id, i) => ({ id, at: at[i] })), focus: ['wake', 'abhyanga', 'wind-down'], savedAt: '2026-12-08' };
+  await seed(context, { profile: { routine, windDown: ['screens-off', 'dim-lights', 'shower', 'warm-drink', 'foot-massage', 'read', 'breathe'] } });
+  await page.goto('/learn/11/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.sheet-routine-list li')).toHaveCount(17);
+  await expect(page.locator('.sheet-wind-down')).toContainText('Slow breathing');
+  await page.emulateMedia({ media: 'print' });
+  for (const format of ['A4', 'Letter'] as const) {
+    const pdf = await page.pdf({ format, printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+    expect(pages, `${format} pages`).toBe(1);
+  }
+});
+
 test('on a wide screen the top bar keeps its height on a short page', async ({ page, context }) => {
   await seed(context);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -137,7 +158,7 @@ test('on a wide screen the top bar keeps its height on a short page', async ({ p
 });
 
 test('accessibility of interactive states: feedback, open panels, popover, dialog', async ({ page, context }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(480_000);
   await seed(context, { settings: { skipAhead: true } });
   const found: string[] = [];
   const axe = async (label: string) => {
@@ -254,6 +275,30 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.getByRole('button', { name: 'Start' }).click();
       await page.getByRole('button', { name: 'Next step' }).click();
       await expect(page.locator('.mindful-steps li[aria-current="step"]')).toContainText('Look');
+    }],
+    ['day vs clock, a change chosen', '/learn/11/1/interactive', async () => {
+      // The tool starts from the saved bedtime, which an earlier state set to 1 am: pin a late dinner first.
+      await page.getByLabel('I fall asleep at').fill('22:30');
+      await page.getByLabel('I finish dinner at').fill('21:00');
+      await page.getByLabel('Finish dinner three hours before bed').check();
+      await page.locator('.dvc-choose :is(.btn, .added)').first().waitFor();
+    }],
+    ['abhyanga timer', '/learn/11/2/interactive', async () => {
+      await page.getByLabel('None of these apply to me').check();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: 'Start the timer' }).click();
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.getByRole('button', { name: 'Next step' }).click();
+      await expect(page.locator('.mindful-steps li[aria-current="step"]')).toContainText('Ears and face');
+    }],
+    ['wind-down flagged', '/learn/11/3/interactive', async () => {
+      await page.getByRole('button', { name: 'Remove Screens off and out of the bedroom' }).click();
+      await page.locator('.planner-flags li').first().waitFor();
+    }],
+    ['routine builder for Vata', '/learn/11/4/interactive', async () => {
+      await page.getByRole('group', { name: 'Suggest a routine for' }).getByRole('button', { name: 'Vata' }).click();
+      await page.getByRole('button', { name: 'Use this suggestion' }).click();
+      await page.locator('.rb-dosha').first().waitFor();
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

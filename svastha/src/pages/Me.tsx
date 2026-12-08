@@ -24,6 +24,7 @@ import { PlacePicker, SeasonPicker, TimesPicker } from '@/ui/PlaceSettings';
 
 const QuickResult = lazy(() => import('@/interactives/m01/QuickDoshaQuiz').then((m) => ({ default: m.QuickResult })));
 const MyResults = lazy(() => import('@/interactives/m04/MyResults'));
+const RoutineSummary = lazy(() => import('@/interactives/m11/RoutineSummary'));
 
 const longDate = (iso: string) => formatDate(iso.slice(0, 10), 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -57,6 +58,7 @@ export default function Me() {
       </Section>
       <Section id="day" title={t('me.yourDay')}>
         <TimesPicker />
+        <Suspense fallback={null}><RoutineSummary /></Suspense>
       </Section>
       <DataSection />
       <MoreSection />

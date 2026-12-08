@@ -10,5 +10,6 @@ export const DIAGRAM_IDS = [
   'taste-wheel-elements', 'taste-dosha-matrix', 'virya-thermometer', 'digestion-timeline', 'thali-anatomy',
   'vata-plate', 'pitta-plate', 'kapha-plate', 'dual-venn', 'my-plate-svg',
   'clock-overlay', 'three-part-stomach', 'eight-factor-wheel', 'combination-chart', 'place-setting',
+  'ideal-day-ring', 'morning-strip', 'evening-lamps', 'routine-timeline',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

@@ -15,6 +15,7 @@ import { PULSE_TITLE, RADAR_TITLE, SCRUBBER_TITLE, TONGUE_TITLE, WALK_TITLE } fr
 import { BALANCER_TITLE, JOURNEY_TITLE, SORT_TITLE, THALI_TITLE, WHEEL_TITLE } from '@/content/visuals/m08';
 import { EXPLORER_TITLE, MENUS_TITLE, MY_PLATE_TITLE, RESOLVER_TITLE, type ExplorerView } from '@/content/visuals/m09';
 import { CHECKER_TITLE, CLOCK_EXPLORER_TITLE, FACTORS_TITLE, FASTING_TITLE, MINDFUL_TITLE, PLANNER_TITLE } from '@/content/visuals/m10';
+import { ABHYANGA_TITLE, DAY_TITLE, ROUTINE_TITLE, WIND_DOWN_TITLE } from '@/content/visuals/m11';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -68,6 +69,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'combination-checker': { C: lazy(() => import('./m10/CombinationChecker')), title: CHECKER_TITLE },
   'mindful-bite': { C: lazy(() => import('./m10/MindfulBite')), title: MINDFUL_TITLE },
   'fasting-guide': { C: lazy(() => import('./m10/FastingGuide')), title: FASTING_TITLE },
+  'day-vs-clock': { C: lazy(() => import('./m11/DayVsClock')), title: DAY_TITLE },
+  'abhyanga-guide': { C: lazy(() => import('./m11/AbhyangaGuide')), title: ABHYANGA_TITLE },
+  'wind-down-planner': { C: lazy(() => import('./m11/WindDownPlanner')), title: WIND_DOWN_TITLE },
+  'routine-builder': { C: lazy(() => import('./m11/RoutineBuilder')), title: ROUTINE_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

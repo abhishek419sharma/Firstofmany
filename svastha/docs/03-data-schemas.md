@@ -898,6 +898,11 @@ Everything the learner creates stays in `localStorage`: no login, no server. Eac
 | `svastha:plan` | the capstone plan and the learner's edits |
 
 ```ts
+/** The practices of the daily routine (Module 11), in their classical order. */
+type PracticeId =
+  | 'wake' | 'water' | 'elimination' | 'teeth' | 'nasya' | 'oil-pulling' | 'abhyanga' | 'exercise' | 'bath' | 'quiet'
+  | 'breakfast' | 'lunch' | 'walk-lunch' | 'dinner' | 'walk-dinner' | 'wind-down' | 'foot-massage' | 'sleep';
+
 interface Profile {
   version: 1;
   name?: string;                           // optional; used only on the certificate
@@ -915,6 +920,8 @@ interface Profile {
   results: { quick?: AssessmentResult; prakriti?: AssessmentResult; vikriti?: AssessmentResult };
   history: AssessmentResult[];             // earlier attempts, newest first, capped at 10
   checkins?: { week: string; signals: string[] }[];   // Lesson 7.2: early signals by week (the Monday, "YYYY-MM-DD"), newest first, capped at 26
+  routine?: { items: { id: PracticeId; at: string }[]; focus: PracticeId[]; savedAt: string };   // Lesson 11.4: times "HH:MM", at most 3 to start with
+  windDown?: string[];                     // Lesson 11.3: wind-down card ids, in order
   createdAt: string; updatedAt: string;
 }
 

@@ -68,11 +68,13 @@ export const ROUTES = [
   '/learn/9', '/learn/9/1', '/learn/9/cheat-sheet', '/practice/my-plate', '/glossary/pathya', '/glossary/apathya', '/glossary/satmya', '/search?q=pathya',
   '/search?q=satmya', '/learn/10', '/learn/10/1', '/learn/10/cheat-sheet', '/practice/combination-checker', '/glossary/samyoga',
   '/glossary/langhana', '/glossary/trividha-kukshi', '/search?q=fasting', '/search?q=samyoga',
+  '/learn/11', '/learn/11/1', '/learn/11/cheat-sheet', '/practice/routine-builder', '/glossary/dinacharya', '/glossary/abhyanga',
+  '/glossary/padabhyanga', '/glossary/brahma-muhurta', '/search?q=abhyanga', '/search?q=routine',
 ];
 export const BUILT_LESSONS = [
   '1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3', '3.4', '3.5', '4.1', '4.2', '4.3', '4.4', '5.1', '5.2', '5.3', '5.4',
   '6.1', '6.2', '6.3', '6.4', '7.1', '7.2', '7.3', '7.4', '8.1', '8.2', '8.3', '8.4', '8.5', '9.1', '9.2', '9.3', '9.4', '9.5',
-  '10.1', '10.2', '10.3', '10.4', '10.5',
+  '10.1', '10.2', '10.3', '10.4', '10.5', '11.1', '11.2', '11.3', '11.4',
 ];
 export const lessonPath = (id: string, folio = '') => `/learn/${id.replace('.', '/')}${folio ? `/${folio}` : ''}`;
 

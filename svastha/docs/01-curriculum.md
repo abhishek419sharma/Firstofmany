@@ -361,7 +361,7 @@ Each of 9.1–9.3 covers favour / moderate / reduce across grains, pulses, veget
 
 **11.4 Build Your Dinacharya** · 11 min · Modern
 - *Summary:* Turn it all into a personal routine that fits your wake and sleep times, dosha, season and real life, starting with three habits, not twenty.
-- *Interactive:* **Routine Builder**: an editable personal timeline (drag practices; suggested times; dosha notes). It saves to "My Ayurveda" and feeds the capstone plan.
+- *Interactive:* **Routine Builder**: an editable personal timeline (choose practices and move their times with sliders; suggested times; dosha notes; star three to start with). It saves to "My Ayurveda" and feeds the capstone plan.
 - *Diagram:* Your generated timeline.
 
 ### Module 12 · Ritucharya, Living with the Seasons · ऋतुचर्या *ṛtucaryā*

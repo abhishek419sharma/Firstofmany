@@ -1442,6 +1442,91 @@ html[data-theme="dark"] {
   .thali-verdict { font: 700 .6875rem/1.2 var(--f-body); letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 8px; background: var(--turmeric-tint); color: var(--turmeric-text); }
   .thali-hits li.avoid .thali-verdict { background: var(--kumkum-tint); color: var(--kumkum); }
 
+  /* ── Module 9: food tools ── */
+  .food-ix .seg { margin: 0 0 8px; }
+  .food-filters { display: grid; gap: 10px; margin: 0 0 10px; }
+  @media (min-width: 640px) { .food-filters { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: end; } }
+  .food-field { display: grid; gap: 4px; min-width: 0; }
+  .food-field .label { margin: 0; }
+  .food-field .seg { margin: 0; }
+  .food-chips { margin: 0 0 10px; }
+  .food-chips .chip { white-space: normal; text-align: left; line-height: 1.2; }
+  .chip.v-favour { border-color: color-mix(in srgb, var(--neem) 55%, transparent); }
+  .chip.v-reduce { border-color: color-mix(in srgb, var(--kumkum) 50%, transparent); }
+  .chip-btn.v-favour[aria-pressed="true"], .chip-btn.v-reduce[aria-pressed="true"], .chip-btn.v-moderate[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--on-solid); }
+  .verdict-tag { display: inline-block; font: 700 .6875rem/1.2 var(--f-body); letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 8px; margin-inline-end: 4px; vertical-align: .1em; background: var(--paper-sunk); color: var(--ink-muted); border: 1px solid var(--line); }
+  .verdict-tag.v-favour { background: var(--neem-tint); color: var(--neem); border-color: color-mix(in srgb, var(--neem) 40%, transparent); }
+  .verdict-tag.v-reduce { background: var(--kumkum-tint); color: var(--kumkum); border-color: color-mix(in srgb, var(--kumkum) 40%, transparent); }
+  .food-detail:focus-within { box-shadow: 0 0 0 2px var(--indigo-tint); }
+  .food-detail h3:focus { outline: none; }
+  .food-alt { font: 400 1rem var(--f-body); }
+  .food-facts { display: grid; gap: 6px 14px; margin: 8px 0; }
+  @media (min-width: 520px) { .food-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .food-facts div { min-width: 0; }
+  .food-facts dt { margin: 0; }
+  .food-facts dd { margin: 0; }
+  .food-effects { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 4px; }
+  .food-effects li { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .food-effect-num { display: inline-grid; place-items: center; min-width: 2.2em; font: 700 .8125rem/1 var(--f-body); padding: 4px 6px; border-radius: 6px; background: var(--d-tint); color: var(--d-text); }
+  .food-note { font-style: italic; }
+  .food-source { margin-top: 12px; }
+  .menu-day { list-style: none; padding: 0; margin: 4px 0 10px; display: grid; gap: 10px; }
+  @media (min-width: 640px) { .menu-day { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .menu-meal { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+  .menu-meal h3.label { margin: 0 0 4px; }
+  .menu-plate { margin: 0 0 4px; padding-left: 1.1em; }
+  .menu-plate li { margin: 0; }
+  .menu-meal p { margin: 0 0 6px; }
+  .menu-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .resolver-cols { display: grid; gap: 10px; margin: 6px 0 4px; }
+  @media (min-width: 640px) { .resolver-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .resolver-col { min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); border-top: 4px solid var(--line-strong); background: var(--surface); }
+  .resolver-col.v-favour { border-top-color: var(--neem); }
+  .resolver-col.v-reduce { border-top-color: var(--kumkum); }
+  .resolver-col h3.label { margin: 0 0 6px; }
+  .resolver-col .chip { white-space: normal; line-height: 1.2; }
+  .pot-people { border: 0; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pot-people legend { padding: 0; margin: 0 0 6px; }
+  .pot-person { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--d); background: var(--d-tint); border-radius: 999px; padding: 2px 4px; }
+  .pot-person .btn { min-height: 36px; min-width: 36px; padding: 0; color: var(--d-text); font-size: 1.1rem; }
+  .pot-person .btn:disabled { opacity: .4; cursor: default; }
+  .pot-count { font: 600 .875rem var(--f-body); color: var(--d-text); padding: 0 4px; }
+  .pot-base { margin: 8px 0; font-weight: 600; }
+  .pot-plates { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  @media (min-width: 640px) { .pot-plates { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+  .pot-plate { margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid var(--d); background: var(--surface); min-width: 0; }
+  .pot-plate h3.label { margin: 0 0 6px; color: var(--d-text); }
+  .pot-plate p { margin: 6px 0 0; }
+  .my-plate-figure { margin: 6px 0 12px; }
+  .my-plate-figure svg { display: block; width: 100%; height: auto; }
+  .plate-groups { display: grid; gap: 6px; margin: 4px 0 14px; }
+  .plate-group { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0 12px; }
+  .plate-group summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; min-height: 44px; padding: 10px 0; }
+  .plate-group summary .hint { margin: 0; }
+  .plate-group-name { font-weight: 600; }
+  .plate-group p { margin: 0 0 8px; }
+  .plate-lookup { margin: 0 0 12px; }
+  .plate-lookup .chip-list { margin: 8px 0; }
+  .plate-sheet { margin: 4px 0 10px; font-weight: 600; }
+  .sheet-foods { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .sheet-foods { grid-template-columns: 2fr 1fr; align-items: start; } }
+  .sheet-foods-table { width: 100%; border-collapse: collapse; font-size: .875rem; margin: 6px 0; }
+  .sheet-foods-table th, .sheet-foods-table td { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  .sheet-foods-table thead th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sandal-text); }
+  .sheet-foods > * { min-width: 0; }
+  .sheet-foods-table td { overflow-wrap: break-word; }
+  .sheet-foods-table tbody th { font-weight: 600; white-space: nowrap; }
+  /* On a phone each food group stacks: its name, then favour, then go easy on. Print keeps the table. */
+  @media screen and (max-width: 559px) {
+    .sheet-foods-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .sheet-foods-table, .sheet-foods-table tbody, .sheet-foods-table tr, .sheet-foods-table th, .sheet-foods-table td { display: block; }
+    .sheet-foods-table tr { padding: 6px 0; border-bottom: 1px solid var(--line); }
+    .sheet-foods-table tbody th, .sheet-foods-table td { border: 0; padding: 1px 0; white-space: normal; }
+    .sheet-foods-table td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--sandal-text); }
+  }
+  .sheet-day { list-style: none; padding: 0; margin: 4px 0 0; font-size: .9375rem; }
+  .sheet-day li { margin: 0 0 4px; }
+
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {
     .page { padding-inline: 12px; }
@@ -1459,6 +1544,9 @@ html[data-theme="dark"] {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+
+/* Shown only on paper: a personal block that prints on its own page after a cheat sheet. */
+.print-only { display: none; }
 
 /* ── Print: cheat sheets fit one page ── */
 @media print {
@@ -1482,5 +1570,22 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   .sheet-personal .dbar { grid-template-columns: 22mm 1fr 10mm; gap: 6pt; }
   .sheet-personal .dbar .icon { width: 12pt; height: 12pt; }
   .sheet-personal ol, .sheet-personal p { font-size: 8.5pt; line-height: 1.3; margin: 2pt 0 0; }
+  .sheet-foods { grid-template-columns: 2.2fr 1fr; }
+  .sheet-foods-table { font-size: 7.5pt; margin: 2pt 0; }
+  .sheet-foods-table th, .sheet-foods-table td { padding: 1.5pt 3pt; }
+  .sheet-day { font-size: 8.5pt; }
+  /* My Foods on a page of its own: the full width for the table, the sample day below it. */
+  .print-only { display: block !important; }
+  .sheet-own-page { display: block; break-before: page; border: 0; padding: 0; margin: 0; }
+  .sheet-own-page > div:first-child > h2 { font-size: 16pt; margin: 0 0 2pt; }
+  .sheet-own-page > div + div h2 { font-size: 11pt; margin: 8pt 0 2pt; }
+  .sheet-own-page p, .sheet-own-page .sheet-day { font-size: 9pt; }
+  .sheet-own-page .sheet-foods-table { table-layout: fixed; font-size: 8.5pt; line-height: 1.3; margin: 4pt 0; }
+  .sheet-own-page .sheet-foods-table thead th:nth-child(1) { width: 17%; }
+  .sheet-own-page .sheet-foods-table thead th:nth-child(2) { width: 53%; }
+  .sheet-own-page .sheet-foods-table th, .sheet-own-page .sheet-foods-table td { padding: 2pt 4pt; }
+  .sheet-own-page .sheet-foods-table tbody th { white-space: normal; }
+  .sheet-own-page .sheet-day { columns: 2; column-gap: 14pt; margin: 0; padding-left: 1.2em; }
+  .sheet-own-page .sheet-day li { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }

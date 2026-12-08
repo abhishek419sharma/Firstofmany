@@ -57,6 +57,9 @@ const AXE_PAGES = [
   '/learn/8/cheat-sheet', '/learn/8/1/hook', '/learn/8/1/concept', '/learn/8/2/concept', '/learn/8/3/concept', '/learn/8/4/concept',
   '/learn/8/5/concept', '/learn/8/1/interactive', '/learn/8/2/interactive', '/learn/8/3/interactive', '/learn/8/4/interactive',
   '/learn/8/5/interactive', '/learn/8/3/evidence', '/learn/8/5/evidence', '/glossary/rasa',
+  '/learn/9', '/learn/9/1', '/learn/9/cheat-sheet', '/learn/9/1/hook', '/learn/9/1/concept', '/learn/9/2/concept', '/learn/9/3/concept',
+  '/learn/9/4/concept', '/learn/9/5/concept', '/learn/9/1/interactive', '/learn/9/1/interactive-2', '/learn/9/4/interactive',
+  '/learn/9/5/interactive', '/learn/9/5/evidence', '/practice/food-explorer', '/practice/my-plate', '/glossary/satmya',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -76,7 +79,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -100,6 +103,20 @@ test('the Module 4 cheat sheet with a saved result still prints on one page', as
     const pdf = await page.pdf({ format, printBackground: true });
     const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
     expect(pages, `${format} pages`).toBe(1);
+  }
+});
+
+test('the Module 9 cheat sheet with a saved result prints on one page, and My Foods on a page of its own', async ({ page, context }) => {
+  await seed(context, { profile: { results: { prakriti: RESULTS.prakriti }, diet: 'vegetarian' } });
+  await page.goto('/learn/9/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.sheet-foods').first()).toContainText('Built for Pitta and Kapha');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.sheet-own-page')).toBeVisible();
+  for (const format of ['A4', 'Letter'] as const) {
+    const pdf = await page.pdf({ format, printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+    expect(pages, `${format} pages`).toBe(2);
   }
 });
 

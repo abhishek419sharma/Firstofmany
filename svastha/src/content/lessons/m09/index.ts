@@ -10,7 +10,7 @@ const m9: ModuleContent = {
   lessons: [l91, l92, l93, l94, l95],
   cheatSheet: {
     title: { en: 'What to eat for your type' },
-    intro: { en: 'Module 9 on one page: what [[pathya|suits]] each dosha, how two doshas and the seasons change the list, one pot for a whole family, and how to change gradually. Your own My Foods list, built from your profile, is below the sheet.' },
+    intro: { en: 'Module 9 on one page: what [[pathya|suits]] each dosha, how two doshas and the seasons change the list, one pot for a whole family, and how to change gradually. Your own My Foods list, built from your profile, comes with it and prints on a page of its own.' },
     columns: 3,
     sections: [
       {

@@ -10,7 +10,7 @@ import type { Dosha } from '@/content/schema';
 import { DISHES, DISH_BY_ID, FOOD_BY_ID, THALI_SLOTS, energetics, pairingsFor, suits, type Taste, type ThaliSlot } from '@/content/foods';
 import { TASTE_BY_ID, TASTE_CARDS, THALI_EXTRAS, THALI_PRESETS, THALI_SLOT_NAMES, THALI_SLOT_SHORT, THALI_TEXT } from '@/content/visuals/m08';
 import { doshaTotals, foodTarget, heatScore, missingTastes, tasteCounts } from '@/engine/food';
-import { useFocus, useL } from '@/app/hooks';
+import { useFocus, useL, useList } from '@/app/hooks';
 import { useProfile } from '@/store/profile';
 import { TASTE_TONE, TasteGlyph } from '@/art/tastes';
 import { Icon } from '@/ui/Icon';
@@ -64,7 +64,7 @@ function Pie({ tastes }: { tastes: readonly Taste[] }) {
 }
 
 export default function ThaliBuilder() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const l = useL();
   const uid = useId().replace(/:/g, '');
   const focus = useFocus();
@@ -78,7 +78,7 @@ export default function ThaliBuilder() {
   const filtering = diet !== null && diet !== 'non-veg';
   const nameOf = (id: string) => l(DISH_BY_ID[id]?.name ?? FOOD_BY_ID[id]?.name ?? id);
   const tasteName = (tt: Taste) => l(TASTE_BY_ID[tt].name).toLocaleLowerCase();
-  const list = (xs: string[]) => new Intl.ListFormat(i18n.language, { type: 'conjunction' }).format(xs);
+  const list = useList();
 
   const placedIds = THALI_SLOTS.flatMap((s) => (slots[s] ? [slots[s]!] : []));
   const items = [...placedIds, ...extras];

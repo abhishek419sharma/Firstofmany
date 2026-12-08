@@ -12,6 +12,7 @@ const m05 = () => import('./m05');
 const m06 = () => import('./m06');
 const m07 = () => import('./m07');
 const m08 = () => import('./m08');
+const m09 = () => import('./m09');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -50,6 +51,11 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'virya-thermometer': lazy(() => m08().then((m) => ({ default: m.ViryaThermometer }))),
   'digestion-timeline': lazy(() => m08().then((m) => ({ default: m.DigestionTimeline }))),
   'thali-anatomy': lazy(() => m08().then((m) => ({ default: m.ThaliAnatomy }))),
+  'vata-plate': lazy(() => m09().then((m) => ({ default: m.VataPlate }))),
+  'pitta-plate': lazy(() => m09().then((m) => ({ default: m.PittaPlate }))),
+  'kapha-plate': lazy(() => m09().then((m) => ({ default: m.KaphaPlate }))),
+  'dual-venn': lazy(() => m09().then((m) => ({ default: m.DualVenn }))),
+  'my-plate-svg': lazy(() => m09().then((m) => ({ default: m.MyPlateSvg }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

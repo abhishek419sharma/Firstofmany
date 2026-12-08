@@ -12,8 +12,9 @@ import * as V5 from './visuals/m05';
 import * as V6 from './visuals/m06';
 import * as V7 from './visuals/m07';
 import * as V8 from './visuals/m08';
-import { DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, PAIRINGS, energetics, pairingsFor } from './foods';
-import { missingTastes, TASTE_EFFECT, TASTE_ORDER, vipakaByTaste, viryaByTaste } from '@/engine/food';
+import * as V9 from './visuals/m09';
+import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
+import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
 import { CLOCK_TOOL_TEXT, PRACTICE_TOOLS, TOOL_BY_ID } from './practice';
 import { splitTakeaway } from './flashcards';
@@ -121,12 +122,21 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     THALI_DIAGRAM: V8.THALI_DIAGRAM, THALI_TITLE: V8.THALI_TITLE, THALI_SLOT_NAMES: V8.THALI_SLOT_NAMES, THALI_SLOT_SHORT: V8.THALI_SLOT_SHORT,
     THALI_EXTRAS: V8.THALI_EXTRAS, THALI_PRESETS: V8.THALI_PRESETS, THALI_TEXT: V8.THALI_TEXT,
   },
+  '9.1': {
+    VERDICT_LABEL: V9.VERDICT_LABEL, PLATE_DIAGRAMS: V9.PLATE_DIAGRAMS, PLATE_TEXT: V9.PLATE_TEXT, EXPLORER_TITLE: V9.EXPLORER_TITLE,
+    EXPLORER_TEXT: V9.EXPLORER_TEXT, MENUS_TITLE: V9.MENUS_TITLE, MENUS_TEXT: V9.MENUS_TEXT,
+  },
+  '9.4': { VENN_DIAGRAM: V9.VENN_DIAGRAM, RESOLVER_TITLE: V9.RESOLVER_TITLE, RESOLVER_FOODS: V9.RESOLVER_FOODS, RESOLVER_TEXT: V9.RESOLVER_TEXT },
+  '9.5': {
+    PLATE_SECTIONS: V9.PLATE_SECTIONS, PLATE_SECTION_INFO: V9.PLATE_SECTION_INFO, PLATE_SHARES: V9.PLATE_SHARES, PLATE_PICKS: V9.PLATE_PICKS,
+    MY_PLATE_DIAGRAM: V9.MY_PLATE_DIAGRAM, MY_PLATE_TITLE: V9.MY_PLATE_TITLE, MY_PLATE_TEXT: V9.MY_PLATE_TEXT, SHEET_TEXT: V9.SHEET_TEXT,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -290,6 +300,16 @@ describe('interactive data (Modules 2–3)', () => {
       [V8.THALI_TEXT.filledSlot, ['{{slot}}', '{{dish}}']], [V8.THALI_TEXT.onlyDiet, ['{{diet}}']], [V8.THALI_TEXT.notDiet, ['{{dishes}}']],
       [V8.THALI_TEXT.missing, ['{{tastes}}']], [V8.THALI_TEXT.heatCount, ['{{hot}}', '{{cool}}']], [V8.THALI_TEXT.meterLabel, ['{{dosha}}', '{{state}}', '{{n}}']],
       [V8.THALI_TEXT.between, ['{{a}}', '{{b}}']], [V8.THALI_TEXT.plateAlt, ['{{items}}']],
+      [V9.MY_PLATE_DIAGRAM.builtFor, ['{{doshas}}']], [V9.MY_PLATE_DIAGRAM.season, ['{{season}}']], [V9.MY_PLATE_DIAGRAM.share, ['{{n}}']],
+      [V9.MY_PLATE_DIAGRAM.plateAlt, ['{{title}}', '{{parts}}']], [V9.MY_PLATE_DIAGRAM.partAlt, ['{{section}}', '{{n}}', '{{foods}}']],
+      [V9.EXPLORER_TEXT.verdictCount, ['{{verdict}}', '{{n}}']], [V9.EXPLORER_TEXT.count, ['{{n}}']], [V9.EXPLORER_TEXT.builtFor, ['{{doshas}}', '{{season}}']],
+      [V9.EXPLORER_TEXT.effectLine, ['{{dosha}}', '{{effect}}']], [V9.EXPLORER_TEXT.verdictLine, ['{{doshas}}', '{{verdict}}']], [V9.EXPLORER_TEXT.notDiet, ['{{diet}}']],
+      [V9.MENUS_TEXT.anotherFor, ['{{meal}}']], [V9.MENUS_TEXT.option, ['{{n}}', '{{total}}']], [V9.MENUS_TEXT.tastes, ['{{tastes}}']],
+      [V9.RESOLVER_TEXT.seasonOf, ['{{dosha}}']], [V9.RESOLVER_TEXT.leads, ['{{dosha}}']], [V9.RESOLVER_TEXT.outside, ['{{dosha}}']],
+      [V9.RESOLVER_TEXT.summary, ['{{f}}', '{{m}}', '{{r}}']], [V9.RESOLVER_TEXT.add, ['{{dosha}}']], [V9.RESOLVER_TEXT.remove, ['{{dosha}}']],
+      [V9.RESOLVER_TEXT.count, ['{{dosha}}', '{{n}}']], [V9.RESOLVER_TEXT.shared, ['{{items}}']], [V9.RESOLVER_TEXT.toppings, ['{{dosha}}', '{{n}}']],
+      [V9.RESOLVER_TEXT.leftOut, ['{{items}}']], [V9.MY_PLATE_TEXT.vikriti, ['{{dosha}}']], [V9.MY_PLATE_TEXT.seasonLeads, ['{{dosha}}']],
+      [V9.MY_PLATE_TEXT.groupCount, ['{{f}}', '{{r}}']], [V9.MY_PLATE_TEXT.forYou, ['{{verdict}}']], [V9.SHEET_TEXT.diet, ['{{diet}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });
@@ -380,6 +400,105 @@ describe('interactive data (Module 8)', () => {
   it('every thali bowl has dishes to choose from, and no dish clashes with itself', () => {
     for (const slot of Object.keys(V8.THALI_SLOT_NAMES)) expect(DISHES.filter((d) => d.course === slot).length, slot).toBeGreaterThanOrEqual(2);
     for (const d of DISHES) expect(pairingsFor([d.id], { meal: 'lunch' }).map((h) => h.pairing.id), d.id).toEqual([]);
+  });
+});
+
+describe('interactive data (Module 9)', () => {
+  const DOSHAS: Dosha[] = ['vata', 'pitta', 'kapha'];
+  const lesson = (id: string) => lessons.find((x) => x.id === id)!;
+  /** A table cell item names a food by its whole name, the part before or inside its brackets, or an alias. */
+  const names = (f: Food) => {
+    const en = f.name.en.toLowerCase().replace(/’/g, "'");
+    const m = en.match(/^(.*?) \((.*)\)$/);
+    return [en, ...(m ? [m[1]!, m[2]!] : []), ...(f.aliases ?? []).map((a) => a.toLowerCase())];
+  };
+  const findFood = (item: string) => {
+    const want = item.toLowerCase().replace(/’/g, "'");
+    return FOODS.filter((f) => names(f).includes(want));
+  };
+
+  it('the favour and go-easy tables in 9.1–9.3 match the food guide', () => {
+    const problems: string[] = [];
+    for (const [id, dosha] of [['9.1', 'vata'], ['9.2', 'pitta'], ['9.3', 'kapha']] as const) {
+      const table = lesson(id).core.find((b) => b.type === 'table');
+      expect(table, `${id} table`).toBeTruthy();
+      if (!table || table.type !== 'table') continue;
+      for (const row of table.rows) {
+        for (const [col, want] of [[1, 'favour'], [2, 'reduce']] as const) {
+          const cell = row[col]!.en;
+          if (cell === '—') continue;
+          for (const item of cell.split(', ')) {
+            const hits = findFood(item);
+            if (hits.length !== 1) problems.push(`${id} "${item}": ${hits.length} matches`);
+            else if (verdict(hits[0]!.effects, [dosha]) !== want) problems.push(`${id} "${item}" is ${verdict(hits[0]!.effects, [dosha])}, listed as ${want}`);
+          }
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('the dual-type circles: each pair suits both doshas but not all three; the centre suits all three', () => {
+    for (const r of V9.VENN_DIAGRAM.regions) {
+      for (const x of r.foods) {
+        const f = FOOD_BY_ID[x.id];
+        expect(f, x.id).toBeTruthy();
+        expect(verdict(f!.effects, r.doshas), `${r.id} ${x.id}`).toBe('favour');
+        if (r.doshas.length === 2) expect(verdict(f!.effects, DOSHAS), `${r.id} ${x.id} is not for all three`).not.toBe('favour');
+      }
+    }
+    expect(V9.VENN_DIAGRAM.regions.map((r) => r.id)).toEqual(['VP', 'PK', 'VK', 'VPK']);
+  });
+
+  it('the plate: shares make 100, picks are real foods in their section, and every plate has something in every section', () => {
+    for (const d of DOSHAS) expect(V9.PLATE_SECTIONS.reduce((n, s) => n + V9.PLATE_SHARES[d][s], 0), d).toBe(100);
+    for (const s of V9.PLATE_SECTIONS) {
+      for (const id of V9.PLATE_PICKS[s]) {
+        expect(FOOD_BY_ID[id], id).toBeTruthy();
+        expect(V9.PLATE_SECTION_INFO[s].categories, `${id} in ${s}`).toContain(FOOD_BY_ID[id]!.category);
+      }
+    }
+    const targets: Dosha[][] = [[], ...DOSHAS.map((d) => [d]), ['vata', 'pitta'], ['pitta', 'kapha'], ['vata', 'kapha']];
+    for (const target of targets) {
+      for (const diet of [null, ...(Object.keys(DIET_EXCLUDES) as (keyof typeof DIET_EXCLUDES)[])]) {
+        for (const s of V9.PLATE_SECTIONS) {
+          const ok = V9.PLATE_PICKS[s].filter((id) => suits(FOOD_BY_ID[id]!, diet) && verdict(FOOD_BY_ID[id]!.effects, target) === 'favour');
+          expect(ok.length, `${target.join('+') || 'all'} ${diet ?? 'any'} ${s}`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('the resolver foods are real, and each pair sorts them into all three groups', () => {
+    for (const id of V9.RESOLVER_FOODS) expect(FOOD_BY_ID[id], id).toBeTruthy();
+    for (const pair of [['vata', 'pitta'], ['pitta', 'kapha'], ['vata', 'kapha']] as Dosha[][]) {
+      const got = new Set(V9.RESOLVER_FOODS.map((id) => verdict(FOOD_BY_ID[id]!.effects, pair)));
+      expect([...got].sort(), pair.join('+')).toEqual(['favour', 'moderate', 'reduce']);
+    }
+  });
+
+  it('sample menus and family-pot toppings never include what the dosha should go easy on', () => {
+    const problems: string[] = [];
+    for (const d of DOSHAS) {
+      for (const [cuisine, meals] of Object.entries(MENUS[d])) {
+        for (const [meal, plates] of Object.entries(meals)) {
+          for (const plate of plates) for (const id of plate) if (verdict(energetics(id)!.effects, [d]) === 'reduce') problems.push(`${d} ${cuisine} ${meal}: ${id}`);
+        }
+      }
+      for (const pot of FAMILY_POTS) for (const id of pot.toppings[d]) if (verdict(energetics(id)!.effects, [d]) === 'reduce') problems.push(`${pot.id} ${d}: ${id}`);
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('every diet style gets a sample plate for every meal, in at least one cuisine', () => {
+    for (const d of DOSHAS) {
+      for (const diet of Object.keys(DIET_EXCLUDES) as (keyof typeof DIET_EXCLUDES)[]) {
+        for (const meal of ['breakfast', 'lunch', 'dinner', 'snack'] as const) {
+          const any = (['indian', 'global'] as const).some((c) => MENUS[d][c][meal].some((p) => p.every((id) => suits(energetics(id)!, diet))));
+          expect(any, `${d} ${diet} ${meal}`).toBe(true);
+        }
+      }
+    }
   });
 });
 
@@ -552,7 +671,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'quick-dosha-quiz']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'my-plate', 'quick-dosha-quiz']);
   });
 
   it('the clock text lints cleanly', () => {

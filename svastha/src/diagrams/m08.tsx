@@ -10,7 +10,7 @@ import type { Dosha } from '@/content/schema';
 import type { Taste } from '@/content/foods/types';
 import { ELEMENT_BY_ID, type ElementId } from '@/content/visuals/m02';
 import {
-  DIGESTION_DIAGRAM, JOURNEY_STAGES, MATRIX_DIAGRAM, TASTE_BY_ID, TASTE_CARDS, THALI_DIAGRAM, THERMO_BANDS, THERMO_DIAGRAM,
+  DIGESTION_DIAGRAM, JOURNEY_STAGES, MATRIX_DIAGRAM, TASTE_CARDS, THALI_DIAGRAM, THERMO_BANDS, THERMO_DIAGRAM,
   WHEEL_DIAGRAM, type ThaliBowl,
 } from '@/content/visuals/m08';
 import { TASTE_EFFECT } from '@/engine/food';
@@ -19,6 +19,7 @@ import { Yantra } from '@/art/symbols';
 import { TASTE_TONE, TasteGlyph } from '@/art/tastes';
 import type { DiagramProps } from './registry';
 import { iast, INK, label, note, wrap } from './kit';
+import { TastePills } from './pills';
 
 const DOSHAS: Dosha[] = ['vata', 'pitta', 'kapha'];
 const ELEMENT_ORDER: ElementId[] = ['earth', 'water', 'fire', 'air', 'space'];
@@ -293,27 +294,6 @@ export function DigestionTimeline({ alt }: DiagramProps) {
 
 // ── 8.5 The thali from above ──────────────────────────────────────────
 const BOWL_FOOD = ['var(--turmeric)', 'var(--neem)', 'var(--surface)', 'var(--neem-tint)', 'var(--kumkum)', 'var(--sandal-tint)'];
-
-function TastePills({ tastes, x, y }: { tastes: Taste[]; x: number; y: number }) {
-  const l = useL();
-  let cx = x;
-  return (
-    <g>
-      {tastes.map((tt) => {
-        const name = l(TASTE_BY_ID[tt].name).toLocaleLowerCase();
-        const w = name.length * 6.4 + 14;
-        const g = (
-          <g key={tt}>
-            <rect x={cx} y={y - 12} width={w} height="17" rx="8.5" fill={TASTE_TONE[tt].fill} stroke={TASTE_TONE[tt].edge} strokeWidth=".9" />
-            <text x={cx + w / 2} y={y + 0.5} textAnchor="middle" style={{ ...label, fontSize: 11, fill: TASTE_TONE[tt].text }}>{name}</text>
-          </g>
-        );
-        cx += w + 5;
-        return g;
-      })}
-    </g>
-  );
-}
 
 export function ThaliAnatomy({ alt }: DiagramProps) {
   const l = useL();

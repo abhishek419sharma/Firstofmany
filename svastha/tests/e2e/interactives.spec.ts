@@ -1,9 +1,19 @@
-import { expect, test } from '@playwright/test';
-import { seed, watchErrors } from './helpers';
+import { expect, test, type Page } from '@playwright/test';
+import { RESULTS, seed, watchErrors } from './helpers';
 
 test.beforeEach(async ({ context }) => {
   await seed(context, { settings: { skipAhead: true } });
 });
+
+/** Changes the saved profile and reloads, as if the learner had set it up earlier. */
+async function withProfile(page: Page, patch: Record<string, unknown>) {
+  await page.evaluate((p) => {
+    const saved = JSON.parse(localStorage.getItem('svastha:profile')!);
+    Object.assign(saved.state, p);
+    localStorage.setItem('svastha:profile', JSON.stringify(saved));
+  }, patch);
+  await page.reload();
+}
 
 test('chai: every step names its element, and every sense can be matched', async ({ page }) => {
   const errors = watchErrors(page);
@@ -396,7 +406,7 @@ test('taste balancer: the calming tastes calm the chosen dosha, raising ones und
   await expect(page.locator('.balancer-verdict')).toHaveText('Your bowl calms Pitta.');
   await expect(page.locator('.balancer-reasons li')).toHaveCount(3);
   for (let k = 0; k < 3; k++) await page.getByRole('button', { name: 'Add pungent' }).click();
-  await expect(page.locator('.balancer-verdict')).toHaveText('Your bowl leaves Pitta where it was. Try more sweet, bitter, or astringent.');
+  await expect(page.locator('.balancer-verdict')).toHaveText('Your bowl leaves Pitta where it was. Try more sweet, bitter or astringent.');
   await expect(page.getByText('The bowl holds six portions.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Add sweet' })).toBeDisabled();
   await page.getByRole('button', { name: 'Take out pungent' }).first().click();
@@ -464,7 +474,7 @@ test('thali builder: presets, a dish at a time, the classic clash, and the diet 
   await expect(page.locator('.thali-dishes .ix-panel-title')).toHaveText('Dishes for: Rice or grain');
   await page.locator('.thali-dishes').getByRole('button', { name: 'Steamed rice' }).click();
   await expect(page.getByRole('button', { name: 'Rice or grain: Steamed rice' })).toBeVisible();
-  await expect(page.locator('.thali-missing')).toHaveText('Missing: sour, salty, pungent, bitter, and astringent');
+  await expect(page.locator('.thali-missing')).toHaveText('Missing: sour, salty, pungent, bitter and astringent');
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page.locator('.thali-dishes')).toHaveCount(0);
   await page.getByLabel('A pinch of rock salt').check();
@@ -485,5 +495,162 @@ test('thali builder: presets, a dish at a time, the classic clash, and the diet 
   await expect(page.locator('.thali-dishes').getByRole('button', { name: 'Fish curry' })).toBeVisible();
   await page.getByRole('button', { name: 'Spot the clash' }).click();
   await expect(page.locator('.thali-offdiet')).toHaveText('Not suited to your diet: Fish curry');
+  expect(errors).toEqual([]);
+});
+
+test('food explorer: foods sort for each dosha, filter by group, diet and name, and a food opens with its reasons', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/9/1/interactive');
+  const forWho = page.getByRole('group', { name: 'Foods for' });
+  const show = page.getByRole('group', { name: 'Show' });
+  const chips = page.locator('.food-chips button');
+  const search = page.getByLabel('Search foods');
+  await expect(forWho.getByRole('button', { name: 'Vata' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(show.getByRole('button', { name: /^Favour \(\d+\)$/ })).toHaveAttribute('aria-pressed', 'true');
+
+  await search.fill('ghee');
+  await expect(chips).toHaveText(['Ghee']);
+  await chips.first().click();
+  const detail = page.locator('.food-detail');
+  await expect(detail.locator('h3')).toBeFocused();
+  await expect(detail).toContainText('For Vata:');
+  await expect(detail.locator('.verdict-tag')).toHaveText('Favour');
+  await expect(detail.locator('.food-effects li')).toHaveCount(3);
+  await expect(detail.locator('.food-effects')).toContainText('Kapha: raises');
+  await detail.getByRole('button', { name: 'Close' }).click();
+  await expect(detail).toHaveCount(0);
+  await expect(chips.first()).toBeFocused();
+
+  // Romanised Hindi and Sanskrit names find foods too, accents or not.
+  await search.fill('chawal');
+  await expect(chips).toHaveText(['Red rice', 'White rice']);
+  await search.fill('godhuma');
+  await expect(chips).toHaveText(['Wheat (whole)']);
+
+  // Chilli is no food to favour for Pitta, but it is on the go easy on list.
+  await search.fill('chilli');
+  await forWho.getByRole('button', { name: 'Pitta' }).click();
+  await expect(page.getByText('No foods match. Try another group, or clear the search.')).toBeVisible();
+  await show.getByRole('button', { name: /^Go easy on/ }).click();
+  await expect(chips).toHaveText(['Chilli (green or red)']);
+
+  await search.fill('');
+  await page.getByLabel('Food group').selectOption('dairy');
+  await expect(chips.filter({ hasText: 'Yogurt (curd)' })).toHaveCount(1);
+  await expect(chips.filter({ hasText: 'Chilli' })).toHaveCount(0);
+  await page.getByLabel('Diet style').selectOption('vegan');
+  await expect(page.getByText('No foods match. Try another group, or clear the search.')).toBeVisible();
+
+  await forWho.getByRole('button', { name: 'All three' }).click();
+  await expect(page.getByText('You have not taken the assessment yet, so My type shows foods that suit all three doshas.')).toBeVisible();
+  await withProfile(page, { results: { prakriti: RESULTS.prakriti } });
+  await page.getByRole('group', { name: 'Foods for' }).getByRole('button', { name: 'My type' }).click();
+  await expect(page.locator('.explorer > .hint').first()).toContainText('Sorted for Pitta and Kapha.');
+  expect(errors).toEqual([]);
+});
+
+test('sample menus: four meals, another option at any meal, and the diet style and cuisine change the plates', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/9/2/interactive-2');
+  const meal = (name: string) => page.locator('.menu-meal').filter({ has: page.getByRole('heading', { name, exact: true }) });
+  await expect(page.locator('.menu-meal')).toHaveCount(4);
+  await expect(page.getByLabel('Diet style')).toHaveValue('vegetarian');
+  await expect(meal('Breakfast').locator('.menu-plate li')).toHaveText(['Poha']);
+  await expect(meal('Breakfast')).toContainText('Option 1 of 3');
+  const another = page.getByRole('button', { name: 'Another option for Breakfast' });
+  await another.click();
+  await expect(meal('Breakfast')).toContainText('Option 2 of 3');
+  await expect(meal('Breakfast').locator('.menu-plate li')).toHaveText(['Moong dal chilla', 'Coconut chutney']);
+  await another.click();
+  await another.click();
+  await expect(meal('Breakfast')).toContainText('Option 1 of 3');
+  await expect(meal('Breakfast')).toContainText('Tastes: ');
+
+  await page.getByLabel('Diet style').selectOption('vegan');
+  await expect(meal('Lunch')).toContainText('The only option for this diet style');
+  await expect(page.locator('.menu-day')).not.toContainText('Ghee');
+  await expect(page.locator('.menu-day')).not.toContainText('buttermilk');
+  await page.getByLabel('Diet style').selectOption('non-veg');
+  await expect(meal('Lunch').locator('.menu-plate li').first()).toHaveText('Chicken stew (Kerala ishtu)');
+  await page.getByRole('group', { name: 'Cuisine' }).getByRole('button', { name: 'Global' }).click();
+  await expect(meal('Breakfast').locator('.menu-plate li').first()).toHaveText('Warm oat porridge');
+  expect(errors).toEqual([]);
+});
+
+test('dual-type resolver: two doshas sort the foods, the season leads, and family pot gives each person a topping', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/9/4/interactive');
+  const pairs = page.getByRole('group', { name: 'Two doshas' });
+  const favour = page.getByRole('region', { name: 'Favour' });
+  const moderate = page.getByRole('region', { name: 'Moderate' });
+  const easy = page.getByRole('region', { name: 'Go easy on' });
+  await expect(pairs.getByRole('button', { name: 'Vata-Pitta' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Out of season, both doshas count equally.')).toBeVisible();
+  await expect(favour).toContainText('Ghee');
+  await pairs.getByRole('button', { name: 'Pitta-Kapha' }).click();
+  await expect(moderate).toContainText('Ghee');
+  await expect(favour).toContainText('Barley');
+  await expect(easy).toContainText('Yogurt (curd)');
+  await page.getByLabel('Season').selectOption('kapha');
+  await expect(page.getByText('In Kapha season, Kapha leads: it counts double.')).toBeVisible();
+  await page.getByLabel('Season').selectOption('vata');
+  await expect(page.getByText(/^Vata season stirs neither of these two/)).toBeVisible();
+
+  // A Pitta-Kapha learner who eats vegan starts on their own pair, and the pot leaves out what they do not eat.
+  await withProfile(page, { results: { prakriti: RESULTS.prakriti }, diet: 'vegan' });
+  await expect(page.getByRole('group', { name: 'Two doshas' }).getByRole('button', { name: 'Pitta-Kapha' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('This is your type.')).toBeVisible();
+  await page.getByRole('group', { name: 'Mode' }).getByRole('button', { name: 'Family pot' }).click();
+  await expect(page.locator('.pot-plate')).toHaveCount(3);
+  await expect(page.locator('.pot-base')).toHaveText(/^Everyone shares: \S/);
+  await expect(page.locator('.pot-plate.d-vata')).toContainText('Left out for your diet style: Ghee');
+  await page.getByRole('button', { name: 'Remove a Vata person' }).click();
+  await expect(page.locator('.pot-plate')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Remove a Vata person' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Add a Kapha person' }).click();
+  await expect(page.locator('.pot-plate.d-kapha h3')).toHaveText('For Kapha (2)');
+  await page.getByRole('group', { name: 'Base dish' }).getByRole('button', { name: 'Dal and rice' }).click();
+  await expect(page.locator('.pot-plate.d-kapha')).toContainText('Karela sabzi (bitter gourd)');
+  await page.getByRole('button', { name: 'Remove a Pitta person' }).click();
+  await page.getByRole('button', { name: 'Remove a Kapha person' }).click();
+  await page.getByRole('button', { name: 'Remove a Kapha person' }).click();
+  await expect(page.getByText('Add the people at your table to see a topping for each.')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('my plate: balanced before an assessment, any dosha on request, look-up with swaps, and the learner’s own sheet', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/9/5/interactive');
+  const plate = page.locator('.my-plate-figure svg');
+  const buildFor = page.getByRole('group', { name: 'Build it for' });
+  await expect(page.getByText(/^You have not taken the assessment yet, so this plate is balanced for all three doshas/)).toBeVisible();
+  await expect(plate).toHaveAttribute('aria-label', /Balanced for all three doshas/);
+  await buildFor.getByRole('button', { name: 'Kapha' }).click();
+  await expect(plate).toHaveAttribute('aria-label', /Built for Kapha/);
+
+  const dairy = page.locator('details.plate-group').filter({ hasText: 'Dairy' });
+  await dairy.locator('summary').click();
+  await expect(dairy.locator('.verdict-tag')).toHaveText(['Favour', 'Go easy on']);
+  await expect(dairy).toContainText('Everything else in this group: moderate amounts.');
+
+  await page.getByRole('searchbox', { name: 'Look up a food' }).fill('chil');
+  await page.locator('.plate-lookup').getByRole('button', { name: 'Chilli (green or red)' }).click();
+  const panel = page.locator('.plate-lookup .ix-panel');
+  await expect(panel.locator('.verdict-tag')).toHaveText('Favour');
+  await expect(panel).toContainText('This one already suits you.');
+  await buildFor.getByRole('button', { name: 'Pitta' }).click();
+  await expect(panel.locator('.verdict-tag')).toHaveText('Go easy on');
+  await expect(panel).toContainText(/Gentle swaps from the same group: \S/);
+  await page.getByRole('searchbox', { name: 'Look up a food' }).fill('zzz');
+  await expect(page.getByText('No food by that name in the guide.')).toBeVisible();
+
+  // A Vikriti with Vata running high: the plate calms Vata for now, and says why. The sheet follows.
+  await withProfile(page, { results: RESULTS });
+  await expect(page.getByRole('group', { name: 'Build it for' }).getByRole('button', { name: 'Me' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Your latest check shows Vata raised above your nature, so this plate calms Vata for now.')).toBeVisible();
+  await expect(plate).toHaveAttribute('aria-label', /Built for Vata/);
+  await page.getByRole('link', { name: 'Print or save your My Foods sheet' }).click();
+  await expect(page).toHaveURL(/\/learn\/9\/cheat-sheet$/);
+  await expect(page.locator('.sheet-foods').first()).toContainText('Built for Vata');
   expect(errors).toEqual([]);
 });

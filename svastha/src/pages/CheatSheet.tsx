@@ -11,9 +11,14 @@ import { Loading } from '@/ui/kit';
 import { Rich } from '@/ui/Rich';
 import NotFound from './NotFound';
 
-/** Modules whose cheat sheet carries the learner's own result, loaded only with that sheet. */
-const PERSONAL: Record<string, ReturnType<typeof lazy>> = {
-  m4: lazy(() => import('@/interactives/m04/SheetPersonal')),
+/**
+ * Modules whose cheat sheet carries the learner's own result, loaded only with that sheet. A block too long to share
+ * the page (`ownPage`) stays at the top on screen but prints on a page of its own after the sheet, so the sheet itself
+ * still fits on one page.
+ */
+const PERSONAL: Record<string, { C: ReturnType<typeof lazy>; ownPage?: boolean }> = {
+  m4: { C: lazy(() => import('@/interactives/m04/SheetPersonal')) },
+  m9: { C: lazy(() => import('@/interactives/m09/SheetPersonal')), ownPage: true },
 };
 
 export default function CheatSheet() {
@@ -25,7 +30,8 @@ export default function CheatSheet() {
   const load = useModuleContent(mod?.id);
   const sheet = load.module?.cheatSheet;
   useTitle(mod ? `${sheet ? l(sheet.title) : t('module.cheatSheet')} · ${t('app.module', { n: mod.number })}` : undefined);
-  const Personal = mod ? PERSONAL[mod.id] : undefined;
+  const personal = mod ? PERSONAL[mod.id] : undefined;
+  const Personal = personal?.C;
   if (!mod) return <NotFound />;
   if (load.status === 'loading') return <Loading />;
   if (load.status === 'error') throw new Error(`Could not load module ${mod.id}`);
@@ -60,7 +66,11 @@ export default function CheatSheet() {
         <p className="label">{t('app.module', { n: mod.number })} · {mod.title}</p>
         <h1>{l(sheet.title)}</h1>
         {sheet.intro && <p className="sheet-intro"><Rich text={sheet.intro} /></p>}
-        {Personal && <Suspense fallback={null}><Personal /></Suspense>}
+        {Personal && (personal.ownPage ? (
+          <div className="no-print"><Suspense fallback={null}><Personal /></Suspense></div>
+        ) : (
+          <Suspense fallback={null}><Personal /></Suspense>
+        ))}
         <div className={sheet.columns === 3 ? 'sheet-grid sheet-grid-3' : 'sheet-grid'}>
           {sheet.sections.map((sec, i) => (
             <section key={i} className="sheet-sec" aria-labelledby={`sheet-${i}`}>
@@ -72,6 +82,7 @@ export default function CheatSheet() {
           ))}
         </div>
         <p className="sheet-foot">{t('sheet.footer', { n: mod.number })}</p>
+        {Personal && personal.ownPage && <div className="print-only"><Suspense fallback={null}><Personal print /></Suspense></div>}
       </article>
     </div>
   );

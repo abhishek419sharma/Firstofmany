@@ -236,7 +236,13 @@ Code: `src/engine/signals.ts` (tested in `signals.test.ts`). Lesson 7.2's radar:
 
 - **Focus dosha**: *live by your prakriti, correct your vikriti.* If a Vikriti dosha is at least 10 points above its Prakriti share, that dosha is the focus. Otherwise the focus follows the Prakriti result, then the quick quiz, and with no result there is no focus and the course shows general guidance.
 - **Weights:** single types use their dosha alone; dual types use the two shares, normalised (for example Pitta 55 %, Kapha 45 %); three-dosha types follow the season's flaring dosha.
-- **Food advice:** score = Σ weight × effect. Then ≤ −0.5 *Favour* · between −0.5 and 0.5 *Fine* · 0.5 to 1.5 *Moderate* · ≥ 1.5 *Reduce*. When a food pacifies one of a dual type's doshas but aggravates the other, it is marked *Depends* and the Dual-Type Resolver (lesson 9.4) explains how the season decides.
+- **Food advice** (`engine/food.ts`, as built in Phase 6): every food has an effect from −2 to +2 on each dosha, and the verdict is *Favour*, *Moderate* or *Go easy on*. The target follows the focus (`foodTarget`): the raised dosha when a Vikriti leads, one dosha for a single type, the first two of a dual type, all three for a tridoshic type, and nothing before any result (the tools then show all three).
+  - One dosha: favour what calms it (−1 or below), go easy on what raises it (+1 or above), the rest moderate.
+  - Two doshas: favour only what calms on balance and raises neither; go easy on only what raises on balance and calms neither; anything that calms one and raises the other is moderate. In a season whose dosha is one of the two, that dosha counts double: 2 × its effect + the other's, favour at −2 or below, go easy on at +2 or above.
+  - All three: favour what calms on balance (sum −1 or below) and raises none; go easy on what raises on balance (sum +2 or above) or raises any dosha strongly. With a season, the season's dosha leads, and a food that strongly raises another dosha drops from favour to moderate.
+  - Outside the target, a food that strongly raises the season's dosha drops from favour to moderate.
+  - The Dual-Type Resolver (lesson 9.4) shows these rules at work, and a content test checks that the per-dosha tables in lessons 9.1–9.3 agree with the database's verdicts.
+- **Swaps:** for a food to go easy on, `swapsFor` offers the closest favoured foods from the same food group that suit the learner's diet style (My Plate's look-up).
 - The diet preference filters foods and dishes before any advice is given.
 
 ### 7.6 Dosha clock and sunrise
@@ -298,7 +304,7 @@ Once a result exists, these adapt to it: the "For you" box in every lesson, the 
 
 ## 9. Printing and downloads
 
-- **Cheat sheets, the dosha profile and the personal plan** have a print stylesheet that fits each cheat sheet on one A4 or US Letter page. "Download PDF" opens the print dialog, with a hint to choose "Save as PDF". A Playwright test prints every cheat sheet and fails if any runs over one page.
+- **Cheat sheets, the dosha profile and the personal plan** have a print stylesheet that fits each cheat sheet on one A4 or US Letter page. "Download PDF" opens the print dialog, with a hint to choose "Save as PDF". A Playwright test prints every cheat sheet and fails if any runs over one page. A personal block too long to share the page stays at the top on screen but prints on a page of its own after the sheet: Module 9's My Foods list, for a learner with a result, which the test checks prints as exactly one extra page.
 - **Certificate:** PNG and PDF, as above.
 - **Data:** JSON export, as above.
 

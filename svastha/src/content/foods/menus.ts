@@ -3,7 +3,7 @@
  * then vegetarian, and last a plate that suits every diet (no animal foods, roots, onion or garlic). The first
  * plate that suits a learner's diet is the one shown; the others are offered as alternatives.
  */
-import type { Dosha } from '../schema';
+import type { Dosha, LText } from '../schema';
 import type { Cuisine, ItemId, Meal, Plate } from './types';
 
 export const MEALS: Meal[] = ['breakfast', 'lunch', 'dinner', 'snack'];
@@ -58,34 +58,34 @@ export const MENUS: Record<Dosha, Record<Cuisine, Record<Meal, Plate[]>>> = {
  * "Family pot": one base everyone shares, with toppings for each dosha (Lesson 9.4). Toppings that do not suit
  * a learner's diet are left out by the interactive.
  */
-export type FamilyPot = { id: string; base: Plate; toppings: Record<Dosha, ItemId[]>; tip: Record<Dosha, string> };
+export type FamilyPot = { id: string; name: LText; base: Plate; toppings: Record<Dosha, ItemId[]>; tip: Record<Dosha, LText> };
 
 export const FAMILY_POTS: FamilyPot[] = [
   {
-    id: 'kitchari-pot', base: ['kitchari'],
+    id: 'kitchari-pot', name: { en: 'Khichdi' }, base: ['kitchari'],
     toppings: { vata: ['ghee', 'lime', 'rock-salt'], pitta: ['ghee', 'coriander-leaves', 'coconut'], kapha: ['black-pepper', 'fresh-ginger', 'mint-chutney'] },
     tip: {
-      vata: 'A generous spoon of ghee and a squeeze of lime: oil and sour for dryness.',
-      pitta: 'Ghee, fresh coriander and grated coconut: cooling and sweet.',
-      kapha: 'Little or no ghee; black pepper, fresh ginger and a sharp chutney instead.',
+      vata: { en: 'A generous spoon of ghee and a squeeze of lime: oil and sour for dryness.' },
+      pitta: { en: 'Ghee, fresh coriander and grated coconut: cooling and sweet.' },
+      kapha: { en: 'Little or no ghee; black pepper, fresh ginger and a sharp chutney instead.' },
     },
   },
   {
-    id: 'dal-rice-pot', base: ['moong-dal', 'steamed-rice'],
+    id: 'dal-rice-pot', name: { en: 'Dal and rice' }, base: ['moong-dal', 'steamed-rice'],
     toppings: { vata: ['ghee', 'lime', 'pumpkin-sabzi'], pitta: ['coriander-leaves', 'coconut', 'lauki-sabzi'], kapha: ['black-pepper', 'chilli', 'karela-sabzi'] },
     tip: {
-      vata: 'Ghee, lime and a sweet pumpkin side.',
-      pitta: 'Fresh coriander, coconut and a mild bottle-gourd side.',
-      kapha: 'A smaller scoop of rice, black pepper or a little chilli, and a bitter-gourd side.',
+      vata: { en: 'Ghee, lime and a sweet pumpkin side.' },
+      pitta: { en: 'Fresh coriander, coconut and a mild bottle-gourd side.' },
+      kapha: { en: 'A smaller scoop of rice, black pepper or a little chilli, and a bitter-gourd side.' },
     },
   },
   {
-    id: 'soup-pot', base: ['vegetable-soup'],
+    id: 'soup-pot', name: { en: 'Vegetable soup' }, base: ['vegetable-soup'],
     toppings: { vata: ['sesame-oil', 'rock-salt', 'steamed-rice'], pitta: ['coconut-milk', 'coriander-leaves', 'steamed-rice'], kapha: ['black-pepper', 'fresh-ginger', 'roasted-chana'] },
     tip: {
-      vata: 'A drizzle of sesame oil and a bowl of rice to make it grounding.',
-      pitta: 'A swirl of coconut milk and fresh coriander.',
-      kapha: 'Extra pepper and ginger, with roasted chana for crunch instead of bread.',
+      vata: { en: 'A drizzle of sesame oil and a bowl of rice to make it grounding.' },
+      pitta: { en: 'A swirl of coconut milk and fresh coriander.' },
+      kapha: { en: 'Extra pepper and ginger, with roasted chana for crunch instead of bread.' },
     },
   },
 ];

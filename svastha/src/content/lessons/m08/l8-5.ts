@@ -69,12 +69,12 @@ export const lesson: Lesson = {
     { type: 'heading', text: { en: 'Combinations to watch' } },
     {
       type: 'p',
-      text: { en: 'Some foods are traditionally kept apart. Three of the rules come from Charaka: fish with milk, honey with ghee in equal amounts, and heated honey.' },
+      text: { en: 'Some foods are traditionally kept apart. Charaka lists many such clashes; the best known are fish with milk, sour things with milk, honey with ghee in equal amounts, and heated honey.' },
       cite: [{ text: 'charaka', sthana: 'sutra', chapter: 26 }],
     },
     {
       type: 'p',
-      text: { en: 'Modern authors add others, such as milk with sour fruit, yogurt with fruit, and melons eaten with other food. Research has not shown harm from any of them; they are traditional advice. The Thali Builder flags them, and Module 10 looks at the reasoning in detail.' },
+      text: { en: 'Modern authors add others, such as milk with banana, yogurt with fruit, and melons eaten with other food. Research has not shown harm from any of them; they are traditional advice. The Thali Builder flags them, and Module 10 looks at the reasoning in detail.' },
     },
     {
       type: 'callout', tone: 'note', title: { en: 'Variety and appetite' }, tags: ['research'],
@@ -127,7 +127,7 @@ export const lesson: Lesson = {
     { en: 'Qualities and preparation change a food: cooking, soaking, spicing and adding ghee can make a food suit a dosha it would otherwise disturb.' },
     { en: 'The thali is a model six-taste plate: grain, dal, vegetables, a sour side, salt and pickle, chutney and a little sweet.' },
     { en: 'Sushruta gives an order for a meal: sweet first, sour and salty in the middle, pungent, bitter and astringent last (Sushruta Samhita, Sutrasthana ch. 46).' },
-    { en: 'Charaka’s three classical clashes are fish with milk, honey with ghee in equal amounts, and heated honey (Charaka Samhita, Sutrasthana ch. 26).' },
+    { en: 'Charaka’s best-known clashes are fish with milk, sour things with milk, honey with ghee in equal amounts, and heated honey (Charaka Samhita, Sutrasthana ch. 26).' },
     { en: 'Aim for all six tastes across the day, in small portions, leaning toward the ones that calm you.' },
   ],
   quiz: [

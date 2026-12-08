@@ -47,12 +47,12 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     text: { en: 'Set up a meal, from its size and warmth to when you eat it and in what mood, and watch the digestive fire respond, with the reason for every push and what would help most.' },
   },
   {
-    id: 'food-explorer', module: 9, built: false,
+    id: 'food-explorer', module: 9, lesson: '9.1', built: true,
     title: { en: 'Food Explorer' },
     text: { en: 'About 180 foods, each with its tastes, qualities and effect on each dosha.' },
   },
   {
-    id: 'my-plate', module: 9, built: false,
+    id: 'my-plate', module: 9, lesson: '9.5', built: true,
     title: { en: 'My Plate' },
     text: { en: 'Build a plate for your constitution and the season, filtered for the way you eat.' },
   },

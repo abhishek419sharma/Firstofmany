@@ -18,6 +18,19 @@ export function useL() {
   return useCallback((x: LText | string | undefined | null) => (x == null ? '' : typeof x === 'string' ? x : (x[lang] ?? x.en)), [lang]);
 }
 
+/**
+ * Joins a list in the current language: "sweet, sour and salty", or with `disjunction` "sweet, sour or salty".
+ * English follows the course's house style, with no comma before the last "and" or "or".
+ */
+export function useList(type: 'conjunction' | 'disjunction' = 'conjunction') {
+  const { i18n } = useTranslation();
+  const lang = i18n.language === 'en' ? 'en-GB' : i18n.language;
+  return useMemo(() => {
+    const format = new Intl.ListFormat(lang, { type });
+    return (xs: readonly string[]) => format.format(xs);
+  }, [lang, type]);
+}
+
 /** The learner's time zone: their chosen place, else the device. */
 export function useTimeZone() {
   const tz = useProfile((s) => s.location?.tz);

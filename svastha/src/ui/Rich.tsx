@@ -99,26 +99,38 @@ export function RefList({ ids, title }: { ids: string[]; title?: string }) {
 // ── Rich text ─────────────────────────────────────────────────────────
 /** An opening bracket or quote just before a glossary term. */
 const OPENER = /[([“‘"]$/;
+/** Closing punctuation just after a glossary term. */
+const CLOSER = /^[,.;:!?)\]”’…]+/;
 /** Whether tokens[i] is a term whose text before it ends in an opener. The term is a button, and a line could
  * otherwise break between "(" and it, so the two are kept together. */
 const glued = (tokens: Token[], i: number): boolean => {
   const prev = tokens[i - 1];
   return tokens[i]?.t === 'term' && prev?.t === 'text' && OPENER.test(prev.v);
 };
+/** The punctuation that follows the term at tokens[i], kept on its line for the same reason: "sātmya," never
+ * leaves its comma at the start of the next line. */
+const trailing = (tokens: Token[], i: number): string => {
+  const next = tokens[i + 1];
+  return tokens[i]?.t === 'term' && next?.t === 'text' ? (CLOSER.exec(next.v)?.[0] ?? '') : '';
+};
 
 function renderTokens(tokens: Token[], keyBase = ''): ReactNode[] {
   return tokens.map((tk, i) => {
     const key = `${keyBase}${i}`;
     switch (tk.t) {
-      case 'text': return <Fragment key={key}>{glued(tokens, i + 1) ? tk.v.slice(0, -1) : tk.v}</Fragment>;
+      case 'text': {
+        let v = tk.v.slice(trailing(tokens, i - 1).length);
+        if (glued(tokens, i + 1)) v = v.slice(0, -1);
+        return <Fragment key={key}>{v}</Fragment>;
+      }
       case 'b': return <strong key={key}>{renderTokens(tk.c, `${key}.`)}</strong>;
       case 'em': return <em key={key}>{renderTokens(tk.c, `${key}.`)}</em>;
-      case 'term':
-        if (glued(tokens, i)) {
-          const opener = (tokens[i - 1] as { v: string }).v.slice(-1);
-          return <span key={key} className="nowrap">{opener}<Term id={tk.id} label={tk.label} /></span>;
-        }
-        return <Term key={key} id={tk.id} label={tk.label} />;
+      case 'term': {
+        const opener = glued(tokens, i) ? (tokens[i - 1] as { v: string }).v.slice(-1) : '';
+        const closer = trailing(tokens, i);
+        if (!opener && !closer) return <Term key={key} id={tk.id} label={tk.label} />;
+        return <span key={key} className="nowrap">{opener}<Term id={tk.id} label={tk.label} />{closer}</span>;
+      }
       case 'sa': return <i key={key} className="iast" lang="sa-Latn">{tk.v}</i>;
       case 'deva': return <span key={key} className="deva" lang="sa">{tk.v}</span>;
       case 'hi': return <span key={key} className="deva" lang="hi">{tk.v}</span>;

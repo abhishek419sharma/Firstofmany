@@ -447,6 +447,8 @@ Repeated interactives take props: `signs-sort` (`dosha`), `food-explorer` (`view
 
 One database powers the Food Explorer, Thali Builder, Combination Checker, My Plate, sample menus, seasonal menus, the Kitchari Builder and the capstone meal plan.
 
+> **As built (Phase 6).** The types in `src/content/foods/types.ts` are a leaner version of the plan below, kept free of zod so the database loads only with the food tools. A `Food` has `id`, `name` (`en`, `hi`, romanised `lat`, Sanskrit `sa`), `aliases`, `category`, `tastes` (strongest first), `virya` with `strong` for strongly heating or cooling, `vipaka`, `qualities`, `effects` (−2 to +2 on each dosha), an optional `note`, `contains`, `diets` (derived), `era` and source `tags`. Seasonal notes, cooking changes, regions, citations per food and drawings are not in the data yet: notes cite a chapter only where it was checked (docs/05-source-checks.md). A `Dish` lists its `ingredients` by id and gives its `tastes`, `virya` and `effects` as cooked rather than computing them, with `course`, `meals`, a two-way `cuisine` (Indian or global) and derived `contains` and `diets`. Pairings use five of Charaka's kinds (`virya`, `matra`, `samskara`, `samyoga`, `kala`) and may name a dish as well as a food or group. Menus (`menus.ts`) are plates of item ids for each dosha, cuisine and meal, ordered so the first plate that suits a diet is shown; `FamilyPot` is a shared base plate with toppings and a tip for each dosha. The verdict is `'favour' | 'moderate' | 'reduce'` (shown as Favour, Moderate and Go easy on), computed by `engine/food.ts` (docs/04-architecture.md § 7.5).
+
 ```ts
 type FoodCategory =
   | 'grains' | 'pulses' | 'vegetables' | 'fruits' | 'dairy' | 'oils-fats'

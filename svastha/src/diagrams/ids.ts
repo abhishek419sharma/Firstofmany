@@ -8,5 +8,6 @@ export const DIAGRAM_IDS = [
   'tissue-cascade', 'waste-chart', 'channel-map', 'ojas-honey',
   'six-stage-timeline', 'dosha-weather', 'eight-exams', 'pulse-wrist', 'tongue-zones',
   'taste-wheel-elements', 'taste-dosha-matrix', 'virya-thermometer', 'digestion-timeline', 'thali-anatomy',
+  'vata-plate', 'pitta-plate', 'kapha-plate', 'dual-venn', 'my-plate-svg',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

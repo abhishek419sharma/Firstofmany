@@ -9,7 +9,7 @@ import type { Dosha } from '@/content/schema';
 import type { Taste } from '@/content/foods/types';
 import { BALANCER_TEXT, TASTE_BY_ID, TASTE_CARDS, TASTE_REASONS } from '@/content/visuals/m08';
 import { TASTE_EFFECT, TASTE_ORDER, tasteTotals } from '@/engine/food';
-import { useFocus, useL } from '@/app/hooks';
+import { useFocus, useL, useList } from '@/app/hooks';
 import { TasteGlyph } from '@/art/tastes';
 import { Icon } from '@/ui/Icon';
 import { Segmented } from '@/ui/kit';
@@ -21,7 +21,8 @@ const MAX = 6;
 const SPOTS = [[78, 66], [110, 70], [142, 66], [94, 50], [126, 50], [110, 34]];
 
 export default function TasteBalancer() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const orList = useList('disjunction');
   const l = useL();
   const focus = useFocus();
   const [dosha, setDosha] = useState<Dosha>(focus.focus ?? 'vata');
@@ -31,7 +32,7 @@ export default function TasteBalancer() {
   const totals = tasteTotals(bowl);
   const v = totals[dosha];
   const calming = TASTE_ORDER.filter((tt) => TASTE_EFFECT[tt][dosha] < 0);
-  const list = new Intl.ListFormat(i18n.language, { type: 'disjunction' }).format(calming.map(name));
+  const list = orList(calming.map(name));
   const dName = t(`dosha.${dosha}`);
   const verdict = !bowl.length
     ? l(BALANCER_TEXT.empty)

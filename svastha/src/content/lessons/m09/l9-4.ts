@@ -30,7 +30,7 @@ export const lesson: Lesson = {
       type: 'diagram',
       id: 'dual-venn',
       alt: { en: 'Three overlapping circles for Vata, Pitta and Kapha. Each overlap names the common ground for that dual type, and the centre names foods that suit all three.' },
-      longDesc: { en: 'Where Vata and Pitta overlap: sweet, nourishing foods such as rice, wheat, milk, ghee, dates and coconut. Where Pitta and Kapha overlap: bitter and astringent foods such as barley, millets, cabbage, broccoli and apple. Where Vata and Kapha overlap: warm, spiced foods such as ginger, garlic, carrot, drumstick, mustard oil and lime. In the centre, foods that suit all three: mung dal, rice, amla, cumin, coriander, fennel and turmeric.' },
+      longDesc: { en: 'Where Vata and Pitta overlap: sweet, nourishing foods such as wheat, sweet potato, milk, ghee, dates and coconut. Where Pitta and Kapha overlap: bitter and astringent foods such as barley, ragi, jowar, cabbage, broccoli and apple. Where Vata and Kapha overlap: warm, spiced foods such as ginger, garlic, black pepper, drumstick, mustard oil and lime. In the centre, foods that suit all three: mung dal, rice, amla, cumin, coriander, fennel and turmeric.' },
       caption: { en: 'The common ground for each dual type, and the foods at the centre that suit everyone.' },
     },
     { type: 'heading', text: { en: 'What your body is used to' } },

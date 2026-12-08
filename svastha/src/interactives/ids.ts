@@ -7,6 +7,7 @@ export const BUILT_INTERACTIVES = [
   'nourishment-cascade', 'natural-urges', 'channel-flow', 'ojas-meter',
   'six-stage-scrubber', 'early-signals-radar', 'consultation-walkthrough', 'pulse-demo', 'tongue-map',
   'taste-wheel', 'taste-balancer', 'thermometer-sort', 'food-journey', 'thali-builder',
+  'food-explorer', 'sample-menus', 'dual-type-resolver', 'my-plate',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 
@@ -16,4 +17,6 @@ export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
  */
 export const INTERACTIVE_PROPS: Partial<Record<BuiltInteractive, Record<string, readonly string[]>>> = {
   'signs-sort': { dosha: ['vata', 'pitta', 'kapha'] },
+  'food-explorer': { view: ['vata', 'pitta', 'kapha', 'mine'] },
+  'sample-menus': { dosha: ['vata', 'pitta', 'kapha'] },
 };

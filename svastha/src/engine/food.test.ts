@@ -73,7 +73,7 @@ describe('food database', () => {
       if (p.items.length === 1) expect(p.condition, p.id).toBeDefined();
     }
     for (const g of Object.values(FOOD_GROUPS)) for (const f of g.foods) expect(FOOD_BY_ID[f], f).toBeDefined();
-    expect(PAIRINGS.filter((p) => p.tags.includes('classical')).map((p) => p.id)).toEqual(['milk-fish', 'honey-ghee-equal', 'honey-heated']);
+    expect(PAIRINGS.filter((p) => p.tags.includes('classical')).map((p) => p.id)).toEqual(['milk-fish', 'honey-ghee-equal', 'honey-heated', 'milk-sour-fruit']);
   });
 });
 

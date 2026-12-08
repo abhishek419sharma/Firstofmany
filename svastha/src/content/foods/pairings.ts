@@ -1,5 +1,5 @@
 /**
- * Combinations the tradition warns about. The three classical rules are Charaka's (Charaka Samhita, Sutrasthana
+ * Combinations the tradition warns about. The four classical rules are Charaka's (Charaka Samhita, Sutrasthana
  * ch. 26; see docs/05-source-checks.md); the rest are later teaching from modern Ayurvedic authors, tagged Modern.
  * Research has not shown harm from any of them, so the app offers them as traditional advice, never as warnings
  * about danger.
@@ -42,8 +42,8 @@ export const PAIRINGS: Pairing[] = [
     alternative: { en: 'Stir honey into tea or warm water only once it has cooled to drinking warmth, and leave it out of baking.' },
   },
   {
-    id: 'milk-sour-fruit', items: [{ group: 'milk' }, { group: 'sour-fruit' }], kind: 'samyoga', verdict: 'traditionally-avoided', tags: ['modern'], evidence: 'none',
-    why: { en: 'Modern Ayurvedic authors advise against milk with sour fruit: the sour fruit curdles the milk, they say, which makes it heavy to digest.' },
+    id: 'milk-sour-fruit', items: [{ group: 'milk' }, { group: 'sour-fruit' }], kind: 'samyoga', verdict: 'traditionally-avoided', tags: ['classical'], evidence: 'none',
+    why: { en: `Charaka gives sour things with milk as a clash by combination (${C}). Modern authors add that the sour curdles the milk, which makes it heavy to digest.` },
     alternative: { en: 'Eat fruit on its own, and have milk at another time; sweet fruit such as dates or ripe mango sits better with milk.' },
   },
   {

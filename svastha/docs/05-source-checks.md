@@ -35,9 +35,12 @@ either left out of the lessons or worded as a later teaching.
   [Charaka Samhita Online: Prabhava](https://www.carakasamhitaonline.com/index.php/Prabhava)
 - **Incompatible food** (Charaka, Sutrasthana ch. 26): viruddha is whatever provokes the doshas without expelling them;
   fish with milk (especially the cilicima fish): contrary potencies, said to spoil the blood and obstruct the
-  channels; honey and ghee in equal amounts (an incompatibility of quantity); heated honey (of processing).
+  channels; honey and ghee in equal amounts (an incompatibility of quantity); heated honey (of processing); sour
+  things with milk (of combination; confirmed on 2026-12-08, when the milk and sour fruit pairing moved from Modern to
+  Classical).
   [Charaka Samhita Online: Viruddha Ahara](https://www.carakasamhitaonline.com/index.php/Viruddha_Ahara) ·
-  [PMC3665091](https://pmc.ncbi.nlm.nih.gov/articles/PMC3665091)
+  [PMC3665091](https://pmc.ncbi.nlm.nih.gov/articles/PMC3665091) ·
+  [PMC6153908](https://pmc.ncbi.nlm.nih.gov/articles/PMC6153908)
 - **Foods for daily use** (Charaka, Sutrasthana ch. 5): shashtika and shali rice, mung, rock salt, amalaki, barley,
   rainwater, milk, ghee, meat of dry-land animals and honey; to avoid habitually: dried meat, dried vegetables,
   lotus roots, pork, beef, buffalo meat, fish, curd, black gram and yavaka barley (lists vary by translation).

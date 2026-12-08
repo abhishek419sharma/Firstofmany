@@ -13,6 +13,7 @@ import { AGNI_SIM_TITLE, AMA_DAY_TITLE, FIRES_TITLE, TOOLKIT_TITLE } from '@/con
 import { CASCADE_TITLE, FLOW_TITLE, OJAS_TITLE, URGES_TITLE } from '@/content/visuals/m06';
 import { PULSE_TITLE, RADAR_TITLE, SCRUBBER_TITLE, TONGUE_TITLE, WALK_TITLE } from '@/content/visuals/m07';
 import { BALANCER_TITLE, JOURNEY_TITLE, SORT_TITLE, THALI_TITLE, WHEEL_TITLE } from '@/content/visuals/m08';
+import { EXPLORER_TITLE, MENUS_TITLE, MY_PLATE_TITLE, RESOLVER_TITLE, type ExplorerView } from '@/content/visuals/m09';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -56,6 +57,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'thermometer-sort': { C: lazy(() => import('./m08/ThermometerSort')), title: SORT_TITLE },
   'food-journey': { C: lazy(() => import('./m08/FoodJourney')), title: JOURNEY_TITLE },
   'thali-builder': { C: lazy(() => import('./m08/ThaliBuilder')), title: THALI_TITLE },
+  'food-explorer': { C: lazy(() => import('./m09/FoodExplorer')), title: (p) => EXPLORER_TITLE[(p.view as ExplorerView) ?? 'mine'] },
+  'sample-menus': { C: lazy(() => import('./m09/SampleMenus')), title: (p) => MENUS_TITLE[(p.dosha as Dosha) ?? 'vata'] },
+  'dual-type-resolver': { C: lazy(() => import('./m09/DualTypeResolver')), title: RESOLVER_TITLE },
+  'my-plate': { C: lazy(() => import('./m09/MyPlate')), title: MY_PLATE_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

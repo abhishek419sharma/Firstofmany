@@ -46,6 +46,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 8, Six Tastes & Food Energetics.' },
   },
   {
+    id: 'wholesome-plate', emblem: 'wheel', rule: { kind: 'module-complete', module: 'm9' },
+    title: { en: 'Wholesome Plate' },
+    description: { en: 'Completed Module 9, What to Eat for Your Body Type.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

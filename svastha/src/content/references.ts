@@ -379,6 +379,13 @@ export const REFERENCES: Reference[] = [
     why: { en: 'A small pilot with no comparison group: of 17 adults who began a three-month Ayurveda and yoga programme, 12 finished and lost about 3.5 kg on average.' },
     checked: '2026-12-08',
   },
+  {
+    id: 'lally-2010', kind: 'observational', authors: 'Lally P, van Jaarsveld CHM, Potts HWW, Wardle J', year: 2010,
+    title: 'How are habits formed: modelling habit formation in the real world',
+    venue: 'European Journal of Social Psychology 40(6): 998–1009', doi: '10.1002/ejsp.674',
+    why: { en: '96 volunteers repeated a new eating, drinking or activity habit daily in the same setting for 12 weeks. It grew automatic gradually, more complex habits took longer, and missing one day did not undo the progress.' },
+    checked: '2026-12-08',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

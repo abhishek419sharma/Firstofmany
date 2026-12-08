@@ -49,6 +49,23 @@ either left out of the lessons or worded as a later teaching.
   pungent, bitter and astringent at the end. Secondary sources differ on sour before salty; the lessons give no order
   within the middle pair.
   [Journal of Ethnic Foods 2019](https://journalofethnicfoods.biomedcentral.com/track/pdf/10.1186/s42779-019-0016-4)
+- **Pathya and apathya** (Charaka, Sutrasthana ch. 25): wholesome is what does no harm to the channels and is
+  pleasing to the mind; unwholesome is the opposite; and the same food can be either depending on quantity, time,
+  preparation, place, constitution and the state of the doshas.
+  [SlideShare: the concept of pathya-apathya in Charaka Samhita](https://www.slideshare.net/slideshow/the-concept-of-pathya-apathya-wsr-to-charak-samhita-42290368/42290368)
+- **Satmya** (Charaka, Vimanasthana ch. 1): among the eight factors that decide how food acts, the last is the eater,
+  on whom habituation (*okasātmya*) depends.
+  [Charaka Samhita Online: Satmya](https://www.carakasamhitaonline.com/index.php/Satmya)
+- **Gradual change** (Charaka, Sutrasthana ch. 7): give up the unwholesome and take up the wholesome gradually, a
+  quarter at a time (*pādāṃśika krama*), so that the old habit does not return and the new one becomes firm.
+  [Charaka Samhita Online: Padamshika krama](https://www.carakasamhitaonline.com/index.php/Padamshika_krama) ·
+  [siva.sh: Ch Su 7.36–40](https://www.siva.sh/caraka-samhita/sutra-sthana/7/36-40)
+- **Habit formation** (Lally et al. 2010): 96 volunteers repeated a new eating, drinking or activity habit daily in the
+  same setting for 12 weeks; automaticity rose gradually and levelled off, complex habits took longer, and missing one
+  day did not undo progress.
+  [Crossref: 10.1002/ejsp.674](https://api.crossref.org/works/10.1002/ejsp.674) ·
+  [University of Surrey repository](https://openresearch.surrey.ac.uk/esploro/outputs/99783513802346) ·
+  [BPS Research Digest](https://bps.org.uk/research-digest/how-form-habit)
 
 ### Not confirmed (left out, or worded as later teaching)
 - "Habitual use of all tastes is the best for strength" (said to be in Charaka's list of foremost things, Sutrasthana
@@ -60,3 +77,12 @@ either left out of the lessons or worded as a later teaching.
 - Food-by-food energetics (taste, potency, vipaka, dosha effects) follow the standard tables of modern Ayurvedic
   authors and, for the classical foods, Charaka's chapter on food and drink (Sutrasthana ch. 27). Individual values
   were not checked one by one; foods unknown to the classical texts are tagged Modern.
+- Honey's potency: sources disagree, some calling it cooling and others heating. The lessons say so; the food
+  database follows the modern tables (heating) only for sorting.
+- The grading of *sātmya* by how many tastes one is used to (all six best, one alone worst), often attributed to
+  Charaka, Vimanasthana ch. 1: not confirmed in the sources checked; left out.
+- The "66 days" average often quoted from Lally et al. (2010): not confirmed in the sources checked; the lessons give
+  no figure.
+- Per-dosha food lists in Module 9 follow the food database's verdicts (favour, moderate, go easy on), which come from
+  modern Ayurvedic tables, not from a classical list. Charaka exempts wheat from the rule that sweet raises Kapha; the
+  database, like most modern tables, lists it as one for Kapha to go easy on, and lesson 9.3 notes the difference.

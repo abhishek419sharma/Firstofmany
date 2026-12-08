@@ -62,8 +62,8 @@ const m8: ModuleContent = {
       {
         heading: { en: 'Combinations to watch' },
         items: [
-          { en: '**Classical (Charaka):** fish with milk; sour things with milk; honey with ghee in equal amounts; heated honey.' },
-          { en: '**Modern teaching:** milk with banana; yogurt with fruit; eggs with milk; melons with other food; curd at night.' },
+          { en: '**Classical (Charaka):** fish with milk; sour things with milk; honey with ghee in equal amounts; heated honey; curd at night.' },
+          { en: '**Modern teaching:** milk with banana; yogurt with fruit; eggs with milk; melons with other food.' },
           { en: 'Research has not shown harm from any of these: they are traditional advice, not warnings.' },
         ],
       },

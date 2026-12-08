@@ -74,6 +74,42 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'Fully plant-based diets need a reliable source of **vitamin B12**, from fortified foods or a supplement, because plants do not provide it. Ask your doctor or a dietitian about B12, iron and iodine, especially for **children**, in **pregnancy** and in **older age**.' },
     placement: 'inline',
   },
+  {
+    id: 'blood-sugar-meds',
+    title: { en: 'Medicines that lower blood sugar' },
+    text: { en: 'If you take **insulin or other medicines for diabetes**, changing when or how much you eat can make your blood sugar fall too low. Plan any change to meal times, portions or fasting with your doctor first.' },
+    placement: 'inline',
+  },
+  {
+    id: 'fasting-safety',
+    title: { en: 'Who should not fast' },
+    text: { en: 'Do not fast, even gently, without your doctor’s advice if you are **pregnant or breastfeeding**, have **diabetes treated with medicines**, are **underweight**, are **under 18**, or have, or have had, an **eating disorder**. Stop and eat if you feel faint, shaky or unwell. No fasting in this course goes beyond a light day or an early dinner.' },
+    placement: 'inline',
+  },
+  {
+    id: 'abhyanga-safety',
+    title: { en: 'When to skip oil massage' },
+    text: { en: 'Skip it with a **fever**, a heavy cold or **indigestion**, straight after a meal, and on **broken, infected or inflamed skin**. Ask your doctor first if you are **pregnant** or have a heart, circulation or skin condition. Oily feet and floors are slippery: wipe your soles before you walk, and take care in the shower.' },
+    placement: 'inline',
+  },
+  {
+    id: 'nasya-safety',
+    title: { en: 'Nasal drops: ask first' },
+    text: { en: 'Learn nasal drops from an Ayurvedic doctor before you start. Do not use them straight after a meal, a drink or a bath, when **pregnant**, during a period, with a **fresh cold, fever or blocked nose**, or for **young children**. Stop if they sting or cause discomfort.' },
+    placement: 'inline',
+  },
+  {
+    id: 'oil-pulling',
+    title: { en: 'Oil pulling is extra, not instead' },
+    text: { en: 'Oil pulling does **not replace brushing** and flossing, or visits to the dentist. Spit the oil into a bin rather than the sink, and do not swallow it. It is not for children who cannot yet rinse and spit reliably.' },
+    placement: 'inline',
+  },
+  {
+    id: 'sleep-problems',
+    title: { en: 'When sleep needs a doctor' },
+    text: { en: 'See a doctor if poor sleep lasts more than a few weeks, if you **snore loudly and stop breathing** in your sleep, or if you struggle to stay awake in the day. These can be signs of treatable conditions such as insomnia or sleep apnoea.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

@@ -51,6 +51,16 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 9, What to Eat for Your Body Type.' },
   },
   {
+    id: 'right-time', emblem: 'wheel', rule: { kind: 'module-complete', module: 'm10' },
+    title: { en: 'Right Time' },
+    description: { en: 'Completed Module 10, When & How to Eat.' },
+  },
+  {
+    id: 'sunrise', emblem: 'sun', rule: { kind: 'module-complete', module: 'm11' },
+    title: { en: 'Sunrise' },
+    description: { en: 'Completed Module 11, Dinacharya, the Ideal Day.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

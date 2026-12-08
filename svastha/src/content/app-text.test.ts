@@ -13,6 +13,7 @@ import * as V6 from './visuals/m06';
 import * as V7 from './visuals/m07';
 import * as V8 from './visuals/m08';
 import * as V9 from './visuals/m09';
+import * as V10 from './visuals/m10';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
@@ -131,12 +132,23 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     PLATE_SECTIONS: V9.PLATE_SECTIONS, PLATE_SECTION_INFO: V9.PLATE_SECTION_INFO, PLATE_SHARES: V9.PLATE_SHARES, PLATE_PICKS: V9.PLATE_PICKS,
     MY_PLATE_DIAGRAM: V9.MY_PLATE_DIAGRAM, MY_PLATE_TITLE: V9.MY_PLATE_TITLE, MY_PLATE_TEXT: V9.MY_PLATE_TEXT, SHEET_TEXT: V9.SHEET_TEXT,
   },
+  '10.1': { CLOCK_EXPLORER_TITLE: V10.CLOCK_EXPLORER_TITLE, CLOCK_OVERLAY: V10.CLOCK_OVERLAY, PERIOD_GUIDE: V10.PERIOD_GUIDE, CLOCK_EXPLORER_TEXT: V10.CLOCK_EXPLORER_TEXT },
+  '10.2': {
+    STOMACH_DIAGRAM: V10.STOMACH_DIAGRAM, PLANNER_TITLE: V10.PLANNER_TITLE, PLANNER_TEXT: V10.PLANNER_TEXT, PLANNER_TIPS: V10.PLANNER_TIPS,
+    PLANNER_FLAGS: V10.PLANNER_FLAGS, SHEET_TEXT: V10.SHEET_TEXT,
+  },
+  '10.3': { FACTORS: V10.FACTORS, FACTOR_WHEEL: V10.FACTOR_WHEEL, FACTOR_MEALS: V10.FACTOR_MEALS, FACTORS_TITLE: V10.FACTORS_TITLE, FACTORS_TEXT: V10.FACTORS_TEXT },
+  '10.4': { COMBO_CHART: V10.COMBO_CHART, CHECKER_TITLE: V10.CHECKER_TITLE, CHECKER_TEXT: V10.CHECKER_TEXT, CHECKER_QUICK: V10.CHECKER_QUICK, CHECKER_EXAMPLES: V10.CHECKER_EXAMPLES },
+  '10.5': {
+    PLACE_SETTING: V10.PLACE_SETTING, MINDFUL_TITLE: V10.MINDFUL_TITLE, MINDFUL_STEPS: V10.MINDFUL_STEPS, MINDFUL_TEXT: V10.MINDFUL_TEXT,
+    FASTING_TITLE: V10.FASTING_TITLE, FASTING_CHECKS: V10.FASTING_CHECKS, FASTING_TEXT: V10.FASTING_TEXT, FASTING_BY_DOSHA: V10.FASTING_BY_DOSHA,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -310,6 +322,12 @@ describe('interactive data (Modules 2–3)', () => {
       [V9.RESOLVER_TEXT.count, ['{{dosha}}', '{{n}}']], [V9.RESOLVER_TEXT.shared, ['{{items}}']], [V9.RESOLVER_TEXT.toppings, ['{{dosha}}', '{{n}}']],
       [V9.RESOLVER_TEXT.leftOut, ['{{items}}']], [V9.MY_PLATE_TEXT.vikriti, ['{{dosha}}']], [V9.MY_PLATE_TEXT.seasonLeads, ['{{dosha}}']],
       [V9.MY_PLATE_TEXT.groupCount, ['{{f}}', '{{r}}']], [V9.MY_PLATE_TEXT.forYou, ['{{verdict}}']], [V9.SHEET_TEXT.diet, ['{{diet}}']],
+      [V10.CLOCK_EXPLORER_TEXT.at, ['{{time}}']], [V10.CLOCK_EXPLORER_TEXT.span, ['{{from}}', '{{to}}']], [V10.PLANNER_TEXT.overnight, ['{{hours}}']],
+      [V10.PLANNER_TEXT.barLabel, ['{{wake}}', '{{breakfast}}', '{{lunch}}', '{{dinner}}', '{{sleep}}']], [V10.SHEET_TEXT.basis, ['{{wake}}', '{{sleep}}', '{{who}}']],
+      [V10.FACTORS_TEXT.progress, ['{{done}}', '{{right}}', '{{strikes}}']], [V10.FACTORS_TEXT.wheel, ['{{meal}}', '{{strikes}}', '{{left}}']],
+      [V10.FACTORS_TEXT.wheelFixed, ['{{meal}}']], [V10.CHECKER_TEXT.remove, ['{{food}}']], [V10.CHECKER_TEXT.between, ['{{a}}', '{{b}}']],
+      [V10.CHECKER_TEXT.found, ['{{n}}']], [V10.MINDFUL_TEXT.step, ['{{n}}', '{{total}}']], [V10.MINDFUL_TEXT.left, ['{{time}}']],
+      [V10.MINDFUL_TEXT.total, ['{{time}}']], [V10.FASTING_TEXT.fit, ['{{dosha}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });
@@ -671,7 +689,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'my-plate', 'quick-dosha-quiz']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'my-plate', 'quick-dosha-quiz']);
   });
 
   it('the clock text lints cleanly', () => {
@@ -772,5 +790,56 @@ describe('takeaway flashcards', () => {
         expect(front.length, `${l.id} takeaway ${i}`).toBeLessThan(x.en.length + 2);
       });
     }
+  });
+});
+
+describe('interactive data (Module 10)', () => {
+  it('every meal on the factor wheel judges all eight factors, and every strike has a fix', () => {
+    const ids = V10.FACTORS.map((f) => f.id);
+    expect(new Set(ids).size).toBe(8);
+    expect(new Set(V10.FACTOR_MEALS.map((m) => m.id)).size).toBe(V10.FACTOR_MEALS.length);
+    for (const m of V10.FACTOR_MEALS) {
+      expect(Object.keys(m.calls).sort(), m.id).toEqual([...ids].sort());
+      for (const id of ids) if (m.calls[id].strike) expect(m.calls[id].fix, `${m.id} ${id}`).toBeTruthy();
+    }
+    // The meals between them show both outcomes for every factor except the all-strike example.
+    expect(V10.FACTOR_MEALS.some((m) => ids.some((id) => !m.calls[id].strike))).toBe(true);
+  });
+
+  it('the checker offers real foods, and every example finds the combinations the lesson names', () => {
+    for (const id of V10.CHECKER_QUICK) expect(FOOD_BY_ID[id], id).toBeTruthy();
+    const want: Record<string, string[]> = {
+      smoothie: ['milk-banana', 'milk-sour-fruit', 'yogurt-fruit'],
+      'fish-milk': ['milk-fish'],
+      'honey-tea': ['honey-heated'],
+      'raita-dinner': ['curd-at-night'],
+    };
+    expect(V10.CHECKER_EXAMPLES.map((x) => x.id).sort()).toEqual(Object.keys(want).sort());
+    for (const x of V10.CHECKER_EXAMPLES) {
+      for (const id of x.foods) expect(FOOD_BY_ID[id], `${x.id}: ${id}`).toBeTruthy();
+      expect(x.foods.length, x.id).toBeLessThanOrEqual(4);
+      const hits = pairingsFor(x.foods, { meal: x.meal, heated: x.heated ? ['honey'] : [] }).map((h) => h.pairing.id).sort();
+      expect(hits, x.id).toEqual(want[x.id]);
+    }
+  });
+
+  it('the combination chart shows the same rules as the food database', () => {
+    const classical = PAIRINGS.filter((p) => p.tags.includes('classical'));
+    const modern = PAIRINGS.filter((p) => p.tags.includes('modern'));
+    expect(V10.COMBO_CHART.items.classical).toHaveLength(classical.length);
+    expect(V10.COMBO_CHART.items.modern).toHaveLength(modern.length);
+  });
+
+  it('the mindful bite lasts five minutes, and the place setting shows the ten rules of eating', () => {
+    expect(V10.MINDFUL_STEPS.reduce((n, x) => n + x.seconds, 0)).toBe(300);
+    expect(new Set(V10.MINDFUL_STEPS.map((x) => x.id)).size).toBe(V10.MINDFUL_STEPS.length);
+    expect(V10.PLACE_SETTING.rules).toHaveLength(10);
+  });
+
+  it('the fasting check stops some people and sends others to their doctor', () => {
+    expect(new Set(V10.FASTING_CHECKS.map((x) => x.id)).size).toBe(V10.FASTING_CHECKS.length);
+    expect(V10.FASTING_CHECKS.some((x) => x.ask)).toBe(true);
+    expect(V10.FASTING_CHECKS.some((x) => !x.ask)).toBe(true);
+    for (const d of ['vata', 'pitta', 'kapha'] as const) expect(V10.FASTING_BY_DOSHA[d].how.length, d).toBeGreaterThanOrEqual(2);
   });
 });

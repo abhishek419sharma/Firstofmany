@@ -60,6 +60,11 @@ const AXE_PAGES = [
   '/learn/9', '/learn/9/1', '/learn/9/cheat-sheet', '/learn/9/1/hook', '/learn/9/1/concept', '/learn/9/2/concept', '/learn/9/3/concept',
   '/learn/9/4/concept', '/learn/9/5/concept', '/learn/9/1/interactive', '/learn/9/1/interactive-2', '/learn/9/4/interactive',
   '/learn/9/5/interactive', '/learn/9/5/evidence', '/practice/food-explorer', '/practice/my-plate', '/glossary/satmya',
+  '/learn/10', '/learn/10/1', '/learn/10/cheat-sheet', '/learn/10/1/hook', '/learn/10/1/concept', '/learn/10/1/concept-2',
+  '/learn/10/2/concept', '/learn/10/2/concept-2', '/learn/10/2/concept-3', '/learn/10/3/concept', '/learn/10/3/concept-2',
+  '/learn/10/4/concept', '/learn/10/4/concept-2', '/learn/10/5/concept', '/learn/10/5/concept-2', '/learn/10/1/interactive',
+  '/learn/10/2/interactive', '/learn/10/3/interactive', '/learn/10/4/interactive', '/learn/10/5/interactive',
+  '/learn/10/5/interactive-2', '/learn/10/4/evidence', '/learn/10/5/evidence', '/practice/combination-checker', '/glossary/samyoga',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -79,7 +84,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -220,6 +225,35 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.getByRole('button', { name: 'Coatings' }).click();
       await page.getByLabel('A yellowish coating').check();
       await expect(page.locator('.tongue-panel .fire-title')).toHaveText('A yellowish coating');
+    }],
+    ['clock at midnight', '/learn/10/1/interactive', async () => {
+      await page.getByRole('slider', { name: 'Time on the clock' }).fill('0');
+      await expect(page.locator('.clock-ix-period h3')).toHaveText('Pitta night');
+    }],
+    ['planner with flags', '/learn/10/2/interactive', async () => {
+      await page.getByLabel('I go to sleep at').fill('01:00');
+      await page.locator('.planner-flags li').first().waitFor();
+    }],
+    ['factor wheel judged and fixed', '/learn/10/3/interactive', async () => {
+      await page.getByRole('group', { name: 'Nature' }).getByRole('button', { name: 'A strike' }).click();
+      await page.getByRole('group', { name: 'Processing' }).getByRole('button', { name: 'Fine' }).click();
+      await axe('factor wheel judged');
+      await page.getByRole('button', { name: 'Fix this meal' }).click();
+      await page.locator('.factors-fixed').waitFor();
+    }],
+    ['checker smoothie', '/learn/10/4/interactive', async () => {
+      await page.getByRole('button', { name: 'Priya’s smoothie' }).click();
+      await expect(page.locator('.checker-result .thali-hits li')).toHaveCount(3);
+    }],
+    ['fasting stop', '/learn/10/5/interactive', async () => {
+      await page.getByLabel('I am under 18').check();
+      await page.getByRole('button', { name: 'Show me the guide' }).click();
+      await page.getByRole('heading', { name: 'Please do not fast' }).waitFor();
+    }],
+    ['mindful bite running', '/learn/10/5/interactive-2', async () => {
+      await page.getByRole('button', { name: 'Start' }).click();
+      await page.getByRole('button', { name: 'Next step' }).click();
+      await expect(page.locator('.mindful-steps li[aria-current="step"]')).toContainText('Look');
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

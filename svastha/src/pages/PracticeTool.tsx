@@ -25,6 +25,7 @@ const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
   'agni-simulator': lazy(() => import('@/interactives/m05/AgniSimulator')),
   'food-explorer': lazy(() => import('@/interactives/m09/FoodExplorer')),
   'my-plate': lazy(() => import('@/interactives/m09/MyPlate')),
+  'combination-checker': lazy(() => import('@/interactives/m10/CombinationChecker')),
 };
 
 export default function PracticeTool() {
@@ -45,13 +46,15 @@ export default function PracticeTool() {
         <p className="note-box">
           {t('app.inPreparation')}. <Link to={moduleUrl(`m${tool.module}`)}>{t('practice.later', { n: tool.module })}</Link>
         </p>
-      ) : tool.id === 'dosha-clock' ? (
-        <ClockTool />
       ) : (
         <>
-          <Suspense fallback={<p className="muted" role="status">{t('app.loading')}</p>}>
-            <section className="interactive"><ToolView id={tool.id} /></section>
-          </Suspense>
+          {tool.id === 'dosha-clock' ? (
+            <ClockTool />
+          ) : (
+            <Suspense fallback={<p className="muted" role="status">{t('app.loading')}</p>}>
+              <section className="interactive"><ToolView id={tool.id} /></section>
+            </Suspense>
+          )}
           {tool.lesson && <p className="hint" style={{ marginTop: 16 }}><Link to={lessonUrl(tool.lesson)}>{t('practice.from', { id: tool.lesson })}</Link></p>}
         </>
       )}

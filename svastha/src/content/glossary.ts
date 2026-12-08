@@ -906,6 +906,50 @@ export const GLOSSARY: GlossaryTerm[] = [
     meaning: { en: 'What suits you by habit and nature: foods and routines your body has grown used to.' },
     category: 'food', introducedIn: '9.4', seeAlso: ['pathya'],
   },
+  // ── Module 10 ──────────────────────────────────────────────
+  {
+    id: 'matra', sa: { deva: 'मात्रा', iast: 'mātrā' }, say: 'MAA-traa',
+    meaning: { en: 'The right amount of food: enough to satisfy without weighing you down. It depends on your digestive fire and the food.' },
+    literal: { en: 'measure' },
+    category: 'food', introducedIn: '10.2', seeAlso: ['trividha-kukshi', 'agni'],
+  },
+  {
+    id: 'trividha-kukshi', sa: { deva: 'त्रिविध कुक्षि', iast: 'trividha kukṣi' }, say: 'TRI-vi-dhuh KOOK-shee',
+    meaning: { en: 'The three-part stomach: one part for solid food, one for liquid, and one left empty so that digestion can work.' },
+    literal: { en: 'the threefold belly' },
+    detail: { en: 'Charaka Samhita, Vimanasthana ch. 2: the empty third is left for Vata, Pitta and Kapha to do their work.' },
+    category: 'food', introducedIn: '10.2', seeAlso: ['matra'],
+  },
+  {
+    id: 'ahara-vidhi', sa: { deva: 'आहारविधि', iast: 'āhāra vidhi' }, say: 'aa-HAA-ruh VI-dhee',
+    meaning: { en: 'The method of eating: how, when, where and how much to eat, as well as what.' },
+    literal: { en: 'the rule of food' },
+    category: 'food', introducedIn: '10.3', seeAlso: ['ahara', 'kala'],
+  },
+  {
+    id: 'kala', sa: { deva: 'काल', iast: 'kāla' }, say: 'KAA-luh',
+    meaning: { en: 'Time: the hour of the day, the season, your stage of life, and whether the last meal is digested.' },
+    detail: { en: 'One of Charaka’s eight factors of eating (Charaka Samhita, Vimanasthana ch. 1).' },
+    category: 'time', introducedIn: '10.3', seeAlso: ['ahara-vidhi'],
+  },
+  {
+    id: 'samyoga', sa: { deva: 'संयोग', iast: 'saṃyoga' }, say: 'sum-YO-guh',
+    meaning: { en: 'Combination: foods eaten together can act differently from each one alone.' },
+    literal: { en: 'joining together' },
+    detail: { en: 'One of Charaka’s eight factors of eating (Charaka Samhita, Vimanasthana ch. 1), and one of his eighteen kinds of incompatible food (Sutrasthana ch. 26).' },
+    category: 'food', introducedIn: '10.4', seeAlso: ['viruddha-ahara', 'ahara-vidhi'],
+  },
+  {
+    id: 'langhana', sa: { deva: 'लङ्घन', iast: 'laṅghana' }, say: 'LUNG-guh-nuh',
+    meaning: { en: 'Lightening: therapies that make the body lighter, such as fasting, exercise and digestive remedies.' },
+    detail: { en: 'Charaka lists ten forms, from cleansing therapies to fasting and exercise (Charaka Samhita, Sutrasthana ch. 22). It suits heaviness and excess Kapha, and should never go as far as weakness.' },
+    category: 'practices', introducedIn: '10.5', seeAlso: ['upavasa'],
+  },
+  {
+    id: 'upavasa', sa: { deva: 'उपवास', iast: 'upavāsa' }, say: 'u-puh-VAA-suh',
+    meaning: { en: 'Fasting: going without food, or eating very little, for a set time. One of the lightening therapies.' },
+    category: 'practices', introducedIn: '10.5', seeAlso: ['langhana'],
+  },
   {
     id: 'dinacharya', sa: { deva: 'दिनचर्या', iast: 'dinacaryā' }, say: 'di-nuh-CHUR-yaa',
     meaning: { en: 'Daily routine: the rhythm of a healthy day.' },
@@ -913,8 +957,41 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'brahma-muhurta', sa: { deva: 'ब्राह्म मुहूर्त', iast: 'brāhma muhūrta' }, say: 'BRAA-muh moo-HOOR-tuh',
-    meaning: { en: 'The time before dawn, traditionally about an hour and a half before sunrise: the classical time to wake.' },
+    meaning: { en: 'The last part of the night, roughly 96 to 48 minutes before sunrise: the classical time to wake.' },
+    literal: { en: 'the hour of Brahma' },
+    detail: { en: 'A muhurta is 48 minutes, a thirtieth of a day and night. The Ashtanga Hridayam opens its daily routine by telling the healthy person to rise in brahma muhurta to protect their life (Sutrasthana ch. 2).' },
     category: 'time', introducedIn: '11.1', seeAlso: ['dinacharya'],
+  },
+  {
+    id: 'gandusha', sa: { deva: 'गण्डूष', iast: 'gaṇḍūṣa' }, say: 'gun-DOO-shuh',
+    meaning: { en: 'Holding a mouthful of oil or another liquid, then spitting it out: the root of modern oil pulling.' },
+    detail: { en: 'Strictly, gandusha fills the mouth and is held still, while kavala is a smaller amount swished round; modern oil pulling is closer to kavala (Ashtanga Hridayam, Sutrasthana ch. 22).' },
+    category: 'practices', introducedIn: '11.2', seeAlso: ['dinacharya'],
+  },
+  {
+    id: 'nasya', sa: { deva: 'नस्य', iast: 'nasya' }, say: 'NUS-yuh',
+    meaning: { en: 'Medicine given through the nose; in the daily routine, a drop or two of oil in each nostril.' },
+    detail: { en: 'Charaka advises a course of nasal oil each year in the rains, autumn and spring (Sutrasthana ch. 5). Not in pregnancy, for young children, or with a fresh cold or fever.' },
+    category: 'practices', introducedIn: '11.2', seeAlso: ['dinacharya'],
+  },
+  {
+    id: 'abhyanga', sa: { deva: 'अभ्यङ्ग', iast: 'abhyaṅga' }, say: 'uh-BHYUNG-guh',
+    meaning: { en: 'Massaging the body with warm oil, a daily practice in the classical routine.' },
+    literal: { en: 'anointing' },
+    detail: { en: 'The Ashtanga Hridayam advises it daily, above all for the head, ears and feet, but not with excess Kapha, right after purification therapy or with indigestion (Sutrasthana ch. 2).' },
+    category: 'practices', introducedIn: '11.2', seeAlso: ['dinacharya', 'padabhyanga'],
+  },
+  {
+    id: 'vyayama', sa: { deva: 'व्यायाम', iast: 'vyāyāma' }, say: 'vyaa-YAA-muh',
+    meaning: { en: 'Exercise: effort that steadies and strengthens the body, done to about half your capacity.' },
+    detail: { en: 'Half capacity is traditionally known by sweat on the forehead, armpits and joints and a dry mouth. The Ashtanga Hridayam advises more exercise in winter and spring and only a little at other times (Sutrasthana ch. 2).' },
+    category: 'practices', introducedIn: '11.2', seeAlso: ['dinacharya'],
+  },
+  {
+    id: 'padabhyanga', sa: { deva: 'पादाभ्यङ्ग', iast: 'pādābhyaṅga' }, say: 'PAA-daa-bhyung-guh',
+    meaning: { en: 'Oil massage of the feet, traditionally done before sleep.' },
+    detail: { en: 'Charaka’s chapter on daily care includes oiling the feet (Sutrasthana ch. 5); the tradition says it eases tired, dry feet and brings sound sleep.' },
+    category: 'practices', introducedIn: '11.3', seeAlso: ['abhyanga'],
   },
   {
     id: 'ritu', sa: { deva: 'ऋतु', iast: 'ṛtu' }, say: 'RI-too',

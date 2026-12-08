@@ -40,6 +40,8 @@ export const ProfileSchema = z.object({
   results: z.object({ quick: Result.optional(), prakriti: Result.optional(), vikriti: Result.optional() }),
   history: z.array(Result).max(50),
   checkins: z.array(z.object({ week: day, signals: z.array(z.string().max(40)).max(40) })).max(60).optional(),
+  routine: z.object({ items: z.array(z.object({ id: z.string().max(40), at: hm })).max(40), focus: z.array(z.string().max(40)).max(3), savedAt: iso }).optional(),
+  windDown: z.array(z.string().max(40)).max(12).optional(),
   createdAt: iso,
   updatedAt: iso,
 });

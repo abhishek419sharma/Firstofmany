@@ -1,6 +1,7 @@
 /**
- * Combinations the tradition warns about. The four classical rules are Charaka's (Charaka Samhita, Sutrasthana
- * ch. 26; see docs/05-source-checks.md); the rest are later teaching from modern Ayurvedic authors, tagged Modern.
+ * Combinations the tradition warns about. The classical rules are Charaka's: four combinations from Charaka Samhita,
+ * Sutrasthana ch. 26, and curd at night from ch. 7 (see docs/05-source-checks.md). The rest are later teaching from
+ * modern Ayurvedic authors, tagged Modern.
  * Research has not shown harm from any of them, so the app offers them as traditional advice, never as warnings
  * about danger.
  */
@@ -67,8 +68,8 @@ export const PAIRINGS: Pairing[] = [
     alternative: { en: 'Enjoy melon as a snack by itself, between meals.' },
   },
   {
-    id: 'curd-at-night', items: [{ food: 'yogurt' }], condition: { en: 'at night' }, kind: 'kala', verdict: 'go-easy', tags: ['modern'], evidence: 'none',
-    why: { en: 'Many teachers advise against curd at night, when digestion is slower, because it is heavy and clogging.' },
+    id: 'curd-at-night', items: [{ food: 'yogurt' }], condition: { en: 'at night' }, kind: 'kala', verdict: 'traditionally-avoided', tags: ['classical'], evidence: 'none',
+    why: { en: 'Charaka advises against curd at night (Charaka Samhita, Sutrasthana ch. 7). Later teachers explain that digestion is slower then, and curd is heavy and clogging.' },
     alternative: { en: 'Have curd at lunch, or switch to thin spiced buttermilk.' },
   },
 ];

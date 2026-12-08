@@ -14,6 +14,7 @@ import { CASCADE_TITLE, FLOW_TITLE, OJAS_TITLE, URGES_TITLE } from '@/content/vi
 import { PULSE_TITLE, RADAR_TITLE, SCRUBBER_TITLE, TONGUE_TITLE, WALK_TITLE } from '@/content/visuals/m07';
 import { BALANCER_TITLE, JOURNEY_TITLE, SORT_TITLE, THALI_TITLE, WHEEL_TITLE } from '@/content/visuals/m08';
 import { EXPLORER_TITLE, MENUS_TITLE, MY_PLATE_TITLE, RESOLVER_TITLE, type ExplorerView } from '@/content/visuals/m09';
+import { CHECKER_TITLE, CLOCK_EXPLORER_TITLE, FACTORS_TITLE, FASTING_TITLE, MINDFUL_TITLE, PLANNER_TITLE } from '@/content/visuals/m10';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -61,6 +62,12 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'sample-menus': { C: lazy(() => import('./m09/SampleMenus')), title: (p) => MENUS_TITLE[(p.dosha as Dosha) ?? 'vata'] },
   'dual-type-resolver': { C: lazy(() => import('./m09/DualTypeResolver')), title: RESOLVER_TITLE },
   'my-plate': { C: lazy(() => import('./m09/MyPlate')), title: MY_PLATE_TITLE },
+  'dosha-clock': { C: lazy(() => import('./m10/DoshaClockExplorer')), title: CLOCK_EXPLORER_TITLE },
+  'meal-timing-planner': { C: lazy(() => import('./m10/MealTimingPlanner')), title: PLANNER_TITLE },
+  'eight-factors-wheel': { C: lazy(() => import('./m10/EightFactorsWheel')), title: FACTORS_TITLE },
+  'combination-checker': { C: lazy(() => import('./m10/CombinationChecker')), title: CHECKER_TITLE },
+  'mindful-bite': { C: lazy(() => import('./m10/MindfulBite')), title: MINDFUL_TITLE },
+  'fasting-guide': { C: lazy(() => import('./m10/FastingGuide')), title: FASTING_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

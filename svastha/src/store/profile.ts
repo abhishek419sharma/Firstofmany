@@ -10,6 +10,11 @@ export type Location = { cityId?: string; label: string; lat: number; lon: numbe
 export type Checkin = { week: string; signals: string[] };
 /** How many weeks of check-ins are kept, newest first. */
 export const MAX_CHECKINS = 26;
+/**
+ * The learner's own daily routine (Lesson 11.4): each chosen practice with its time ("HH:MM"), the practices they mean
+ * to start with (three at most), and when it was saved.
+ */
+export type SavedRoutine = { items: { id: string; at: string }[]; focus: string[]; savedAt: string };
 
 export type Profile = {
   onboarded: boolean;
@@ -24,6 +29,9 @@ export type Profile = {
   results: { quick?: AssessmentResult; prakriti?: AssessmentResult; vikriti?: AssessmentResult };
   history: AssessmentResult[];
   checkins?: Checkin[];
+  routine?: SavedRoutine;
+  /** The learner's evening wind-down (Lesson 11.3): the steps they chose, in order. */
+  windDown?: string[];
   createdAt: string;
   updatedAt: string;
 };
@@ -93,6 +101,6 @@ export const useProfile = create<Profile & Actions>()(
 );
 
 export function pickProfile(s: Profile): Profile {
-  const { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, createdAt, updatedAt } = s;
-  return { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, createdAt, updatedAt };
+  const { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, createdAt, updatedAt } = s;
+  return { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, createdAt, updatedAt };
 }

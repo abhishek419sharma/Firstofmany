@@ -1527,6 +1527,107 @@ html[data-theme="dark"] {
   .sheet-day { list-style: none; padding: 0; margin: 4px 0 0; font-size: .9375rem; }
   .sheet-day li { margin: 0 0 4px; }
 
+  /* ── Module 10: dosha clock, meal planner, eight factors, combinations, mindful bite, fasting ── */
+  .clock-ix > .seg { margin: 0 0 4px; }
+  .clock-ix-body { display: grid; gap: 14px; align-items: start; margin: 8px 0 10px; }
+  @media (min-width: 700px) { .clock-ix-body { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } }
+  .clock-ix-body > * { min-width: 0; }
+  .clock-ix-dial { max-width: 300px; margin: 0 auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .clock-ix-dial:active { cursor: grabbing; }
+  .clock-ix-dial svg { display: block; width: 100%; height: auto; }
+  .clock-ix-slider { display: grid; gap: 2px; margin: 8px 0 4px; }
+  .clock-ix-now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .clock-ix-now .hint { margin: 0; }
+  .clock-ix-period { margin-top: 0; border-top: 4px solid var(--d); }
+  .clock-ix-period h3 { display: flex; align-items: center; gap: 6px; font-size: 1.2rem; margin: 2px 0 4px; }
+  .clock-ix-guide { margin: 6px 0 8px; }
+  .clock-ix-guide dt { font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sandal-text); margin-top: 8px; }
+  .clock-ix-guide dd { margin: 2px 0 0; }
+
+  .planner-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 10px; max-width: 420px; }
+  .planner-ix > .seg { margin: 0 0 6px; }
+  .planner-bar { display: block; width: 100%; max-width: 560px; height: auto; margin: 10px 0 6px; }
+  .planner-list { list-style: none; padding: 0; margin: 4px 0 10px; display: grid; gap: 6px; }
+  .planner-list li { display: grid; grid-template-columns: 24px 4.9em minmax(0, 1fr); align-items: center; gap: 10px; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--d, var(--line-strong)); border-radius: 8px; background: var(--surface); }
+  .planner-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--indigo); color: var(--on-solid); font: 700 .75rem/1 var(--f-body); }
+  .planner-time { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .planner-tip { display: flex; align-items: flex-start; gap: 10px; border-left: 4px solid var(--d, var(--indigo)); }
+  .planner-tip .icon { color: var(--d-text); }
+  .planner-flags { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+  .planner-flags li { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--turmeric-tint); font-size: .9375rem; }
+  .planner-flags .icon { flex: none; color: var(--turmeric-text); margin-top: 2px; }
+
+  .factors-ix > .seg { margin: 0 0 6px; }
+  .factors-scene { margin: 6px 0 10px; }
+  .factors-body { display: grid; gap: 14px; align-items: start; }
+  @media (min-width: 760px) { .factors-body { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } .factors-wheel { position: sticky; top: 12px; } }
+  .factors-body > * { min-width: 0; }
+  .factors-wheel svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+  .factors-body .hint { margin: 0 0 6px; }
+  .factors-list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+  .factors-list li { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--line-strong); border-radius: 10px; background: var(--surface); }
+  .factors-list li.strike { border-left-color: var(--kumkum); }
+  .factors-list li.fine { border-left-color: var(--neem); }
+  .factors-list li.fixed { border-left-color: var(--neem); background: var(--neem-tint); }
+  .factors-q { margin: 0 0 6px; }
+  .factors-q i { color: var(--ink-muted); }
+  .factors-answer { display: flex; flex-wrap: wrap; gap: 6px; }
+  .factors-answer .btn { min-height: 40px; padding: .45em .95em; }
+  .factors-answer .btn[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--on-solid); }
+  .factors-why { margin: 8px 0 0; font-size: .9375rem; }
+  .factors-why .icon { display: inline-block; width: 18px; height: 18px; color: var(--neem); vertical-align: -.25em; }
+  .factors-progress { font-weight: 600; margin: 0 0 10px; }
+  .factors-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .factors-fixed { border-top: 4px solid var(--neem); }
+
+  .checker-pick { margin: 0 0 4px; }
+  .checker-pick > .label { margin: 12px 0 6px; }
+  .checker-matches { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .checker-matches li { margin: 0; }
+  .checker-matches .btn, .checker-examples .btn { min-height: 40px; padding: .45em .85em; }
+  .checker-quick .chip-btn:disabled { opacity: .55; cursor: default; }
+  .checker-quick .chip-btn[aria-pressed="true"]:disabled { opacity: 1; }
+  .checker-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .checker-chosen { display: grid; gap: 10px; justify-items: start; }
+  .checker-chosen h3.label { margin: 0; }
+  .checker-chosen p { margin: 0; }
+  .checker-chosen .chip-btn .icon { width: 12px; height: 12px; }
+  .checker-chosen .check { padding: 0; }
+  .checker-result { margin-top: 16px; }
+  .checker-result h3.label { margin: 0 0 4px; }
+  .checker-count { font-weight: 700; }
+  .checker-none { font-weight: 600; color: var(--neem); }
+
+  .mindful-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .mindful-ring { flex: none; width: 116px; height: 116px; }
+  .mindful-now { flex: 1 1 170px; min-width: 0; }
+  .mindful-now .label { margin: 0; }
+  .mindful-now h3 { font-size: 1.25rem; margin: 2px 0 4px; }
+  .mindful-now p { margin: 0 0 4px; }
+  .mindful-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .mindful-ix > h3.label { margin: 0 0 4px; }
+  .mindful-steps { margin: 0; padding-left: 1.6em; display: grid; gap: 2px; }
+  .mindful-steps li { margin: 0; padding: 4px 8px; border-radius: 6px; }
+  .mindful-steps li.now { background: var(--neem-tint); }
+  .mindful-steps li.now b { color: var(--neem); }
+  .mindful-steps li.past { color: var(--ink-muted); }
+
+  .fasting-checks { border: 0; padding: 0; margin: 0 0 12px; }
+  .fasting-checks legend { padding: 0; margin: 0 0 4px; }
+  .fasting-checks > p { margin: 0 0 6px; }
+  .check-none { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; font-weight: 600; }
+  .fasting-ix > .seg { margin: 0 0 4px; }
+  .fasting-ix > .safety { margin: 0 0 12px; }
+  .fasting-guide { border-top: 4px solid var(--d); margin-bottom: 10px; }
+  .fasting-guide h3 { display: flex; align-items: center; gap: 6px; font-size: 1.15rem; margin: 0 0 8px; }
+  .fasting-guide ul { margin: 2px 0 10px; padding-left: 1.2em; }
+  .fasting-guide li { margin: 0 0 4px; }
+
+  .sheet-meals h2 { margin: 0 0 4px; }
+  .sheet-personal .sheet-meal-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; font-size: .9375rem; }
+  .sheet-meal-list li { margin: 0; }
+  .sheet-meal-list b { display: inline-block; min-width: 3.4em; font-variant-numeric: tabular-nums; }
+
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {
     .page { padding-inline: 12px; }

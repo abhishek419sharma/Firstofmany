@@ -17,7 +17,7 @@ export type PracticeTool = {
 
 export const PRACTICE_TOOLS: PracticeTool[] = [
   {
-    id: 'dosha-clock', module: 10, built: true,
+    id: 'dosha-clock', module: 10, lesson: '10.1', built: true,
     title: { en: 'Live Dosha Clock' },
     text: { en: 'The day as six periods of Kapha, Pitta and Vata, worked out from your own sunrise, with a note on what each period suits.' },
   },
@@ -57,9 +57,9 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     text: { en: 'Build a plate for your constitution and the season, filtered for the way you eat.' },
   },
   {
-    id: 'combination-checker', module: 10, built: false,
+    id: 'combination-checker', module: 10, lesson: '10.4', built: true,
     title: { en: 'Food Combination Checker' },
-    text: { en: 'Check food pairings that the classical texts call incompatible, and the reasons they give.' },
+    text: { en: 'Check two to four foods against the combinations the tradition warns about, classical and modern, with the reasons given and what research says.' },
   },
   {
     id: 'season-wheel', module: 12, built: false,

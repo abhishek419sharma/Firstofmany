@@ -7,12 +7,19 @@
 import { FOODS } from './foods';
 import type { Pairing } from './types';
 
+/**
+ * Fruits that dishes use as a seasoning or a cooking ingredient rather than eat as fruit: a squeeze of lime, grated
+ * coconut, amla chutney, dried fruit in sweets, avocado in savoury food. The modern rule on yogurt with fruit means
+ * fresh fruit, so they are left out of the fruit group (a thali with raita and coconut chutney is not flagged).
+ */
+const NOT_EATEN_AS_FRUIT = ['lime', 'coconut', 'amla', 'dates', 'raisins', 'figs', 'avocado'];
+
 /** Named groups of foods that a pairing can refer to. */
 export const FOOD_GROUPS: Record<string, { name: string; foods: string[] }> = {
   milk: { name: 'milk', foods: ['milk', 'goat-milk'] },
   fish: { name: 'fish and seafood', foods: FOODS.filter((f) => f.category === 'fish-seafood').map((f) => f.id) },
   'sour-fruit': { name: 'sour fruit', foods: ['lime', 'berries', 'pineapple', 'orange', 'tamarind'] },
-  fruit: { name: 'fruit', foods: FOODS.filter((f) => f.category === 'fruits').map((f) => f.id) },
+  fruit: { name: 'fresh fruit', foods: FOODS.filter((f) => f.category === 'fruits' && !NOT_EATEN_AS_FRUIT.includes(f.id)).map((f) => f.id) },
   melons: { name: 'melons', foods: ['watermelon', 'muskmelon'] },
 };
 

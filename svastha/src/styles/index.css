@@ -1284,6 +1284,164 @@ html[data-theme="dark"] {
   .tongue-coats legend { padding: 0; margin: 0 0 2px; }
   .tongue-doctor { margin: 14px 0 0; }
 
+  /* ── Module 8: taste wheel, balancer, thermometer sort, journey of a food, thali builder ── */
+  /* Each taste's colour family, shared with art/tastes.tsx */
+  .t-sweet { --t: var(--sandal-strong); --t-tint: var(--sandal-tint); --t-text: var(--sandal-text); }
+  .t-sour { --t: var(--turmeric-strong); --t-tint: var(--turmeric-tint); --t-text: var(--turmeric-text); }
+  .t-salty { --t: var(--indigo); --t-tint: var(--indigo-tint); --t-text: var(--indigo); }
+  .t-pungent { --t: var(--kumkum); --t-tint: var(--kumkum-tint); --t-text: var(--kumkum); }
+  .t-bitter { --t: var(--neem); --t-tint: var(--neem-tint); --t-text: var(--neem); }
+  .t-astringent { --t: var(--vata); --t-tint: var(--vata-tint); --t-text: var(--vata-text); }
+  .chip-btn[class*="t-"] { border-color: color-mix(in srgb, var(--t) 45%, transparent); }
+  .chip-btn[class*="t-"][aria-pressed="true"] { background: var(--t-tint); border-color: var(--t); color: var(--t-text); box-shadow: inset 0 0 0 1px var(--t); }
+  .taste-chip { background: var(--t-tint); border-color: var(--t); color: var(--t-text); }
+
+  .wheel-body { display: grid; gap: 14px; align-items: start; }
+  @media (min-width: 640px) { .wheel-body { grid-template-columns: minmax(0, 250px) minmax(0, 1fr); } }
+  .wheel-dial { min-width: 0; }
+  .wheel-svg { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; }
+  .wheel-seg { cursor: pointer; }
+  .wheel-name { font: 700 12px var(--f-body); }
+  .wheel-turn { justify-content: center; margin-top: 6px; }
+  .wheel-side { min-width: 0; }
+  .wheel-side .chip-row { margin-bottom: 8px; }
+  .wheel-panel { margin-top: 0; border-top: 4px solid var(--t); }
+  .wheel-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; font-size: .9375rem; }
+  .wheel-facts dt { font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sandal-text); margin-top: 6px; }
+  .wheel-facts dd { margin: 0; }
+
+  .balancer-ix > .seg { margin: 0 0 10px; }
+  .balancer-body { display: grid; gap: 14px; align-items: start; }
+  @media (min-width: 700px) { .balancer-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .balancer-left, .balancer-right { min-width: 0; }
+  .balancer-left > .label, .balancer-right > .label { margin: 0 0 6px; }
+  .balancer-tastes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .taste-add { justify-content: flex-start; gap: 6px; padding-inline: 10px; border-color: color-mix(in srgb, var(--t) 50%, transparent); }
+  .taste-add svg:first-child { width: 22px; height: 22px; flex: none; }
+  .taste-add span { flex: 1; text-align: left; }
+  .taste-add .icon { color: var(--t-text); }
+  .balancer-bowl { margin-top: 12px; text-align: center; }
+  .balancer-bowl svg { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 4px; }
+  .balancer-bowl .chip-list { justify-content: center; margin-bottom: 8px; }
+  .balancer-bowl .chip-btn .icon { width: 14px; height: 14px; }
+  .balancer-verdict { font-weight: 700; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--paper-sunk); }
+  .balancer-verdict.good { background: var(--neem-tint); color: var(--neem); }
+  .balancer-verdict.warn { background: var(--kumkum-tint); color: var(--kumkum); }
+  .balancer-reasons ul { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; font-size: .9375rem; }
+  .balancer-reasons li { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+  .balancer-reasons li b { color: var(--t-text); }
+  .calm-icon-down { color: var(--neem); flex: none; }
+  .calm-icon-up { color: var(--kumkum); flex: none; }
+
+  .calm-meters { display: grid; gap: 8px; }
+  .calm-meter { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 2.6em; align-items: center; gap: 8px; }
+  .calm-name { font-weight: 700; color: var(--d-text); line-height: 1.1; }
+  .calm-name small { display: block; font-weight: 600; font-size: .6875rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-muted); }
+  .calm-meter.mine .calm-track { box-shadow: 0 0 0 2px var(--d); }
+  .calm-track { position: relative; display: block; height: 14px; border-radius: 7px; background: var(--paper-sunk); overflow: hidden; }
+  .calm-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--line-strong); }
+  .calm-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 5px; transition: width .35s var(--ease); }
+  .calm-down { background: var(--neem); }
+  .calm-up { background: var(--kumkum); }
+  .calm-value { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+
+  .sort-ix > .hint:first-child { margin: 0 0 8px; }
+  .sort-card { margin-top: 0; }
+  .sort-local { font-family: var(--f-display); font-style: italic; font-weight: 400; color: var(--ink-muted); font-size: 1rem; }
+  .sort-tastes { color: var(--ink-muted); }
+  .sort-q { font-weight: 700; margin-top: 8px; }
+  .sort-hot { border-color: var(--kumkum); color: var(--kumkum); }
+  .sort-cool { border-color: var(--indigo); color: var(--indigo); }
+  .sort-feedback { border-left: 4px solid var(--neem); padding: 2px 0 2px 12px; }
+  .sort-feedback.wrong { border-left-color: var(--kumkum); }
+  .sort-feedback.right p:first-child .icon { color: var(--neem); }
+  .sort-feedback.wrong p:first-child .icon { color: var(--kumkum); }
+  .sort-surprise { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--turmeric-text); background: var(--turmeric-tint); border-radius: 999px; padding: 2px 10px; }
+  .sort-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .sort-col { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--kumkum); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .sort-col-cooling { border-top-color: var(--indigo); }
+  .sort-col h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; }
+  .sort-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: .9375rem; }
+  .sort-col li { margin: 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .sort-col li.missed { color: var(--ink-muted); }
+  .sort-col li .icon { width: 14px; height: 14px; color: var(--kumkum); }
+  .sort-star { color: var(--turmeric-strong); }
+
+  .journey-ix > .chip-row { margin-bottom: 8px; }
+  .journey-svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto 4px; }
+  .journey-num { font: 700 13px var(--f-body); fill: var(--ink); }
+  .journey-stage { font: 700 13px var(--f-body); fill: var(--ink); }
+  .journey-value { font: 600 12.5px var(--f-body); fill: var(--ink-muted); }
+  .journey-value.hidden { fill: var(--ink-subtle); }
+  .journey-panel { margin-top: 6px; }
+  .journey-when { color: var(--ink-muted); }
+  .journey-panel .chip-list { margin: 4px 0 8px; }
+  .journey-rule { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+  .journey-rule.holds { color: var(--neem); }
+  .journey-rule.breaks { color: var(--turmeric-text); }
+  .journey-note { border-left: 3px solid var(--line-strong); padding-left: 10px; }
+  .journey-panel .btn-row { margin-top: 10px; }
+  .journey-compare { margin-top: 10px; }
+  .prabhava-table { width: 100%; border-collapse: collapse; margin: 4px 0 10px; font-size: .9375rem; }
+  .prabhava-table th, .prabhava-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prabhava-table thead th { font-weight: 700; }
+  .prabhava-table tbody th { font-weight: 600; color: var(--sandal-text); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; }
+  .prabhava-diff td { background: var(--turmeric-tint); }
+  .prabhava-panel .hint { display: flex; gap: 6px; align-items: flex-start; }
+
+  .thali-presets .label { margin: 0 0 6px; }
+  .thali-presets .chip-row { margin-bottom: 6px; }
+  .thali-body { display: grid; gap: 14px; align-items: start; }
+  @media (min-width: 760px) { .thali-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .thali-left, .thali-right { min-width: 0; }
+  .thali-plate { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; margin: 0 auto; }
+  .thali-plate > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .thali-bowl {
+    position: absolute; transform: translate(-50%, -50%); width: 17%; min-width: 46px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 2px; margin: 0;
+    background: none; border: 0; border-radius: 12px; cursor: pointer; color: var(--ink);
+  }
+  .thali-bowl:hover .thali-pie, .thali-bowl.active .thali-pie { filter: drop-shadow(0 0 0 var(--indigo)); }
+  .thali-bowl.active { background: color-mix(in srgb, var(--indigo-tint) 80%, transparent); box-shadow: 0 0 0 2px var(--indigo); }
+  .thali-bowl:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+  .thali-pie { display: block; width: 100%; height: auto; max-width: 64px; }
+  .thali-bowl-name { font: 700 .6875rem/1.1 var(--f-body); background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: 6px; padding: 1px 4px; white-space: nowrap; }
+  .thali-grain, .thali-bread { width: 18%; }
+  .thali-drink { width: 15%; }
+  .thali-dishes { margin-top: 10px; }
+  .thali-dishes .chip-row { margin-bottom: 8px; }
+  .thali-dish svg { width: 18px; height: 18px; flex: none; }
+  .thali-dish { white-space: normal; text-align: left; line-height: 1.2; }
+  .thali-extras { border: 0; padding: 0; margin: 12px 0 0; }
+  .thali-extras legend { padding: 0; margin: 0 0 2px; }
+  .thali-offdiet { color: var(--kumkum); }
+  .thali-read { margin: 0 0 14px; }
+  .thali-read > .label { margin: 0 0 6px; }
+  .thali-tastes { list-style: none; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .thali-tastes li { display: flex; align-items: center; gap: 4px; margin: 0; padding: 5px 6px; border-radius: 8px; border: 1px dashed var(--line-strong); color: var(--ink-muted); font-size: .875rem; min-width: 0; }
+  .thali-tastes li svg { width: 18px; height: 18px; flex: none; opacity: .45; }
+  .thali-tastes li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .thali-tastes li .icon { width: 14px; height: 14px; }
+  .thali-tastes li.on { border-style: solid; border-color: var(--t); background: var(--t-tint); color: var(--t-text); font-weight: 700; }
+  .thali-tastes li.on svg { opacity: 1; }
+  .thali-missing { color: var(--kumkum); font-weight: 600; }
+  .thali-all { color: var(--neem); font-weight: 600; }
+  .heat-track { position: relative; height: 16px; border-radius: 8px; background: var(--paper-sunk); overflow: hidden; }
+  .heat-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--line-strong); z-index: 1; }
+  .heat-cool, .heat-hot { position: absolute; top: 2px; bottom: 2px; transition: width .35s var(--ease); }
+  .heat-cool { right: 50%; background: var(--indigo); border-radius: 6px 0 0 6px; }
+  .heat-hot { left: 50%; background: var(--kumkum); border-radius: 0 6px 6px 0; }
+  .heat-words { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+  .heat-words span { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-muted); }
+  .thali-read .seg { margin: 0 0 8px; }
+  .thali-hits { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 10px; }
+  .thali-hits li { margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid var(--turmeric); background: var(--surface); font-size: .9375rem; }
+  .thali-hits li.avoid { border-left-color: var(--kumkum); }
+  .thali-hits p { margin: 0 0 6px; }
+  .thali-hit-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .thali-verdict { font: 700 .6875rem/1.2 var(--f-body); letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 8px; background: var(--turmeric-tint); color: var(--turmeric-text); }
+  .thali-hits li.avoid .thali-verdict { background: var(--kumkum-tint); color: var(--kumkum); }
+
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {
     .page { padding-inline: 12px; }

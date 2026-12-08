@@ -3,7 +3,7 @@
  * Pure functions over the food database's types; the data itself loads only with the food interactives.
  */
 import type { DietPref, Dosha, Season } from '@/content/schema';
-import type { Effects, FoodRef, Pairing, Taste, Verdict, Virya } from '@/content/foods/types';
+import type { Effects, FoodRef, Pairing, Taste, Verdict, Vipaka, Virya } from '@/content/foods/types';
 import type { Focus } from './focus';
 
 const DOSHAS: Dosha[] = ['vata', 'pitta', 'kapha'];
@@ -18,6 +18,16 @@ export const TASTE_EFFECT: Record<Taste, Effects> = {
   bitter: { vata: 1, pitta: -1, kapha: -1 },
   astringent: { vata: 1, pitta: -1, kapha: -1 },
 };
+
+/** The rule of thumb from taste alone: pungent, sour and salty heat, as the tastes made with fire; the rest cool. */
+export function viryaByTaste(t: Taste): Virya {
+  return t === 'pungent' || t === 'sour' || t === 'salty' ? 'heating' : 'cooling';
+}
+
+/** Charaka's after-effects by taste: sweet and salty end sweet, sour ends sour, the rest end pungent (Sutrasthana ch. 26). */
+export function vipakaByTaste(t: Taste): Vipaka {
+  return t === 'sweet' || t === 'salty' ? 'sweet' : t === 'sour' ? 'sour' : 'pungent';
+}
 
 /**
  * The dosha each season asks you to watch, a modern simplification of the classical cycle: Kapha in late winter

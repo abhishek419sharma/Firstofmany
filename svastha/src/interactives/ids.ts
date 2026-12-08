@@ -6,6 +6,7 @@ export const BUILT_INTERACTIVES = [
   'thirteen-fires', 'agni-simulator', 'ama-day', 'agni-toolkit',
   'nourishment-cascade', 'natural-urges', 'channel-flow', 'ojas-meter',
   'six-stage-scrubber', 'early-signals-radar', 'consultation-walkthrough', 'pulse-demo', 'tongue-map',
+  'taste-wheel', 'taste-balancer', 'thermometer-sort', 'food-journey', 'thali-builder',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 

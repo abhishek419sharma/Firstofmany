@@ -7,5 +7,6 @@ export const DIAGRAM_IDS = [
   'agni-cascade', 'four-flames', 'ama-forms', 'spice-agni',
   'tissue-cascade', 'waste-chart', 'channel-map', 'ojas-honey',
   'six-stage-timeline', 'dosha-weather', 'eight-exams', 'pulse-wrist', 'tongue-zones',
+  'taste-wheel-elements', 'taste-dosha-matrix', 'virya-thermometer', 'digestion-timeline', 'thali-anatomy',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

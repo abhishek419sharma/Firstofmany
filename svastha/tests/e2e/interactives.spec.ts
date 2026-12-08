@@ -369,3 +369,121 @@ test('tongue map: each zone has its region and dosha, each coating its two readi
   await expect(page.locator('.tongue-doctor')).toContainText('three weeks');
   expect(errors).toEqual([]);
 });
+
+test('taste wheel: turning through all six opens each taste, with its two elements', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/8/1/interactive');
+  await expect(page.locator('.wheel-ix [role="status"]')).toHaveText('Tastes explored: 1 of 6');
+  for (const taste of ['Sour', 'Salty', 'Pungent', 'Bitter', 'Astringent']) {
+    await page.getByRole('button', { name: 'Turn to the next taste' }).click();
+    await expect(page.locator('.wheel-panel .ix-panel-title')).toContainText(taste);
+  }
+  await expect(page.locator('.wheel-ix [role="status"]')).toContainText('All six explored');
+  await page.getByRole('button', { name: 'Sweet', exact: true }).click();
+  await expect(page.locator('.wheel-facts')).toContainText('Earth and Water');
+  await expect(page.locator('.wheel-svg')).toHaveAttribute('aria-label', 'The taste wheel, turned to Sweet, made of Earth and Water.');
+  await page.getByRole('button', { name: 'Turn to the previous taste' }).click();
+  await expect(page.locator('.wheel-panel .ix-panel-title')).toContainText('Astringent');
+  expect(errors).toEqual([]);
+});
+
+test('taste balancer: the calming tastes calm the chosen dosha, raising ones undo it, and the bowl holds six', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/8/2/interactive');
+  await expect(page.locator('.balancer-verdict')).toHaveText('The bowl is empty. Add a taste to see what it does.');
+  await page.getByRole('group', { name: 'Dosha to calm' }).getByRole('button', { name: 'Pitta' }).click();
+  for (const taste of ['sweet', 'bitter', 'astringent']) await page.getByRole('button', { name: `Add ${taste}` }).click();
+  await expect(page.locator('.balancer-verdict')).toHaveText('Your bowl calms Pitta.');
+  await expect(page.locator('.balancer-reasons li')).toHaveCount(3);
+  for (let k = 0; k < 3; k++) await page.getByRole('button', { name: 'Add pungent' }).click();
+  await expect(page.locator('.balancer-verdict')).toHaveText('Your bowl leaves Pitta where it was. Try more sweet, bitter, or astringent.');
+  await expect(page.getByText('The bowl holds six portions.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add sweet' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Take out pungent' }).first().click();
+  await expect(page.locator('.balancer-verdict')).toHaveText('Your bowl calms Pitta.');
+  await page.getByRole('group', { name: 'Dosha to calm' }).getByRole('button', { name: 'Kapha' }).click();
+  await expect(page.locator('.balancer-verdict')).toHaveText('Your bowl calms Kapha.');
+  await page.getByRole('button', { name: 'Empty the bowl' }).click();
+  await expect(page.locator('.balancer-verdict')).toHaveText('The bowl is empty. Add a taste to see what it does.');
+  expect(errors).toEqual([]);
+});
+
+test('thermometer sort: twenty foods, a reason for each, and a score that counts the heating ones', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/8/3/interactive');
+  await expect(page.locator('.sort-card .label')).toHaveText('Food 1 of 20');
+  await page.getByRole('button', { name: 'Heating' }).click();
+  await expect(page.locator('.sort-feedback')).toContainText('Not quite: Coconut water is cooling.');
+  await page.getByRole('button', { name: 'Next food' }).click();
+  for (let k = 1; k < 20; k++) {
+    await page.getByRole('button', { name: 'Heating' }).click();
+    await page.getByRole('button', { name: k === 19 ? 'See how you did' : 'Next food' }).click();
+  }
+  await expect(page.locator('.ix-result')).toContainText('You sorted 10 of 20 correctly.');
+  await expect(page.locator('.sort-col-heating li')).toHaveCount(10);
+  await expect(page.locator('.sort-col-cooling li.missed')).toHaveCount(10);
+  await page.getByRole('button', { name: 'Sort again' }).click();
+  await expect(page.locator('.sort-card .label')).toHaveText('Food 1 of 20');
+  expect(errors).toEqual([]);
+});
+
+test('journey of a food: amla breaks both rules, white rice keeps them, and the prabhava pair differs only in action', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/8/4/interactive');
+  await page.getByRole('button', { name: 'Amla (Indian gooseberry)' }).click();
+  await expect(page.locator('.journey-panel .label')).toHaveText('Stage 1 of 3: Taste');
+  await page.getByRole('button', { name: 'Next stage' }).click();
+  await expect(page.locator('.journey-rule')).toHaveText('Its potency breaks the rule.');
+  await page.getByRole('button', { name: 'Next stage' }).click();
+  await expect(page.locator('.journey-rule')).toHaveText('Its after-effect breaks the rule.');
+  await page.getByRole('button', { name: 'White rice' }).click();
+  await expect(page.locator('.journey-panel .label')).toHaveText('Stage 1 of 3: Taste');
+  await page.getByRole('button', { name: 'Next stage' }).click();
+  await expect(page.locator('.journey-rule')).toHaveText('This food follows the rule.');
+  await page.getByRole('button', { name: 'Next stage' }).click();
+  await expect(page.locator('.journey-rule')).toHaveText('This food follows the rule.');
+  await page.getByRole('button', { name: 'Follow it again' }).click();
+  await expect(page.locator('.journey-panel .label')).toHaveText('Stage 1 of 3: Taste');
+  await page.getByRole('button', { name: 'Compare two plants' }).click();
+  await expect(page.locator('.prabhava-diff')).toContainText('Does not purge');
+  await expect(page.locator('.prabhava-diff')).toContainText('Purges');
+  expect(errors).toEqual([]);
+});
+
+test('thali builder: presets, a dish at a time, the classic clash, and the diet filter', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/8/5/interactive');
+  await expect(page.getByText('Your thali is empty.')).toBeVisible();
+  await page.getByRole('button', { name: 'North Indian' }).click();
+  await expect(page.locator('.thali-read').first()).toContainText('All six tastes are on the thali.');
+  await expect(page.getByText('Nothing on this thali that the tradition keeps apart.')).toBeVisible();
+  await page.getByRole('button', { name: 'Spot the clash' }).click();
+  await expect(page.locator('.thali-hits li.avoid').first()).toContainText('Cow’s milk with Fish (freshwater)');
+  await page.getByRole('button', { name: 'Clear the thali' }).click();
+  await page.getByRole('button', { name: 'Rice or grain: empty' }).click();
+  await expect(page.locator('.thali-dishes .ix-panel-title')).toHaveText('Dishes for: Rice or grain');
+  await page.locator('.thali-dishes').getByRole('button', { name: 'Steamed rice' }).click();
+  await expect(page.getByRole('button', { name: 'Rice or grain: Steamed rice' })).toBeVisible();
+  await expect(page.locator('.thali-missing')).toHaveText('Missing: sour, salty, pungent, bitter, and astringent');
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.locator('.thali-dishes')).toHaveCount(0);
+  await page.getByLabel('A pinch of rock salt').check();
+  await expect(page.locator('.thali-missing')).not.toContainText('salty');
+
+  // A vegetarian sees only vegetarian dishes unless they choose otherwise, and is told about any that are not.
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('svastha:profile')!);
+    saved.state.diet = 'vegetarian';
+    localStorage.setItem('svastha:profile', JSON.stringify(saved));
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Vegetable or curry: empty' }).click();
+  const only = page.getByLabel('Only dishes that suit my diet (Vegetarian (with dairy))');
+  await expect(only).toBeChecked();
+  await expect(page.locator('.thali-dishes').getByRole('button', { name: 'Fish curry' })).toHaveCount(0);
+  await only.uncheck();
+  await expect(page.locator('.thali-dishes').getByRole('button', { name: 'Fish curry' })).toBeVisible();
+  await page.getByRole('button', { name: 'Spot the clash' }).click();
+  await expect(page.locator('.thali-offdiet')).toHaveText('Not suited to your diet: Fish curry');
+  expect(errors).toEqual([]);
+});

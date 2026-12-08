@@ -11,6 +11,9 @@ import * as V4 from './visuals/m04';
 import * as V5 from './visuals/m05';
 import * as V6 from './visuals/m06';
 import * as V7 from './visuals/m07';
+import * as V8 from './visuals/m08';
+import { DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, PAIRINGS, energetics, pairingsFor } from './foods';
+import { missingTastes, TASTE_EFFECT, TASTE_ORDER, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
 import { CLOCK_TOOL_TEXT, PRACTICE_TOOLS, TOOL_BY_ID } from './practice';
 import { splitTakeaway } from './flashcards';
@@ -107,12 +110,23 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     PULSES: V7.PULSES, PULSE_TITLE: V7.PULSE_TITLE, PULSE_TEXT: V7.PULSE_TEXT, TONGUE_ZONES: V7.TONGUE_ZONES, COATINGS: V7.COATINGS,
     TONGUE_TITLE: V7.TONGUE_TITLE, TONGUE_TEXT: V7.TONGUE_TEXT,
   },
+  '8.1': { TASTE_CARDS: V8.TASTE_CARDS, TASTE_BY_ID: V8.TASTE_BY_ID, WHEEL_DIAGRAM: V8.WHEEL_DIAGRAM, WHEEL_TITLE: V8.WHEEL_TITLE, WHEEL_TEXT: V8.WHEEL_TEXT },
+  '8.2': { MATRIX_DIAGRAM: V8.MATRIX_DIAGRAM, BALANCER_TITLE: V8.BALANCER_TITLE, TASTE_REASONS: V8.TASTE_REASONS, BALANCER_TEXT: V8.BALANCER_TEXT },
+  '8.3': { THERMO_BANDS: V8.THERMO_BANDS, THERMO_DIAGRAM: V8.THERMO_DIAGRAM, SORT_TITLE: V8.SORT_TITLE, SORT_FOODS: V8.SORT_FOODS, SORT_TEXT: V8.SORT_TEXT },
+  '8.4': {
+    JOURNEY_STAGES: V8.JOURNEY_STAGES, DIGESTION_DIAGRAM: V8.DIGESTION_DIAGRAM, JOURNEY_TITLE: V8.JOURNEY_TITLE, JOURNEY_FOODS: V8.JOURNEY_FOODS,
+    JOURNEY_TEXT: V8.JOURNEY_TEXT, PRABHAVA_PAIR: V8.PRABHAVA_PAIR,
+  },
+  '8.5': {
+    THALI_DIAGRAM: V8.THALI_DIAGRAM, THALI_TITLE: V8.THALI_TITLE, THALI_SLOT_NAMES: V8.THALI_SLOT_NAMES, THALI_SLOT_SHORT: V8.THALI_SLOT_SHORT,
+    THALI_EXTRAS: V8.THALI_EXTRAS, THALI_PRESETS: V8.THALI_PRESETS, THALI_TEXT: V8.THALI_TEXT,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -266,8 +280,106 @@ describe('interactive data (Modules 2–3)', () => {
       [V7.RADAR_TEXT.chartAlt, ['{{v}}', '{{p}}', '{{k}}']], [V7.WALK_TEXT.card, ['{{n}}', '{{total}}']], [V7.WALK_TEXT.jump, ['{{n}}', '{{name}}']],
       [V7.PULSE_TEXT.waveAlt, ['{{dosha}}', '{{finger}}', '{{gait}}']], [V7.PULSE_TEXT.own.counting, ['{{s}}']], [V7.PULSE_TEXT.own.result, ['{{bpm}}']],
       [V7.TONGUE_TEXT.tongueAlt, ['{{coating}}']], [V7.TONGUE_TEXT.zoneAlt, ['{{zone}}', '{{region}}']],
+      [V8.WHEEL_TEXT.explored, ['{{n}}', '{{total}}']], [V8.WHEEL_TEXT.wheelAlt, ['{{taste}}', '{{a}}', '{{b}}']],
+      [V8.BALANCER_TEXT.addOne, ['{{taste}}']], [V8.BALANCER_TEXT.remove, ['{{taste}}']], [V8.BALANCER_TEXT.verdictCalms, ['{{dosha}}']],
+      [V8.BALANCER_TEXT.verdictRaises, ['{{dosha}}', '{{tastes}}']], [V8.BALANCER_TEXT.verdictEven, ['{{dosha}}', '{{tastes}}']],
+      [V8.BALANCER_TEXT.meterLabel, ['{{dosha}}', '{{state}}', '{{n}}']], [V8.SORT_TEXT.progress, ['{{n}}', '{{total}}']], [V8.SORT_TEXT.tastes, ['{{tastes}}']],
+      [V8.SORT_TEXT.right, ['{{food}}', '{{virya}}']], [V8.SORT_TEXT.wrong, ['{{food}}', '{{virya}}']], [V8.SORT_TEXT.score, ['{{n}}', '{{total}}']],
+      [V8.JOURNEY_TEXT.stage, ['{{n}}', '{{total}}', '{{stage}}']], [V8.JOURNEY_TEXT.rule, ['{{taste}}', '{{virya}}', '{{vipaka}}']],
+      [V8.JOURNEY_TEXT.trackAlt, ['{{food}}', '{{n}}', '{{stage}}']], [V8.THALI_TEXT.choosing, ['{{slot}}']], [V8.THALI_TEXT.emptySlot, ['{{slot}}']],
+      [V8.THALI_TEXT.filledSlot, ['{{slot}}', '{{dish}}']], [V8.THALI_TEXT.onlyDiet, ['{{diet}}']], [V8.THALI_TEXT.notDiet, ['{{dishes}}']],
+      [V8.THALI_TEXT.missing, ['{{tastes}}']], [V8.THALI_TEXT.heatCount, ['{{hot}}', '{{cool}}']], [V8.THALI_TEXT.meterLabel, ['{{dosha}}', '{{state}}', '{{n}}']],
+      [V8.THALI_TEXT.between, ['{{a}}', '{{b}}']], [V8.THALI_TEXT.plateAlt, ['{{items}}']],
     ];
     for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
+  });
+});
+
+describe('food database text', () => {
+  const text = { FOODS, DISHES, PAIRINGS, FOOD_GROUPS, FAMILY_POTS };
+  it('is plain text, with Hindi and Sanskrit only in their own fields', () => {
+    const problems: string[] = [];
+    for (const { path, s } of strings(text, 'foods')) {
+      // Hindi in Devanagari and Sanskrit render with their own language tags; ids and tags are keys
+      if (/\.name\.(hi|sa\.(iast|deva))$/.test(path)) continue;
+      if (/\.(id|category|course|cuisine|kind|verdict|evidence|virya|vipaka|era|basis|source|food|group|dish)$/.test(path)) continue;
+      if (/\.(tastes|qualities|tags|contains|diets|meals|ingredients|items|foods|base)\[\d+\]$/.test(path) || /\.toppings\.\w+\[\d+\]$/.test(path)) continue;
+      problems.push(...plainProblems(path, s));
+      if (PLACEHOLDER.test(s) || CLAIM.test(s)) problems.push(`${path}: placeholder or claim word: "${s.slice(0, 60)}"`);
+    }
+    expect(problems).toEqual([]);
+  });
+});
+
+describe('interactive data (Module 8)', () => {
+  const key = (p: readonly string[]) => [...p].sort().join('+');
+
+  it('the six tastes in the classical order, each made of Charaka’s two elements', () => {
+    expect(V8.TASTE_CARDS.map((t) => t.id)).toEqual(TASTE_ORDER);
+    const pairs = Object.fromEntries(V8.TASTE_CARDS.map((t) => [t.id, key(t.elements)]));
+    expect(pairs).toEqual({
+      sweet: key(['earth', 'water']), sour: key(['earth', 'fire']), salty: key(['water', 'fire']),
+      pungent: key(['air', 'fire']), bitter: key(['air', 'space']), astringent: key(['air', 'earth']),
+    });
+    // The pairs that make tastes in Module 2's combiner are the same pairs.
+    const combiner = Object.fromEntries(V2.COMBINATIONS.filter((c) => c.taste).map((c) => [c.taste!.en, key(c.pair)]));
+    for (const t of V8.TASTE_CARDS) expect(combiner[t.id], t.id).toBe(pairs[t.id]);
+  });
+
+  it('each dosha is calmed by exactly three tastes, and each taste has a reason for each dosha', () => {
+    for (const d of ['vata', 'pitta', 'kapha'] as const) {
+      expect(TASTE_ORDER.filter((t) => TASTE_EFFECT[t][d] < 0), d).toHaveLength(3);
+      for (const t of TASTE_ORDER) expect(V8.TASTE_REASONS[t][d].en.length, `${t} ${d}`).toBeGreaterThan(10);
+    }
+  });
+
+  it('the thermometer runs from strongly heating to strongly cooling, with starred exceptions', () => {
+    expect(V8.THERMO_BANDS.map((b) => b.level)).toEqual([2, 1, 0, -1, -2]);
+    expect(V8.THERMO_BANDS.flatMap((b) => b.foods.filter((f) => f.star)).length).toBe(4);
+  });
+
+  it('the sort has twenty foods from the database, ten heating and ten cooling, and leaves honey out', () => {
+    const ids = V8.SORT_FOODS.map((f) => f.id);
+    expect(ids).toHaveLength(20);
+    expect(new Set(ids).size).toBe(20);
+    expect(ids).not.toContain('honey');
+    for (const id of ids) expect(FOOD_BY_ID[id], id).toBeTruthy();
+    expect(ids.filter((id) => FOOD_BY_ID[id]!.virya === 'heating')).toHaveLength(10);
+    // A surprise is a food whose potency breaks the taste rule, or yogurt, which feels cool and is heating.
+    for (const f of V8.SORT_FOODS.filter((x) => x.surprise)) {
+      const food = FOOD_BY_ID[f.id]!;
+      expect(food.virya !== viryaByTaste(food.tastes[0]!) || f.id === 'yogurt', f.id).toBe(true);
+    }
+  });
+
+  it('the journey’s foods come from the database, and some break each rule', () => {
+    const foods = V8.JOURNEY_FOODS.map((j) => FOOD_BY_ID[j.id]!);
+    for (const [i, f] of foods.entries()) expect(f, V8.JOURNEY_FOODS[i]!.id).toBeTruthy();
+    expect(foods.filter((f) => f.virya !== viryaByTaste(f.tastes[0]!)).length).toBeGreaterThanOrEqual(2);
+    expect(foods.filter((f) => f.vipaka !== vipakaByTaste(f.tastes[0]!)).length).toBeGreaterThanOrEqual(2);
+    expect(foods.filter((f) => f.virya === viryaByTaste(f.tastes[0]!) && f.vipaka === vipakaByTaste(f.tastes[0]!)).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('the thali presets use real dishes in their own bowls; three have all six tastes and no flagged pair, one has the classic clash', () => {
+    for (const p of V8.THALI_PRESETS) {
+      for (const [slot, id] of Object.entries(p.slots)) {
+        expect(DISH_BY_ID[id!], `${p.id}.${slot}`).toBeTruthy();
+        expect(DISH_BY_ID[id!]!.course, `${p.id}.${slot}`).toBe(slot);
+      }
+    }
+    for (const p of V8.THALI_PRESETS.filter((x) => x.id !== 'clash')) {
+      const items = Object.values(p.slots) as string[];
+      expect(missingTastes(items.map((id) => energetics(id)!)), p.id).toEqual([]);
+      expect(pairingsFor(items, { meal: 'lunch' }).map((h) => h.pairing.id), p.id).toEqual([]);
+    }
+    const clash = V8.THALI_PRESETS.find((x) => x.id === 'clash')!;
+    expect(pairingsFor(Object.values(clash.slots) as string[], { meal: 'lunch' }).map((h) => h.pairing.id)).toContain('milk-fish');
+    for (const x of V8.THALI_EXTRAS) expect(FOOD_BY_ID[x.id], x.id).toBeTruthy();
+  });
+
+  it('every thali bowl has dishes to choose from, and no dish clashes with itself', () => {
+    for (const slot of Object.keys(V8.THALI_SLOT_NAMES)) expect(DISHES.filter((d) => d.course === slot).length, slot).toBeGreaterThanOrEqual(2);
+    for (const d of DISHES) expect(pairingsFor([d.id], { meal: 'lunch' }).map((h) => h.pairing.id), d.id).toEqual([]);
   });
 });
 

@@ -338,13 +338,6 @@ export const REFERENCES: Reference[] = [
     checked: '2026-12-08',
   },
   {
-    id: 'caterina-1997', kind: 'laboratory', authors: 'Caterina MJ, Schumacher MA, Tominaga M, Rosen TA, Levine JD, Julius D', year: 1997,
-    title: 'The capsaicin receptor: a heat-activated ion channel in the pain pathway',
-    venue: 'Nature 389(6653): 816–824', doi: '10.1038/39807',
-    why: { en: 'Found the receptor that chilli’s capsaicin acts on: a channel on pain nerves that also responds to painful heat, which is why chilli feels hot.' },
-    checked: '2026-12-08',
-  },
-  {
     id: 'schobel-2014', kind: 'laboratory', authors: 'Schöbel N, Radtke D, Kyereme J, et al.', year: 2014,
     title: 'Astringency is a trigeminal sensation that involves the activation of G protein-coupled signaling by phenolic compounds',
     venue: 'Chemical Senses 39(6)', doi: '10.1093/chemse/bju014',

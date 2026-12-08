@@ -7,5 +7,6 @@ export const HOOK_ART = [
   'chulha', 'thali-four', 'sticky-pot', 'ginger-salt',
   'curd-pot', 'school-clock', 'lake-channels', 'honeycomb',
   'damp-ceiling', 'weather-vane', 'clinic-desk', 'wrist-fingers',
+  'banana-leaf', 'hot-sauce', 'mango-bucket', 'rice-chewing', 'gujarati-thali',
 ] as const;
 export type HookArt = (typeof HOOK_ART)[number];

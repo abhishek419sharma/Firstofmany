@@ -12,6 +12,7 @@ import { ASSESSMENT_TITLE, NATURE_TITLE, PROFILE_TITLE, SEVEN_TYPES_TITLE } from
 import { AGNI_SIM_TITLE, AMA_DAY_TITLE, FIRES_TITLE, TOOLKIT_TITLE } from '@/content/visuals/m05';
 import { CASCADE_TITLE, FLOW_TITLE, OJAS_TITLE, URGES_TITLE } from '@/content/visuals/m06';
 import { PULSE_TITLE, RADAR_TITLE, SCRUBBER_TITLE, TONGUE_TITLE, WALK_TITLE } from '@/content/visuals/m07';
+import { BALANCER_TITLE, JOURNEY_TITLE, SORT_TITLE, THALI_TITLE, WHEEL_TITLE } from '@/content/visuals/m08';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -50,6 +51,11 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'consultation-walkthrough': { C: lazy(() => import('./m07/ConsultationWalkthrough')), title: WALK_TITLE },
   'pulse-demo': { C: lazy(() => import('./m07/PulseDemo')), title: PULSE_TITLE },
   'tongue-map': { C: lazy(() => import('./m07/TongueMap')), title: TONGUE_TITLE },
+  'taste-wheel': { C: lazy(() => import('./m08/TasteWheel')), title: WHEEL_TITLE },
+  'taste-balancer': { C: lazy(() => import('./m08/TasteBalancer')), title: BALANCER_TITLE },
+  'thermometer-sort': { C: lazy(() => import('./m08/ThermometerSort')), title: SORT_TITLE },
+  'food-journey': { C: lazy(() => import('./m08/FoodJourney')), title: JOURNEY_TITLE },
+  'thali-builder': { C: lazy(() => import('./m08/ThaliBuilder')), title: THALI_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

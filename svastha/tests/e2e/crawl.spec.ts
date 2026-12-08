@@ -54,6 +54,9 @@ const AXE_PAGES = [
   '/learn/7/2/concept-2', '/learn/7/3/concept', '/learn/7/3/concept-2', '/learn/7/4/hook', '/learn/7/4/concept', '/learn/7/4/concept-2',
   '/learn/7/1/interactive', '/learn/7/2/interactive', '/learn/7/3/interactive', '/learn/7/4/interactive', '/learn/7/4/interactive-2',
   '/learn/7/1/evidence', '/learn/7/4/evidence', '/learn/7/4/quiz-1', '/learn/8', '/learn/8/1', '/glossary/kriyakala',
+  '/learn/8/cheat-sheet', '/learn/8/1/hook', '/learn/8/1/concept', '/learn/8/2/concept', '/learn/8/3/concept', '/learn/8/4/concept',
+  '/learn/8/5/concept', '/learn/8/1/interactive', '/learn/8/2/interactive', '/learn/8/3/interactive', '/learn/8/4/interactive',
+  '/learn/8/5/interactive', '/learn/8/3/evidence', '/learn/8/5/evidence', '/glossary/rasa',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -73,7 +76,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);

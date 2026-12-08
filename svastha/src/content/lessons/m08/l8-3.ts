@@ -33,8 +33,8 @@ export const lesson: Lesson = {
       type: 'diagram',
       id: 'virya-thermometer',
       alt: { en: 'A thermometer running from strongly cooling at the bottom to strongly heating at the top, with foods placed along it.' },
-      longDesc: { en: 'A tall thermometer. Near the bottom, strongly cooling: coconut water, cucumber, coriander leaves, ghee, milk. Mildly cooling: rice, mung dal, fennel, sweet grapes. In the middle, a band labelled “gentle either way”: cumin, cardamom. Mildly heating: fresh ginger, yogurt, tomato, sesame, fish. Strongly heating at the top: black pepper, garlic, mustard oil, chilli, pickles. Three foods carry a star as exceptions to the taste rule: amalaki (sour yet cooling), rock salt (salty yet not heating) and sesame (sweet yet heating).' },
-      caption: { en: 'Heating and cooling foods, with three that break the taste rule.' },
+      longDesc: { en: 'A tall thermometer. Near the bottom, strongly cooling: coconut water, cucumber, coriander leaves, ghee, milk. Mildly cooling: rice, mung dal, fennel, sweet grapes, amalaki, rock salt. In the middle, a band labelled “gentle either way”: cumin, cardamom. Mildly heating: fresh ginger, yogurt, tomato, sesame, fish. Strongly heating at the top: black pepper, garlic, mustard oil, chilli, pickles. Four foods carry a star as exceptions to the taste rule: amalaki (sour yet cooling), rock salt (salty yet not heating), and sesame and fish (sweet yet heating).' },
+      caption: { en: 'Heating and cooling foods, with four that break the taste rule.' },
     },
     { type: 'heading', text: { en: 'Potency usually follows taste' } },
     {

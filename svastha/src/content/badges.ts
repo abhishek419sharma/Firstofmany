@@ -41,6 +41,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 7, How Imbalance Becomes Disease.' },
   },
   {
+    id: 'six-tastes', emblem: 'leaf', rule: { kind: 'module-complete', module: 'm8' },
+    title: { en: 'Six Tastes' },
+    description: { en: 'Completed Module 8, Six Tastes & Food Energetics.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

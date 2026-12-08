@@ -11,6 +11,7 @@ const m04 = () => import('./m04');
 const m05 = () => import('./m05');
 const m06 = () => import('./m06');
 const m07 = () => import('./m07');
+const m08 = () => import('./m08');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -44,6 +45,11 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'eight-exams': lazy(() => m07().then((m) => ({ default: m.EightExams }))),
   'pulse-wrist': lazy(() => m07().then((m) => ({ default: m.PulseWrist }))),
   'tongue-zones': lazy(() => m07().then((m) => ({ default: m.TongueZones }))),
+  'taste-wheel-elements': lazy(() => m08().then((m) => ({ default: m.TasteWheelElements }))),
+  'taste-dosha-matrix': lazy(() => m08().then((m) => ({ default: m.TasteDoshaMatrix }))),
+  'virya-thermometer': lazy(() => m08().then((m) => ({ default: m.ViryaThermometer }))),
+  'digestion-timeline': lazy(() => m08().then((m) => ({ default: m.DigestionTimeline }))),
+  'thali-anatomy': lazy(() => m08().then((m) => ({ default: m.ThaliAnatomy }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

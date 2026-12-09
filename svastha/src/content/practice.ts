@@ -96,6 +96,11 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     title: { en: 'Pose Sequence Player' },
     text: { en: 'Three fifteen-minute yoga sequences, grounding, cooling and energising, played pose by pose with breath counts, cues and an easier option for each.' },
   },
+  {
+    id: 'herb-cards', module: 17, lesson: '17.3', built: true,
+    title: { en: 'Herb Flip Cards' },
+    text: { en: 'Twenty-five herbs and spices on flip cards: energetics and effect on each dosha on the front; uses, research, cautions and medicines on the back. Filter by dosha or research, and compare two side by side.' },
+  },
 ];
 
 export const TOOL_BY_ID: Record<string, PracticeTool> = Object.fromEntries(PRACTICE_TOOLS.map((x) => [x.id, x]));

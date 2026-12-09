@@ -1408,6 +1408,118 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail: { en: 'The Hatha Yoga Pradipika describes gazing without blinking until the eyes water; gentler modern teaching lets you blink and keeps each spell short.' },
     category: 'practices', introducedIn: '16.5', seeAlso: ['shatkarma', 'dhyana'],
   },
+  // ── Lesson 17.1 ────────────────────────────────────────────
+  {
+    id: 'dravyaguna', sa: { deva: 'द्रव्यगुण', iast: 'dravyaguṇa' }, say: 'DRUV-yuh-GOO-nuh',
+    meaning: { en: 'Ayurveda’s study of medicinal plants and other substances: their tastes, qualities, potency and actions.' },
+    literal: { en: 'substance and quality' },
+    detail: { en: 'It reads every substance in five steps: taste ([[rasa|rasa]]), qualities ([[guna|guna]]), potency ([[virya|virya]]), post-digestive effect ([[vipaka|vipaka]]) and special action ([[prabhava|prabhava]]).' },
+    category: 'herbs', introducedIn: '17.1', seeAlso: ['rasa', 'guna', 'virya', 'vipaka', 'prabhava'],
+  },
+  {
+    id: 'bhasma', sa: { deva: 'भस्म', iast: 'bhasma' }, say: 'BHUSS-muh',
+    meaning: { en: 'Ash: a metal or mineral heated again and again into a fine powder, used in Ayurveda’s alchemical branch.' },
+    literal: { en: 'ash' },
+    detail: { en: 'The branch is {sa|rasaśāstra}, the science of mercury. Its makers hold that the processing makes metals safe; in one study, products of this kind held lead, mercury or arsenic far more often than others.[^saper-2008]' },
+    category: 'herbs', introducedIn: '17.1', seeAlso: ['dravyaguna'],
+  },
+  // ── Lesson 17.3 ────────────────────────────────────────────
+  {
+    id: 'medhya', sa: { deva: 'मेध्य', iast: 'medhya' }, say: 'MAYD-hyuh',
+    meaning: { en: 'Good for the mind: said of herbs that sharpen memory, learning and understanding, such as brahmi.' },
+    literal: { en: 'of the intellect' },
+    detail: { en: 'Charaka names four medhya rasayanas: the juice of {sa|maṇḍūkaparṇī} (gotu kola), licorice powder with milk, the juice of guduchi, and a paste of {sa|śaṅkhapuṣpī}.' },
+    category: 'herbs', introducedIn: '17.3', seeAlso: ['rasayana', 'brahmi', 'yashtimadhu', 'guduchi'],
+  },
+  {
+    id: 'ashwagandha', sa: { deva: 'अश्वगन्धा', iast: 'aśvagandhā' }, say: 'ush-wuh-GUN-dhaa',
+    meaning: { en: 'Withania somnifera: a root taken in warm milk to build strength, calm the mind and help sleep.' },
+    literal: { en: 'smell of a horse' },
+    detail: { en: 'Its supplements have injured the liver in a few people, and it may change thyroid hormone levels. Avoid it in pregnancy.' },
+    category: 'herbs', introducedIn: '17.3', seeAlso: ['rasayana', 'shatavari'],
+  },
+  {
+    id: 'shatavari', sa: { deva: 'शतावरी', iast: 'śatāvarī' }, say: 'shuh-TAA-vuh-ree',
+    meaning: { en: 'Asparagus racemosus: a cooling, nourishing root, the classic tonic for women and new mothers.' },
+    category: 'herbs', introducedIn: '17.3', seeAlso: ['rasayana', 'ashwagandha'],
+  },
+  {
+    id: 'brahmi', sa: { deva: 'ब्राह्मी', iast: 'brāhmī' }, say: 'BRAAH-mee',
+    meaning: { en: 'A herb for memory and a calm mind: usually Bacopa monnieri, though in parts of India the name means gotu kola.' },
+    detail: { en: 'The memory trials used Bacopa monnieri. Gotu kola (Centella asiatica) is {sa|maṇḍūkaparṇī}, one of Charaka’s four [[medhya|medhya]] herbs. Check the Latin name on the label.' },
+    category: 'herbs', introducedIn: '17.3', seeAlso: ['medhya'],
+  },
+  {
+    id: 'tulsi', sa: { deva: 'तुलसी', iast: 'tulasī' }, say: 'TOO-luh-see',
+    meaning: { en: 'Holy basil (Ocimum tenuiflorum): a warming, sacred herb taken in tea for coughs, colds and a heavy chest.' },
+    category: 'herbs', introducedIn: '17.3', seeAlso: ['kapha'],
+  },
+  {
+    id: 'guduchi', sa: { deva: 'गुडूची', iast: 'guḍūcī' }, say: 'GOO-doo-chee',
+    meaning: { en: 'Tinospora cordifolia, or giloy: a bitter yet heating climbing vine, used as a rasayana and in fevers.' },
+    detail: { en: 'Also called {sa|amṛtā}, the undying. Its heavy use as an “immunity booster” during the COVID-19 pandemic was followed by reports of liver injury.[^kulkarni-2022]' },
+    category: 'herbs', introducedIn: '17.3', seeAlso: ['rasayana', 'medhya'],
+  },
+  {
+    id: 'yashtimadhu', sa: { deva: 'यष्टिमधु', iast: 'yaṣṭimadhu' }, say: 'yush-ti-MUH-dhoo',
+    meaning: { en: 'Licorice root (Glycyrrhiza glabra): sweet and cooling, for the throat and stomach. Daily use raises blood pressure.' },
+    literal: { en: 'sweet stick' },
+    category: 'herbs', introducedIn: '17.3', seeAlso: ['medhya'],
+  },
+  // ── Lesson 17.4 ────────────────────────────────────────────
+  {
+    id: 'triphala', sa: { deva: 'त्रिफला', iast: 'triphalā' }, say: 'tri-PHUH-laa',
+    meaning: { en: 'Three fruits: haritaki, bibhitaki and amalaki in equal parts, Ayurveda’s best-known formula.' },
+    literal: { en: 'three fruits' },
+    category: 'herbs', introducedIn: '17.4', seeAlso: ['haritaki', 'bibhitaki', 'amalaki'],
+  },
+  {
+    id: 'haritaki', sa: { deva: 'हरीतकी', iast: 'harītakī' }, say: 'huh-REE-tuh-kee',
+    meaning: { en: 'Terminalia chebula: the first fruit of triphala, astringent yet laxative and heating, and highly praised.' },
+    detail: { en: 'Also called {sa|abhayā}, the fearless. The first part of Charaka’s chapter on rasayana is named after it and amalaki.' },
+    category: 'herbs', introducedIn: '17.4', seeAlso: ['triphala', 'bibhitaki', 'amalaki'],
+  },
+  {
+    id: 'bibhitaki', sa: { deva: 'बिभीतकी', iast: 'bibhītakī' }, say: 'bi-BHEE-tuh-kee',
+    meaning: { en: 'Terminalia bellirica: the second fruit of triphala; astringent and drying, for coughs and a hoarse voice.' },
+    category: 'herbs', introducedIn: '17.4', seeAlso: ['triphala', 'haritaki'],
+  },
+  {
+    id: 'nimba', sa: { deva: 'निम्ब', iast: 'nimba' }, say: 'NIM-buh',
+    meaning: { en: 'Neem (Azadirachta indica): a very bitter, cooling tree whose leaves and twigs are used for the skin and teeth.' },
+    detail: { en: 'Never swallow neem oil or give it to a child: it has poisoned infants and young children.[^livertox-neem]' },
+    category: 'herbs', introducedIn: '17.4', seeAlso: ['tikta'],
+  },
+  {
+    id: 'manjishtha', sa: { deva: 'मञ्जिष्ठा', iast: 'mañjiṣṭhā' }, say: 'mun-JISH-thaa',
+    meaning: { en: 'Rubia cordifolia: a red-rooted plant used for the skin and complexion, and as a dye.' },
+    category: 'herbs', introducedIn: '17.4', seeAlso: ['rakta'],
+  },
+  {
+    id: 'arjuna', sa: { deva: 'अर्जुन', iast: 'arjuna' }, say: 'UR-joo-nuh',
+    meaning: { en: 'Terminalia arjuna: a tree whose bark, simmered in milk, is the tradition’s herb for the heart.' },
+    detail: { en: 'Later writers and modern textbooks put its action on the heart down to its [[prabhava|prabhava]]. The trials of it are too few and too poor to say whether it helps.[^kaur-2014]' },
+    category: 'herbs', introducedIn: '17.4', seeAlso: ['prabhava'],
+  },
+  // ── Lesson 17.5 ────────────────────────────────────────────
+  {
+    id: 'trikatu', sa: { deva: 'त्रिकटु', iast: 'trikaṭu' }, say: 'tri-KUH-too',
+    meaning: { en: 'Three pungents: dry ginger, black pepper and long pepper in equal parts, to kindle digestion.' },
+    literal: { en: 'three pungents' },
+    category: 'herbs', introducedIn: '17.5', seeAlso: ['katu', 'deepana'],
+  },
+  {
+    id: 'chyawanprash', sa: { deva: 'च्यवनप्राश', iast: 'cyavanaprāśa' }, say: 'chyuh-vun-PRAASH',
+    meaning: { en: 'A classical rasayana jam of amla cooked with ghee, sugar and dozens of herbs, taken a spoonful a day.' },
+    detail: { en: 'Charaka gives it in his chapter on rasayana. It is named after the sage Chyavana, who, the story goes, was made young again by it.' },
+    category: 'herbs', introducedIn: '17.5', seeAlso: ['rasayana', 'amalaki'],
+  },
+  {
+    id: 'anupana', sa: { deva: 'अनुपान', iast: 'anupāna' }, say: 'uh-noo-PAA-nuh',
+    meaning: { en: 'The vehicle a medicine or meal is taken with, such as warm water, milk, ghee or honey.' },
+    literal: { en: 'after-drink' },
+    category: 'herbs', introducedIn: '17.5', seeAlso: ['trikatu', 'triphala'],
+  },
 ];
 
 export const TERMS: Record<string, GlossaryTerm> = Object.fromEntries(GLOSSARY.map((t) => [t.id, t]));

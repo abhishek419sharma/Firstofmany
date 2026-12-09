@@ -14,9 +14,10 @@ import NotFound from './NotFound';
 /**
  * Modules whose cheat sheet carries the learner's own result, loaded only with that sheet. A block too long to share
  * the page (`ownPage`) stays at the top on screen but prints on a page of its own after the sheet, so the sheet itself
- * still fits on one page.
+ * still fits on one page. With `ownPage: 'when-long'` the block decides: it prints in place while short, and its
+ * `print` copy takes a page of its own once it is long.
  */
-const PERSONAL: Record<string, { C: ReturnType<typeof lazy>; ownPage?: boolean }> = {
+const PERSONAL: Record<string, { C: ReturnType<typeof lazy>; ownPage?: boolean | 'when-long' }> = {
   m4: { C: lazy(() => import('@/interactives/m04/SheetPersonal')) },
   m9: { C: lazy(() => import('@/interactives/m09/SheetPersonal')), ownPage: true },
   m10: { C: lazy(() => import('@/interactives/m10/SheetPersonal')) },
@@ -24,6 +25,7 @@ const PERSONAL: Record<string, { C: ReturnType<typeof lazy>; ownPage?: boolean }
   m12: { C: lazy(() => import('@/interactives/m12/SheetPersonal')) },
   m13: { C: lazy(() => import('@/interactives/m13/SheetPersonal')) },
   m16: { C: lazy(() => import('@/interactives/m16/SheetPersonal')) },
+  m17: { C: lazy(() => import('@/interactives/m17/SheetPersonal')), ownPage: 'when-long' },
 };
 
 export default function CheatSheet() {
@@ -71,7 +73,7 @@ export default function CheatSheet() {
         <p className="label">{t('app.module', { n: mod.number })} · {mod.title}</p>
         <h1>{l(sheet.title)}</h1>
         {sheet.intro && <p className="sheet-intro"><Rich text={sheet.intro} /></p>}
-        {Personal && (personal.ownPage ? (
+        {Personal && (personal.ownPage === true ? (
           <div className="no-print"><Suspense fallback={null}><Personal /></Suspense></div>
         ) : (
           <Suspense fallback={null}><Personal /></Suspense>

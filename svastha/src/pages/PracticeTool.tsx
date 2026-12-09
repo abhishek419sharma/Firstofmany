@@ -33,6 +33,7 @@ const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
   'pose-player': lazy(() => import('@/interactives/m16/PosePlayer')),
   'breath-pacer': lazy(() => import('@/interactives/m16/BreathPacer')),
   'meditation-timer': lazy(() => import('@/interactives/m16/MeditationTimer')),
+  'herb-cards': lazy(() => import('@/interactives/m17/HerbCards')),
 };
 
 export default function PracticeTool() {

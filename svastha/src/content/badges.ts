@@ -86,6 +86,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 16, Yoga, Pranayama & Meditation by Dosha.' },
   },
   {
+    id: 'kitchen-pharmacist', emblem: 'seal', rule: { kind: 'module-complete', module: 'm17' },
+    title: { en: 'Kitchen Pharmacist' },
+    description: { en: 'Completed Module 17, Herbs, Spices & the Kitchen Pharmacy.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

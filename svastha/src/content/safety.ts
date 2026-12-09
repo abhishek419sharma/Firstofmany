@@ -152,6 +152,12 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'Breathing practices should feel easy. **Never strain or force the breath**, and keep breath holds short or leave them out. **Stop and breathe normally** if you feel dizzy, light-headed, tingly or anxious. Skip forceful practices such as skull-shining breath if you are pregnant or have high blood pressure, heart disease, epilepsy, a hernia or recent surgery on the belly or chest, and ask a doctor first if you have asthma or another lung condition.' },
     placement: 'inline',
   },
+  {
+    id: 'herbs-and-medicines',
+    title: { en: 'Herbs, medicines and pregnancy' },
+    text: { en: 'Herbs act on the body, so they can interact with medicines. **Tell your doctor and pharmacist about every herb or supplement you take**, above all with blood thinners or with diabetes, thyroid or blood pressure medicines, and **ask before surgery**: you may be told to stop them two weeks before. **In pregnancy and while breastfeeding**, keep to kitchen amounts of spices and take no herbal supplement without your doctor or midwife. **Stop and see a doctor** if your eyes or skin turn yellow, your urine turns dark, or you notice a rash or an uneven heartbeat after starting one.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

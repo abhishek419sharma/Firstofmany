@@ -17,6 +17,7 @@ import { GarlicQuestion, PhoneDrawer, ThreeMinds, TwoBeds } from './hooks-m13';
 import { BlockedNostril, MarmaChart, OilPalms, SingerBreath } from './hooks-m14';
 import { EveningOm, QuietCorner, RainbowPoster, TwoCharts, YantraSheet } from './hooks-m15';
 import { ExamBreath, FifteenMinutes, SunriseTerrace, ThreeMats, TwoCushions } from './hooks-m16';
+import { AshwagandhaGummies, GoldenMilk, LabelCheck, MasalaDabba, ThreeFruits } from './hooks-m17';
 
 function TurmericMilk() {
   return (
@@ -174,6 +175,11 @@ const ART: Record<HookArtId, () => JSX.Element> = {
   'fifteen-minutes': FifteenMinutes,
   'exam-breath': ExamBreath,
   'two-cushions': TwoCushions,
+  'label-check': LabelCheck,
+  'masala-dabba': MasalaDabba,
+  'ashwagandha-gummies': AshwagandhaGummies,
+  'three-fruits': ThreeFruits,
+  'golden-milk': GoldenMilk,
 };
 
 export function HookArt({ id }: { id: string }) {

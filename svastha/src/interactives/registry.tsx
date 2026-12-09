@@ -21,6 +21,7 @@ import { BOWLS_TITLE, GUNA_DIAL_TITLE, MIRROR_TITLE, SATTVA_PLANNER_TITLE } from
 import { MARMA_TITLE, NADI_TITLE, SELF_MARMA_TITLE, VAYU_TITLE } from '@/content/visuals/m14';
 import { EXPLORER_TITLE as CHAKRA_EXPLORER_TITLE, MATRIX_TITLE, MEDITATION_TITLE, RISING_TITLE } from '@/content/visuals/m15';
 import { PACER_TITLE, PLAYER_TITLE, SURYA_TITLE, THREE_WAYS_TITLE, TIMER_TITLE } from '@/content/visuals/m16';
+import { BUILDER_TITLE, CARDS_TITLE, LABEL_TITLE, RACK_TITLE, type CardSet } from '@/content/visuals/m17';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -100,6 +101,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'pose-player': { C: lazy(() => import('./m16/PosePlayer')), title: PLAYER_TITLE },
   'breath-pacer': { C: lazy(() => import('./m16/BreathPacer')), title: PACER_TITLE },
   'meditation-timer': { C: lazy(() => import('./m16/MeditationTimer')), title: TIMER_TITLE },
+  'read-the-label': { C: lazy(() => import('./m17/ReadTheLabel')), title: LABEL_TITLE },
+  'spice-rack': { C: lazy(() => import('./m17/SpiceRack')), title: RACK_TITLE },
+  'herb-cards': { C: lazy(() => import('./m17/HerbCards')), title: (p) => CARDS_TITLE[(p.set as CardSet | undefined) ?? 'all'] },
+  'formula-builder': { C: lazy(() => import('./m17/FormulaBuilder')), title: BUILDER_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

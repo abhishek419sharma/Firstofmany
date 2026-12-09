@@ -20,7 +20,9 @@ import * as V13 from './visuals/m13';
 import * as V14 from './visuals/m14';
 import * as V15 from './visuals/m15';
 import * as V16 from './visuals/m16';
+import * as V17 from './visuals/m17';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
+import { FORMULAS, HERBS, HERB_BY_ID, HERB_IDS, mainCaution, onlyReassures, SPICE_IDS, VEHICLES, VEHICLE_BY_ID } from './herbs';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
 import { CLOCK_TOOL_TEXT, PRACTICE_TOOLS, TOOL_BY_ID } from './practice';
@@ -229,12 +231,23 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     TIMER_TITLE: V16.TIMER_TITLE, TIMER_LENGTHS: V16.TIMER_LENGTHS, TIMER_BELLS: V16.TIMER_BELLS, MEDITATION_HABIT: V16.MEDITATION_HABIT,
     TIMER_TEXT: V16.TIMER_TEXT,
   },
+  '17.1': {
+    PLANT_STAGES: V17.PLANT_STAGES, PLANT_EXAMPLES: V17.PLANT_EXAMPLES, PLANT_TEXT: V17.PLANT_TEXT, LABEL_TITLE: V17.LABEL_TITLE,
+    LABEL_PRODUCT: V17.LABEL_PRODUCT, LABEL_PARTS: V17.LABEL_PARTS, LABEL_TEXT: V17.LABEL_TEXT, LABEL_CHECKLIST: V17.LABEL_CHECKLIST,
+  },
+  '17.2': {
+    CARD_TEXT: V17.CARD_TEXT, RACK_TITLE: V17.RACK_TITLE, DABBA: V17.DABBA, SHELF: V17.SHELF, HERB_COLOURS: V17.HERB_COLOURS,
+    RACK_TEXT: V17.RACK_TEXT, SPICE_CHART: V17.SPICE_CHART, SHEET_TEXT: V17.SHEET_TEXT,
+  },
+  '17.3': { HERB_SETS: V17.HERB_SETS, CARDS_TITLE: V17.CARDS_TITLE, CARDS_TEXT: V17.CARDS_TEXT },
+  '17.4': { TRIPHALA_DIAGRAM: V17.TRIPHALA_DIAGRAM },
+  '17.5': { BUILDER_TITLE: V17.BUILDER_TITLE, BUILDER_TEXT: V17.BUILDER_TEXT, RATIO_DIAGRAM: V17.RATIO_DIAGRAM },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14, m15: V15, m16: V16 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14, m15: V15, m16: V16, m17: V17 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -458,6 +471,82 @@ describe('food database text', () => {
       if (PLACEHOLDER.test(s) || CLAIM.test(s)) problems.push(`${path}: placeholder or claim word: "${s.slice(0, 60)}"`);
     }
     expect(problems).toEqual([]);
+  });
+});
+
+describe('herb database text', () => {
+  const text = { HERBS, FORMULAS, VEHICLES };
+  it('is plain text, with Hindi and Sanskrit only in their own fields', () => {
+    const problems: string[] = [];
+    for (const { path, s } of strings(text, 'herbs')) {
+      // Hindi in Devanagari and Sanskrit render with their own language tags; ids, energetics and tags are keys
+      if (/\.names\.(hi\.deva|sa\.(iast|deva))$/.test(path) || /\.sa\.(iast|deva)$/.test(path)) continue;
+      if (/\.(id|kind|food|virya|vipaka|evidence|level|pregnancy|origin|vehicle|herb)$/.test(path) || /\.cite\[\d+\]\.(text|sthana)$/.test(path)) continue;
+      if (/\.(tastes|qualities|parts|tags|refs|cautionRefs)\[\d+\]$/.test(path)) continue;
+      problems.push(...plainProblems(path, s));
+      if (PLACEHOLDER.test(s) || CLAIM.test(s)) problems.push(`${path}: placeholder or claim word: "${s.slice(0, 60)}"`);
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('shares its energetics with the food database', () => {
+    for (const h of HERBS) {
+      if (!h.food) continue;
+      const f = FOOD_BY_ID[h.food];
+      expect(f, `${h.id} → ${h.food}`).toBeTruthy();
+      const pick = (x: Pick<Food, 'tastes' | 'virya' | 'strong' | 'vipaka' | 'qualities' | 'effects'>) =>
+        ({ tastes: x.tastes, virya: x.virya, strong: !!x.strong, vipaka: x.vipaka, qualities: [...x.qualities].sort(), effects: x.effects });
+      expect(pick(h), h.id).toEqual(pick(f!));
+    }
+    for (const v of VEHICLES) {
+      if (!v.food) continue;
+      const f = FOOD_BY_ID[v.food];
+      expect(f, `${v.id} → ${v.food}`).toBeTruthy();
+      expect({ virya: v.virya, effects: v.effects }, v.id).toEqual({ virya: f!.virya, effects: f!.effects });
+    }
+  });
+
+  it('gives every herb a caution and a line on medicines, and cites only known references', () => {
+    for (const h of HERBS) {
+      expect(h.cautions.length, h.id).toBeGreaterThan(0);
+      // The main caution names something to watch for whenever the herb has one.
+      if (h.cautions.some((c) => !onlyReassures(c))) expect(onlyReassures(mainCaution(h)), `${h.id} main caution`).toBe(false);
+      expect(h.interactions.length, h.id).toBeGreaterThan(0);
+      const refs = [...h.research.flatMap((r) => r.refs), ...(h.cautionRefs ?? []), ...h.interactions.flatMap((i) => i.refs ?? [])];
+      for (const r of refs) expect(known.refs.has(r), `${h.id} ref ${r}`).toBe(true);
+      if (h.evidence && h.evidence !== 'none') expect(h.research.length, `${h.id} is rated, so it shows its research`).toBeGreaterThan(0);
+    }
+    for (const f of FORMULAS) {
+      for (const it of f.items) expect(HERB_BY_ID[it.herb], `${f.id} ${it.herb}`).toBeTruthy();
+      expect(VEHICLE_BY_ID[f.vehicle], `${f.id} vehicle`).toBeTruthy();
+      expect(f.fixed ? !!f.more : f.items.length >= 2, `${f.id} items`).toBe(true);
+      for (const r of [...f.research.refs, ...(f.cautionRefs ?? [])]) expect(known.refs.has(r), `${f.id} ref ${r}`).toBe(true);
+    }
+  });
+
+  it('the tin, the shelf and the card sets hold known herbs, each once', () => {
+    expect([...V17.DABBA, ...V17.SHELF].sort()).toEqual([...SPICE_IDS].sort());
+    expect([...V17.HERB_SETS.all].sort()).toEqual([...HERB_IDS].sort());
+    for (const [name, set] of Object.entries(V17.HERB_SETS)) {
+      expect(new Set(set).size, name).toBe(set.length);
+      for (const id of set) expect(HERB_BY_ID[id], `${name} ${id}`).toBeTruthy();
+    }
+    for (const id of Object.keys(V17.HERB_COLOURS)) expect(HERB_BY_ID[id as keyof typeof HERB_BY_ID], id).toBeTruthy();
+    for (const ex of V17.PLANT_EXAMPLES) expect(HERB_BY_ID[ex.herb], ex.herb).toBeTruthy();
+    expect(V17.LABEL_PARTS.filter((x) => x.flag)).toHaveLength(6);
+    expect(V17.LABEL_TEXT.allFound.en).toContain('six');
+  });
+
+  it('keeps the slots the interactives fill in', () => {
+    const slots: [LText, string[]][] = [
+      [V17.LABEL_TEXT.found, ['{{n}}', '{{total}}']], [V17.CARD_TEXT.evidence, ['{{level}}']], [V17.CARD_TEXT.photoNote, ['{{alt}}']],
+      [V17.CARD_TEXT.latinOld, ['{{names}}']], [V17.CARD_TEXT.part, ['{{parts}}']], [V17.RACK_TEXT.mine, ['{{n}}']],
+      [V17.CARDS_TEXT.calmsDosha, ['{{dosha}}']], [V17.CARDS_TEXT.count, ['{{n}}', '{{total}}']], [V17.CARDS_TEXT.front, ['{{name}}']],
+      [V17.CARDS_TEXT.back, ['{{name}}']], [V17.BUILDER_TEXT.partsOf, ['{{name}}', '{{n}}']], [V17.BUILDER_TEXT.more, ['{{name}}']],
+      [V17.BUILDER_TEXT.less, ['{{name}}']], [V17.BUILDER_TEXT.ratio, ['{{ratio}}']], [V17.BUILDER_TEXT.traditional, ['{{effects}}']],
+      [V17.BUILDER_TEXT.meaning, ['{{meaning}}']], [V17.SHEET_TEXT.calming, ['{{dosha}}']],
+    ];
+    for (const [text, want] of slots) for (const w of want) expect(text.en, text.en).toContain(w);
   });
 });
 
@@ -801,7 +890,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'breath-pacer', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'guna-mirror', 'meditation-timer', 'my-plate', 'pose-player', 'quick-dosha-quiz', 'routine-builder', 'season-wheel', 'self-marma']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'breath-pacer', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'guna-mirror', 'herb-cards', 'meditation-timer', 'my-plate', 'pose-player', 'quick-dosha-quiz', 'routine-builder', 'season-wheel', 'self-marma']);
   });
 
   it('the clock text lints cleanly', () => {

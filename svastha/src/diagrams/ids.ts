@@ -16,5 +16,6 @@ export const DIAGRAM_IDS = [
   'five-vayus', 'nadi-spiral', 'marma-counts', 'self-marma-maps',
   'chakra-spine', 'chakra-timeline', 'lower-yantras', 'upper-yantras', 'chakra-correspondences', 'attention-path',
   'dosha-practice-dial', 'surya-cycle', 'sequence-strips', 'breath-ratios', 'meditation-styles',
+  'plant-to-effect', 'spice-energetics', 'herb-drawings', 'triphala-fruits', 'formula-ratios',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

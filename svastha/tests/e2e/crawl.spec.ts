@@ -18,7 +18,7 @@ const moduleOf = (id: string) => Number(id.split('.')[0]);
 /** The course in two halves, crawled side by side. */
 const CRAWLS = [
   { name: 'Modules 1–11', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) <= 11), routes: ROUTES, min: 340 },
-  { name: 'Modules 12–16', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) >= 12), routes: LATER_ROUTES, min: 340 },
+  { name: 'Modules 12–17', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) >= 12), routes: LATER_ROUTES, min: 340 },
 ];
 
 // Light without a saved result, dark with one, so the pages that adapt to the learner are seen both ways.
@@ -107,6 +107,13 @@ const AXE_PAGES = [
   '/learn/16/3/interactive', '/learn/16/4/interactive', '/learn/16/5/interactive', '/learn/16/1/evidence',
   '/learn/16/2/evidence', '/learn/16/4/evidence', '/learn/16/4/for-you', '/practice/pose-player', '/practice/breath-pacer',
   '/practice/meditation-timer', '/glossary/pranayama',
+  '/learn/17', '/learn/17/1', '/learn/17/cheat-sheet', '/learn/17/1/hook', '/learn/17/2/hook', '/learn/17/3/hook',
+  '/learn/17/4/hook', '/learn/17/5/hook', '/learn/17/1/concept', '/learn/17/1/concept-2', '/learn/17/2/concept',
+  '/learn/17/2/concept-2', '/learn/17/3/concept', '/learn/17/3/concept-2', '/learn/17/4/concept',
+  '/learn/17/4/concept-2', '/learn/17/5/concept', '/learn/17/5/concept-2', '/learn/17/1/interactive',
+  '/learn/17/2/interactive', '/learn/17/3/interactive', '/learn/17/4/interactive', '/learn/17/5/interactive',
+  '/learn/17/1/evidence', '/learn/17/3/evidence', '/learn/17/5/evidence', '/learn/17/3/for-you',
+  '/practice/herb-cards', '/glossary/triphala',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -126,7 +133,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -218,6 +225,41 @@ test('the Module 16 cheat sheet with a saved result lists the sequence and still
     const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
     expect(pages, `${format} pages`).toBe(1);
   }
+});
+
+test('the Module 17 cheat sheet prints one kept spice in place, and a longer kitchen pharmacy on a page of its own', async ({ page, context }) => {
+  await seed(context, { profile: { results: RESULTS, pharmacy: ['turmeric'] } });
+  await page.goto('/learn/17/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  const mine = page.locator('.sheet-practice').first();
+  await expect(mine.locator('h2')).toHaveText('My kitchen pharmacy');
+  await expect(mine.locator('.sheet-pharmacy li')).toHaveText([/^Turmeric: Turmeric and curcumin supplements have injured the liver/]);
+  await expect(mine.locator('ul').last().locator('li')).toHaveText(['Cumin', 'Coriander seed', 'Fennel seed']);
+  const pages = async () => {
+    await page.emulateMedia({ media: 'print' });
+    const counts: number[] = [];
+    for (const format of ['A4', 'Letter'] as const) {
+      const pdf = await page.pdf({ format, printBackground: true });
+      counts.push((pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length);
+    }
+    await page.emulateMedia({ media: 'screen' });
+    return counts;
+  };
+  expect(await pages()).toEqual([1, 1]);
+  // Every spice and herb kept: the sheet still fits on its page, and the pharmacy prints on a second page.
+  const all = ['ashwagandha', 'shatavari', 'brahmi', 'tulsi', 'guduchi', 'amalaki', 'yashtimadhu', 'haritaki', 'bibhitaki', 'neem', 'manjishtha',
+    'arjuna', 'turmeric', 'cumin', 'coriander', 'fennel', 'fenugreek', 'ajwain', 'black-pepper', 'dry-ginger', 'cardamom', 'long-pepper', 'cinnamon',
+    'clove', 'hing'];
+  await page.evaluate((ids) => {
+    const saved = JSON.parse(localStorage.getItem('svastha:profile')!);
+    saved.state.pharmacy = ids;
+    localStorage.setItem('svastha:profile', JSON.stringify(saved));
+  }, all);
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.sheet-pharmacy').first().locator('li')).toHaveCount(25);
+  await expect(page.locator('.print-only .sheet-own-page .sheet-pharmacy li')).toHaveCount(25);
+  expect(await pages()).toEqual([2, 2]);
 });
 
 test('on a wide screen the top bar keeps its height on a short page', async ({ page, context }) => {
@@ -507,6 +549,29 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.getByRole('button', { name: 'Start', exact: true }).click();
       await page.getByRole('button', { name: 'Pause' }).click();
       await page.getByRole('button', { name: 'Resume' }).waitFor();
+    }],
+    ['read the label, a part that is fine and every red flag shown', '/learn/17/1/interactive', async () => {
+      await page.locator('.product-part', { hasText: 'Withania somnifera' }).click();
+      await page.getByRole('button', { name: 'Show every red flag' }).click();
+      await expect(page.locator('.label-tally')).toHaveText('You found all six red flags.');
+    }],
+    ['spice rack, turmeric open and kept', '/learn/17/2/interactive', async () => {
+      await page.getByRole('button', { name: 'Turmeric', exact: true }).click();
+      await page.getByRole('button', { name: 'Add to my kitchen pharmacy' }).click();
+      await expect(page.locator('.herb-kept')).toHaveText('In your kitchen pharmacy');
+    }],
+    ['herb cards, ashwagandha turned over', '/learn/17/3/interactive', async () => {
+      await page.getByRole('button', { name: /^Turn over\s*: Ashwagandha$/ }).click();
+      await page.getByRole('article', { name: 'Back of the card for Ashwagandha' }).waitFor();
+    }],
+    ['herb cards, two compared', '/learn/17/4/interactive', async () => {
+      await page.getByRole('button', { name: 'Compare two' }).click();
+      await page.locator('.herb-compare-table').waitFor();
+    }],
+    ['formula builder, a ratio of your own, taken with honey', '/learn/17/5/interactive', async () => {
+      await page.getByRole('button', { name: 'More of Haritaki' }).click();
+      await page.getByRole('group', { name: 'Taken with' }).getByRole('button', { name: 'Honey' }).click();
+      await page.getByRole('button', { name: 'Back to the classic ratio' }).waitFor();
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

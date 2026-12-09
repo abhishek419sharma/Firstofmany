@@ -4,6 +4,181 @@ What was checked before writing each module, where, and what could not be confir
 chapter only; a verse number appears only where the wording was confirmed. Anything below marked *not confirmed* is
 either left out of the lessons or worded as a later teaching.
 
+## Phase 10: Modules 16–17 (checked 2026-12-09)
+
+### Confirmed (several secondary sources agree)
+- **Surya Namaskar's history**: sun worship is ancient, but the sequence as practised today was popularised in the 1920s
+  by Bhawanrao Shriniwasrao Pant Pratinidhi, the Raja of Aundh, who said it was already a common Marathi tradition and
+  promoted it as physical education in Aundh's schools, not as yoga. His book Surya Namaskars appeared in 1928; the
+  English edition, edited by Louise Morgan as The Ten-Point Way to Health, in 1938. Indian tradition links Samarth
+  Ramdas (17th century) with sun salutations, without saying which movements.
+  [Wellcome Collection](https://wellcomecollection.org/stories/sun-salutations-and-yoga-synthesis-in-india) ·
+  [Wikipedia: Bhawanrao Pant Pratinidhi](https://en.wikipedia.org/wiki/Bhawanrao_Shriniwasrao_Pant_Pratinidhi) ·
+  [The Wire](https://thewire.in/books/the-yoga-of-power-surya-namaskar) ·
+  [JAIM 2022 review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8814407/)
+- **Breath in the Sun Salutation**: breathe in when bending back or reaching up and out, out when folding forward
+  (NIOS course manual). [NIOS Yoga Level A ch. 4](https://www.nios.ac.in/media/documents/OBE_indian_knowledge_tradition/Level_A/Yoga/Yoga_(Level-A)_ch-4-final.pdf)
+- **Hatha Yoga Pradipika, ch. 2**: eight kumbhakas (Suryabhedana, Ujjayi, Sitkari, Sitali, Bhastrika, Bhramari,
+  Murchha, Plavini); kapalabhati is one of the six cleansing acts (shatkarma), with trataka.
+  [Kunal Datta on Suryabheda](https://kunaldatta.substack.com/p/the-secret-of-the-sun-suryabheda) ·
+  [Muktibodhananda edition](https://terebess.hu/english/Hatha-Yoga-Pradipika-Muktibodhananda.pdf) ·
+  [Sacred Texts HYP](https://sacred-texts.com/hin/hyp/hyp04.htm)
+- **Kapalabhati cautions** (yoga organisations and health sites agree): not in pregnancy or soon after childbirth, nor
+  with high blood pressure, heart disease, hernia, recent abdominal surgery, epilepsy, vertigo, stroke or a stomach
+  ulcer. [Yoga Alliance Professionals](https://www.yogaallianceprofessionals.org/articles/kapalbhati-tutorial-1824) ·
+  [jainqq: Pran and Pranayam](https://jainqq.org/pagetext/Pran_and_Pranayam/009371/281)
+- **Practice by dosha** is modern teaching, set out in David Frawley and Sandra Summerfield Kozak's Yoga for Your Type
+  (2001): slower, repeated movement for vata, longer holds (up to 20 breaths) for kapha; a pose unsuited to a type can
+  still be done with adjustments. [MLBD listing](https://www.mlbd.in/products/yoga-for-your-type-an-ayurvedic-approach-to-your-asana-practice-david-frawley-sandra-summerfield-kozak-9788178221113-817822111x) ·
+  [Conscious Lifestyle interview](https://consciouslifestylemag.com/?p=6131)
+- **Heavy metals** (Saper 2004, JAMA): 14 of 70 Ayurvedic products made in South Asia and bought in Boston-area shops
+  (20%) contained lead, mercury and/or arsenic; half of them were recommended for children; taken as directed, each
+  could exceed safety limits. The 2008 study (online, 193 products) found about one in five.
+  [CDC stacks: Saper 2004](https://stacks.cdc.gov/view/cdc/223634) · [EurekAlert](https://eurekalert.org/news-releases/784284) ·
+  [ScienceDaily](https://www.sciencedaily.com/releases/2004/12/041219162210.htm)
+- **Ashwagandha and the liver**: five cases of jaundice from ashwagandha supplements (Iceland 2017–18, US DILIN 2016),
+  latency 2–12 weeks, cholestatic or mixed injury (Liver International 2020); an Indian series of 8; Denmark's food
+  authority moved to ban ashwagandha (2023–24), a decision others dispute.
+  [PubMed 31991029](https://pubmed.ncbi.nlm.nih.gov/31991029/) · [PubMed 37756041](https://pubmed.ncbi.nlm.nih.gov/37756041/) ·
+  [BfR on ashwagandha supplements](https://mobil.bfr.bund.de/cm/349/ashwagandha-food-supplements-with-potential-health-risks.pdf) ·
+  [PMC11403136 commentary](https://pmc.ncbi.nlm.nih.gov/articles/PMC11403136)
+- **Guduchi (giloy) and the liver**: six patients with autoimmune-like hepatitis (Nagral 2021, J Clin Exp Hepatol);
+  a multicentre Indian study of 49 patients, April 2020 to July 2021, during the COVID-19 pandemic (Kulkarni 2022,
+  Hepatology Communications 6(6): 1289–1300). [PubMed 35037744](https://pubmed.ncbi.nlm.nih.gov/35037744/) ·
+  [PMC8252698](https://pmc.ncbi.nlm.nih.gov/articles/PMC8252698)
+- **Licorice**: glycyrrhizin blocks an enzyme that guards the kidney from cortisol, so salt is kept and potassium lost:
+  high blood pressure and low potassium. WHO JECFA (2005) and the EU Scientific Committee on Food (2003): about 100 mg
+  glycyrrhizin a day is unlikely to harm most adults, but sensitive people react below that; France's Anses suggests
+  10 mg or less. [DFG SKLM opinion](https://www.dfg.de/resource/blob/169092/sklm-glycyrrhizin-2005-en.pdf) ·
+  [WHO JECFA](https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4366) ·
+  [Anses](https://www.anses.fr/fr/system/files/AP2022-AUTO-0077RA.pdf?download=1)
+- **Trikatu**: dry ginger (shunthi), black pepper (maricha) and long pepper (pippali) in equal parts.
+  [PubMed 1434692](https://pubmed.ncbi.nlm.nih.gov/1434692/) · [JCDR](https://www.jcdr.net/articles/PDF/23341/78126_CE[Ra1]_F(KR)_PF1(Rf_NK_SS)redo_PFA(IS)_redo(Rf_OM)_PN(IS).pdf)
+- **Triphala**: haritaki, bibhitaki and amalaki, generally in equal parts (Ayurvedic Formulary of India; Bhavaprakasha;
+  the Sharangadhara Samhita's rule that unstated proportions are equal). [Peterson 2017 (PMC5567597)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5567597) ·
+  [ayurmedinfo](https://www.ayurmedinfo.com/?p=486) · [Wikipedia: Triphala](https://en.wikipedia.org/wiki/Triphala)
+- **Chyawanprash**: the earliest recipe is in the Charaka Samhita, Chikitsasthana ch. 1 (rasayana), with amla pulp as
+  its base; modern recipes use roughly 25 to 80 herbs. [Biomolecules 2019 review (PMC6571565)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6571565) ·
+  [Wikipedia: Chyavanprash](https://en.wikipedia.org/wiki/Chyavanprash)
+- **Neem**: swallowing neem oil has poisoned young children (vomiting, seizures, metabolic acidosis, a Reye-like
+  encephalopathy, deaths), sometimes after drops given for a cold; not for children or in pregnancy. Topical use can
+  cause contact dermatitis. [PubMed 18250509](https://pubmed.ncbi.nlm.nih.gov/18250509/) ·
+  [LiverTox: Neem](https://www.ncbi.nlm.nih.gov/books/NBK548429/) · [MSKCC: Neem](https://www.mskcc.org/cancer-care/integrative-medicine/herbs/neem)
+- **Turmeric and the liver**: ten cases in the US Drug-Induced Liver Injury Network, one death, typically 1–4 months
+  after starting, linked to the gene variant HLA-B*35:01 (Halegoua-DeMarzio 2023, Am J Med 136(2): 200–206); some
+  products also held black pepper (piperine), which raises absorption.
+  [PubMed 36252717](https://pubmed.ncbi.nlm.nih.gov/36252717/) · [LiverTox: Turmeric](https://www.ncbi.nlm.nih.gov/books/NBK548561/)
+- **Yoga Sutras**: posture is to be steady and comfortable, sthira sukham asanam (2.46); the eight limbs in order are
+  yama, niyama, asana, pranayama, pratyahara, dharana, dhyana and samadhi (2.29). The Sutras name no single pose.
+  [Yoga International](https://yogainternational.com/article/view/sthira-and-sukha-steadiness-and-ease/) ·
+  [wisdomlib: Bhoja's commentary](https://www.wisdomlib.org/hinduism/book/yoga-sutras-with-bhojas-rajamartanda/d/doc1217094.html) ·
+  [Wikipedia: Asana](https://en.wikipedia.org/wiki/Asana)
+- **Brahmi** names two plants: Bacopa monnieri and Centella asiatica (gotu kola, mandukaparni), and regions disagree on
+  which is which; the Bhavaprakasha Nighantu gives brahmi as a synonym of both. The course uses Bacopa, the plant of the
+  memory trials. [PMC3296351](https://pmc.ncbi.nlm.nih.gov/articles/PMC3296351) ·
+  [ABC-AHP-NCNPR Botanical Adulterants bulletin](https://umb.herbalgram.org/media/0b2btzml/bapp-babs-bacopa-04142025-v1.pdf)
+- **Golden milk** is haldi doodh, warm milk with turmeric, a South Asian household drink for colds and recovery,
+  renamed "golden milk" as a Western wellness trend. [SBS: secret history of the turmeric latte](https://www.sbs.com.au/food/article/the-secret-history-of-the-turmeric-latte/l1jov4jii) ·
+  [WebMD](https://www.webmd.com/diet/golden-milk-health-benefits)
+- **Tongue rolling** is not a simple inherited trait: 7 of 33 identical twin pairs differed (Matlock 1952), and practice
+  plays a part. Those who cannot roll the tongue use the hissing breath through the teeth instead (sitkari).
+  [Udel: the myth of tongue rolling](https://udel.edu/~mcdonald/mythtongueroll.html) ·
+  [Wikipedia: Tongue rolling](https://en.wikipedia.org/wiki/Tongue_rolling)
+- **Medhya rasayana** (Charaka, Chikitsasthana ch. 1, third quarter): juice of mandukaparni (Centella), licorice
+  (yashtimadhu) powder with milk, guduchi juice and shankhapushpi paste promote the intellect. Cited by chapter only.
+  [Charaka Samhita Online: Rasayana](https://www.carakasamhitaonline.com/index.php/Rasayana) ·
+  [Planet Ayurveda: Chikitsa ch. 1](https://www.planetayurveda.com/library/charak-samhita-chikitsa-sthana-chapter-1-abhayamalakiya-rasayana-pada/)
+- **Poison and medicine** (Charaka, Sutrasthana ch. 1, about verses 126–127, not cited by number): even a strong poison
+  can become an excellent medicine if used rightly, and a medicine used wrongly acts as a poison.
+  [IAMJ 2023](https://www.wisdomlib.org/uploads/journals/iamj/2023-issue-03-march/634_639.pdf) ·
+  [siva.sh translation](https://www.siva.sh/caraka-samhita/sutra-sthana/1/126-130)
+- **Arjuna** in modern dravyaguna tables: astringent, light and dry, cooling, pungent after digestion, special action
+  hridya (good for the heart). Charaka does not put it in his heart group; Chakrapani and Bhavamishra praise it for the
+  heart. [Himalayan Voices](https://www.himalayanvoices.org/sites/default/files/Terminalia%20arjuna.pdf) ·
+  [PMC5198828 table](https://pmc.ncbi.nlm.nih.gov/articles/PMC5198828/table/tbl4)
+- **Black pepper and curcumin** (Shoba 1998): piperine raised the absorption of curcumin by about 2,000% in
+  one small study in people (from the abstract); the lessons say only that black pepper raises it a great deal.
+- **Saper 2008**: products of rasa shastra (with metals, minerals or gems added) held metals more often than others,
+  40.6% against 17.1%; 20.7% of all 193 products did. From the abstract, via
+  [PubMed 18728265](https://pubmed.ncbi.nlm.nih.gov/18728265) · [BU Today 2008](https://www.bu.edu/articles/2008/ayurvedic-medicines-merit-a-closer-look/?nb=1) ·
+  [PMC2755247](https://pmc.ncbi.nlm.nih.gov/articles/PMC2755247)
+- **Everything can be a medicine** (Charaka, Sutrasthana ch. 26, about verse 12 in the 1949 translation, cited by
+  chapter only): there is no substance in the world that may not be used as a medicine in some manner, for some
+  purpose. [wisdomlib: Charaka Samhita, English translation](https://www.wisdomlib.org/hinduism/book/charaka-samhita-english/d/doc730015.html) ·
+  [Charaka Samhita Online: Aushadha](https://www.carakasamhitaonline.com/index.php?title=Aushadha)
+
+### Research used
+- Breathwork: [Fincham 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/) (Scientific Reports 13: 432; 12 RCTs
+  on stress, 785 adults: g = −0.35 for stress, −0.32 anxiety, −0.40 depression; small to medium; moderate risk of bias;
+  mostly slow breathing).
+- Yoga safety: [Cramer 2015](https://pubmed.ncbi.nlm.nih.gov/26116216/) (American Journal of Epidemiology 182(4):
+  281–293; 94 RCTs, 8,430 people: adverse events no more frequent than with usual care or exercise; 70% of trials did
+  not report safety data).
+- Ashwagandha: [Akhgarjand 2022](https://pubmed.ncbi.nlm.nih.gov/36017529/) (12 RCTs, 1,002 people: less anxiety and
+  stress than placebo, but low certainty and high heterogeneity).
+- Brahmi (Bacopa monnieri): [Pase 2012](https://pubmed.ncbi.nlm.nih.gov/22747190/) (6 trials of 12 weeks: better free
+  recall in 9 of 17 tests, little else); [Kongkeaw 2014](https://pubmed.ncbi.nlm.nih.gov/24252493/) (437 people: faster
+  attention).
+- Tulsi: [Jamshidi & Cohen 2017](https://pubmed.ncbi.nlm.nih.gov/28400848/) (24 studies, favourable outcomes, but only
+  eight with a placebo and three with 100 or more people).
+- Triphala: [Peterson 2017](https://pubmed.ncbi.nlm.nih.gov/28696777/) (laxative use; much of the rest from animal and
+  lab work).
+- Ginger: [Viljoen 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3995184) (12 RCTs, 1,278 pregnant women: less nausea,
+  not fewer vomiting episodes; low-quality evidence); may thin the blood, so care with anticoagulants
+  ([PubMed 22196569](https://pubmed.ncbi.nlm.nih.gov/22196569/)).
+- Arjuna: [Kapoor 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3926224) (stable angina: poor-quality studies,
+  insufficient evidence either way).
+- Shatavari: [LactMed](https://www.ncbi.nlm.nih.gov/books/NBK501813/) (mixed results as a galactagogue; one small
+  well-done study positive; [Sharma 1996](https://pubmed.ncbi.nlm.nih.gov/8979551/) found no rise in prolactin).
+- Slow breathing: [Russo 2017](https://pubmed.ncbi.nlm.nih.gov/29209423/) (Breathe 13(4): 298–309; 4–10 breaths a
+  minute counts as slow; effects on heart rate variability, baroreflex and respiratory sinus arrhythmia).
+- Pranayama and blood pressure: a meta-analysis of 15 randomised trials of breathing exercises (Garg 2024,
+  International Journal of Cardiology: Cardiovascular Risk and Prevention; [PMC10765252](https://pmc.ncbi.nlm.nih.gov/articles/PMC10765252/))
+  found modest falls: systolic about 7 mm Hg, diastolic about 3.4 mm Hg, heart rate about 2.4 beats a minute, with some
+  risk of bias. Sheetali and sheetkari, 10 minutes each a day for 30 days, in 60 people with high blood pressure
+  (Shetty 2017, Integrative Medicine 16: 32–37; [PMC6438091](https://pmc.ncbi.nlm.nih.gov/articles/PMC6438091)):
+  systolic pressure fell more than in a waiting-list group. Nadi shodhana and bhramari in 100 people with hypertension
+  ([JAIM 2023, PMC10388195](https://pmc.ncbi.nlm.nih.gov/articles/PMC10388195)). In 20 healthy people, bhramari raised
+  diastolic pressure and heart rate while it was being done ([PMC8191218](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191218)).
+- Surya Namaskar as exercise: [Mody 2011](https://pubmed.ncbi.nlm.nih.gov/21665111/) (J Bodyw Mov Ther 15(3): 343–347;
+  six healthy adults with over two years' practice, four rounds in about 30 minutes: on average 80% of age-predicted
+  maximum heart rate, 84% in the third round and 90% in the fourth; about 230 kcal in 30 minutes for a 60 kg person,
+  an estimate); a review ranks it moderate to vigorous activity ([PMC4097920](https://pmc.ncbi.nlm.nih.gov/articles/PMC4097920)).
+- Trataka: [Talwadkar 2014](https://pubmed.ncbi.nlm.nih.gov/25035618/) (Talwadkar, Jagannathan and Raghuram,
+  International Journal of Yoga 7(2): 96–103; 60 older adults, trataka on 26 days over a month against a waiting list:
+  better scores on digit span, letter cancellation and trail-making tests; one small trial).
+- Amalaki: [Upadya 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6341673) (98 people with high blood fats, 500 mg
+  extract twice a day for 12 weeks: total cholesterol, triglycerides and LDL fell more than with placebo; one trial).
+- Manjishtha: only small trials of mixed skin pastes for acne ([JAHM 2015](https://www.wisdomlib.org/uploads/journals/jahm/volume-3-issue-1-2015/229-212-548.pdf));
+  no good human evidence for the root alone.
+- Walking meditation: [Prakhinkit 2014](https://search.pedro.org.au/search-results/record-detail/45288) (J Altern
+  Complement Med 20(5): 411–416; Buddhist walking meditation three times a week for 12 weeks lowered depression scores
+  in older adults with mild to moderate depression, where ordinary walking did not; the abstract gives 45 people).
+- Yoga and glaucoma: a review of case reports (Cramer 2013, PLoS ONE) names glaucoma among conditions in which
+  head-down positions and forceful practice should be avoided. [doaj](https://doaj.org/article/f01af224f6e14c60a6bad7fbe061ad92)
+- Pregnancy and yoga (secondary sources citing ACOG): no hot yoga; after the first trimester avoid long spells lying on
+  the back and lying on the belly; skip inversions late in pregnancy and wherever falling is a risk.
+  [Science News](https://sciencenews.org/blog/growth-curve/there-are-benefits-prenatal-yoga-lingering-questions-remain) ·
+  [IDEA Fit](https://www.ideafit.com/pregnant-women-and-yoga)
+
+### Not confirmed (left out, or worded as later teaching)
+- Verse numbers for the eight kumbhakas and the six cleansing acts: cited by chapter only.
+- A safe upper dose of ginger in pregnancy: uncertain; lessons send pregnant learners to their midwife or doctor.
+- When "golden milk" became a Western trend (2010s): not dated by the sources; the lesson says only "recently".
+- The origin of CCF tea: not found; the lesson calls it a modern favourite, not a classical recipe.
+- The Bihar School's exact breath for each of the twelve positions: not found as one primary source; the lesson uses
+  the general rule (in when opening or lifting, out when folding) that the NIOS manual gives.
+- Who popularised CCF tea (often linked to Vasant Lad's circle): not confirmed; the lesson does not name anyone.
+- Manjishtha tinting urine red: not confirmed; left out.
+- Headstands and glaucoma: no figure for the rise in eye pressure was confirmed; a case-report review (Cramer 2013)
+  names glaucoma among reasons to avoid head-down positions, so the lessons say to ask a doctor first, without a
+  figure, and the sequences contain no headstand.
+- The order of strength among taste, potency, after-effect and special action: not confirmed from a primary source;
+  the lessons say only that the other steps explain a herb that acts against its taste, as amla does.
+- What the name shatavari means: sources give different readings, so the lessons give none.
+- Verse numbers for Charaka's poison maxim (Sutrasthana ch. 1) and his "no substance is not a medicine" (Sutrasthana
+  ch. 26): cited by chapter only.
+
 ## Phase 9: Modules 14–15 (checked 2026-12-09)
 
 ### Confirmed (several secondary sources agree)

@@ -32,6 +32,8 @@ export type Profile = {
   routine?: SavedRoutine;
   /** The learner's evening wind-down (Lesson 11.3): the steps they chose, in order. */
   windDown?: string[];
+  /** The learner's kitchen pharmacy (Lesson 17.2): the ids of the spices and herbs they keep, in the course's order. */
+  pharmacy?: string[];
   createdAt: string;
   updatedAt: string;
 };
@@ -101,6 +103,6 @@ export const useProfile = create<Profile & Actions>()(
 );
 
 export function pickProfile(s: Profile): Profile {
-  const { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, createdAt, updatedAt } = s;
-  return { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, createdAt, updatedAt };
+  const { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, pharmacy, createdAt, updatedAt } = s;
+  return { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, pharmacy, createdAt, updatedAt };
 }

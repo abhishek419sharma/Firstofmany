@@ -15,6 +15,7 @@ export const BUILT_INTERACTIVES = [
   'vayu-directions', 'nadi-animation', 'marma-layer', 'self-marma',
   'chakra-explorer', 'energy-rising', 'correspondences-matrix', 'chakra-meditation',
   'pose-three-ways', 'surya-namaskar', 'pose-player', 'breath-pacer', 'meditation-timer',
+  'read-the-label', 'spice-rack', 'herb-cards', 'formula-builder',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 
@@ -27,4 +28,5 @@ export const INTERACTIVE_PROPS: Partial<Record<BuiltInteractive, Record<string, 
   'food-explorer': { view: ['vata', 'pitta', 'kapha', 'mine'] },
   'sample-menus': { dosha: ['vata', 'pitta', 'kapha'] },
   'chakra-explorer': { range: ['all', 'lower', 'upper'] },
+  'herb-cards': { set: ['calmers', 'cleansers', 'all'] },
 };

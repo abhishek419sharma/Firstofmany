@@ -63,7 +63,7 @@ export const lesson: Lesson = {
         [{ en: '[[pachaka-pitta|Pachaka]]' }, { en: 'Between the stomach and the large intestine' }, { en: 'Digests food and separates nourishment from waste; it supports the other four' }],
         [{ en: '[[ranjaka-pitta|Ranjaka]]' }, { en: 'The stomach' }, { en: 'Colours the nourishing fluid red, turning it into blood' }],
         [{ en: '[[sadhaka-pitta|Sadhaka]]' }, { en: 'The heart' }, { en: 'Understanding, intelligence and self-respect: it helps you reach your goals' }],
-        [{ en: '[[alochaka-pitta|Alochaka]]' }, { en: 'The eyes' }, { en: 'Sight' }],
+        [{ en: '[[alochaka-pitta|Alochaka]]' }, { en: 'The eyes' }, { en: 'Vision' }],
         [{ en: '[[bhrajaka-pitta|Bhrajaka]]' }, { en: 'The skin' }, { en: 'Gives the skin its colour and lustre' }],
       ],
     },

@@ -124,6 +124,17 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | mandala; stool, leg (of the stool) | मंडल; स्टूल, पाया |
 | channels of the body (srotas) | नलिकाएँ (संस्कृत: स्रोतस्) |
 | BCE, CE | ईसा पूर्व, ईसवी (in a tight diagram: ई.पू., ई.) |
+| the five senses, paired with the elements (2.1) | शब्द, स्पर्श, रूप, रस, गंध; sight in the sense of vision: दृष्टि |
+| the twenty qualities | भारी / हल्का, धीमा / तीक्ष्ण, ठंडा / गर्म, तैलीय / रूखा, चिकना / खुरदरा, घना / तरल, नरम / कठोर, स्थिर / चलायमान, सूक्ष्म / स्थूल, स्वच्छ / चिपचिपा |
+| like increases like, opposites balance | समान से वृद्धि, विपरीत से संतुलन |
+| sub-dosha | उपदोष; names bare in tables and lists (पाचक, अवलम्बक), in full in running text (पाचक पित्त) |
+| seat, main seat (of a dosha) | स्थान, मुख्य स्थान |
+| leading dosha; X leads in you | प्रधान दोष; आपमें X प्रधान है |
+| too much X; too little X; X in balance | X की अधिकता (बढ़ा हुआ X); X की कमी; संतुलित X |
+| builds, flares, settles (a dosha) | जमा होता है, भड़कता है, शांत होता है |
+| remedy | उपाय |
+| warmth, hot | गर्माहट, गर्म |
+| crackers; cheese; fudge | सूखे बिस्कुट; पनीर; बर्फ़ी |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

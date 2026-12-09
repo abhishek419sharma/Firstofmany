@@ -167,7 +167,7 @@ export const lesson: Lesson = {
       prompt: { en: 'Match each work of balanced Pitta to what it transforms.' },
       pairs: [
         { left: { en: 'Digestion' }, right: { en: 'Food into nourishment' }, why: { en: 'Pitta’s first job, in its main seat.' } },
-        { left: { en: 'Sight' }, right: { en: 'Light into images' }, why: { en: 'The eyes are one of Pitta’s seats.' } },
+        { left: { en: 'Vision' }, right: { en: 'Light into images' }, why: { en: 'The eyes are one of Pitta’s seats.' } },
         { left: { en: 'Understanding' }, right: { en: 'Experience into knowledge' }, why: { en: 'Intelligence and understanding are among Pitta’s classical functions.' } },
       ],
     },

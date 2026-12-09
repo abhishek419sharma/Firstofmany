@@ -11,6 +11,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as V1 from '@/content/visuals/m01';
+import * as V2 from '@/content/visuals/m02';
+import * as V3 from '@/content/visuals/m03';
 import { ASSESSMENT_TEXT, PROFILE_TEXT, TYPE_PORTRAITS } from '@/content/visuals/m04';
 import { PRACTICE_TEXT, ROUTINE_SUMMARY, WIND_DOWN_CARDS } from '@/content/visuals/m11';
 import * as QUICK from '@/content/assessment/quick';
@@ -74,6 +76,8 @@ const ME_PAGE = [
 /** What each dictionary must cover. A module's dictionary exists once the module is translated. */
 const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m1: async () => [await loadModule('m1'), V1, QUICK],
+  m2: async () => [await loadModule('m2'), V2],
+  m3: async () => [await loadModule('m3'), V3],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
   core: async () => texts([PAGES, SAFETY, BADGES, PRACTICE, CLOCK, SEASONS, ME_PAGE], [...outline, ...CITATION_WORDS]),

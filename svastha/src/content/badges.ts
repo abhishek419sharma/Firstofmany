@@ -91,6 +91,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 17, Herbs, Spices & the Kitchen Pharmacy.' },
   },
   {
+    id: 'renewal', emblem: 'leaf', rule: { kind: 'module-complete', module: 'm18' },
+    title: { en: 'Renewal' },
+    description: { en: 'Completed Module 18, Cleansing & Rejuvenation.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

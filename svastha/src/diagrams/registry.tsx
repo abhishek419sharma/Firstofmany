@@ -21,6 +21,7 @@ const m14 = () => import('./m14');
 const m15 = () => import('./m15');
 const m16 = () => import('./m16');
 const m17 = () => import('./m17');
+const m18 = () => import('./m18');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -102,6 +103,10 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'herb-drawings': lazy(() => m17().then((m) => ({ default: m.HerbPlate }))),
   'triphala-fruits': lazy(() => m17().then((m) => ({ default: m.TriphalaFruits }))),
   'formula-ratios': lazy(() => m17().then((m) => ({ default: m.FormulaRatios }))),
+  'two-paths': lazy(() => m18().then((m) => ({ default: m.TwoPaths }))),
+  'panchakarma-phases': lazy(() => m18().then((m) => ({ default: m.PanchakarmaPhases }))),
+  'kitchari-bowl': lazy(() => m18().then((m) => ({ default: m.KitchariBowl }))),
+  'rasayana-spokes': lazy(() => m18().then((m) => ({ default: m.RasayanaSpokes }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

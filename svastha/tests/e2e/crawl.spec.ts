@@ -18,7 +18,7 @@ const moduleOf = (id: string) => Number(id.split('.')[0]);
 /** The course in two halves, crawled side by side. */
 const CRAWLS = [
   { name: 'Modules 1–11', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) <= 11), routes: ROUTES, min: 340 },
-  { name: 'Modules 12–17', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) >= 12), routes: LATER_ROUTES, min: 340 },
+  { name: 'Modules 12–18', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) >= 12), routes: LATER_ROUTES, min: 340 },
 ];
 
 // Light without a saved result, dark with one, so the pages that adapt to the learner are seen both ways.
@@ -114,6 +114,12 @@ const AXE_PAGES = [
   '/learn/17/2/interactive', '/learn/17/3/interactive', '/learn/17/4/interactive', '/learn/17/5/interactive',
   '/learn/17/1/evidence', '/learn/17/3/evidence', '/learn/17/5/evidence', '/learn/17/3/for-you',
   '/practice/herb-cards', '/glossary/triphala',
+  '/learn/18', '/learn/18/1', '/learn/18/cheat-sheet', '/learn/18/1/hook', '/learn/18/2/hook', '/learn/18/3/hook',
+  '/learn/18/4/hook', '/learn/18/1/concept', '/learn/18/1/concept-2', '/learn/18/2/concept', '/learn/18/2/concept-2',
+  '/learn/18/3/concept', '/learn/18/3/concept-2', '/learn/18/4/concept', '/learn/18/4/concept-2', '/learn/18/1/interactive',
+  '/learn/18/2/interactive', '/learn/18/3/interactive', '/learn/18/4/interactive', '/learn/18/1/evidence',
+  '/learn/18/2/evidence', '/learn/18/3/evidence', '/learn/18/4/evidence', '/learn/18/3/for-you',
+  '/practice/kitchari-builder', '/glossary/panchakarma',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -259,6 +265,51 @@ test('the Module 17 cheat sheet prints one kept spice in place, and a longer kit
   await page.waitForLoadState('networkidle');
   await expect(page.locator('.sheet-pharmacy').first().locator('li')).toHaveCount(25);
   await expect(page.locator('.print-only .sheet-own-page .sheet-pharmacy li')).toHaveCount(25);
+  expect(await pages()).toEqual([2, 2]);
+});
+
+test('the Module 18 cheat sheet prints on one page, and my reset and rejuvenation on a page of its own', async ({ page, context }) => {
+  await seed(context, { profile: { diet: 'vegan' }, settings: { skipAhead: true } });
+  const pages = async () => {
+    await page.emulateMedia({ media: 'print' });
+    const counts: number[] = [];
+    for (const format of ['A4', 'Letter'] as const) {
+      const pdf = await page.pdf({ format, printBackground: true });
+      counts.push((pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length);
+    }
+    await page.emulateMedia({ media: 'screen' });
+    return counts;
+  };
+  // Nothing of the learner's yet: the block asks for the assessment on screen, and prints nothing.
+  await page.goto('/learn/18/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.sheet-reset').first()).toContainText('Take the dosha assessment');
+  await expect(page.locator('.print-only .sheet-reset')).toHaveCount(0);
+  expect(await pages()).toEqual([1, 1]);
+  // Two habits ticked today in the Rasayana Wheel, and a saved result.
+  await page.goto('/learn/18/4/interactive');
+  for (const name of ['In bed by about ten, for seven hours or more', 'Time with someone you love']) {
+    await page.getByRole('group', { name }).locator('.is-today input').check();
+  }
+  await expect(page.locator('.wheel-meter [role="status"]')).toContainText('2 ticks this week');
+  await page.evaluate((results) => {
+    const saved = JSON.parse(localStorage.getItem('svastha:profile')!);
+    saved.state.results = results;
+    localStorage.setItem('svastha:profile', JSON.stringify(saved));
+  }, RESULTS);
+  await page.goto('/learn/18/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  const mine = page.locator('.sheet-reset').first();
+  await expect(mine.locator('h2')).toHaveText('My reset and rejuvenation');
+  await expect(mine.locator('.label').first()).toHaveText('Your kitchari for Pitta · Vegan');
+  await expect(mine.locator('.sheet-kitchari li').first()).toHaveText(/^The pot: Half a cup of split yellow mung dal · /);
+  await expect(mine.locator('.sheet-kitchari li').nth(1)).toHaveText('Fat: Two teaspoons of coconut oil');
+  await expect(mine.locator('.sheet-kitchari li').last()).toHaveText('Through the day: CCF tea, warm or at room temperature');
+  await expect(mine.locator('ul').last().locator('li')).toHaveText([
+    'In bed by about ten, for seven hours or more: 1 of 7 days',
+    'Time with someone you love: 1 of 7 days',
+  ]);
+  await expect(page.locator('.print-only .sheet-own-page .sheet-foot')).toHaveCount(1);
   expect(await pages()).toEqual([2, 2]);
 });
 
@@ -575,6 +626,34 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.getByRole('button', { name: 'More of Haritaki' }).click();
       await page.getByRole('group', { name: 'Taken with' }).getByRole('button', { name: 'Honey' }).click();
       await page.getByRole('button', { name: 'Back to the classic ratio' }).waitFor();
+    }],
+    ['which path, two sorted and one of them wrong', '/learn/18/1/interactive', async () => {
+      const sort = (item: RegExp, path: string) =>
+        page.getByRole('group', { name: item }).getByRole('button', { name: path }).click();
+      await sort(/^Warm, freshly cooked meals/, 'Safe at home');
+      await sort(/^Drinking salt water/, 'Safe at home');
+      await expect(page.locator('.which-tally')).toHaveText('1 right of 2 sorted, 10 to go');
+    }],
+    ['which path, every answer shown', '/learn/18/1/interactive', async () => {
+      await page.getByRole('button', { name: 'Show every answer' }).click();
+      await page.locator('.which-rule').waitFor();
+    }],
+    ['panchakarma flow at the main therapy, purging chosen', '/learn/18/2/interactive', async () => {
+      await page.getByRole('navigation', { name: 'Steps of a course' }).getByRole('button', { name: 'The main therapy' }).click();
+      await page.getByRole('group', { name: 'The five actions' }).getByRole('button', { name: 'Purging' }).click();
+      await expect(page.locator('.flow-therapy-name')).toContainText('Purging');
+    }],
+    ['kitchari for kapha, the jain way, for three days', '/learn/18/3/interactive', async () => {
+      await page.getByRole('group', { name: 'Your dosha' }).getByRole('button', { name: /^Kapha/ }).click();
+      await page.getByRole('group', { name: 'How you eat' }).getByRole('button', { name: 'Jain' }).click();
+      await page.getByRole('group', { name: 'How many days' }).getByRole('button', { name: '3 days' }).click();
+      await expect(page.locator('.kitchari-card h3')).toHaveText('Kitchari for Kapha · Jain');
+    }],
+    ['rasayana wheel, a habit ticked today', '/learn/18/4/interactive', async () => {
+      // Ticked in the light pass already when the dark pass comes round: tick it only if it is not ticked yet.
+      const today = page.getByRole('group', { name: 'Time with someone you love' }).locator('.is-today input');
+      if (!(await today.isChecked())) await today.check();
+      await expect(page.locator('.wheel-listed')).toHaveCount(1);
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

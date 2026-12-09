@@ -11,7 +11,7 @@ import { lessonState, nextLesson, withAttempt } from './unlock';
 import { touchStreak, liveStreak, emptyStreak, isEarned } from './badges';
 import { normalizeTerm, snippet } from './search';
 import { shuffle, mulberry32 } from './random';
-import { addDays, daysBetween, parseHM, toHM, ymdFromISO, zonedParts } from './dates';
+import { addDays, daysBetween, parseHM, toHM, weekOf, ymdFromISO, zonedParts } from './dates';
 import type { AssessmentQuestion, Badge } from '@/content/schema';
 
 const SunCalc = createRequire(import.meta.url)('suncalc') as typeof import('suncalc');
@@ -293,6 +293,10 @@ describe('helpers', () => {
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
     expect(addDays('2028-02-28', 1)).toBe('2028-02-29');
     expect(daysBetween('2026-01-01', '2026-03-01')).toBe(59);
+    expect(weekOf('2026-12-09')).toEqual(['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13']);
+    expect(weekOf('2026-12-13')[0]).toBe('2026-12-07');
+    expect(weekOf('2026-12-14')[0]).toBe('2026-12-14');
+    expect(weekOf('2027-01-01')).toContain('2026-12-28');
     expect(parseHM('6:30')).toBe(390);
     expect(parseHM('24:00')).toBeNull();
     expect(toHM(-30)).toBe('23:30');

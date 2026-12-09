@@ -977,6 +977,48 @@ export const REFERENCES: Reference[] = [
     why: { en: 'Large amounts of licorice, or long use, can cause an irregular heartbeat and even cardiac arrest.' },
     checked: '2026-12-09',
   },
+  {
+    id: 'klein-kiat-2015', kind: 'review', authors: 'Klein AV, Kiat H', year: 2015,
+    title: 'Detox diets for toxin elimination and weight management: a critical review of the evidence',
+    venue: 'Journal of Human Nutrition and Dietetics 28(6): 675–686', doi: '10.1111/jhn.12286', url: 'https://pubmed.ncbi.nlm.nih.gov/25522674/',
+    why: { en: 'No randomised trials and no compelling evidence that commercial detox diets remove toxins or help weight management; notes the risks of laxatives, diuretics and fasting.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'conboy-2009', kind: 'observational', authors: 'Conboy L, Edshteyn I, Garivaltis H', year: 2009,
+    title: 'Ayurveda and Panchakarma: measuring the effects of a holistic health intervention',
+    venue: 'The Scientific World Journal 9: 272–280', doi: '10.1100/tsw.2009.35', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2699273/',
+    why: { en: '20 women on a five-day panchakarma retreat in the US, with no comparison group: better health habits, and less depression at three months, but no significant change in quality of life.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'peterson-2016', kind: 'trial', authors: 'Peterson CT and colleagues', year: 2016,
+    title: 'Identification of altered metabolomic profiles following a Panchakarma-based Ayurvedic intervention in healthy subjects: the Self-Directed Biological Transformation Initiative (SBTI)',
+    venue: 'Scientific Reports 6: 32609', doi: '10.1038/srep32609', url: 'https://www.nature.com/articles/srep32609',
+    why: { en: '65 healthy adults on a six-day panchakarma-based programme against 54 who relaxed: 12 blood phosphatidylcholines fell, which the authors put down mainly to the vegetarian diet.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'li-2018', kind: 'observational', authors: 'Li Y and colleagues', year: 2018,
+    title: 'Impact of healthy lifestyle factors on life expectancies in the US population',
+    venue: 'Circulation 138(4): 345–355', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6207481/',
+    why: { en: 'Modelled from two large cohorts and national data: with all five low-risk habits, life expectancy at 50 was 14.0 years longer for women and 12.2 for men than with none.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'hou-2019', kind: 'review', authors: 'Hou D and colleagues', year: 2019,
+    title: 'Mung bean (Vigna radiata L.): bioactive polyphenols, polysaccharides, peptides, and health benefits',
+    venue: 'Nutrients 11(6): 1238', doi: '10.3390/nu11061238', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6627095/',
+    why: { en: 'Mung protein is more digestible than that of many pulses, and makes up for cereals, which are short of lysine.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'nabh-ayush', kind: 'guideline', authors: 'National Accreditation Board for Hospitals and Healthcare Providers (India)', year: 2025,
+    title: 'Ayush accreditation programmes, including standards for panchakarma clinics and for Ayush treatment and wellness centres',
+    url: 'https://nabh.co/ayush/',
+    why: { en: 'India’s hospital accreditation board has published standards for panchakarma clinics since 2017; its 2025 standards cover Ayush treatment and wellness centres.' },
+    checked: '2026-12-09',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

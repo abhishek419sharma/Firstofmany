@@ -101,6 +101,11 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     title: { en: 'Herb Flip Cards' },
     text: { en: 'Twenty-five herbs and spices on flip cards: energetics and effect on each dosha on the front; uses, research, cautions and medicines on the back. Filter by dosha or research, and compare two side by side.' },
   },
+  {
+    id: 'kitchari-builder', module: 18, lesson: '18.3', built: true,
+    title: { en: 'Kitchari Builder' },
+    text: { en: 'The recipe for a pot of kitchari for your dosha, with ghee, vegan or Jain, the method, and a plan for a gentle reset of one to three days.' },
+  },
 ];
 
 export const TOOL_BY_ID: Record<string, PracticeTool> = Object.fromEntries(PRACTICE_TOOLS.map((x) => [x.id, x]));

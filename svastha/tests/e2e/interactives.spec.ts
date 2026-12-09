@@ -2069,3 +2069,165 @@ test('the Module 17 tools mark the learner\'s dosha, and the cheat sheet lists t
   await expect(mine.locator('ul').last().locator('li')).toHaveCount(12);
   expect(errors).toEqual([]);
 });
+
+test('which path: twelve practices to sort, each explained at once, the first answer counts, and shown answers never do', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/18/1/interactive');
+  const items = page.locator('.which-item');
+  const tally = page.locator('.which-tally');
+  await expect(items).toHaveCount(12);
+  await expect(tally).toHaveText('12 practices to sort');
+  await expect(page.getByRole('button', { name: 'Start again' })).toHaveCount(0);
+  // Right first time: the other choice is closed.
+  const meals = page.getByRole('group', { name: /^Warm, freshly cooked meals/ });
+  await meals.getByRole('button', { name: 'Safe at home' }).click();
+  await expect(meals.getByRole('button', { name: 'Safe at home' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(meals.getByRole('button', { name: 'Only with a doctor' })).toBeDisabled();
+  await expect(items.first()).toHaveClass(/is-right/);
+  await expect(items.first().locator('.which-why')).toHaveText(/^\s*Right\. Food is the first pacifying medicine/);
+  // Wrong: told where it belongs and why, and the answer stands.
+  const vomit = page.locator('.which-item', { hasText: 'Drinking salt water' });
+  await vomit.getByRole('button', { name: 'Safe at home' }).click();
+  await expect(vomit).toHaveClass(/is-wrong/);
+  await expect(vomit.locator('.which-why')).toContainText('Not quite. It belongs to: Purifying: only with a qualified doctor.');
+  await expect(vomit.getByRole('button', { name: 'Only with a doctor' })).toBeDisabled();
+  await expect(tally).toHaveText('1 right of 2 sorted, 10 to go');
+  // The rest shown with their answers: explained, never counted as the learner's.
+  await page.getByRole('button', { name: 'Show every answer' }).click();
+  await expect(page.locator('.which-item.is-shown')).toHaveCount(10);
+  await expect(page.locator('.which-item.is-shown .which-why').first()).toHaveText(/^\s*It belongs to: Pacifying: safe at home/);
+  await expect(tally).toHaveText('1 of 2 right first time; 10 shown with the answer.');
+  await expect(page.locator('.which-rule')).toContainText('The rule of thumb');
+  await expect(page.getByRole('button', { name: 'Show every answer' })).toHaveCount(0);
+  // Start again, and sort all twelve.
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(tally).toHaveText('12 practices to sort');
+  await expect(page.locator('.which-why')).toHaveCount(0);
+  const clinic = ['Drinking salt water', 'Drinking a rising amount of ghee', 'A home enema kit', 'A senna', 'Leech therapy'];
+  for (const item of await items.all()) {
+    const text = (await item.locator('.which-text').textContent()) ?? '';
+    await item.getByRole('button', { name: clinic.some((c) => text.startsWith(c)) ? 'Only with a doctor' : 'Safe at home' }).click();
+  }
+  await expect(tally).toHaveText('All 12 sorted: 12 right first time.');
+  await expect(page.locator('.which-item.is-right')).toHaveCount(12);
+  expect(errors).toEqual([]);
+});
+
+test('panchakarma flow: seven steps in three phases, the current one marked and focused, and the five actions at the main step', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/18/2/interactive');
+  await expect(page.locator('.flow-banner')).toHaveText('An educational overview, not a guide: panchakarma only under a qualified doctor’s supervision.');
+  const steps = page.getByRole('navigation', { name: 'Steps of a course' }).getByRole('button');
+  await expect(steps).toHaveText(['1 Examination', '2 Kindling digestion', '3 Oleation', '4 Sweating', '5 The main therapy', '6 The graduated diet', '7 Rejuvenation']);
+  await expect(steps.first()).toHaveAttribute('aria-current', 'step');
+  const card = page.locator('.flow-card');
+  await expect(card.locator('.flow-phase')).toHaveText('Preparation · pūrvakarma');
+  await expect(card.locator('h3')).toHaveText('Examination · Step 1 of 7');
+  await expect(card.locator('dt')).toHaveText(['Purpose', 'Typically', 'Cautions']);
+  await expect(page.getByRole('button', { name: 'Back' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(card.locator('h3')).toHaveText('Kindling digestion · Step 2 of 7');
+  await expect(card.locator('h3')).toBeFocused();
+  await expect(steps.nth(1)).toHaveAttribute('aria-current', 'step');
+  await expect(steps.first()).not.toHaveAttribute('aria-current');
+  await expect(page.getByRole('group', { name: 'The five actions' })).toHaveCount(0);
+  // The main step: one or two of the five actions, each with what it is chiefly for.
+  await steps.nth(4).click();
+  await expect(card.locator('.flow-phase')).toHaveText('The main therapy · pradhānakarma');
+  const five = page.getByRole('group', { name: 'The five actions' }).getByRole('button');
+  await expect(five).toHaveText(['Therapeutic vomiting', 'Purging', 'Medicated enemas', 'Nasal therapy', 'Bloodletting']);
+  await expect(five.first()).toHaveAttribute('aria-pressed', 'true');
+  await five.nth(2).click();
+  await expect(five.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.flow-therapy-name')).toHaveText('Medicated enemas, basti बस्ति');
+  await expect(page.locator('.flow-therapy dd').first()).toHaveText('Vata');
+  // After-care, to the last step.
+  await steps.last().click();
+  await expect(card.locator('.flow-phase')).toHaveText('After-care · paścātkarma');
+  await expect(card.locator('h3')).toHaveText('Rejuvenation · Step 7 of 7');
+  await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
+test('kitchari builder: a pot for each dosha, with ghee, vegan or Jain, a plan for one to three days, and the learner\'s own first', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/18/3/interactive');
+  const dosha = page.getByRole('group', { name: 'Your dosha' });
+  const diet = page.getByRole('group', { name: 'How you eat' });
+  const card = page.locator('.kitchari-card');
+  const fat = card.locator('.kitchari-list > div').nth(1).locator('dd');
+  // No saved result: Vata, with ghee, and no cheat-sheet link yet.
+  await expect(dosha.getByRole('button', { name: 'Vata', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('h3')).toHaveText('Kitchari for Vata · With ghee');
+  await expect(fat).toHaveText('A tablespoon of ghee, and a teaspoon more on top');
+  await expect(card).toContainText('A pinch of hing');
+  await expect(page.locator('.kitchari-ix a')).toHaveCount(0);
+  // Vegan: oil in place of ghee.
+  await diet.getByRole('button', { name: 'Vegan' }).click();
+  await expect(fat).toHaveText('A tablespoon of sesame oil');
+  // Jain: dry ginger for fresh, and no carrot.
+  await diet.getByRole('button', { name: 'Jain' }).click();
+  await expect(card.locator('h3')).toHaveText('Kitchari for Vata · Jain');
+  await expect(card).toContainText('A quarter of a teaspoon of dry ginger powder');
+  await expect(card).not.toContainText('fresh ginger');
+  await expect(card).not.toContainText('carrot');
+  await expect(fat).toHaveText('A tablespoon of ghee, and a teaspoon more on top');
+  // Pitta: no hing, and CCF tea through the day.
+  await dosha.getByRole('button', { name: 'Pitta' }).click();
+  await expect(card.locator('.kitchari-list > div').nth(2)).not.toContainText('hing');
+  await expect(card.locator('.kitchari-tip')).toContainText('leave out chilli and hing');
+  const plan = page.locator('.kitchari-plan');
+  await expect(plan.locator('h3')).toHaveText('Your day');
+  await expect(plan.locator('tr').filter({ hasText: 'Mid-morning' }).locator('td')).toHaveText('CCF tea, warm or at room temperature');
+  await expect(plan).not.toContainText('Make a fresh pot each morning');
+  await page.getByRole('group', { name: 'How many days' }).getByRole('button', { name: '3 days' }).click();
+  await expect(plan.locator('h3')).toHaveText('Each of your 3 days');
+  await expect(plan).toContainText('Make a fresh pot each morning');
+  await expect(page.locator('.kitchari-skip')).toContainText('Ask your doctor first');
+  // With a saved Kapha result and a vegan profile: Kapha first, made vegan, and the cheat sheet named.
+  await withProfile(page, { results: KAPHA, diet: 'vegan' });
+  await expect(dosha.getByRole('button', { name: 'Kapha (yours)' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('h3')).toHaveText('Kitchari for Kapha · Vegan');
+  await expect(card).toContainText('A quarter of a cup of white basmati rice');
+  await expect(fat).toHaveText('A teaspoon of sunflower oil');
+  await page.getByRole('link', { name: 'The Module 18 cheat sheet carries the recipe for your own dosha, ready to print.' }).click();
+  await expect(page).toHaveURL(/\/learn\/18\/cheat-sheet$/);
+  await expect(page.locator('.sheet-reset').first().locator('.label').first()).toHaveText('Your kitchari for Kapha · Vegan');
+  // The same tool, on its own in the practice section.
+  await page.goto('/practice/kitchari-builder');
+  await expect(page.locator('.kitchari-card h3')).toHaveText('Kitchari for Kapha · Vegan');
+  expect(errors).toEqual([]);
+});
+
+test('rasayana wheel: a tick joins the habits and the Today page, fills the jar, and days to come wait their turn', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/18/4/interactive');
+  const status = page.locator('.wheel-meter [role="status"]');
+  await expect(status).toHaveText('Nothing ticked yet this week: the jar fills as you tick.');
+  await expect(page.getByRole('list', { name: 'The six spokes' }).locator('li')).toHaveCount(6);
+  await expect(page.locator('.wheel-habit')).toHaveCount(8);
+  await expect(page.locator('.wheel-week')).toHaveText(/^This week, \d{1,2} \w{3} to \d{1,2} \w{3}$/);
+  const sleep = page.getByRole('group', { name: 'In bed by about ten, for seven hours or more' });
+  await expect(sleep.locator('input')).toHaveCount(7);
+  for (const box of await sleep.locator('.is-today ~ label input').all()) await expect(box).toBeDisabled();
+  const today = sleep.locator('.is-today input');
+  await today.check();
+  await expect(status).toHaveText(/One tick this week\.$/);
+  await expect(status).toHaveClass(/ojas-low/);
+  const card = page.locator('.wheel-habit', { hasText: 'In bed by about ten' });
+  await expect(card.locator('.wheel-listed')).toContainText('In your habits');
+  // Listed on the Today page, ticked for today; untick it there and the wheel follows.
+  await page.goto('/');
+  const habit = page.locator('.habit-list label').filter({ hasText: 'In bed by about ten' });
+  await expect(habit.locator('input')).toBeChecked();
+  await habit.locator('input').uncheck();
+  await page.goto('/learn/18/4/interactive');
+  await expect(status).toHaveText('Nothing ticked yet this week: the jar fills as you tick.');
+  await expect(card.locator('.wheel-listed')).toContainText('In your habits');
+  // Removed from the habits: gone from Today too.
+  await page.getByRole('button', { name: 'Remove from my habits: In bed by about ten, for seven hours or more' }).click();
+  await expect(page.locator('.wheel-listed')).toHaveCount(0);
+  await page.goto('/');
+  await expect(page.locator('.habit-list label').filter({ hasText: 'In bed by about ten' })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

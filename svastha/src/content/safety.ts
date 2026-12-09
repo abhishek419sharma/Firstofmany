@@ -158,6 +158,24 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'Herbs act on the body, so they can interact with medicines. **Tell your doctor and pharmacist about every herb or supplement you take**, above all with blood thinners or with diabetes, thyroid or blood pressure medicines, and **ask before surgery**: you may be told to stop them two weeks before. **In pregnancy and while breastfeeding**, keep to kitchen amounts of spices and take no herbal supplement without your doctor or midwife. **Stop and see a doctor** if your eyes or skin turn yellow, your urine turns dark, or you notice a rash or an uneven heartbeat after starting one.' },
     placement: 'inline',
   },
+  {
+    id: 'no-home-purification',
+    title: { en: 'Never try purification at home' },
+    text: { en: 'Making yourself vomit, strong laxatives, home enemas, salt-water flushes and days of drinking ghee can cause **dehydration**, **dangerously low salts such as potassium**, injury and fainting. Purifying treatment belongs only with a **qualified Ayurvedic doctor** who has examined you. If you feel unwell after a laxative or a “detox” product, stop it and see a doctor.' },
+    placement: 'inline',
+  },
+  {
+    id: 'panchakarma-supervision',
+    title: { en: 'An educational overview, not a guide' },
+    text: { en: 'Panchakarma is a medical treatment. Have it **only under the supervision of a qualified Ayurvedic doctor** (BAMS or MD Ayurveda) in a properly run centre, after an examination and a word with your own doctor. **Nothing in this lesson is a guide to doing it yourself.**' },
+    placement: 'banner',
+  },
+  {
+    id: 'kitchari-reset',
+    title: { en: 'Before a kitchari reset' },
+    text: { en: 'Check with your doctor first if you are **pregnant or breastfeeding**, take **medicine for diabetes**, are **underweight**, or have had an **eating disorder**. Children, frail older people and anyone who is ill should eat kitchari as an ordinary meal, not as a reset. Stop and eat normally if you feel **faint, dizzy or unwell**.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

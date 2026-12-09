@@ -19,6 +19,11 @@ export function ymdFromDayNumber(n: number): YMD {
 }
 export const addDays = (iso: string, n: number) => isoFromYMD(ymdFromDayNumber(dayNumber(ymdFromISO(iso)) + n));
 export const daysBetween = (a: string, b: string) => dayNumber(ymdFromISO(b)) - dayNumber(ymdFromISO(a));
+/** The seven days, Monday first, of the week that holds `iso`. */
+export function weekOf(iso: string): string[] {
+  const back = (new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7;
+  return Array.from({ length: 7 }, (_, i) => addDays(iso, i - back));
+}
 
 /** The device's own time zone, or UTC when it cannot be read. */
 export function deviceTimeZone(): string {

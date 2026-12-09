@@ -14,7 +14,8 @@ import { EXPLORER_TEXT } from '@/content/visuals/m09';
 import { CARD_TEXT, CARDS_TEXT, HERB_SETS, RACK_TEXT, type CardSet, type EvidenceFilter } from '@/content/visuals/m17';
 import { useFocus, useL } from '@/app/hooks';
 import { HerbDrawing } from '@/art/herbs';
-import { EvidenceDots, SafetyNoteView, Segmented, Tags } from '@/ui/kit';
+import { EvidenceDots, Segmented, Tags } from '@/ui/kit';
+import { SafetyNoteView } from '@/ui/SafetyNote';
 import { Icon } from '@/ui/Icon';
 import { DOSHAS, fill, HerbNames, PhotoFrame, signed, useFactList, usePharmacy, usePotency } from './shared';
 

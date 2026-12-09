@@ -4,6 +4,124 @@ What was checked before writing each module, where, and what could not be confir
 chapter only; a verse number appears only where the wording was confirmed. Anything below marked *not confirmed* is
 either left out of the lessons or worded as a later teaching.
 
+## Phase 11: Modules 18–19 (checked 2026-12-09)
+
+### Confirmed (several secondary sources agree)
+- **Two kinds of therapy** (Ashtanga Hridayam, Sutrasthana ch. 14, Dvividhopakramaniya): nourishing (brimhana) and
+  lightening (langhana); lightening is of two kinds, purifying (shodhana: expels the doshas) and pacifying (shamana:
+  brings them back to balance without expelling them). Shamana's seven: digestives (pachana), appetisers (deepana),
+  bearing hunger, bearing thirst, exercise, sun and wind (fresh air).
+  [easyayurveda AH Su 14](https://www.easyayurveda.com/two-types-of-ayurveda-treatments-ashtanga-hrudaya-sutrasthana-14/) ·
+  [AH Sutrasthana blog ch. 14](https://ahsutrasthana.blogspot.com/2013/09/14-dvividhopakramaniya-two-kinds-of.html) ·
+  [Ayurveda Origin ch. 14](https://ayurveda-origin.pages.dev/chapters/dvividha-upakramaneeya)
+- **Best therapy for each dosha** (Ashtanga Hridayam, Sutrasthana ch. 1; verse 25 or 26 by edition, cited by chapter
+  only): basti for Vata, purgation (virechana) for Pitta, emesis (vamana) for Kapha; and likewise oil (sesame), ghee
+  and honey. [Satyori: AH Su 1.26](https://satyori.com/source-texts/ashtanga-hridayam/sutrasthana/1/26/) ·
+  [Vidyanath, Illustrated AH Sutrasthana](https://sambhasha.ksu.ac.in/CompLing/aayussamskritam/Texts/Illustrated_AH_Sutra_Sthna_Vidyanath_R.pdf)
+- **The five actions**: Charaka counts vamana, virechana, two kinds of basti (niruha, a decoction enema, and anuvasana,
+  an oil enema) and nasya; he describes bloodletting (raktamokshana) but not among the five. Sushruta counts basti once
+  and adds raktamokshana. Lesson 18.2 gives both counts.
+  [Charaka Samhita Online: Panchakarma](https://www.carakasamhitaonline.com/index.php/Panchakarma) ·
+  [UTU: Panchakarma](https://www.utu.ac.in/mpah/panchakarmamain.html)
+- **Internal oleation (snehapana)**: 3 to 7 days, 3 for a soft bowel and 7 for a hard one, until the signs of proper
+  oleation appear (Charaka, Sutrasthana ch. 13, cited by chapter).
+  [Amrita UG 2.11](https://emap.ay.amrita.edu/ug-module/ug-module-2/ugm1-lesson-2-11/) ·
+  [Charaka Samhita Online: Oleation](https://www.carakasamhitaonline.com/index.php?title=Oleation)
+- **Before purgation**: two or three days of rest with oil massage and steam, then the purgative in the morning, after
+  the Kapha hours. [Amrita PG 10: virecana SOP](https://emap.ay.amrita.edu/pg-module/pg-module-10/pgm10-virecana/)
+- **Basti courses**: 30 (karma basti: 18 oil, 12 decoction), about 15–16 (kala basti) or 8 (yoga basti).
+  [Charaka Samhita Online: Basti](https://www.carakasamhitaonline.com/index.php/Basti) ·
+  [Amrita UG 6.4](https://emap.ay.amrita.edu/ug-module/ug-module-6/ugm1-lesson-6-4/)
+- **The graduated diet after purification** (samsarjana krama, Charaka): from thin gruel (peya) to thick gruel (vilepi)
+  to unseasoned then seasoned soups (yusha, mamsarasa), lighter to heavier and liquid to solid, over about three to
+  seven days depending on how strong the purification was; the digestive fire is weak after it.
+  [Amrita UG module 4.7](https://emap.ay.amrita.edu/ug-module/ug-module-4/ugm1-lesson-4-7/) ·
+  [IAMJ 2023](https://www.wisdomlib.org/uploads/journals/iamj/2023-issue-03-march/668_673.pdf) ·
+  [core.ac.uk](https://core.ac.uk/download/478521086.pdf)
+- **Who should not have purification, and its complications**: Charaka devotes a chapter of the Siddhisthana (ch. 6) to
+  the complications of emesis and purgation from too much or too little; Siddhisthana ch. 2 opens with who is
+  unsuitable. A modern clinical paper excludes from emesis those bleeding from the upper channels, the emaciated, the
+  very old and pregnant women.
+  [Charaka Samhita Online: Vamana Virechana Vyapat Siddhi](https://www.carakasamhitaonline.com/index.php/Vamana_Virechana_Vyapat_Siddhi) ·
+  [Charaka Samhita Online: Panchakarmiya Siddhi](https://www.carakasamhitaonline.com/index.php/Panchakarmiya_Siddhi) ·
+  [PMC3296337](https://pmc.ncbi.nlm.nih.gov/articles/PMC3296337) · [PMC4719493](https://pmc.ncbi.nlm.nih.gov/articles/PMC4719493/)
+- **Mung (mudga), the best of pulses** (Charaka; translations place it in the chapter on food and drink, numbered 27 in
+  some editions, and under the "best of" list in ch. 25 in others: cited by name only).
+  [wisdomlib: Charaka Su (pulses)](https://www.wisdomlib.org/hinduism/book/charaka-samhita-english/d/doc627537.html) ·
+  [easyayurveda Su 25](https://www.easyayurveda.com/best-and-worst-things-for-health-and-disease-charaka-sutrasthana-25/)
+- **Kitchari**: no classical recipe called kitchari was confirmed. Sources disagree on the Sanskrit root (khiccā,
+  krisara, kshirika) and the earliest mention. The lessons say only that the texts praise mung and describe thin rice
+  gruels after purification, and that kitchari, everyday Indian food, is what modern Ayurveda uses on rest days. The
+  recipes are modern home cooking, tagged as such. [Wikipedia: Khichdi](https://en.wikipedia.org/wiki/Khichdi) ·
+  [Down to Earth excerpt](https://www.downtoearth.org.in/food/book-excerpt-khichdi-the-subcontinents-very-own-comfort-stew)
+- **What rasayana gives** (Charaka, Chikitsasthana ch. 1, opening): long life, memory, intelligence, freedom from
+  disease, youth, radiance, complexion, voice, strength of body and senses. Cited by chapter only.
+  [Planet Ayurveda: Chikitsa ch. 1](https://www.planetayurveda.com/library/charak-samhita-chikitsa-sthana-chapter-1-abhayamalakiya-rasayana-pada/) ·
+  [easyayurveda Chikitsa 1.1](https://www.easyayurveda.com/charaka-chikitsa-1-1-abhaya-amalakeeya-rasayana/) ·
+  [Charaka Samhita Online: Rasayana](https://www.carakasamhitaonline.com/index.php?title=Rasayana)
+- **Two ways of taking rasayana** (Charaka, Chikitsasthana ch. 1): indoors, in a specially built hut
+  (kutipraveshika), and outdoors, in ordinary life in wind and sun (vatatapika).
+  [Charaka Samhita Online: Rasayana Adhyaya](https://www.carakasamhitaonline.com/index.php/Rasayana_Adhyaya)
+- **Amalaki** in Charaka's group of herbs that hold back ageing (vayahsthapana, Sutrasthana ch. 4) and in his "best of"
+  list (Sutrasthana ch. 25). [Charaka Samhita Online: Amalaki talk](https://www.carakasamhitaonline.com/index.php?title=Talk%3AAmalaki)
+- **Daily milk and ghee**: Charaka lists the daily use of milk and ghee among the best things for a rejuvenating effect,
+  and ghee among the foods for daily use. [Charaka Samhita Online: Rasayana](https://www.carakasamhitaonline.com/index.php?title=Rasayana) ·
+  [PMC10789628 (ghee in Ayurvedic literature)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789628/)
+- **Achara rasayana** (Charaka, Chikitsasthana ch. 1, fourth part): conduct as rejuvenation: truthfulness, freedom from
+  anger, no alcohol, restraint in sex, non-violence in body, mind and speech, and more. Cited by chapter only.
+  [JAIMS review](https://jaims.in/jaims/article/download/2232/2854) · [Ayur Times](https://www.ayurtimes.com/achara-rasayana/) ·
+  [PMC4492019](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492019)
+- **BAMS** (Bachelor of Ayurvedic Medicine and Surgery): about five and a half years in India, four and a half of study
+  and a year's compulsory internship; regulated by the National Commission for Indian System of Medicine (NCISM);
+  practitioners register with a state board or council. [Jain University](https://www.jainuniversity.ac.in/blogs/bams-course-details) ·
+  [Careers360: AIIA New Delhi](https://www.careers360.com/colleges/all-india-institute-of-ayurveda-new-delhi/bams-course)
+- **NABH**: accreditation standards for panchakarma clinics (2017) and for Ayush treatment and wellness centres (2025).
+  [NABH Ayush](https://nabh.co/ayush/) ·
+  [NABH ATWC standards](https://portal.nabh.co/images/Standards/NABH%20Accreditation%20Standards%20for%20Ayush%20Treatment%20and%20Wellness%20Centres%20-%201st%20Edition.pdf)
+- **Changing habits a quarter at a time** (Charaka, Sutrasthana ch. 7, Navegandharaniya; cited by chapter only): give
+  up an unwholesome habit gradually and take up a wholesome one in its place, a quarter at a time, so the old one does
+  not come back and the new one is fully adopted.
+  [Charaka Samhita Online: Padamshika krama](https://www.carakasamhitaonline.com/index.php/Padamshika_krama) ·
+  [Charaka Samhita Online: Naveganadharaniya Adhyaya](https://www.carakasamhitaonline.com/index.php/Naveganadharaniya_Adhyaya)
+
+### Research used
+- **Detox diets** (Klein and Kiat, J Hum Nutr Diet 2015, 28(6): 675–686): no compelling evidence that commercial detox
+  diets remove toxins or help weight management; no randomised trials; risks from laxatives, diuretics, fasting and
+  supplements. [PubMed 25522674](https://pubmed.ncbi.nlm.nih.gov/25522674/) ·
+  [Macquarie University release](https://lighthouse.mq.edu.au/media-releases/migrated/2015/literature-review-finds-no-evidence-to-support-detox-diets-for-weight-loss-or-detoxification)
+- **Panchakarma studies** are small and often report adverse events poorly. Conboy 2009 (Scientific World Journal 9:
+  272–280): a 5-day retreat in the US, 20 women, no control group; quality of life did not change significantly;
+  self-efficacy and health behaviours improved. Peterson 2016 (Scientific Reports 6: 32609): 65 healthy adults on a
+  six-day programme against 54 relaxing; 12 phosphatidylcholines fell, likely from the vegetarian diet; funded by the
+  Chopra Foundation. [PMC2699273](https://pmc.ncbi.nlm.nih.gov/articles/PMC2699273) ·
+  [Nature: srep32609](https://www.nature.com/articles/srep32609) · [PMC5017211](https://pmc.ncbi.nlm.nih.gov/articles/PMC5017211)
+- **Mung protein** is more digestible than many pulses and best eaten with cereals, which lack lysine (Hou 2019,
+  Nutrients 11(6): 1238). [PMC6627095](https://pmc.ncbi.nlm.nih.gov/articles/PMC6627095/)
+- **Five healthy habits** (Li 2018, Circulation 138: 345–355): never smoking, a healthy weight, 30 minutes or more a day
+  of moderate to vigorous activity, moderate alcohol and a good diet: at age 50, 14.0 more years of life for women and
+  12.2 for men with all five than with none, modelled from two cohorts of health professionals.
+  [Harvard Chan press release](https://www.hsph.harvard.edu/news/press-releases/five-healthy-lifestyle-habits/) ·
+  [PMC6207481](https://pmc.ncbi.nlm.nih.gov/articles/PMC6207481)
+- **Social ties and survival** (Holt-Lunstad, Smith and Layton 2010, PLoS Medicine 7(7): e1000316): 148 studies, 308,849
+  people; stronger social relationships went with about 50% greater odds of survival over the follow-up (OR 1.50, 95% CI
+  1.42–1.59). [PLoS Medicine](https://journals.plos.org/plosmedicine/article/info%3Adoi%2F10.1371%2Fjournal.pmed.1000316) ·
+  [PMC2910600](https://pmc.ncbi.nlm.nih.gov/articles/PMC2910600)
+- **How long a habit takes** (Lally 2010, European Journal of Social Psychology 40: 998–1009): 96 people, one new daily
+  behaviour for 84 days; about 66 days on average to reach a plateau of automaticity, from 18 to a predicted 254 days;
+  missing a single day did not set it back, but people who were very inconsistent did not form the habit.
+  [UCL news](https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit) ·
+  [UCL blog: busting the 21 days myth](https://blogs.ucl.ac.uk/bsh/2012/06/29/busting-the-21-days-habit-formation-myth/) ·
+  [core.ac.uk: the paper](https://core.ac.uk/download/70653523.pdf)
+
+### Not confirmed (left out)
+- Milk as Charaka's single "best of vitalisers", and "ghee is the best rejuvenator" as a single ranking: not found.
+- Charaka's own "best of" ranking (Su 25) of basti, virechana and vamana for the three doshas: not confirmed; the lessons
+  cite the Ashtanga Hridayam for it.
+- Charaka (Su 16) on pacified doshas returning and purified ones not: not confirmed; not used.
+- The day-by-day schedule of the quarter-step change: sources differ; the lessons give only "a quarter at a time".
+- Kamya, naimittika and ajasrika kinds of rasayana: not confirmed; left out.
+- Herron and Fagan 2002 (panchakarma and PCBs): seen only through a promotional blog; left out.
+
 ## Phase 10: Modules 16–17 (checked 2026-12-09)
 
 ### Confirmed (several secondary sources agree)

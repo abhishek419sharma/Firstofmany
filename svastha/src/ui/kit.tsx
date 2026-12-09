@@ -1,9 +1,8 @@
 /** Small design-system components (docs/02-design-system.md § 7). */
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Badge, Dosha, DoshaVector, EvidenceLevel, LText, SafetyNote, SourceTag } from '@/content/schema';
+import type { Badge, Dosha, DoshaVector, EvidenceLevel, LText, SourceTag } from '@/content/schema';
 import { DOSHAS } from '@/content/vocab';
-import { SAFETY_BY_ID } from '@/content/safety';
 import { useL } from '@/app/hooks';
 import { Icon, type IconName } from './Icon';
 import { Rich } from './Rich';
@@ -167,27 +166,6 @@ export function Safety({ title, text }: { title?: LText; text: LText }) {
         {title && <h3>{l(title)}</h3>}
         <p><Rich text={text} /></p>
       </div>
-    </aside>
-  );
-}
-
-export function SafetyNoteView({ id }: { id: string }) {
-  const note: SafetyNote | undefined = SAFETY_BY_ID[id];
-  if (!note) return null;
-  return <Safety title={note.title} text={note.text} />;
-}
-
-/** A compact safety note for the top of every folio of a lesson: no heading, so it never breaks the outline. */
-export function SafetyBanner({ id }: { id: string }) {
-  const l = useL();
-  const note: SafetyNote | undefined = SAFETY_BY_ID[id];
-  if (!note) return null;
-  return (
-    <aside className="safety safety-banner" role="note">
-      <Icon name="alert" />
-      <p>
-        <strong>{l(note.title)}.</strong> <Rich text={note.text} />
-      </p>
     </aside>
   );
 }

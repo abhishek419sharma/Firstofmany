@@ -19,3 +19,14 @@ export function ojasBand(level: number): OjasBand {
   if (level > 70) return 'full';
   return 'steady';
 }
+
+/**
+ * Rasayana Wheel (lesson 18.4): a week of small rejuvenating habits fills the same jar. It starts empty, because it
+ * pictures a week's practice rather than a day, and four habits kept every day of the week fill it.
+ */
+export const RASAYANA_FULL = 28;
+
+/** The jar's level, 0–100, for the number of habit-days ticked this week. */
+export function rasayanaLevel(ticks: number): number {
+  return Math.max(0, Math.min(100, Math.round((ticks * 100) / RASAYANA_FULL)));
+}

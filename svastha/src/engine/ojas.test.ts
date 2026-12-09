@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { OJAS_HABITS } from '@/content/visuals/m06';
-import { OJAS_START, ojasBand, ojasLevel } from './ojas';
+import { RASAYANA_HABITS, SPOKES } from '@/content/visuals/m18';
+import { OJAS_START, ojasBand, ojasLevel, RASAYANA_FULL, rasayanaLevel } from './ojas';
 
 const builders = OJAS_HABITS.filter((h) => h.effect > 0);
 const drainers = OJAS_HABITS.filter((h) => h.effect < 0);
@@ -30,5 +31,26 @@ describe('ojas meter', () => {
     expect(drainers.length).toBeGreaterThanOrEqual(4);
     expect(new Set(OJAS_HABITS.map((h) => h.id)).size).toBe(OJAS_HABITS.length);
     for (const h of OJAS_HABITS) expect(h.effect, h.id).not.toBe(0);
+  });
+});
+
+describe('rasayana level', () => {
+  it('starts empty, fills with the week, and is full at four habits kept every day', () => {
+    expect(rasayanaLevel(0)).toBe(0);
+    expect(ojasBand(rasayanaLevel(0))).toBe('low');
+    expect(rasayanaLevel(RASAYANA_FULL)).toBe(100);
+    expect(rasayanaLevel(RASAYANA_FULL + 20)).toBe(100);
+    expect(RASAYANA_FULL).toBe(4 * 7);
+    for (let t = 1; t <= RASAYANA_FULL; t++) expect(rasayanaLevel(t)).toBeGreaterThan(rasayanaLevel(t - 1));
+  });
+  it('needs more than one habit to reach full, and one habit kept daily stays in the low band', () => {
+    expect(ojasBand(rasayanaLevel(7))).toBe('low');
+    expect(ojasBand(rasayanaLevel(14))).toBe('steady');
+    expect(ojasBand(rasayanaLevel(21))).toBe('full');
+  });
+  it('offers a habit for every spoke of the wheel', () => {
+    for (const s of SPOKES) expect(RASAYANA_HABITS.some((h) => h.spoke === s.id), s.id).toBe(true);
+    expect(new Set(RASAYANA_HABITS.map((h) => h.id)).size).toBe(RASAYANA_HABITS.length);
+    expect(RASAYANA_HABITS.length).toBe(8);
   });
 });

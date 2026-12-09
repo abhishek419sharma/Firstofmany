@@ -22,6 +22,7 @@ import { MARMA_TITLE, NADI_TITLE, SELF_MARMA_TITLE, VAYU_TITLE } from '@/content
 import { EXPLORER_TITLE as CHAKRA_EXPLORER_TITLE, MATRIX_TITLE, MEDITATION_TITLE, RISING_TITLE } from '@/content/visuals/m15';
 import { PACER_TITLE, PLAYER_TITLE, SURYA_TITLE, THREE_WAYS_TITLE, TIMER_TITLE } from '@/content/visuals/m16';
 import { BUILDER_TITLE, CARDS_TITLE, LABEL_TITLE, RACK_TITLE, type CardSet } from '@/content/visuals/m17';
+import { FLOW_TITLE as PK_FLOW_TITLE, KITCHARI_TITLE, WHEEL_TITLE as RASAYANA_WHEEL_TITLE, WHICH_TITLE } from '@/content/visuals/m18';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -105,6 +106,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'spice-rack': { C: lazy(() => import('./m17/SpiceRack')), title: RACK_TITLE },
   'herb-cards': { C: lazy(() => import('./m17/HerbCards')), title: (p) => CARDS_TITLE[(p.set as CardSet | undefined) ?? 'all'] },
   'formula-builder': { C: lazy(() => import('./m17/FormulaBuilder')), title: BUILDER_TITLE },
+  'which-path': { C: lazy(() => import('./m18/WhichPath')), title: WHICH_TITLE },
+  'panchakarma-flow': { C: lazy(() => import('./m18/PanchakarmaFlow')), title: PK_FLOW_TITLE },
+  'kitchari-builder': { C: lazy(() => import('./m18/KitchariBuilder')), title: KITCHARI_TITLE },
+  'rasayana-wheel': { C: lazy(() => import('./m18/RasayanaWheel')), title: RASAYANA_WHEEL_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

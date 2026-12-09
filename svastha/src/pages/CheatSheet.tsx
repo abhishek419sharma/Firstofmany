@@ -26,6 +26,7 @@ const PERSONAL: Record<string, { C: ReturnType<typeof lazy>; ownPage?: boolean |
   m13: { C: lazy(() => import('@/interactives/m13/SheetPersonal')) },
   m16: { C: lazy(() => import('@/interactives/m16/SheetPersonal')) },
   m17: { C: lazy(() => import('@/interactives/m17/SheetPersonal')), ownPage: 'when-long' },
+  m18: { C: lazy(() => import('@/interactives/m18/SheetPersonal')), ownPage: true },
 };
 
 export default function CheatSheet() {

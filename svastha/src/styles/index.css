@@ -2239,6 +2239,108 @@ html[data-theme="dark"] {
   .sheet-practice ul.sheet-pharmacy { list-style: none; padding-left: 0; display: grid; gap: 3px; }
   .sheet-pharmacy li { margin: 0; }
 
+  /* Module 18: cleansing and rejuvenation. */
+  /* Which path: each measure sorted to home or clinic, with the reason once it is placed. */
+  .sheet-practice ul.sheet-kitchari { list-style: none; padding-left: 0; display: grid; gap: 3px; }
+  .sheet-practice .sheet-tip { margin: 6px 0 0; font-size: .9375rem; }
+  .which-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .which-item { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .which-item.is-right { border-color: var(--neem); }
+  .which-item.is-wrong { border-color: var(--kumkum); }
+  .which-item.is-shown { border-style: dashed; }
+  .which-text { margin: 0 0 8px; font-weight: 600; line-height: 1.35; }
+  .which-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .which-choices .chip { min-height: 40px; white-space: normal; text-align: left; }
+  .which-choices .chip .icon { width: 16px; height: 16px; flex: none; }
+  .which-choices .which-home[aria-pressed="true"] { background: var(--neem); border-color: var(--neem); color: var(--on-solid); }
+  .which-choices .which-clinic[aria-pressed="true"] { background: var(--kumkum); border-color: var(--kumkum); color: var(--on-solid); }
+  .which-choices .chip:disabled { cursor: default; border-style: dashed; }
+  .which-why { margin: 8px 0 0; font-size: .9375rem; line-height: 1.45; }
+  .is-right .which-why strong { color: var(--neem); }
+  .is-wrong .which-why strong { color: var(--kumkum); }
+  .which-why .icon { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; }
+  .which-tally { margin: 12px 0 0; text-align: center; font-weight: 600; }
+  .which-rule { font-weight: 600; }
+
+  /* Panchakarma flow: the seven steps of a course as a numbered path, one card at a time, coloured by phase. */
+  .flow-banner { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--kumkum-tint); font-weight: 600; font-size: .9375rem; line-height: 1.4; }
+  .flow-banner .icon { flex: none; width: 20px; height: 20px; color: var(--kumkum); }
+  .flow-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .flow-steps li { margin: 0; }
+  .flow-steps .chip { min-height: 36px; white-space: normal; text-align: left; color: var(--ink); cursor: pointer; border-width: 1.5px; }
+  .flow-steps .chip[aria-current="step"] { background: var(--indigo); border-color: var(--indigo); color: var(--on-solid); }
+  .flow-n { display: inline-grid; place-items: center; flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--paper-sunk); color: var(--ink); font-size: .75rem; }
+  .flow-steps .chip[aria-current="step"] .flow-n { background: var(--on-solid); color: var(--indigo); }
+  .flow-steps .flow-phase-pre .chip:not([aria-current]) { border-color: var(--sandal-strong); }
+  .flow-steps .flow-phase-post .chip:not([aria-current]) { border-color: var(--neem); }
+  .flow-card { border-left: 5px solid var(--sandal-strong); }
+  .flow-card.flow-phase-main { border-left-color: var(--indigo); }
+  .flow-card.flow-phase-post { border-left-color: var(--neem); }
+  .flow-card h3:focus { outline: none; }
+  .flow-count { font-size: .875rem; font-weight: 400; color: var(--ink-muted); }
+  .flow-facts { margin: 4px 0 0; }
+  .flow-facts dt { font: 600 .75rem/1.3 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--sandal-text); margin: 10px 0 2px; }
+  .flow-facts dd { margin: 0; line-height: 1.45; }
+  .flow-facts ul { margin: 2px 0 0; padding-left: 1.2em; }
+  .flow-facts li { margin: 0 0 3px; }
+  .flow-therapies { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .flow-therapies .chip-row { margin-bottom: 10px; }
+  .flow-therapies .chip { min-height: 36px; }
+  .flow-therapy-name { margin: 0; }
+  .flow-nav { justify-content: space-between; }
+
+  /* Kitchari builder: three choices, then the recipe card, the method and the day. */
+  .kitchari-controls > .label { margin: 12px 0 6px; }
+  .kitchari-controls > .label:first-child { margin-top: 0; }
+  .kitchari-controls .hint { margin: 6px 0 0; }
+  .kitchari-card { border-top: 5px solid var(--d, var(--turmeric)); }
+  .kitchari-card h3 { font-size: 1.2rem; margin: 0 0 8px; }
+  .kitchari-way { font-weight: 400; color: var(--ink-muted); font-size: 1rem; }
+  .kitchari-list { margin: 4px 0 0; display: grid; gap: 8px; }
+  .kitchari-list > div { display: grid; gap: 2px; }
+  @media (min-width: 480px) { .kitchari-list > div { grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; } }
+  .kitchari-list dt { font-weight: 600; }
+  .kitchari-list dd { margin: 0; line-height: 1.45; }
+  .kitchari-list ul { margin: 0; padding-left: 1.1em; }
+  .kitchari-card .kitchari-tip { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--neem-tint); font-size: .9375rem; line-height: 1.45; }
+  .kitchari-tip .icon { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--neem); }
+  .kitchari-method, .kitchari-plan { margin-top: 16px; }
+  .kitchari-method h3, .kitchari-plan h3 { margin: 0 0 6px; }
+  .kitchari-method ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; line-height: 1.45; }
+  .kitchari-day { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .kitchari-day th, .kitchari-day td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+  .kitchari-day th { font-weight: 600; width: 36%; }
+  .kitchari-plan p { margin: 8px 0 0; }
+  .kitchari-skip { display: flex; gap: 8px; align-items: flex-start; background: var(--kumkum-tint); border-color: transparent; font-size: .9375rem; line-height: 1.45; }
+  .kitchari-skip .icon { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--kumkum); }
+
+  /* Rasayana wheel: the wheel and the jar side by side, then a card for each habit with this week's days. */
+  .wheel-top { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; align-items: center; max-width: 440px; margin: 8px auto 0; }
+  @media (min-width: 560px) { .wheel-top { grid-template-columns: minmax(0, 1fr) 130px; } }
+  .wheel-svg { display: block; width: 100%; height: auto; }
+  .wheel-meter { text-align: center; min-width: 0; }
+  .wheel-meter .ojas-band { font-size: .875rem; line-height: 1.35; }
+  .wheel-key { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: .875rem; }
+  .wheel-key li { margin: 0; display: inline-flex; align-items: center; gap: 6px; }
+  .wheel-dot { display: inline-block; flex: none; width: .8em; height: .8em; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
+  .wheel-week { margin: 16px 0 8px; }
+  .wheel-habits { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .wheel-habit { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .wheel-habit-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .8125rem; color: var(--ink-muted); }
+  .wheel-spoke { font-weight: 600; }
+  .wheel-habit-name { margin: 4px 0 8px; font-weight: 600; line-height: 1.35; }
+  .wheel-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .wheel-day { display: grid; justify-items: center; gap: 2px; padding: 4px 0; border-radius: 8px; font-size: .75rem; color: var(--ink-muted); cursor: pointer; }
+  .wheel-day.is-today { background: var(--indigo-tint); color: var(--ink); font-weight: 600; }
+  .wheel-day input { width: 22px; height: 22px; margin: 0; }
+  .wheel-day:has(input:disabled) { cursor: default; }
+  .wheel-why { margin: 8px 0 0; font-size: .9375rem; }
+  .wheel-why summary { cursor: pointer; color: var(--indigo); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+  .wheel-why p { margin: 4px 0 0; line-height: 1.45; }
+  .wheel-listed { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin: 6px 0 0; font-size: .875rem; color: var(--neem); font-weight: 600; }
+  .wheel-listed .icon { width: 1em; height: 1em; vertical-align: -.12em; }
+  .wheel-listed .btn { min-height: 36px; font-size: .875rem; }
+
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {
     .page { padding-inline: 12px; }

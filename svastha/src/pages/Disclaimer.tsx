@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { DISCLAIMER_INTRO, DISCLAIMER_MORE } from '@/content/pages';
 import { useTitle } from '@/app/hooks';
 import { Blocks } from '@/lesson/Blocks';
-import { PageHead, SafetyNoteView } from '@/ui/kit';
+import { PageHead } from '@/ui/kit';
+import { SafetyNoteView } from '@/ui/SafetyNote';
 import { CiteScope, collectCites, RefList } from '@/ui/Rich';
 import { SAFETY_BY_ID } from '@/content/safety';
 

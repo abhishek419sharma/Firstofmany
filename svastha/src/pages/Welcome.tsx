@@ -11,7 +11,7 @@ import { useTitle } from '@/app/hooks';
 import { lessonUrl } from '@/app/urls';
 import { useProfile } from '@/store/profile';
 import { Emblem, Icon } from '@/ui/Icon';
-import { SafetyNoteView } from '@/ui/kit';
+import { SafetyNoteView } from '@/ui/SafetyNote';
 import { PlacePicker, SeasonPicker, TimesPicker } from '@/ui/PlaceSettings';
 
 const QuickDoshaQuiz = lazy(() => import('@/interactives/m01/QuickDoshaQuiz'));

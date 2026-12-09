@@ -19,6 +19,7 @@ const m12 = () => import('./m12');
 const m13 = () => import('./m13');
 const m14 = () => import('./m14');
 const m15 = () => import('./m15');
+const m16 = () => import('./m16');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -90,6 +91,11 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'upper-yantras': lazy(() => m15().then((m) => ({ default: m.UpperYantras }))),
   'chakra-correspondences': lazy(() => m15().then((m) => ({ default: m.ChakraCorrespondences }))),
   'attention-path': lazy(() => m15().then((m) => ({ default: m.AttentionPath }))),
+  'dosha-practice-dial': lazy(() => m16().then((m) => ({ default: m.DoshaPracticeDial }))),
+  'surya-cycle': lazy(() => m16().then((m) => ({ default: m.SuryaCycle }))),
+  'sequence-strips': lazy(() => m16().then((m) => ({ default: m.SequenceStrips }))),
+  'breath-ratios': lazy(() => m16().then((m) => ({ default: m.BreathRatios }))),
+  'meditation-styles': lazy(() => m16().then((m) => ({ default: m.MeditationStyles }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

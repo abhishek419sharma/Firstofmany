@@ -81,6 +81,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 15, The Seven Chakras.' },
   },
   {
+    id: 'steady-practice', emblem: 'mandala', rule: { kind: 'module-complete', module: 'm16' },
+    title: { en: 'Steady Practice' },
+    description: { en: 'Completed Module 16, Yoga, Pranayama & Meditation by Dosha.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

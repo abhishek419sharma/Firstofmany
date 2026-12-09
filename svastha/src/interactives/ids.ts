@@ -14,6 +14,7 @@ export const BUILT_INTERACTIVES = [
   'guna-dial', 'guna-mirror', 'three-bowls', 'sattva-planner',
   'vayu-directions', 'nadi-animation', 'marma-layer', 'self-marma',
   'chakra-explorer', 'energy-rising', 'correspondences-matrix', 'chakra-meditation',
+  'pose-three-ways', 'surya-namaskar', 'pose-player', 'breath-pacer', 'meditation-timer',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 

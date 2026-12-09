@@ -82,19 +82,19 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     text: { en: 'Six gentle minutes on the palms, the webs of the thumbs and big toes, the soles and between the eyebrows, with a timer and a drawing for each step. Safety questions first.' },
   },
   {
-    id: 'breath-pacer', module: 16, built: false,
+    id: 'breath-pacer', module: 16, lesson: '16.4', built: true,
     title: { en: 'Breath Pacer' },
-    text: { en: 'Slow, even breathing with a visual guide, and patterns suited to each dosha.' },
+    text: { en: 'Seven breathing practices with a circle that grows and shrinks at your pace, from slow even breaths to alternate-nostril breathing, with the ones that suit your dosha first. Safety questions before kapalabhati.' },
   },
   {
-    id: 'meditation-timer', module: 16, built: false,
+    id: 'meditation-timer', module: 16, lesson: '16.5', built: true,
     title: { en: 'Meditation Timer' },
-    text: { en: 'A quiet timer with gentle bells, for a practice of any length.' },
+    text: { en: 'A quiet timer with soft bells for five styles of meditation, with prompts as you sit and a seven-day streak kept on this device.' },
   },
   {
-    id: 'pose-player', module: 16, built: false,
+    id: 'pose-player', module: 16, lesson: '16.3', built: true,
     title: { en: 'Pose Sequence Player' },
-    text: { en: 'Short yoga sequences played step by step, adapted for each dosha.' },
+    text: { en: 'Three fifteen-minute yoga sequences, grounding, cooling and energising, played pose by pose with breath counts, cues and an easier option for each.' },
   },
 ];
 

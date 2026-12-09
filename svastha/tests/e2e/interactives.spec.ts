@@ -1596,3 +1596,322 @@ test('chakra meditation: a chosen length shared across ten steps, a centre lit a
   await expect(page.locator('.cm-care')).toContainText('Stop whenever you like.');
   expect(errors).toEqual([]);
 });
+
+/** A Kapha constitution, for the Module 16 tools that start from the learner's dosha. */
+const KAPHA = {
+  prakriti: { ...RESULTS.prakriti, percent: { vata: 20, pitta: 25, kapha: 55 }, type: 'K', order: ['kapha', 'pitta', 'vata'] },
+};
+
+test('same pose, three ways: Warrior II for each dosha with its cues, and the three stances side by side', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/16/1/interactive');
+  const choose = page.getByRole('group', { name: 'Practise it the way of' });
+  const now = page.locator('.pose-now');
+  const figure = page.locator('.pose-top svg');
+  await expect(choose.getByRole('button', { name: 'Vata', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(now.locator('h3')).toHaveText('Grounding and steady');
+  await expect(now.locator('dt')).toHaveText(['Stance', 'Breath', 'Pace and hold', 'Focus', 'Watch for']);
+  await expect(now).toContainText('A shorter stance, so you feel stable.');
+  await expect(now.locator('.iast')).toHaveText('vīrabhadrāsana');
+  for (const [name, aim, cue] of [['Pitta', 'Cool and unhurried', 'at about three quarters of your full effort'], ['Kapha', 'Energising and warming', '8 to 10 breaths on each side']] as const) {
+    await choose.getByRole('button', { name, exact: true }).click();
+    await expect(now.locator('h3')).toHaveText(aim);
+    await expect(now).toContainText(cue);
+    await expect(figure).toHaveAttribute('aria-label', `Warrior II the ${name} way: ${aim.toLowerCase()}.`);
+  }
+  const compare = page.getByRole('button', { name: 'Compare the three stances' });
+  await expect(compare).toHaveAttribute('aria-expanded', 'false');
+  await compare.click();
+  await expect(compare).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.ptw-compare .ptw-cap')).toHaveText(['Vata', 'Pitta', 'Kapha']);
+  await expect(page.locator('.ptw-compare svg')).toHaveAttribute('aria-label', /^Warrior II three ways: vata with a shorter stance/);
+  await compare.click();
+  await expect(page.locator('.ptw-compare')).toHaveCount(0);
+  await expect(page.getByText(/^Practising by dosha is modern teaching, not classical\./)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('sun salutation: twelve positions a half-round, played at a pace or step by step, each leg leading once', async ({ page }) => {
+  await page.clock.install();
+  const errors = watchErrors(page);
+  await page.goto('/learn/16/2/interactive');
+  const ix = page.locator('.sn-ix');
+  const label = ix.locator('.pose-now > .label');
+  const name = ix.locator('.pose-now h3');
+  const pace = ix.getByRole('group', { name: 'Pace' });
+  const mode = ix.getByRole('group', { name: 'Mode' });
+  await expect(pace.getByRole('button', { name: 'Moderate' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(label).toHaveText('Position 1 of 12 · Half-round 1 of 2: the right leg leads');
+  await expect(name).toHaveText('Prayer Pose');
+  await expect(ix).toContainText('Choose a pace and press Start, or go through the positions step by step.');
+  await expect(ix.getByRole('button', { name: 'Previous position' })).toBeDisabled();
+  await expect(ix.locator('.sn-dots button')).toHaveCount(12);
+  await ix.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.clock.runFor(4_000 * 3 + 300);
+  await expect(label).toHaveText('Position 4 of 12 · Half-round 1 of 2: the right leg leads');
+  await expect(name).toHaveText('Equestrian Pose');
+  await expect(ix.locator('.pose-breath')).toContainText('Breathe in');
+  await expect(ix).toContainText('step the right foot back');
+  await ix.getByRole('button', { name: 'Pause', exact: true }).click();
+  await page.clock.runFor(10_000);
+  await expect(label).toContainText('Position 4 of 12');
+  await expect(ix.getByRole('button', { name: 'Resume', exact: true })).toBeVisible();
+  // The dots jump to a position; after the twelfth comes the second half-round, the left leg leading.
+  await ix.getByRole('button', { name: 'Position 12: Prayer Pose.' }).click();
+  await expect(label).toContainText('Position 12 of 12');
+  await ix.getByRole('button', { name: 'Next position' }).click();
+  await expect(label).toHaveText('Position 1 of 12 · Half-round 2 of 2: the left leg leads');
+  // Step by step keeps the place, and ends the round at the twelfth position of the second half.
+  await mode.getByRole('button', { name: 'Step by step' }).click();
+  await expect(label).toHaveText('Position 1 of 12 · Half-round 2 of 2: the left leg leads');
+  await expect(ix.getByRole('button', { name: /^(Start|Resume|Pause)$/ })).toHaveCount(0);
+  await ix.getByRole('button', { name: 'Position 4: Equestrian Pose.' }).click();
+  await expect(ix).toContainText('step the left foot back');
+  await ix.getByRole('button', { name: 'Position 6: Eight-Point Salute.' }).click();
+  await expect(ix.locator('.pose-breath')).toContainText('Pause, breath out');
+  await ix.getByRole('button', { name: 'Position 12: Prayer Pose.' }).click();
+  await expect(ix).toContainText('One full round: each leg has led once.');
+  await expect(ix.getByRole('button', { name: 'Next position' })).toBeDisabled();
+  await ix.getByRole('button', { name: 'Start again' }).click();
+  await expect(label).toHaveText('Position 1 of 12 · Half-round 1 of 2: the right leg leads');
+  // At the brisk pace the whole round takes a minute.
+  await mode.getByRole('button', { name: 'Play' }).click();
+  await pace.getByRole('button', { name: 'Brisk' }).click();
+  await expect(ix).toContainText('For kapha: a quicker rhythm');
+  await ix.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.clock.runFor(2_500 * 24 + 500);
+  await expect(ix).toContainText('One full round: each leg has led once.');
+  await expect(ix.getByRole('button', { name: /^(Start|Resume|Pause)$/ })).toHaveCount(0);
+  await expect(ix.locator('.cm-care')).toContainText('Skip or soften any position that hurts.');
+  expect(errors).toEqual([]);
+});
+
+test('pose player: a fifteen-minute sequence for each dosha, pose by pose, with flows that follow the breath', async ({ page }) => {
+  await page.clock.install();
+  const errors = watchErrors(page);
+  await page.goto('/learn/16/3/interactive');
+  const ix = page.locator('.pp-ix');
+  const label = ix.locator('.pose-now > .label');
+  const name = ix.locator('.pose-now h3');
+  const steps = ix.locator('.mindful-steps li');
+  const current = ix.locator('.mindful-steps li[aria-current="step"]');
+  const sequence = ix.getByRole('group', { name: 'Sequence' });
+  await expect(sequence.getByRole('button')).toHaveText(['Vata: Grounding', 'Pitta: Cooling', 'Kapha: Energising']);
+  await expect(sequence.getByRole('button', { name: 'Vata: Grounding' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(steps).toHaveCount(13);
+  await expect(steps.last()).toContainText('Corpse Pose');
+  await expect(steps.last()).toContainText('3:00');
+  await expect(label).toHaveText('Pose 1 of 13');
+  await expect(name).toHaveText('Easy Pose');
+  await expect(ix).toContainText('Read the cautions below, then press Start.');
+  await expect(ix.locator('.pose-mod')).toContainText('Easier:');
+  await expect(current).toHaveCount(0);
+  await ix.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(current).toContainText('Easy Pose');
+  await page.clock.runFor(60_500);
+  await expect(label).toHaveText('Pose 2 of 13');
+  await expect(name).toHaveText('Cat and Cow');
+  await ix.getByRole('button', { name: 'Pause', exact: true }).click();
+  await expect(ix.locator('.pose-now')).toContainText(/\d:\d\d left in this pose · 1[34]:\d\d in all/);
+  await ix.getByRole('button', { name: 'Next pose' }).click();
+  await expect(name).toHaveText('Child’s Pose');
+  // Just after a pose begins, Back goes to the one before.
+  await ix.getByRole('button', { name: 'Previous pose' }).click();
+  await expect(label).toHaveText('Pose 2 of 13');
+  for (let i = 0; i < 3; i++) await ix.getByRole('button', { name: 'Next pose' }).click();
+  await expect(name).toHaveText('Tree Pose, standing on the right leg');
+  await expect(ix.locator('.pose-top svg')).toHaveAttribute('aria-label', 'Now: Tree Pose, standing on the right leg.');
+  await expect(ix.locator('.pose-mod')).toContainText('Never press the foot into the side of the knee.');
+  // Another sequence starts afresh; the kapha one brings six brisk half-rounds of the Sun Salutation.
+  await sequence.getByRole('button', { name: 'Kapha: Energising' }).click();
+  await expect(steps).toHaveCount(12);
+  await expect(label).toHaveText('Pose 1 of 12');
+  await expect(name).toHaveText('Arm Raises');
+  await ix.getByRole('button', { name: 'Start', exact: true }).click();
+  await ix.getByRole('button', { name: 'Next pose' }).click();
+  await expect(name).toHaveText('Sun Salutation');
+  await expect(ix.locator('.pose-now')).toContainText('6 half-rounds, position 1 of 12 · Breathe out');
+  await page.clock.runFor(2_700);
+  await expect(ix.locator('.pose-now')).toContainText('6 half-rounds, position 2 of 12 · Breathe in');
+  for (let i = 0; i < 10; i++) await ix.getByRole('button', { name: 'Next pose' }).click();
+  await expect(name).toHaveText('Corpse Pose');
+  await ix.getByRole('button', { name: 'Next pose' }).click();
+  await expect(ix).toContainText('Done. Lie or sit quietly for a moment before you get up.');
+  await expect(ix.locator('.mindful-steps li.past')).toHaveCount(12);
+  await expect(ix.getByRole('button', { name: /^(Start|Resume|Pause|Next pose)$/ })).toHaveCount(0);
+  await ix.getByRole('button', { name: 'Start again' }).click();
+  await expect(ix).toContainText('Read the cautions below, then press Start.');
+  expect(errors).toEqual([]);
+});
+
+test('breath pacer: a circle paced by the counts, nostrils in turn, counts of your own, and a check before skull-shining breath', async ({ page }) => {
+  await page.clock.install();
+  const errors = watchErrors(page);
+  await page.goto('/learn/16/4/interactive');
+  const ix = page.locator('.bp-ix');
+  const practice = ix.getByRole('group', { name: 'Practice' });
+  const phase = ix.locator('.bp-phase');
+  const circle = ix.locator('.bp-circle');
+  const start = ix.getByRole('button', { name: 'Start', exact: true });
+  await expect(practice.getByRole('button')).toContainText([
+    'Even breathing', 'Slow breathing', 'Alternate-nostril breathing', 'Humming bee breath', 'Cooling breath', 'Ocean breath', 'Skull-shining breath',
+  ]);
+  await expect(practice.getByRole('button', { name: 'Even breathing' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(phase).toHaveText(/^Choose a practice and a length/);
+  await expect(ix).toContainText('In 4, hold 0, out 4 seconds');
+  await expect(ix.getByRole('group', { name: 'Length' }).getByRole('button', { name: '3 min' })).toHaveAttribute('aria-pressed', 'true');
+  await start.click();
+  await page.clock.runFor(1_500);
+  await expect(phase).toHaveText('Breathe in');
+  await expect(circle).toHaveAttribute('aria-label', /^Breathe in [1-4]$/);
+  await page.clock.runFor(4_000);
+  await expect(phase).toHaveText('Breathe out');
+  await ix.getByRole('button', { name: 'Pause', exact: true }).click();
+  const held = (await circle.getAttribute('aria-label'))!;
+  await page.clock.runFor(10_000);
+  await expect(circle).toHaveAttribute('aria-label', held);
+  await expect(ix.locator('.bp-now')).toContainText(/\d:\d\d left/);
+  // Alternate nostrils: in through the left, out through the right, in through the right.
+  await practice.getByRole('button', { name: 'Alternate-nostril breathing' }).click();
+  await expect(ix.locator('.bp-about h3')).toContainText('nāḍī śodhana');
+  await expect(phase).toHaveText(/^Choose a practice/);
+  await start.click();
+  await page.clock.runFor(1_000);
+  await expect(phase).toHaveText('Breathe in through the left nostril');
+  await expect(ix.locator('.bp-nose')).toHaveAttribute('aria-label', 'Nose: left nostril open');
+  await page.clock.runFor(4_000);
+  await expect(phase).toHaveText('Breathe out through the right nostril');
+  await page.clock.runFor(4_000);
+  await expect(phase).toHaveText('Breathe in through the right nostril');
+  await expect(ix.locator('.bp-nose')).toHaveAttribute('aria-label', 'Nose: right nostril open');
+  await ix.getByRole('button', { name: 'Stop' }).click();
+  await expect(phase).toHaveText(/^Choose a practice/);
+  // Counts of your own, with a hold.
+  await ix.getByText('Set your own counts').click();
+  await ix.locator('.bp-count input').nth(1).fill('4');
+  await expect(ix.locator('.bp-count output').nth(1)).toHaveText('4 s');
+  await expect(ix).toContainText('In 4, hold 4, out 4 seconds');
+  await start.click();
+  await page.clock.runFor(5_000);
+  await expect(phase).toHaveText('Hold');
+  await ix.getByRole('button', { name: 'Stop' }).click();
+  // Skull-shining breath asks first, and says no when any caution applies.
+  await practice.getByRole('button', { name: 'Skull-shining breath' }).click();
+  await expect(ix.locator('.bp-gate legend')).toHaveText('Before you try skull-shining breath');
+  const go = ix.getByRole('button', { name: 'Continue' });
+  await expect(go).toBeDisabled();
+  await expect(start).toHaveCount(0);
+  await ix.getByLabel('I have eaten in the past two hours').check();
+  await go.click();
+  await expect(ix).toContainText('Skull-shining breath is not for you today.');
+  await expect(start).toHaveCount(0);
+  await ix.getByRole('button', { name: 'Answer again' }).click();
+  await ix.getByLabel('I have eaten in the past two hours').check();
+  await ix.getByLabel('None of these applies to me').check();
+  await expect(ix.getByLabel('I have eaten in the past two hours')).not.toBeChecked();
+  await go.click();
+  await expect(ix).toContainText('20 quick breaths out, then 30 seconds of normal breathing');
+  await expect(ix.getByRole('group', { name: 'Length' })).toHaveCount(0);
+  await start.click();
+  await page.clock.runFor(2_500);
+  await expect(phase).toHaveText('Out');
+  await expect(ix.locator('.bp-now')).toContainText('Round 1 of 3');
+  await page.clock.runFor(20_000);
+  await expect(phase).toHaveText('Breathe normally');
+  await page.clock.runFor(30_000);
+  await expect(ix.locator('.bp-now')).toContainText('Round 2 of 3');
+  await page.clock.runFor(100_000);
+  await expect(phase).toHaveText('Done. Breathe normally for a moment and notice how you feel.');
+  expect(errors).toEqual([]);
+});
+
+test('meditation timer: five styles, bells at the start, at intervals and at the end, and a streak that only finished sittings count', async ({ page }) => {
+  await page.clock.install();
+  const errors = watchErrors(page);
+  await page.goto('/learn/16/5/interactive');
+  const ix = page.locator('.mt-ix');
+  const styles = ix.getByRole('group', { name: 'Style' });
+  const length = ix.getByRole('group', { name: 'Length' });
+  const bells = ix.getByRole('group', { name: 'Interval bell' });
+  const time = ix.locator('.mt-time');
+  const say = ix.locator('.pose-now p[aria-live]');
+  await expect(styles.getByRole('button')).toContainText(['So’ham breath awareness', 'Mantra', 'Candle gazing', 'Body scan', 'Walking meditation']);
+  await expect(styles.getByRole('button', { name: 'So’ham breath awareness' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(time).toHaveText('5:00 left');
+  await expect(bells.getByRole('button')).toHaveText(['Off', 'Every 1 min', 'Every 2 min']);
+  await styles.getByRole('button', { name: 'Candle gazing' }).click();
+  await expect(ix.locator('.mt-candle')).toHaveCount(1);
+  await expect(ix).toContainText('Ask a doctor first if you have epilepsy, glaucoma');
+  await length.getByRole('button', { name: '10 min' }).click();
+  await expect(bells.getByRole('button')).toHaveText(['Off', 'Every 1 min', 'Every 2 min', 'Every 5 min']);
+  await bells.getByRole('button', { name: 'Every 5 min' }).click();
+  // A bell as long as the sitting is switched off.
+  await length.getByRole('button', { name: '5 min', exact: true }).click();
+  await expect(bells.getByRole('button', { name: 'Off' })).toHaveAttribute('aria-pressed', 'true');
+  await styles.getByRole('button', { name: 'So’ham breath awareness' }).click();
+  await bells.getByRole('button', { name: 'Every 1 min' }).click();
+  await expect(ix.locator('.mt-week li')).toHaveCount(7);
+  await expect(ix.locator('.mt-week li.sat')).toHaveCount(0);
+  await expect(ix).toContainText('Finish a sitting to start a streak.');
+  await ix.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(ix.locator('.mt-bell')).toBeVisible();
+  await expect(styles).toHaveCount(0);
+  await expect(say).toHaveText('Breathing in, so. Breathing out, ham.');
+  await page.clock.runFor(3_000);
+  await expect(ix.locator('.mt-bell')).toHaveCount(0);
+  await page.clock.runFor(58_500);
+  await expect(ix.locator('.mt-bell')).toBeVisible();
+  await expect(time).toHaveText(/^3:5\d left$/);
+  await ix.getByRole('button', { name: 'Pause', exact: true }).click();
+  const shown = (await time.textContent())!;
+  await page.clock.runFor(30_000);
+  await expect(time).toHaveText(shown);
+  await ix.getByRole('button', { name: 'Resume', exact: true }).click();
+  await page.clock.runFor(240_000);
+  await expect(say).toHaveText('Done. Sit for a moment before you get up.');
+  await expect(time).toHaveText('0:00 left');
+  await expect(ix).toContainText('Days in a row: 1');
+  await expect(ix.locator('.mt-week li.sat')).toHaveCount(1);
+  await expect(ix.locator('.mt-week li').last()).toHaveClass('sat');
+  await ix.getByRole('button', { name: 'Sit again' }).click();
+  await expect(styles).toBeVisible();
+  // Ending early is fine, but it does not count.
+  await ix.getByRole('button', { name: 'Start', exact: true }).click();
+  await ix.getByRole('button', { name: 'End early' }).click();
+  await expect(say).toHaveText(/^Ended early\./);
+  await expect(ix).toContainText('Days in a row: 1');
+  // The finished sitting ticked Meditate on the Today page.
+  await page.goto('/');
+  const meditate = page.locator('.habit-list label').filter({ hasText: 'Meditate' });
+  await expect(meditate.locator('input')).toBeChecked();
+  expect(errors).toEqual([]);
+});
+
+test('the Module 16 tools start from the learner\'s dosha, and open as practice tools of their own', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/16/1/interactive');
+  await withProfile(page, { results: KAPHA });
+  await expect(page.getByRole('button', { name: 'Kapha (yours)' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.pose-now h3')).toHaveText('Energising and warming');
+  await page.goto('/learn/16/2/interactive');
+  await expect(page.getByRole('group', { name: 'Pace' }).getByRole('button', { name: 'Brisk' })).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/practice/pose-player');
+  await expect(page.getByRole('group', { name: 'Sequence' }).getByRole('button')).toHaveText(['Kapha: Energising', 'Vata: Grounding', 'Pitta: Cooling']);
+  await expect(page.locator('.pp-ix > .label')).toContainText('yours first');
+  await expect(page.locator('.mindful-steps li')).toHaveCount(12);
+  await page.goto('/practice/breath-pacer');
+  const practice = page.getByRole('group', { name: 'Practice' });
+  await expect(practice.getByRole('button').first()).toContainText('Ocean breath');
+  await expect(practice.getByRole('button', { name: 'Ocean breath' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(practice.locator('.icon')).toHaveCount(4);
+  await expect(page.getByText('Suggested for Kapha')).toBeVisible();
+  await page.goto('/practice/meditation-timer');
+  await expect(page.getByRole('group', { name: 'Style' }).getByRole('button', { name: 'Mantra' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.bp-about')).toContainText('Kapha: Good fit. Saying it aloud keeps the mind awake and bright.');
+  await page.goto('/learn/16/cheat-sheet');
+  const mine = page.locator('.sheet-practice');
+  await expect(mine.locator('h2')).toHaveText('Your practice: Kapha');
+  await expect(mine).toContainText('Sequence: Energising');
+  await expect(mine).toContainText('Sun Salutation pace: Brisk, 2.5 s');
+  expect(errors).toEqual([]);
+});

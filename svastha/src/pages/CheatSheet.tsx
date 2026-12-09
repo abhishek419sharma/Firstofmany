@@ -23,6 +23,7 @@ const PERSONAL: Record<string, { C: ReturnType<typeof lazy>; ownPage?: boolean }
   m11: { C: lazy(() => import('@/interactives/m11/SheetPersonal')) },
   m12: { C: lazy(() => import('@/interactives/m12/SheetPersonal')) },
   m13: { C: lazy(() => import('@/interactives/m13/SheetPersonal')) },
+  m16: { C: lazy(() => import('@/interactives/m16/SheetPersonal')) },
 };
 
 export default function CheatSheet() {

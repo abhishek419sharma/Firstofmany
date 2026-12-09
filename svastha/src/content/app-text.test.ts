@@ -19,6 +19,7 @@ import * as V12 from './visuals/m12';
 import * as V13 from './visuals/m13';
 import * as V14 from './visuals/m14';
 import * as V15 from './visuals/m15';
+import * as V16 from './visuals/m16';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
@@ -205,12 +206,35 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     MEDITATION_TITLE: V15.MEDITATION_TITLE, MEDITATION_LENGTHS: V15.MEDITATION_LENGTHS, MEDITATION_STEPS: V15.MEDITATION_STEPS,
     MEDITATION_TEXT: V15.MEDITATION_TEXT, ATTENTION_PATH: V15.ATTENTION_PATH,
   },
+  // Pose names and sides are shared by the pose interactives of 16.1 to 16.3; the cheat sheet's text goes with 16.3.
+  '16.1': {
+    POSE_NAMES: V16.POSE_NAMES, FLOW_NAMES: V16.FLOW_NAMES, SIDE_TEXT: V16.SIDE_TEXT, PRACTICE_DIAL: V16.PRACTICE_DIAL,
+    PRACTICE_DIAL_TEXT: V16.PRACTICE_DIAL_TEXT, WARRIOR_WAYS: V16.WARRIOR_WAYS, THREE_WAYS_TITLE: V16.THREE_WAYS_TITLE,
+    THREE_WAYS_TEXT: V16.THREE_WAYS_TEXT,
+  },
+  '16.2': {
+    SURYA_STEPS: V16.SURYA_STEPS, SURYA_PACE_ORDER: V16.SURYA_PACE_ORDER, SURYA_PACES: V16.SURYA_PACES, SURYA_TITLE: V16.SURYA_TITLE,
+    SURYA_TEXT: V16.SURYA_TEXT, SURYA_CYCLE: V16.SURYA_CYCLE,
+  },
+  '16.3': {
+    SEQUENCES: V16.SEQUENCES, PLAYER_TITLE: V16.PLAYER_TITLE, PLAYER_TEXT: V16.PLAYER_TEXT, SEQUENCE_STRIPS: V16.SEQUENCE_STRIPS,
+    SHEET_TEXT: V16.SHEET_TEXT,
+  },
+  '16.4': {
+    BREATH_ORDER: V16.BREATH_ORDER, BREATHS: V16.BREATHS, BREATH_BY_DOSHA: V16.BREATH_BY_DOSHA, KAPALABHATI_CHECKS: V16.KAPALABHATI_CHECKS,
+    PACER_TITLE: V16.PACER_TITLE, PACER_LENGTHS: V16.PACER_LENGTHS, PACER_TEXT: V16.PACER_TEXT, BREATH_RATIOS: V16.BREATH_RATIOS,
+  },
+  '16.5': {
+    STYLE_ORDER: V16.STYLE_ORDER, MEDITATION_STYLES: V16.MEDITATION_STYLES, FIT_TEXT: V16.FIT_TEXT, STYLES_DIAGRAM: V16.STYLES_DIAGRAM,
+    TIMER_TITLE: V16.TIMER_TITLE, TIMER_LENGTHS: V16.TIMER_LENGTHS, TIMER_BELLS: V16.TIMER_BELLS, MEDITATION_HABIT: V16.MEDITATION_HABIT,
+    TIMER_TEXT: V16.TIMER_TEXT,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14, m15: V15 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14, m15: V15, m16: V16 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -777,7 +801,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'guna-mirror', 'my-plate', 'quick-dosha-quiz', 'routine-builder', 'season-wheel', 'self-marma']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'breath-pacer', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'guna-mirror', 'meditation-timer', 'my-plate', 'pose-player', 'quick-dosha-quiz', 'routine-builder', 'season-wheel', 'self-marma']);
   });
 
   it('the clock text lints cleanly', () => {
@@ -1141,5 +1165,70 @@ describe('interactive data (Module 15)', () => {
       expect(plan[8], `${m} min rest`).toBeGreaterThanOrEqual(45);
     }
     expect(V15.meditationPlan(10).slice(1, 8).every((s) => s >= 60)).toBe(true);
+  });
+});
+
+describe('interactive data (Module 16)', () => {
+  const DOSHAS = ['vata', 'pitta', 'kapha'] as const;
+
+  it('the Sun Salutation: twelve positions that mirror around the Cobra, in as you open, out as you fold', () => {
+    const poses = V16.SURYA_STEPS.map((s) => s.pose);
+    expect(poses).toHaveLength(12);
+    expect(poses[3]).toBe('lungeLead');
+    expect(poses[8]).toBe('lungeOther');
+    // Positions 1 to 5 come back in reverse as 8 to 12, the lunge now with the other leg.
+    for (let i = 0; i < 5; i++) if (i !== 3) expect(poses[11 - i], `position ${i + 1}`).toBe(poses[i]);
+    expect(V16.SURYA_STEPS.map((s) => s.breath)).toEqual(['out', 'in', 'out', 'in', 'out', 'pause', 'in', 'out', 'in', 'out', 'in', 'out']);
+    for (const s of V16.SURYA_STEPS) if (s.pose !== 'lungeLead' && s.pose !== 'lungeOther') expect(V16.POSE_NAMES[s.pose], s.pose).toBeTruthy();
+    expect(V16.SURYA_STEPS.filter((s) => s.cue.en.includes('{{lead}}')).map((s) => s.pose)).toEqual(['lungeLead', 'lungeOther']);
+  });
+
+  it('one pace for each dosha, slow to brisk', () => {
+    expect(V16.SURYA_PACE_ORDER.map((p) => V16.SURYA_PACES[p].dosha)).toEqual([...DOSHAS]);
+    const seconds = V16.SURYA_PACE_ORDER.map((p) => V16.SURYA_PACES[p].seconds);
+    expect([...seconds].sort((a, b) => b - a)).toEqual(seconds);
+  });
+
+  it('three sequences of fifteen minutes that settle first, rest last and do both sides in turn', () => {
+    for (const d of DOSHAS) {
+      const { steps } = V16.SEQUENCES[d];
+      expect(steps.reduce((n, s) => n + s.seconds, 0), d).toBe(900);
+      expect(steps.at(-1)!.pose, d).toBe('savasana');
+      steps.forEach((s, i) => {
+        if (s.pose === 'sun') expect(s.seconds, `${d} sun`).toBe((s.rounds ?? 0) * 12 * (s.pace ?? 0));
+        if (s.side === 'right') expect(steps[i + 1], `${d} ${s.pose}`).toMatchObject({ pose: s.pose, side: 'left' });
+        if (s.side === 'left') expect(steps[i - 1], `${d} ${s.pose}`).toMatchObject({ pose: s.pose, side: 'right' });
+        expect(s.pose in V16.POSE_NAMES || s.pose in V16.FLOW_NAMES, s.pose).toBe(true);
+      });
+    }
+    // Brisk for Kapha: the shortest breath and the shortest rest.
+    expect(V16.SEQUENCES.kapha.breath).toBeLessThan(V16.SEQUENCES.pitta.breath);
+    expect(V16.SEQUENCES.pitta.breath).toBeLessThan(V16.SEQUENCES.vata.breath);
+    expect(V16.SEQUENCES.kapha.steps.at(-1)!.seconds).toBeLessThan(V16.SEQUENCES.vata.steps.at(-1)!.seconds);
+  });
+
+  it('breathing practices: gentle counts with no holds, each suggestion suits its dosha, and only the forceful one is gated', () => {
+    expect([...V16.BREATH_ORDER].sort()).toEqual(Object.keys(V16.BREATHS).sort());
+    for (const id of V16.BREATH_ORDER) {
+      const p = V16.BREATHS[id].pattern;
+      if (p.kind === 'paced') {
+        expect(p.hold, id).toBe(0);
+        expect(p.out, id).toBeGreaterThanOrEqual(p.in);
+      }
+      expect(!!V16.BREATHS[id].gated, id).toBe(p.kind === 'strokes');
+    }
+    for (const d of DOSHAS) {
+      expect(V16.BREATH_BY_DOSHA[d], d).toContain('nadi');
+      for (const id of V16.BREATH_BY_DOSHA[d]) expect(V16.BREATHS[id].suits, `${d} ${id}`).toContain(d);
+    }
+    expect(V16.BREATHS.kapalabhati.care).toBeTruthy();
+  });
+
+  it('meditation styles: every dosha has a good fit, and a style marked take care says why', () => {
+    expect([...V16.STYLE_ORDER].sort()).toEqual(Object.keys(V16.MEDITATION_STYLES).sort());
+    for (const d of DOSHAS) expect(V16.STYLE_ORDER.some((id) => V16.MEDITATION_STYLES[id].fit[d] === 'good'), d).toBe(true);
+    for (const id of V16.STYLE_ORDER) expect(V16.MEDITATION_STYLES[id].prompts.length, id).toBeGreaterThanOrEqual(3);
+    expect(V16.MEDITATION_STYLES.trataka.care).toBeTruthy();
+    expect(V16.TIMER_BELLS[0]).toBe(0);
   });
 });

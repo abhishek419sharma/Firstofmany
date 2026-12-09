@@ -1,11 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { answerQuestion, BUILT_LESSONS, lessonPath, layoutProblems, RESULTS, ROUTES, seed, watchErrors } from './helpers';
+import { answerQuestion, BUILT_LESSONS, LATER_ROUTES, lessonPath, layoutProblems, RESULTS, ROUTES, seed, watchErrors } from './helpers';
 
-/** Every page and every folio of every built lesson. */
-async function allUrls(page: Page): Promise<string[]> {
-  const urls = [...ROUTES];
-  for (const id of BUILT_LESSONS) {
+/** The given pages, and every folio of the given lessons. */
+async function allUrls(page: Page, lessons: string[], routes: string[]): Promise<string[]> {
+  const urls = [...routes];
+  for (const id of lessons) {
     await page.goto(lessonPath(id));
     await page.locator('.folio-toc a').first().waitFor({ state: 'attached' });
     const hrefs = await page.locator('.folio-toc a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
@@ -14,23 +14,32 @@ async function allUrls(page: Page): Promise<string[]> {
   return urls;
 }
 
+const moduleOf = (id: string) => Number(id.split('.')[0]);
+/** The course in two halves, crawled side by side. */
+const CRAWLS = [
+  { name: 'Modules 1–11', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) <= 11), routes: ROUTES, min: 340 },
+  { name: 'Modules 12–16', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) >= 12), routes: LATER_ROUTES, min: 340 },
+];
+
 // Light without a saved result, dark with one, so the pages that adapt to the learner are seen both ways.
-for (const scheme of ['light', 'dark'] as const) {
-  test(`every page at 375 px (${scheme}): no console errors, no sideways scroll, no raw markup`, async ({ page, context }) => {
-    test.setTimeout(1_200_000);
-    await page.emulateMedia({ colorScheme: scheme });
-    await seed(context, { profile: { name: 'Asha', ...(scheme === 'dark' ? { results: RESULTS } : {}) }, settings: { skipAhead: true } });
-    const errors = watchErrors(page);
-    const urls = await allUrls(page);
-    expect(urls.length).toBeGreaterThan(340);
-    const problems: string[] = [];
-    for (const url of urls) {
-      await page.goto(url);
-      await page.waitForLoadState('networkidle');
-      for (const p of await layoutProblems(page)) problems.push(`${url}: ${p}`);
-    }
-    expect([...problems, ...errors]).toEqual([]);
-  });
+for (const crawl of CRAWLS) {
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`every page at 375 px, ${crawl.name} (${scheme}): no console errors, no sideways scroll, no raw markup`, async ({ page, context }) => {
+      test.setTimeout(1_200_000);
+      await page.emulateMedia({ colorScheme: scheme });
+      await seed(context, { profile: { name: 'Asha', ...(scheme === 'dark' ? { results: RESULTS } : {}) }, settings: { skipAhead: true } });
+      const errors = watchErrors(page);
+      const urls = await allUrls(page, crawl.lessons, crawl.routes);
+      expect(urls.length).toBeGreaterThan(crawl.min);
+      const problems: string[] = [];
+      for (const url of urls) {
+        await page.goto(url);
+        await page.waitForLoadState('networkidle');
+        for (const p of await layoutProblems(page)) problems.push(`${url}: ${p}`);
+      }
+      expect([...problems, ...errors]).toEqual([]);
+    });
+  }
 }
 
 const AXE_PAGES = [
@@ -91,6 +100,13 @@ const AXE_PAGES = [
   '/learn/15/5/concept', '/learn/15/5/concept-2', '/learn/15/1/interactive', '/learn/15/2/interactive',
   '/learn/15/3/interactive', '/learn/15/4/interactive', '/learn/15/4/interactive-2', '/learn/15/5/interactive',
   '/learn/15/1/evidence', '/learn/15/4/evidence', '/learn/15/5/evidence', '/learn/15/5/for-you', '/glossary/chakra',
+  '/learn/16', '/learn/16/1', '/learn/16/cheat-sheet', '/learn/16/1/hook', '/learn/16/2/hook', '/learn/16/3/hook',
+  '/learn/16/4/hook', '/learn/16/5/hook', '/learn/16/1/concept', '/learn/16/1/concept-2', '/learn/16/2/concept',
+  '/learn/16/2/concept-2', '/learn/16/3/concept', '/learn/16/3/concept-2', '/learn/16/4/concept', '/learn/16/4/concept-2',
+  '/learn/16/5/concept', '/learn/16/5/concept-2', '/learn/16/1/interactive', '/learn/16/2/interactive',
+  '/learn/16/3/interactive', '/learn/16/4/interactive', '/learn/16/5/interactive', '/learn/16/1/evidence',
+  '/learn/16/2/evidence', '/learn/16/4/evidence', '/learn/16/4/for-you', '/practice/pose-player', '/practice/breath-pacer',
+  '/practice/meditation-timer', '/glossary/pranayama',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -110,7 +126,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -178,6 +194,24 @@ test('the Module 13 cheat sheet with a saved result and three practices still pr
   await page.goto('/learn/13/cheat-sheet');
   await page.waitForLoadState('networkidle');
   await expect(page.locator('.sheet-mind li')).toHaveCount(3);
+  await page.emulateMedia({ media: 'print' });
+  for (const format of ['A4', 'Letter'] as const) {
+    const pdf = await page.pdf({ format, printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+    expect(pages, `${format} pages`).toBe(1);
+  }
+});
+
+test('the Module 16 cheat sheet with a saved result lists the sequence and still prints on one page', async ({ page, context }) => {
+  await seed(context, { profile: { results: RESULTS } });
+  await page.goto('/learn/16/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  const mine = page.locator('.sheet-practice');
+  await expect(mine.locator('h2')).toHaveText('Your practice: Pitta');
+  await expect(mine).toContainText('Sequence: Cooling');
+  await expect(mine.locator('ol li')).toHaveCount(13);
+  await expect(mine).toContainText('Sun Salutation pace: Moderate, 4 s');
+  await expect(mine.locator('ul').first().locator('li')).toHaveText(['Cooling breath', 'Alternate-nostril breathing', 'Humming bee breath', 'Slow breathing']);
   await page.emulateMedia({ media: 'print' });
   for (const format of ['A4', 'Letter'] as const) {
     const pdf = await page.pdf({ format, printBackground: true });
@@ -438,6 +472,41 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.getByRole('button', { name: 'Pause' }).click();
       await page.getByRole('button', { name: 'Next step' }).click();
       await expect(page.locator('.mindful-steps li[aria-current="step"]')).toContainText('Base of the spine');
+    }],
+    ['warrior the kapha way, three stances compared', '/learn/16/1/interactive', async () => {
+      await page.getByRole('group', { name: 'Practise it the way of' }).getByRole('button', { name: 'Kapha' }).click();
+      await page.getByRole('button', { name: 'Compare the three stances' }).click();
+      await page.locator('.ptw-compare').waitFor();
+    }],
+    ['sun salutation step by step, at the lunge', '/learn/16/2/interactive', async () => {
+      await page.getByRole('group', { name: 'Mode' }).getByRole('button', { name: 'Step by step' }).click();
+      await page.getByRole('button', { name: 'Position 4: Equestrian Pose.' }).click();
+      await expect(page.locator('.sn-dots button[aria-current="step"]')).toHaveText('4');
+    }],
+    ['pose player under way', '/learn/16/3/interactive', async () => {
+      await page.getByRole('button', { name: 'Start', exact: true }).click();
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.getByRole('button', { name: 'Next pose' }).click();
+      await expect(page.locator('.mindful-steps li[aria-current="step"]')).toContainText('Cat and Cow');
+    }],
+    ['breath pacer: alternate nostrils, paused', '/learn/16/4/interactive', async () => {
+      await page.getByRole('button', { name: 'Alternate-nostril breathing' }).click();
+      await page.getByRole('button', { name: 'Start', exact: true }).click();
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.locator('.bp-nose').waitFor();
+    }],
+    ['breath pacer: skull-shining breath, not today', '/learn/16/4/interactive', async () => {
+      await page.getByRole('button', { name: 'Skull-shining breath' }).click();
+      await page.getByLabel('I have eaten in the past two hours').check();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: 'Answer again' }).waitFor();
+    }],
+    ['meditation timer, paused', '/learn/16/5/interactive', async () => {
+      await page.getByRole('button', { name: 'Candle gazing' }).click();
+      await page.getByLabel('Play the bells aloud').uncheck();
+      await page.getByRole('button', { name: 'Start', exact: true }).click();
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.getByRole('button', { name: 'Resume' }).waitFor();
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

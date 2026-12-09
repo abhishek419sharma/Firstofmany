@@ -74,7 +74,17 @@ export const ROUTES = [
 export const BUILT_LESSONS = [
   '1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3', '3.4', '3.5', '4.1', '4.2', '4.3', '4.4', '5.1', '5.2', '5.3', '5.4',
   '6.1', '6.2', '6.3', '6.4', '7.1', '7.2', '7.3', '7.4', '8.1', '8.2', '8.3', '8.4', '8.5', '9.1', '9.2', '9.3', '9.4', '9.5',
-  '10.1', '10.2', '10.3', '10.4', '10.5', '11.1', '11.2', '11.3', '11.4',
+  '10.1', '10.2', '10.3', '10.4', '10.5', '11.1', '11.2', '11.3', '11.4', '12.1', '12.2', '12.3', '12.4', '13.1', '13.2', '13.3', '13.4',
+  '14.1', '14.2', '14.3', '14.4', '15.1', '15.2', '15.3', '15.4', '15.5', '16.1', '16.2', '16.3', '16.4', '16.5',
+];
+/** Module pages, cheat sheets, tools, terms and searches from Module 12 on, crawled with the later lessons. */
+export const LATER_ROUTES = [
+  '/learn/12', '/learn/12/cheat-sheet', '/practice/season-wheel', '/glossary/ritu', '/search?q=season',
+  '/learn/13', '/learn/13/cheat-sheet', '/practice/guna-mirror', '/glossary/triguna', '/glossary/sattva', '/search?q=sattva',
+  '/learn/14', '/learn/14/cheat-sheet', '/practice/self-marma', '/glossary/marma', '/glossary/nadi', '/search?q=marma',
+  '/learn/15', '/learn/15/cheat-sheet', '/glossary/chakra', '/glossary/kundalini', '/search?q=chakra',
+  '/learn/16', '/learn/16/cheat-sheet', '/practice/pose-player', '/practice/breath-pacer', '/practice/meditation-timer',
+  '/glossary/yoga', '/glossary/pranayama', '/glossary/so-ham', '/glossary/surya-namaskar', '/search?q=yoga', '/search?q=pranayama',
 ];
 export const lessonPath = (id: string, folio = '') => `/learn/${id.replace('.', '/')}${folio ? `/${folio}` : ''}`;
 

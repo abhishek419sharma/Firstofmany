@@ -19,6 +19,8 @@ export const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 type Actions = {
   add: (h: Omit<Habit, 'createdAt' | 'days'> & { days?: number[] }) => void;
   toggle: (day: string, id: string) => void;
+  /** Ticks a habit for a day, leaving it ticked if it already is. */
+  mark: (day: string, id: string) => void;
   archive: (id: string, archived: boolean) => void;
   remove: (id: string) => void;
   reset: () => void;
@@ -41,6 +43,10 @@ export const useHabits = create<Habits & Actions>()(
         const done = get().log[day] ?? [];
         const next = done.includes(id) ? done.filter((x) => x !== id) : [...done, id];
         set({ log: { ...get().log, [day]: next } });
+      },
+      mark: (day, id) => {
+        const done = get().log[day] ?? [];
+        if (!done.includes(id)) set({ log: { ...get().log, [day]: [...done, id] } });
       },
       archive: (id, archived) => set({ list: get().list.map((x) => (x.id === id ? { ...x, archived } : x)) }),
       remove: (id) => set({ list: get().list.filter((x) => x.id !== id) }),

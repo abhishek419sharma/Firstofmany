@@ -157,3 +157,35 @@ describe('natural urges (Module 6)', () => {
     expect(new Set(URGES.map((u) => u.held.en)).size).toBe(URGES.length);
   });
 });
+
+describe('breath pacer and meditation timer (Module 16)', () => {
+  it('a paced breath moves in, hold, out, and a session is whole breaths', async () => {
+    const { momentOf, sessionLength } = await import('./m16/BreathPacer');
+    const p = { kind: 'paced', in: 4, hold: 2, out: 6 } as const;
+    expect(momentOf(p, 0)).toMatchObject({ phase: 'in', breath: 0 });
+    expect(momentOf(p, 4.5)).toMatchObject({ phase: 'hold', breath: 0 });
+    expect(momentOf(p, 7)).toMatchObject({ phase: 'out', into: 1, length: 6 });
+    expect(momentOf(p, 12)).toMatchObject({ phase: 'in', breath: 1 });
+    expect(sessionLength(p, 3) % 12).toBe(0);
+    expect(Math.abs(sessionLength(p, 3) - 180)).toBeLessThanOrEqual(6);
+  });
+
+  it('skull-shining breath runs its rounds of quick breaths out, each followed by a rest', async () => {
+    const { momentOf, sessionLength } = await import('./m16/BreathPacer');
+    const p = { kind: 'strokes', count: 20, every: 1, rest: 30, rounds: 3 } as const;
+    expect(momentOf(p, 0.5)).toMatchObject({ phase: 'stroke', breath: 0, round: 0 });
+    expect(momentOf(p, 19.5)).toMatchObject({ phase: 'stroke', breath: 19, round: 0 });
+    expect(momentOf(p, 25)).toMatchObject({ phase: 'rest', round: 0 });
+    expect(momentOf(p, 51)).toMatchObject({ phase: 'stroke', breath: 1, round: 1 });
+    expect(sessionLength(p, 10)).toBe(150);
+  });
+
+  it('the streak counts days in a row, from today or, before today’s sitting, from yesterday', async () => {
+    const { streakOf } = await import('./m16/MeditationTimer');
+    const log = { '2026-12-06': ['meditation'], '2026-12-07': ['meditation'], '2026-12-08': ['meditation', 'walk'], '2026-12-04': ['meditation'] };
+    expect(streakOf(log, '2026-12-08')).toBe(3);
+    expect(streakOf(log, '2026-12-09')).toBe(3);
+    expect(streakOf(log, '2026-12-10')).toBe(0);
+    expect(streakOf({ ...log, '2026-12-09': ['walk'] }, '2026-12-09')).toBe(3);
+  });
+});

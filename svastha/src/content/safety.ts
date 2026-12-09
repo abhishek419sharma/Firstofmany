@@ -134,6 +134,24 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'Meditation is safe for most people, but it can sometimes stir up **anxiety, low mood or unusual experiences**. Start with short, gentle sessions, keep your eyes open or stop if you feel distressed, and come back to the breath or to your surroundings. **Forceful breath or kundalini practices need a qualified teacher.** If you have had psychosis, severe depression, panic attacks or trauma, talk to your doctor or therapist before you start, and practise with support.' },
     placement: 'inline',
   },
+  {
+    id: 'yoga-safety',
+    title: { en: 'Practise yoga safely' },
+    text: { en: 'Yoga is about as safe as other exercise, but it can still cause injury. **Never push into pain**: move within an easy range, and breathe through the nose without holding your breath. **Ask a doctor first** if you are pregnant or have high blood pressure, glaucoma, osteoporosis, a heart condition, or a recent injury or operation, and learn from a qualified teacher. Leave out headstands and other upside-down poses unless a teacher has shown you how.' },
+    placement: 'inline',
+  },
+  {
+    id: 'surya-care',
+    title: { en: 'When to change or skip the Sun Salutation' },
+    text: { en: '**With a back injury**, leave out the folds and the Cobra, or skip the sequence. **With high blood pressure or a heart condition**, ask your doctor first; move slowly and fold only halfway, keeping the head above the heart. **In pregnancy**, ask your midwife or doctor and practise with a qualified prenatal teacher: no lying on the belly, no long spells lying on the back after the first three months, and nothing hot or fast. Stop if you feel dizzy, short of breath or have pain in the chest.' },
+    placement: 'inline',
+  },
+  {
+    id: 'breath-care',
+    title: { en: 'Breathe gently' },
+    text: { en: 'Breathing practices should feel easy. **Never strain or force the breath**, and keep breath holds short or leave them out. **Stop and breathe normally** if you feel dizzy, light-headed, tingly or anxious. Skip forceful practices such as skull-shining breath if you are pregnant or have high blood pressure, heart disease, epilepsy, a hernia or recent surgery on the belly or chest, and ask a doctor first if you have asthma or another lung condition.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

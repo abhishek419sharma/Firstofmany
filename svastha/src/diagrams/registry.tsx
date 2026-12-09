@@ -18,6 +18,7 @@ const m11 = () => import('./m11');
 const m12 = () => import('./m12');
 const m13 = () => import('./m13');
 const m14 = () => import('./m14');
+const m15 = () => import('./m15');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -83,6 +84,12 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'nadi-spiral': lazy(() => m14().then((m) => ({ default: m.NadiSpiral }))),
   'marma-counts': lazy(() => m14().then((m) => ({ default: m.MarmaCounts }))),
   'self-marma-maps': lazy(() => m14().then((m) => ({ default: m.SelfMarmaMaps }))),
+  'chakra-spine': lazy(() => m15().then((m) => ({ default: m.ChakraSpine }))),
+  'chakra-timeline': lazy(() => m15().then((m) => ({ default: m.ChakraTimeline }))),
+  'lower-yantras': lazy(() => m15().then((m) => ({ default: m.LowerYantras }))),
+  'upper-yantras': lazy(() => m15().then((m) => ({ default: m.UpperYantras }))),
+  'chakra-correspondences': lazy(() => m15().then((m) => ({ default: m.ChakraCorrespondences }))),
+  'attention-path': lazy(() => m15().then((m) => ({ default: m.AttentionPath }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

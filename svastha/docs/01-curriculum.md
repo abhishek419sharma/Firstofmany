@@ -463,12 +463,12 @@ Each of 9.1–9.3 covers favour / moderate / reduce across grains, pulses, veget
 - *Interactive:* **Chakra Explorer** introduction: the spine with seven wheels and the Traditional view / Modern view toggle.
 - *Diagram:* The spine with the seven chakras; a timeline of the chakra idea.
 
-**15.2 Root to Navel: Mūlādhāra, Svādhiṣṭhāna, Maṇipūra** · 11 min · Yoga & Tantra
+**15.2 Root to Navel: Muladhara, Svadhishthana, Manipura** · 11 min · Yoga & Tantra
 - *Summary:* The first three chakras, "root support" (earth, 4 petals, LAṂ), "one's own seat" (water, 6 petals, VAṂ) and "city of jewels" (fire, 10 petals, RAṂ), with their location, yantra and traditional imagery.
 - *Interactive:* **Chakra Explorer** (detail mode): yantras drawn line by line; tap to hear each bīja mantra.
 - *Diagram:* Three yantras: square, crescent, triangle.
 
-**15.3 Heart to Crown: Anāhata, Viśuddha, Ājñā, Sahasrāra** · 12 min · Yoga & Tantra
+**15.3 Heart to Crown: Anahata, Vishuddha, Ajna, Sahasrara** · 12 min · Yoga & Tantra
 - *Summary:* "Unstruck" (air, 12 petals, YAṂ), "purification" (space, 16 petals, HAṂ), "command" (mind, 2 petals, OṂ) and the thousand-petalled crown, beyond the elements.
 - *Interactive:* **Chakra Explorer** (detail mode).
 - *Diagram:* Four yantras: six-pointed star, circle, two-petalled lotus, thousand-petalled lotus.

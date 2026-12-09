@@ -18,6 +18,7 @@ import * as V11 from './visuals/m11';
 import * as V12 from './visuals/m12';
 import * as V13 from './visuals/m13';
 import * as V14 from './visuals/m14';
+import * as V15 from './visuals/m15';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
@@ -189,12 +190,27 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     SELF_MARMA_STEPS: V14.SELF_MARMA_STEPS, SELF_MARMA_CHECKS: V14.SELF_MARMA_CHECKS, SELF_MARMA_TITLE: V14.SELF_MARMA_TITLE,
     SELF_MARMA_TEXT: V14.SELF_MARMA_TEXT, SELF_MARMA_MAPS: V14.SELF_MARMA_MAPS,
   },
+  // The Chakra Explorer appears in 15.1 to 15.3; the yantra diagrams in 15.2 and 15.3.
+  '15.1': {
+    CHAKRA_ORDER: V15.CHAKRA_ORDER, CHAKRA_RANGES: V15.CHAKRA_RANGES, CHAKRA_ELEMENTS: V15.CHAKRA_ELEMENTS, CHAKRAS: V15.CHAKRAS,
+    EXPLORER_TITLE: V15.EXPLORER_TITLE, EXPLORER_TEXT: V15.EXPLORER_TEXT, CHAKRA_SPINE: V15.CHAKRA_SPINE,
+    CHAKRA_TIMELINE: V15.CHAKRA_TIMELINE, TIMELINE_TAGS: V15.TIMELINE_TAGS,
+  },
+  '15.2': { YANTRA_DIAGRAM: V15.YANTRA_DIAGRAM },
+  '15.4': {
+    RISING_TITLE: V15.RISING_TITLE, RISING_STAGES: V15.RISING_STAGES, RISING_TEXT: V15.RISING_TEXT, MATRIX_TITLE: V15.MATRIX_TITLE,
+    CORRESPONDENCES: V15.CORRESPONDENCES, MATRIX_TEXT: V15.MATRIX_TEXT, CORRESPONDENCE_DIAGRAM: V15.CORRESPONDENCE_DIAGRAM,
+  },
+  '15.5': {
+    MEDITATION_TITLE: V15.MEDITATION_TITLE, MEDITATION_LENGTHS: V15.MEDITATION_LENGTHS, MEDITATION_STEPS: V15.MEDITATION_STEPS,
+    MEDITATION_TEXT: V15.MEDITATION_TEXT, ATTENTION_PATH: V15.ATTENTION_PATH,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14, m15: V15 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -1076,5 +1092,54 @@ describe('interactive data (Module 14)', () => {
     for (const s of V14.SELF_MARMA_STEPS) if (s.marma) expect(V14.MARMAS.some((m) => m.id === s.marma), s.id).toBe(true);
     expect(V14.SELF_MARMA_CHECKS.some((c) => c.ask)).toBe(true);
     expect(V14.SELF_MARMA_CHECKS.some((c) => !c.ask)).toBe(true);
+  });
+});
+
+describe('interactive data (Module 15)', () => {
+  const { CHAKRA_ORDER, CHAKRAS, CHAKRA_RANGES, CORRESPONDENCES } = V15;
+
+  it('seven chakras from base to crown, with the petals, elements and seed sounds the text gives', () => {
+    expect([...CHAKRA_ORDER].sort()).toEqual(Object.keys(CHAKRAS).sort());
+    expect(CHAKRA_ORDER.map((id) => CHAKRAS[id].petals)).toEqual([4, 6, 10, 12, 16, 2, 1000]);
+    expect(CHAKRA_ORDER.map((id) => CHAKRAS[id].element)).toEqual(['earth', 'water', 'fire', 'air', 'space', 'mind', 'beyond']);
+    expect(CHAKRA_ORDER.map((id) => CHAKRAS[id].bija?.latin ?? null)).toEqual(['LAM', 'VAM', 'RAM', 'YAM', 'HAM', 'OM', null]);
+    for (const id of CHAKRA_ORDER) {
+      const b = CHAKRAS[id].bija;
+      if (b) expect(b.iast.normalize('NFC').replace('ṃ', 'm').toUpperCase(), id).toBe(b.latin);
+    }
+    expect([...CHAKRA_RANGES.lower, ...CHAKRA_RANGES.upper]).toEqual(CHAKRA_ORDER);
+  });
+
+  it('the history runs from the tantras to the modern additions, in order', () => {
+    const rank = { tradition: 0, translation: 1, modern: 2 } as const;
+    const tags = V15.CHAKRA_TIMELINE.map((e) => rank[e.tag]);
+    expect([...tags].sort((a, b) => a - b)).toEqual(tags);
+    const years = V15.CHAKRA_TIMELINE.map((e) => Number(e.when.en)).filter((y) => !Number.isNaN(y));
+    expect(years).toEqual([1577, 1919, 1927, 1977, 1987]);
+  });
+
+  it('Kundalini rises through eight stages: asleep, then each of the seven centres', () => {
+    expect(V15.RISING_STAGES).toHaveLength(CHAKRA_ORDER.length + 1);
+  });
+
+  it('the two dosha maps follow their rules and agree only at the navel', () => {
+    const byElement = { earth: 'kapha', water: 'kapha', fire: 'pitta', air: 'vata', space: 'vata' } as Record<string, Dosha>;
+    for (const id of CHAKRA_ORDER) expect(CORRESPONDENCES[id].byElement, id).toBe(byElement[CHAKRAS[id].element]);
+    expect(CHAKRA_ORDER.map((id) => CORRESPONDENCES[id].byZone ?? null)).toEqual(['vata', 'vata', 'pitta', 'kapha', 'kapha', 'kapha', null]);
+    const agree = CHAKRA_ORDER.filter((id) => CORRESPONDENCES[id].byElement && CORRESPONDENCES[id].byElement === CORRESPONDENCES[id].byZone);
+    expect(agree).toEqual(['manipura']);
+    for (const id of CHAKRA_ORDER) for (const v of CORRESPONDENCES[id].vayus) expect(V14.VAYU_ORDER, id).toContain(v);
+  });
+
+  it('the meditation settles, rises through the seven centres, rests and returns, in exactly the chosen time', () => {
+    expect(V15.MEDITATION_STEPS.map((s) => s.id)).toEqual(['settle', ...CHAKRA_ORDER, 'rest', 'return']);
+    for (const m of V15.MEDITATION_LENGTHS) {
+      const plan = V15.meditationPlan(m);
+      expect(plan, `${m} min`).toHaveLength(V15.MEDITATION_STEPS.length);
+      expect(plan.reduce((a, b) => a + b, 0), `${m} min`).toBe(m * 60);
+      for (const s of plan) expect(s, `${m} min`).toBeGreaterThanOrEqual(30);
+      expect(plan[8], `${m} min rest`).toBeGreaterThanOrEqual(45);
+    }
+    expect(V15.meditationPlan(10).slice(1, 8).every((s) => s >= 60)).toBe(true);
   });
 });

@@ -13,6 +13,7 @@ export const BUILT_INTERACTIVES = [
   'season-wheel', 'dosha-tides', 'seasonal-menus', 'junction-planner', 'life-stage-slider',
   'guna-dial', 'guna-mirror', 'three-bowls', 'sattva-planner',
   'vayu-directions', 'nadi-animation', 'marma-layer', 'self-marma',
+  'chakra-explorer', 'energy-rising', 'correspondences-matrix', 'chakra-meditation',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 
@@ -24,4 +25,5 @@ export const INTERACTIVE_PROPS: Partial<Record<BuiltInteractive, Record<string, 
   'signs-sort': { dosha: ['vata', 'pitta', 'kapha'] },
   'food-explorer': { view: ['vata', 'pitta', 'kapha', 'mine'] },
   'sample-menus': { dosha: ['vata', 'pitta', 'kapha'] },
+  'chakra-explorer': { range: ['all', 'lower', 'upper'] },
 };

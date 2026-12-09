@@ -4,6 +4,111 @@ What was checked before writing each module, where, and what could not be confir
 chapter only; a verse number appears only where the wording was confirmed. Anything below marked *not confirmed* is
 either left out of the lessons or worded as a later teaching.
 
+## Phase 9: Modules 14–15 (checked 2026-12-09)
+
+### Confirmed (several secondary sources agree)
+- **The five vayus** (Ashtanga Hridayam, Sutrasthana ch. 12): prana is seated in the head and moves through the chest
+  and throat; it sustains the intellect, heart, senses and mind, and runs spitting, sneezing, belching, breathing in and
+  swallowing. Udana is seated in the chest and moves through the nose, navel and throat: speech, effort, enthusiasm,
+  strength, complexion and memory. Vyana is seated in the heart and moves through the whole body: nearly every movement.
+  Samana sits beside the digestive fire and moves through the abdomen: it takes in, digests and separates food and moves
+  the wastes on. Apana is seated in the large intestine and moves through the hips, bladder, genitals and thighs: it
+  expels semen, menstrual blood, stool, urine and the fetus. Charaka (Chikitsasthana ch. 28) places prana in the head,
+  chest, throat, tongue, mouth and nose.
+  [JAIMS review](https://jaims.in/jaims/article/download/3299/5161) ·
+  [core.ac.uk review](https://core.ac.uk/download/333809589.pdf) ·
+  [Kottakkal college notes](https://kottakkalayurvedacollege.ac.in/data/pub_24022022.pdf) ·
+  [easyayurveda AH Su 12](https://www.easyayurveda.com/dosha-types-increase-and-decrease/)
+- **Directions of the vayus** (modern yoga teaching, not the classics): prana inward, udana upward, samana towards the
+  centre, vyana outward, apana downward. [Yoga International chart](https://yogainternational.com/article/view/the-5-prana-vayus-chart)
+- **Nadis**: the Hatha Yoga Pradipika and the Goraksha Samhita count 72,000; the Shiva Samhita 350,000; the Prapanchasara
+  Tantra 300,000. The Katha Upanishad speaks of 101 channels of the heart. Ida runs on the left, Pingala on the right and
+  Sushumna in the centre. [Wikipedia: Nadi (yoga)](https://en.wikipedia.org/wiki/Nadi_(yoga))
+- **Marma** (Sushruta Samhita, Sharirasthana ch. 6): 107 points; by structure 11 muscle (four talahridaya, four
+  indrabasti, guda, two stanarohita), 41 vessel, 27 ligament, 8 bone and 20 joint; by region 44 in the limbs (11 in
+  each), 12 in the chest and abdomen, 14 in the back and 37 in the neck and head; by the effect of injury 19 fatal at
+  once, 33 fatal in time, 3 fatal when the object is removed (two utkshepa, sthapani), 44 disabling and 8 painful.
+  [Sushruta Samhita tr. Bhishagratna, Sharirasthana](https://de.wisdomlib.org/hinduism/book/sushruta-samhita-volume-3-sharirasthana/d/doc142885.html) ·
+  [WJPR review](https://www.wisdomlib.org/uploads/journals/wjpr/volume-7,-november-issue-18_11289.pdf) ·
+  [Charaka Samhita Online: Marma](https://www.carakasamhitaonline.com/index.php/Marma) ·
+  [PMC3361920](https://pmc.ncbi.nlm.nih.gov/articles/PMC3361920/)
+- **Marma sizes** (finger-widths, anguli): one finger urvi, kurchashira, vitapa, kakshadhara; two stanamula, manibandha,
+  gulpha; three janu, kurpara; the width of one's own palm (four fingers) the heart, bladder, kurcha, anus and navel, and
+  in the neck nila, manya and the vessels of the neck; the rest half a finger.
+  [Marma notes](https://www.scribd.com/document/746537713/Marma-Notes) ·
+  [Kurpara study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3361920/) ·
+  [JAIMS anguli pramana](https://jaims.in/jaims/article/download/5686/10245?inline=1)
+- **The chakra texts**: the Ṣaṭ-cakra-nirūpaṇa is the sixth chapter of Purnananda's Śrītattvacintāmaṇi, dated Shaka 1499
+  (1577 CE); Arthur Avalon (Sir John Woodroffe) translated it in The Serpent Power (1919). The Kubjikamata Tantra (10th
+  to 11th century) is the earliest text to number and name chakras much as today; medieval Buddhist tantras name four.
+  [wisdomlib: Shat-cakra-nirupana](https://www.wisdomlib.org/hinduism/book/shat-cakra-nirupana-english) ·
+  [Wikipedia: Chakra](https://en.wikipedia.org/wiki/Chakra) ·
+  [Lit Hub (Wallis)](https://lithub.com/on-the-most-misunderstood-aspect-of-yoga/)
+- **The six centres in the Ṣaṭ-cakra-nirūpaṇa** (Avalon's translation): Muladhara, four crimson petals, the yellow square
+  of earth, the elephant Airavata, LAM; Kundalini coiled three and a half times. Svadhishthana, six vermilion petals, the
+  white half-moon of water, VAM on a makara. Manipura, ten petals the colour of a rain cloud, the red triangle of fire,
+  RAM. Anahata, twelve petals the colour of the bandhuka flower, the smoky hexagon of air, YAM on a black antelope.
+  Vishuddha, sixteen smoky-purple petals, the white circle of space, HAM on a white elephant. Ajna, two white petals
+  with the letters HA and KSHA. Above them the thousand-petalled lotus.
+  [wisdomlib: Shat-cakra-nirupana](https://www.wisdomlib.org/hinduism/book/shat-cakra-nirupana-english/d/doc1144826.html) ·
+  [Wikipedia: Muladhara](https://en.wikipedia.org/wiki/Muladhara) ·
+  [Wikipedia: Manipura](https://en.wikipedia.org/wiki/Manipura)
+- **The rainbow is Western**: Leadbeater's The Chakras (1927) gave each centre several colours; Christopher Hills'
+  Nuclear Evolution (1977) set them to the rainbow; personality readings came with books such as Anodea Judith's Wheels
+  of Life (1987). [Quest: The Rainbow Body](https://www.theosophical.org/publications/quest-magazine/the-rainbow-body-how-the-western-chakra-system-came-to-be) ·
+  [Theosophical bibliography](https://www.theosophical.org/files/resources/library/Bibliography/Chakras.pdf) ·
+  [Wikipedia: Aura](https://en.wikipedia.org/wiki/Aura_(paranormal))
+
+- **Where the doshas sit** (Ashtanga Hridayam, Sutrasthana ch. 1): though all three pervade the body, vata sits mainly
+  below the navel, pitta between the navel and the heart, and kapha above the heart. One translation site titles the
+  verse 1.7; the lessons cite the text by name. The Correspondences Matrix builds its body-zone map from this.
+  [Satyori: Ashtanga Hridayam, Sutrasthana 1](https://satyori.com/source-texts/ashtanga-hridayam/sutrasthana/1/7/) ·
+  [easyayurveda: AH Sutrasthana ch. 1](https://www.easyayurveda.com/ashtanga-hrudaya-sutra-sthana-chapter-1-basic-principles-of-ayurveda/)
+- **Ajna** in the Ṣaṭ-cakra-nirūpaṇa: a white lotus of two petals bearing the letters HA and KSHA, the seat of the mind
+  (manas). [wisdomlib: Shat-cakra-nirupana](https://www.wisdomlib.org/hinduism/book/shat-cakra-nirupana-english) ·
+  [Wikipedia: Ajna](https://en.wikipedia.org/wiki/Ajna)
+- **The Hatha Yoga Pradipika's warning** (ch. 2): the breath is to be brought under control slowly, the way lions,
+  elephants and tigers are tamed; done properly, breath practice is said to remove disease, and done wrongly to raise
+  it, with hiccups, asthma, cough and pain in the head, ears and eyes. Translations number these verses differently, so
+  the lessons cite the text by name. [Sahapedia: Pranayama](https://www.sahapedia.org/pr%C4%81%E1%B9%87%C4%81y%C4%81ma) ·
+  [jainqq.org translation](https://jainqq.org/explore/009371/340)
+- **The history of the Western system**: Kurt Leland's Rainbow Body (2016) traces it from Theosophy through Leadbeater
+  and Hills to the late twentieth century; lesson 15.1 uses it for the dates of the rainbow and the personality themes.
+  [Quest: The Rainbow Body](https://www.theosophical.org/publications/quest-magazine/the-rainbow-body-how-the-western-chakra-system-came-to-be)
+
+### Research used
+- Nasal cycle: [Kahana-Zweig 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5053491) (33 adults over 24 hours; the
+  side of easier breathing switched about every 2 hours awake and every 4.5 hours asleep). Breathing through one nostril
+  and the brain's hemispheres: small, varied studies ([Brain Sciences 2024 pilot](https://doi.org/10.3390/brainsci14040302);
+  [review protocol](https://www.crd.york.ac.uk/PROSPEROFILES/d6a90ac04bee7af1089c584f08e63d87.pdf)).
+- Marma: anatomical studies map single marma sites to vessels, nerves and joints
+  ([PMC3361920](https://pmc.ncbi.nlm.nih.gov/articles/PMC3361920/)); no completed randomised trial of marma therapy for
+  pain ([JMIR Research Protocols 2026](https://www.researchprotocols.org/2026/1/e85720)).
+- Massage: [Moyer 2004](https://pubmed.ncbi.nlm.nih.gov/14717648/) (37 studies, 1,802 people; effects after one session
+  and after a course).
+- Meditation: [Goyal 2014](https://pubmed.ncbi.nlm.nih.gov/24395196/); adverse effects in 8.3% overall, 3.7% in trials
+  ([Farias 2020](https://pubmed.ncbi.nlm.nih.gov/32820538/)); challenging experiences described by practitioners
+  ([Lindahl 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5443484)).
+- Humming and OM: [Weitzberg 2002](https://pubmed.ncbi.nlm.nih.gov/12119224/) (nasal nitric oxide about fifteen times
+  higher while humming, in ten healthy people); [Kalyani 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3099099)
+  (brain scans of 12 healthy volunteers: chanting OM lowered activity in emotional areas such as the amygdala, compared
+  with rest; a small pilot).
+- Chakra meditation as such: only a few small studies, often mixed with yoga, and no way to measure a chakra, so
+  lesson 15.5 rests on the evidence for meditation in general (Goyal 2014) and reads any calm as the effect of slow
+  breathing and focused attention.
+
+### Not confirmed (left out, or worded as later teaching)
+- The chapter and verse for 72,000 nadis in the Hatha Yoga Pradipika: cited by name only.
+- Marma sizes for the simanta and shringataka points: sources differ (half a finger, or four fingers), so the Marma
+  Layer shows them as "sources differ".
+- The colour of the thousand-petalled lotus: not confirmed in the translation snippets, so no colour is given.
+- Links between the chakras and the doshas or vayus: no classical source; the lessons build one dosha map from each
+  chakra's element and one from the Ashtanga Hridayam's body zones, place the vayus by their seats, and label all of it
+  as modern interpretation.
+- That the medical classics never describe the chakras: no source says so in as many words; the lessons say the system
+  comes from the yoga and tantra traditions.
+- Verse numbers for the Ashtanga Hridayam's dosha zones and the Hatha Yoga Pradipika's warning: cited by name only.
+
 ## Phase 8: Modules 12–13 (checked 2026-12-08)
 
 ### Confirmed (several secondary sources agree)

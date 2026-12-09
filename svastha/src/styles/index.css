@@ -14,6 +14,9 @@
   --vata: #6A67C0; --vata-text: #47449A; --vata-tint: #E9E8F7;
   --pitta: #DD5E26; --pitta-text: #A33D0C; --pitta-tint: #FCE5D9;
   --kapha: #1F7F6E; --kapha-text: #16675A; --kapha-tint: #D9EFEA;
+  /* Chakra paints (Module 15): the modern rainbow, then the colours the text gives the petals and shapes. Pictures only, never text. */
+  --ck-red: #C0392B; --ck-orange: #D9731A; --ck-yellow: #E2B023; --ck-green: #3D8B4A; --ck-blue: #2F6DB5; --ck-indigo: #4A3F9E; --ck-violet: #8E44AD;
+  --ck-crimson: #A3213A; --ck-vermilion: #D4422A; --ck-cloud: #56637A; --ck-bandhuka: #B5232A; --ck-smoky-purple: #6E5A80; --ck-white: #FFFFFF; --ck-smoke: #A39B92;
   --shadow: 0 1px 0 var(--line), 0 14px 30px -18px rgba(42, 32, 24, .28);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --f-display: "Literata", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -36,6 +39,8 @@ html[data-theme="dark"] {
   --vata: #9A97EE; --vata-text: #B0ADF6; --vata-tint: #2A2848;
   --pitta: #F5844E; --pitta-text: #FF9D6B; --pitta-tint: #3A2318;
   --kapha: #3FB39C; --kapha-text: #62CDB8; --kapha-tint: #16322C;
+  --ck-red: #F07A6E; --ck-orange: #F5A25A; --ck-yellow: #EDCB5A; --ck-green: #7CCB8A; --ck-blue: #74A9E8; --ck-indigo: #9C92F0; --ck-violet: #C792E0;
+  --ck-crimson: #E0607A; --ck-vermilion: #F07A5E; --ck-cloud: #9AA8C0; --ck-bandhuka: #EC6A66; --ck-smoky-purple: #AE98C4; --ck-white: #EDE6DA; --ck-smoke: #8C847A;
   --shadow: 0 1px 0 var(--line), 0 14px 30px -18px rgba(0, 0, 0, .7);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color-scheme: dark;
@@ -1962,6 +1967,65 @@ html[data-theme="dark"] {
   .sm-how .icon { flex: none; color: var(--neem); margin-top: .2em; }
   .sm-pulse { fill: none; stroke: var(--kumkum); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: sm-pulse 2s ease-out infinite; }
   @keyframes sm-pulse { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.5); } }
+
+  /* ── Module 15: chakra explorer, energy rising, correspondences matrix, guided chakra meditation ── */
+  .chakra-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1px solid var(--ink); vertical-align: -1px; }
+  .chakra-ix > .seg { margin: 0 0 10px; }
+  .chakra-stage, .rising-stage, .matrix-stage { display: grid; gap: 12px 18px; align-items: start; }
+  @media (min-width: 720px) {
+    .chakra-stage { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+    .rising-stage { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; }
+  }
+  .chakra-svg, .rising-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+  .chakra-side > .label { margin: 0 0 6px; }
+  .chakra-panel { border-top: 4px solid var(--line-strong); }
+  .chakra-panel > .label { margin: 0; }
+  .chakra-panel .ix-panel-title .iast { font-weight: 700; }
+  .chakra-bija { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .chakra-detail { margin: 14px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-sunk); display: grid; justify-items: center; gap: 8px; }
+  .chakra-big { display: block; width: 100%; max-width: 240px; height: auto; }
+  .yd-petal { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; animation: yd-draw .45s var(--ease) forwards, yd-fill .6s ease forwards; }
+  .yd-fade { opacity: 0; animation: yd-fade .5s ease forwards; }
+  @keyframes yd-draw { to { stroke-dashoffset: 0; } }
+  @keyframes yd-fill { to { fill-opacity: 1; } }
+  @keyframes yd-fade { to { opacity: 1; } }
+
+  .rising-trail { transition: stroke-dasharray .9s var(--ease); }
+  .rising-light { transition: transform .9s var(--ease); }
+  .rising-wheel { transition: opacity .5s ease; }
+  .rising-side > .label { margin: 0 0 4px; }
+  .rising-text { min-height: 4.5em; margin: 0 0 10px; font-size: 1.05rem; }
+  .rising-dots { list-style: none; padding: 0; margin: 0 0 12px; display: flex; gap: 6px; }
+  .rising-dots li { width: 10px; height: 10px; margin: 0; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); }
+  .rising-dots li.past { background: var(--turmeric-tint); border-color: var(--turmeric-strong); }
+  .rising-dots li.now { background: var(--turmeric-strong); border-color: var(--turmeric-strong); }
+  .rising-ix > .hint { display: flex; gap: 6px; align-items: flex-start; }
+
+  .matrix-controls > .label { margin: 0 0 4px; }
+  .matrix-controls .seg { margin: 0 0 6px; }
+  .matrix-controls > .hint { margin: 0 0 10px; }
+  .matrix-controls .place-list { margin-bottom: 10px; }
+  .matrix-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: .9375rem; }
+  .matrix-legend li { margin: 0; display: inline-flex; align-items: center; gap: 6px; }
+  .matrix-swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--sw-tint); border: 2px solid var(--sw); }
+  .matrix-swatch.ring { border-radius: 50%; background: transparent; border-width: 3px; }
+  .matrix-table { font-size: .9375rem; }
+  .matrix-table caption { font-weight: 400; }
+  .matrix-table th, .matrix-table td { padding: 6px; vertical-align: middle; }
+  .matrix-table tbody th { background: transparent; }
+  .matrix-modern { background: color-mix(in srgb, var(--indigo-tint) 60%, transparent); }
+  .matrix-table .matrix-band > * { background: transparent; border-bottom: 0; padding: 0 6px 2px; text-align: center; }
+  .matrix-table tr.on > * { background: var(--turmeric-tint); }
+  .matrix-table .chip-btn { white-space: nowrap; font-size: .8125rem; padding-inline: 9px; }
+  .matrix-sense { display: block; color: var(--ink-muted); font-size: .875rem; }
+  .matrix-tag { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--indigo-tint); color: var(--indigo); font-size: .75rem; font-weight: 600; white-space: nowrap; }
+
+  .cm-setup { margin: 0 0 12px; display: grid; gap: 8px; justify-items: start; }
+  .cm-setup > .label { margin: 0; }
+  .cm-speak { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+  .cm-speak input { width: 20px; height: 20px; accent-color: var(--indigo); }
+  .cm-top { grid-template-columns: minmax(110px, 170px) minmax(0, 1fr); }
+  .cm-care { display: flex; gap: 6px; align-items: flex-start; }
 
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {

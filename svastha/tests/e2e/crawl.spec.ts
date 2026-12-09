@@ -85,6 +85,12 @@ const AXE_PAGES = [
   '/learn/14/4/concept-2', '/learn/14/1/interactive', '/learn/14/2/interactive', '/learn/14/3/interactive',
   '/learn/14/4/interactive', '/learn/14/1/evidence', '/learn/14/2/evidence', '/learn/14/4/evidence', '/learn/14/4/for-you',
   '/practice/self-marma', '/glossary/marma',
+  '/learn/15', '/learn/15/1', '/learn/15/cheat-sheet', '/learn/15/1/hook', '/learn/15/2/hook', '/learn/15/3/hook',
+  '/learn/15/4/hook', '/learn/15/5/hook', '/learn/15/1/concept', '/learn/15/1/concept-2', '/learn/15/2/concept',
+  '/learn/15/2/concept-2', '/learn/15/3/concept', '/learn/15/3/concept-2', '/learn/15/4/concept', '/learn/15/4/concept-2',
+  '/learn/15/5/concept', '/learn/15/5/concept-2', '/learn/15/1/interactive', '/learn/15/2/interactive',
+  '/learn/15/3/interactive', '/learn/15/4/interactive', '/learn/15/4/interactive-2', '/learn/15/5/interactive',
+  '/learn/15/1/evidence', '/learn/15/4/evidence', '/learn/15/5/evidence', '/learn/15/5/for-you', '/glossary/chakra',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -104,7 +110,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -407,6 +413,31 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
       await page.getByRole('button', { name: 'Pause' }).click();
       await page.getByRole('button', { name: 'Next step' }).click();
       await expect(page.locator('.mindful-steps li[aria-current="step"]')).toContainText('Web of the thumb');
+    }],
+    ['chakra explorer: modern view on vishuddha', '/learn/15/1/interactive', async () => {
+      await page.getByRole('button', { name: 'Modern', exact: true }).click();
+      await page.getByRole('button', { name: '5 Vishuddha' }).click();
+      await expect(page.locator('.chakra-panel')).toContainText('Throat chakra');
+    }],
+    ['chakra explorer: the crown, of the upper four', '/learn/15/3/interactive', async () => {
+      await page.getByRole('button', { name: '7 Sahasrara' }).click();
+      await expect(page.locator('.chakra-panel')).toContainText('A thousand');
+    }],
+    ['energy rising at the heart', '/learn/15/4/interactive', async () => {
+      const ix = page.locator('.rising-ix');
+      for (let i = 0; i < 4; i++) await ix.getByRole('button', { name: 'Next', exact: true }).click();
+      await expect(ix.locator('.rising-text')).toContainText('Anahata');
+    }],
+    ['correspondences by body zone, at the heart', '/learn/15/4/interactive-2', async () => {
+      await page.getByRole('button', { name: 'Body zone' }).click();
+      await page.getByRole('button', { name: '4 Anahata' }).click();
+      await expect(page.locator('.matrix-table tr.on')).toContainText('Kapha');
+    }],
+    ['chakra meditation under way', '/learn/15/5/interactive', async () => {
+      await page.getByRole('button', { name: 'Start', exact: true }).click();
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.getByRole('button', { name: 'Next step' }).click();
+      await expect(page.locator('.mindful-steps li[aria-current="step"]')).toContainText('Base of the spine');
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

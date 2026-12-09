@@ -1449,3 +1449,150 @@ test('self-marma routine: a safety check with both outcomes, then six timed step
   await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test('chakra explorer: seven chakras by button and figure, the text\'s details beside the modern additions, each drawn large', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/15/1/interactive');
+  const panel = page.locator('.chakra-panel');
+  const figure = page.locator('.chakra-svg');
+  await expect(page.getByRole('button', { name: '1 Muladhara' })).toHaveAttribute('aria-pressed', 'true');
+  for (const text of ['Chakra 1 of 7', 'root support', 'Crimson', 'A yellow square, the shape of earth', 'laṃ', 'sounds like LUM', 'From the Shat-chakra-nirupana of 1577']) {
+    await expect(panel).toContainText(text);
+  }
+  await expect(page.locator('.chakra-big')).toHaveAttribute('aria-label', 'The shape of Muladhara, drawn as a lotus of 4 petals.');
+  await expect(page.locator('.chakra-big path[pathLength]')).toHaveCount(4);
+  for (const [name, n, place, petals] of [['Svadhishthana', 2, 'The root of the genitals', '6'], ['Manipura', 3, 'The navel', '10'], ['Anahata', 4, 'The heart', '12'], ['Vishuddha', 5, 'The throat', '16'], ['Ajna', 6, 'Between the eyebrows', '2']] as const) {
+    await page.getByRole('button', { name: `${n} ${name}` }).click();
+    await expect(panel).toContainText(`Chakra ${n} of 7`);
+    await expect(panel).toContainText(place);
+    await expect(panel.locator('dd').nth(3)).toHaveText(petals);
+  }
+  await page.getByRole('button', { name: '7 Sahasrara' }).click();
+  await expect(panel).toContainText('A thousand');
+  await expect(panel).not.toContainText('Seed sound');
+  await expect(figure).toHaveAttribute('aria-label', 'A seated figure with seven chakras along the spine, from the base to the crown. View: Traditional. Selected: Sahasrara, The crown of the head, or just above it.');
+  // The modern view: name, rainbow colour and theme, marked as twentieth-century additions.
+  await page.getByRole('button', { name: 'Modern', exact: true }).click();
+  for (const text of ['Crown chakra', 'Violet, or white', 'Spiritual connection', 'Modern Western additions']) await expect(panel).toContainText(text);
+  await expect(panel).not.toContainText('Petal colour');
+  // The figure picks a chakra too.
+  await figure.locator('.chakra-g').first().click();
+  await expect(page.getByRole('button', { name: '1 Muladhara' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel).toContainText('Root chakra');
+  await page.getByRole('button', { name: 'Draw it again' }).click();
+  await expect(page.locator('.chakra-big path[pathLength]')).toHaveCount(4);
+  expect(errors).toEqual([]);
+});
+
+test('chakra explorer in 15.2 and 15.3: only the lower three, then only the upper four, can be chosen', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/15/2/interactive');
+  const chips = page.locator('.chakra-side .chip-btn');
+  await expect(chips).toHaveText(['1 Muladhara', '2 Svadhishthana', '3 Manipura']);
+  await expect(page.getByText(/^This lesson looks closely at the first three/)).toBeVisible();
+  await page.goto('/learn/15/3/interactive');
+  await expect(chips).toHaveText(['4 Anahata', '5 Vishuddha', '6 Ajna', '7 Sahasrara']);
+  await expect(page.getByRole('button', { name: '4 Anahata' })).toHaveAttribute('aria-pressed', 'true');
+  // A faded chakra outside the lesson's range does not take the selection.
+  await page.locator('.chakra-svg .chakra-g').first().click({ force: true });
+  await expect(page.getByRole('button', { name: '4 Anahata' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: '6 Ajna' }).click();
+  await expect(page.locator('.chakra-panel')).toContainText('Two white petals, bearing the letters HA and KSHA');
+  await expect(page.locator('.chakra-big')).toHaveAttribute('aria-label', 'The shape of Ajna, drawn as a lotus of 2 petals.');
+  expect(errors).toEqual([]);
+});
+
+test('energy rising: eight stages by step or by play, ending at the crown, with the teacher note', async ({ page }) => {
+  await page.clock.install();
+  const errors = watchErrors(page);
+  await page.goto('/learn/15/4/interactive');
+  const ix = page.locator('.rising-ix');
+  const label = ix.locator('.rising-side > .label');
+  const text = ix.locator('.rising-text');
+  const next = ix.getByRole('button', { name: 'Next', exact: true });
+  const back = ix.getByRole('button', { name: 'Back', exact: true });
+  await expect(label).toHaveText('Stage 1 of 8');
+  await expect(text).toContainText('coiled three and a half times');
+  await expect(back).toBeDisabled();
+  await next.click();
+  await expect(label).toHaveText('Stage 2 of 8');
+  await expect(text).toContainText('wakes in Muladhara');
+  await back.click();
+  await expect(label).toHaveText('Stage 1 of 8');
+  await ix.getByRole('button', { name: 'Play' }).click();
+  await page.clock.runFor(2_700);
+  await expect(label).toHaveText('Stage 2 of 8');
+  await ix.getByRole('button', { name: 'Pause' }).click();
+  await page.clock.runFor(10_000);
+  await expect(label).toHaveText('Stage 2 of 8');
+  await ix.getByRole('button', { name: 'Play' }).click();
+  await page.clock.runFor(2_600 * 6 + 200);
+  await expect(label).toHaveText('Stage 8 of 8');
+  await expect(text).toContainText('unites with Shiva');
+  await expect(ix.getByRole('button', { name: 'Play' })).toBeVisible();
+  await expect(next).toBeDisabled();
+  await expect(ix.locator('.rising-svg')).toHaveAttribute('aria-label', /^Kundalini rising along the central channel\. At the crown/);
+  await ix.getByRole('button', { name: 'Start again' }).click();
+  await expect(label).toHaveText('Stage 1 of 8');
+  await expect(ix).toContainText('Forceful practices to raise Kundalini need a qualified teacher.');
+  expect(errors).toEqual([]);
+});
+
+test('correspondences matrix: the two dosha maps agree only at the navel; rows and layers light the figure', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/15/4/interactive-2');
+  const doshas = page.locator('.matrix-table tbody td:nth-child(3)');
+  const byElement = ['Kapha', 'Kapha', 'Pitta', 'Vata', 'Vata', 'None', 'None'];
+  const byZone = ['Vata', 'Vata', 'Pitta', 'Kapha', 'Kapha', 'Kapha', 'None'];
+  await expect(doshas).toHaveText(byElement);
+  await page.getByRole('button', { name: 'Body zone' }).click();
+  await expect(doshas).toHaveText(byZone);
+  expect(byElement.filter((d, i) => d !== 'None' && d === byZone[i])).toEqual(['Pitta']);
+  await expect(page.getByText('Vata: below the navel')).toBeVisible();
+  await page.getByRole('button', { name: '4 Anahata' }).click();
+  await expect(page.locator('.matrix-table tr.on')).toContainText('vyāna, udāna');
+  await expect(page.locator('.matrix-stage svg')).toHaveAttribute('aria-label', 'A seated figure showing the seven chakras, the seats of the five vayus and the doshas. Selected: Anahata.');
+  const vayus = page.getByRole('button', { name: 'Vayus', exact: true });
+  await vayus.click();
+  await expect(vayus).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.matrix-stage svg').getByText('prāṇa')).toHaveCount(0);
+  await vayus.click();
+  await expect(page.locator('.matrix-stage svg').getByText('prāṇa')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Doshas', exact: true }).click();
+  await expect(page.locator('.matrix-legend')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('chakra meditation: a chosen length shared across ten steps, a centre lit at a time, pause, step and start again', async ({ page }) => {
+  await page.clock.install();
+  const errors = watchErrors(page);
+  await page.goto('/learn/15/5/interactive');
+  const steps = page.locator('.mindful-steps li');
+  const current = page.locator('.mindful-steps li[aria-current="step"]');
+  await expect(steps).toHaveCount(10);
+  await expect(steps.nth(1)).toContainText('1:06');
+  await expect(steps.nth(8)).toContainText('0:48');
+  await page.getByRole('button', { name: '7 min' }).click();
+  await expect(steps.nth(1)).toContainText('0:40');
+  await expect(steps.nth(8)).toContainText('0:50');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(current).toContainText('Settle');
+  await expect(page.getByRole('group', { name: 'Length' })).toHaveCount(0);
+  await page.clock.runFor(60_500);
+  await expect(current).toContainText('Base of the spine');
+  await expect(page.locator('.cm-figure')).toHaveAttribute('aria-label', 'Where to rest your attention: Base of the spine.');
+  await expect(page.locator('.mindful-now')).toContainText('LAM');
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(current).toContainText('Low belly');
+  await page.getByRole('button', { name: 'Previous step' }).click();
+  await expect(current).toContainText('Base of the spine');
+  for (let i = 0; i < 9; i++) await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.getByText('Done. Sit for a moment before you get up.')).toBeVisible();
+  await expect(page.locator('.mindful-steps li.past')).toHaveCount(10);
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(page.getByRole('group', { name: 'Length' })).toBeVisible();
+  await expect(page.getByText('Choose a length, sit comfortably and start when you are ready.')).toBeVisible();
+  await expect(page.locator('.cm-care')).toContainText('Stop whenever you like.');
+  expect(errors).toEqual([]);
+});

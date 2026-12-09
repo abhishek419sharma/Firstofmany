@@ -14,5 +14,6 @@ export const DIAGRAM_IDS = [
   'year-wheel', 'dosha-tide-curves', 'season-grid', 'junction-band', 'life-stage-arc',
   'guna-triangle', 'dosha-guna-grid', 'three-bowls', 'sattva-ladder',
   'five-vayus', 'nadi-spiral', 'marma-counts', 'self-marma-maps',
+  'chakra-spine', 'chakra-timeline', 'lower-yantras', 'upper-yantras', 'chakra-correspondences', 'attention-path',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

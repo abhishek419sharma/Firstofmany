@@ -16,9 +16,8 @@ export const ELEMENT_WASH: Record<ElementId, string> = {
 type MarkProps = { cx: number; cy: number; r: number; sw?: number };
 
 /** An element drawn on its yantra: space a circle with a centre point, air a six-pointed star, fire a triangle, water a crescent under a wave, earth a square. */
-export function Yantra({ id, cx, cy, r, sw = 1.5 }: MarkProps & { id: ElementId }) {
+export function Yantra({ id, cx, cy, r, sw = 1.5, wash = ELEMENT_WASH[id] }: MarkProps & { id: ElementId; wash?: string }) {
   const line = { stroke: 'var(--ink)', strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
-  const wash = ELEMENT_WASH[id];
   switch (id) {
     case 'space':
       return (

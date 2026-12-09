@@ -623,6 +623,13 @@ export const REFERENCES: Reference[] = [
     checked: '2026-12-09',
   },
   {
+    id: 'kalyani-2011', kind: 'observational', authors: 'Kalyani BG and colleagues', year: 2011,
+    title: 'Neurohemodynamic correlates of ‘OM’ chanting: a pilot functional magnetic resonance imaging study',
+    venue: 'International Journal of Yoga, January 2011', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3099099',
+    why: { en: 'Brain scans of 12 healthy volunteers: chanting OM aloud lowered activity in emotional areas of the brain, such as the amygdala, compared with rest. A small pilot study without a randomised comparison.' },
+    checked: '2026-12-09',
+  },
+  {
     id: 'farias-2020', kind: 'systematic-review', authors: 'Farias M, Maraldi E, Wallenkampf KC, Lucchetti G', year: 2020,
     title: 'Adverse events in meditation practices and meditation-based therapies: a systematic review',
     venue: 'Acta Psychiatrica Scandinavica 142(5): 374–393', doi: '10.1111/acps.13225', url: 'https://pubmed.ncbi.nlm.nih.gov/32820538/',

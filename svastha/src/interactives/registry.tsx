@@ -19,6 +19,7 @@ import { ABHYANGA_TITLE, DAY_TITLE, ROUTINE_TITLE, WIND_DOWN_TITLE } from '@/con
 import { JUNCTION_TITLE, LIFE_TITLE, SEASON_MENUS_TITLE, SEASON_WHEEL_TITLE, TIDES_TITLE } from '@/content/visuals/m12';
 import { BOWLS_TITLE, GUNA_DIAL_TITLE, MIRROR_TITLE, SATTVA_PLANNER_TITLE } from '@/content/visuals/m13';
 import { MARMA_TITLE, NADI_TITLE, SELF_MARMA_TITLE, VAYU_TITLE } from '@/content/visuals/m14';
+import { EXPLORER_TITLE as CHAKRA_EXPLORER_TITLE, MATRIX_TITLE, MEDITATION_TITLE, RISING_TITLE } from '@/content/visuals/m15';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -89,6 +90,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'nadi-animation': { C: lazy(() => import('./m14/NadiAnimation')), title: NADI_TITLE },
   'marma-layer': { C: lazy(() => import('./m14/MarmaLayer')), title: MARMA_TITLE },
   'self-marma': { C: lazy(() => import('./m14/SelfMarma')), title: SELF_MARMA_TITLE },
+  'chakra-explorer': { C: lazy(() => import('./m15/ChakraExplorer')), title: CHAKRA_EXPLORER_TITLE },
+  'energy-rising': { C: lazy(() => import('./m15/EnergyRising')), title: RISING_TITLE },
+  'correspondences-matrix': { C: lazy(() => import('./m15/CorrespondencesMatrix')), title: MATRIX_TITLE },
+  'chakra-meditation': { C: lazy(() => import('./m15/ChakraMeditation')), title: MEDITATION_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

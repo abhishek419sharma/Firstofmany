@@ -1347,7 +1347,7 @@ export const COURSE_OUTLINE: LevelOutline[] = [
           },
           {
             "id": "15.2",
-            "title": "Root to Navel: Mūlādhāra, Svādhiṣṭhāna, Maṇipūra",
+            "title": "Root to Navel: Muladhara, Svadhishthana, Manipura",
             "minutes": 11,
             "tags": [
               "yoga-tantra"
@@ -1361,7 +1361,7 @@ export const COURSE_OUTLINE: LevelOutline[] = [
           },
           {
             "id": "15.3",
-            "title": "Heart to Crown: Anāhata, Viśuddha, Ājñā, Sahasrāra",
+            "title": "Heart to Crown: Anahata, Vishuddha, Ajna, Sahasrara",
             "minutes": 12,
             "tags": [
               "yoga-tantra"

@@ -76,6 +76,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 14, Prana, Nadis & Marma.' },
   },
   {
+    id: 'seven-wheels', emblem: 'wheel', rule: { kind: 'module-complete', module: 'm15' },
+    title: { en: 'Seven Wheels' },
+    description: { en: 'Completed Module 15, The Seven Chakras.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

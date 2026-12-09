@@ -128,6 +128,12 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'Touch marma points **lightly**, in slow circles, and never press hard or strike them. **Skip marma work in pregnancy** unless a qualified practitioner guides you, and leave out any area that is injured, swollen, inflamed or has broken skin. If you have a bleeding disorder, take blood thinners, or have numb hands or feet, ask your doctor first. Stop if anything hurts.' },
     placement: 'inline',
   },
+  {
+    id: 'meditation-care',
+    title: { en: 'Go gently with meditation' },
+    text: { en: 'Meditation is safe for most people, but it can sometimes stir up **anxiety, low mood or unusual experiences**. Start with short, gentle sessions, keep your eyes open or stop if you feel distressed, and come back to the breath or to your surroundings. **Forceful breath or kundalini practices need a qualified teacher.** If you have had psychosis, severe depression, panic attacks or trauma, talk to your doctor or therapist before you start, and practise with support.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

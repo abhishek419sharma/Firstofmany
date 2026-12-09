@@ -14,5 +14,6 @@ export const HOOK_ART = [
   'two-calendars', 'spring-sniffles', 'monsoon-pakoras', 'first-hot-day',
   'three-minds', 'two-beds', 'garlic-question', 'phone-drawer',
   'singer-breath', 'blocked-nostril', 'marma-chart', 'oil-palms',
+  'rainbow-poster', 'yantra-sheet', 'evening-om', 'two-charts', 'quiet-corner',
 ] as const;
 export type HookArt = (typeof HOOK_ART)[number];

@@ -557,7 +557,10 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
     }],
     ['spice rack, turmeric open and kept', '/learn/17/2/interactive', async () => {
       await page.getByRole('button', { name: 'Turmeric', exact: true }).click();
-      await page.getByRole('button', { name: 'Add to my kitchen pharmacy' }).click();
+      // Kept in the light pass already when the dark pass comes round: add it only if it is not in the pharmacy yet.
+      const add = page.getByRole('button', { name: 'Add to my kitchen pharmacy' });
+      await page.getByRole('button', { name: /^(Add to my kitchen pharmacy|Remove from my pharmacy)$/ }).waitFor();
+      if (await add.isVisible()) await add.click();
       await expect(page.locator('.herb-kept')).toHaveText('In your kitchen pharmacy');
     }],
     ['herb cards, ashwagandha turned over', '/learn/17/3/interactive', async () => {

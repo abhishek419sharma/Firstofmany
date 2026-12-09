@@ -1626,6 +1626,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail: { en: 'Charaka Samhita, Sutrasthana ch. 4, which sorts herbs into fifty groups of ten by what they do.' },
     category: 'herbs', introducedIn: '18.4', seeAlso: ['rasayana', 'amalaki'],
   },
+  // ── Module 19 ──────────────────────────────────────────────
+  {
+    id: 'svasthavritta', sa: { deva: 'स्वस्थवृत्त', iast: 'svasthavṛtta' }, say: 'SVUS-thuh-VRIT-tuh',
+    meaning: { en: 'The regimen of the healthy: the daily and seasonal routines and good conduct that keep a healthy person well.' },
+    literal: { en: 'the conduct of the healthy' },
+    detail: { en: 'Charaka gives it four chapters near the start of his book (Sutrasthana chs 5 to 8): the quantity of food, the seasons, the urges, and the care of the senses with good conduct.' },
+    category: 'practices', introducedIn: '19.1', seeAlso: ['svastha', 'dinacharya', 'ritucharya'],
+  },
 ];
 
 export const TERMS: Record<string, GlossaryTerm> = Object.fromEntries(GLOSSARY.map((t) => [t.id, t]));

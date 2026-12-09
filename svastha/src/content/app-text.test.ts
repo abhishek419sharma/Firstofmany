@@ -22,6 +22,7 @@ import * as V15 from './visuals/m15';
 import * as V16 from './visuals/m16';
 import * as V17 from './visuals/m17';
 import * as V18 from './visuals/m18';
+import * as V19 from './visuals/m19';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
 import { FORMULAS, HERBS, HERB_BY_ID, HERB_IDS, mainCaution, onlyReassures, SPICE_IDS, VEHICLES, VEHICLE_BY_ID } from './herbs';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
@@ -250,12 +251,16 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     KITCHARI_DAY: V18.KITCHARI_DAY, KITCHARI_TEXT: V18.KITCHARI_TEXT, BOWL_DIAGRAM: V18.BOWL_DIAGRAM, SHEET_TEXT: V18.SHEET_TEXT,
   },
   '18.4': { WHEEL_TITLE: V18.WHEEL_TITLE, SPOKES: V18.SPOKES, RASAYANA_HABITS: V18.RASAYANA_HABITS, WHEEL_TEXT: V18.WHEEL_TEXT, SPOKES_DIAGRAM: V18.SPOKES_DIAGRAM },
+  '19.1': { MAP_TITLE: V19.MAP_TITLE, MAP_NODES: V19.MAP_NODES, MAP_LINKS: V19.MAP_LINKS, MAP_TEXT: V19.MAP_TEXT, TREE_DIAGRAM: V19.TREE_DIAGRAM, FIRST_DIAGRAM: V19.FIRST_DIAGRAM },
+  '19.2': { PLAN_TITLE: V19.PLAN_TITLE, PLAN_SECTIONS: V19.PLAN_SECTIONS, PLAN_TEXT: V19.PLAN_TEXT, PLAN_DIAGRAM: V19.PLAN_DIAGRAM, SHEET_TEXT: V19.SHEET_TEXT },
+  '19.3': { HABIT_TITLE: V19.HABIT_TITLE, STARTER_HABITS: V19.STARTER_HABITS, HABIT_AREAS: V19.HABIT_AREAS, HABIT_TEXT: V19.HABIT_TEXT, QUARTER_DIAGRAM: V19.QUARTER_DIAGRAM },
+  '19.4': { EXAM_TITLE: V19.EXAM_TITLE, EXAM_TEXT: V19.EXAM_TEXT, CERT_TITLE: V19.CERT_TITLE, CERT_TEXT: V19.CERT_TEXT, CERT_DIAGRAM: V19.CERT_DIAGRAM },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14, m15: V15, m16: V16, m17: V17, m18: V18 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14, m15: V15, m16: V16, m17: V17, m18: V18, m19: V19 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -898,7 +903,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'breath-pacer', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'guna-mirror', 'herb-cards', 'kitchari-builder', 'meditation-timer', 'my-plate', 'pose-player', 'quick-dosha-quiz', 'routine-builder', 'season-wheel', 'self-marma']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'breath-pacer', 'combination-checker', 'concept-map', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'final-exam', 'food-explorer', 'guna-mirror', 'habit-tracker', 'herb-cards', 'kitchari-builder', 'meditation-timer', 'my-plate', 'plan-generator', 'pose-player', 'quick-dosha-quiz', 'routine-builder', 'season-wheel', 'self-marma']);
   });
 
   it('the clock text lints cleanly', () => {

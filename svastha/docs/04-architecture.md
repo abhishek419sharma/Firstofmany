@@ -47,11 +47,12 @@ svastha/
     main.tsx  App.tsx  routes.tsx
     app/                 shell: layout, navigation, theme, folio navigator, error boundary, toasts
     pages/               Today · CourseMap · Module · Lesson · CheatSheet · Practice · Glossary · Search
-                         Cards · Me · Assessment · Plan · Exam · Certificate · Sources · Disclaimer · Welcome · NotFound
+                         Cards · Me · Assessment · Certificate · Sources · Disclaimer · Welcome · NotFound
     content/             all course data (see 03-data-schemas.md)
     engine/              pure logic, no React: gunas · simulator · agni · scoring · advice · sun · clock
                          seasons · meals · plan · srs · unlock · badges · exam · rich-text · search · random
-    store/               profile · settings · progress · cards · habits · plan · backup · migrations
+    store/               profile (with the saved plan) · settings · progress (with exam attempts and the certificate)
+                         · cards · habits · backup · migrations
     interactives/        one component per interactive, grouped by module (m01/, m02/…), pure rules in a logic
                          file beside them (unit-tested); ids.ts (built ids, allowed props) · registry.tsx
     diagrams/            SVG components grouped by module (m01.tsx…), shared drawing styles in kit.ts · registry.tsx
@@ -76,14 +77,13 @@ svastha/
 | `/learn/:module` | Module overview: goal, lessons, interactives, cheat sheet, badge |
 | `/learn/:module/:lesson/:folio?` | A lesson folio. Slugs: `hook`, `concept`, `concept-2`, `interactive`, `for-you`, `try-today`, `evidence`, `takeaways`, `quiz-1`…`quiz-5`, `complete` (no slug = title folio) |
 | `/learn/:module/cheat-sheet` | Printable one-page cheat sheet |
-| `/practice`, `/practice/:tool` | Tools outside lessons: Dosha Clock, Season Wheel, Breath Pacer, Meditation Timer, Pose Player, Food Explorer, Combination Checker, both simulators, My Plate |
+| `/practice`, `/practice/:tool` | Tools outside lessons: Dosha Clock, Season Wheel, Breath Pacer, Meditation Timer, Pose Player, Food Explorer, Combination Checker, both simulators, My Plate, and from Module 19 the Concept Map, Plan Generator, Habit Tracker and Final Exam |
 | `/glossary`, `/glossary/:term` | Glossary, with A–Z, category filter and Devanagari or IAST search |
 | `/search?q=` | Site-wide search |
 | `/cards` | Flashcard review |
 | `/me` | Profile, results, badges, habits, settings, export and import |
 | `/me/assessment` | Full Prakriti and Vikriti assessment |
-| `/me/plan` | Personal plan (capstone) |
-| `/exam`, `/certificate` | Final exam and certificate |
+| `/certificate` | The learner's certificate on a page of its own, to print landscape or save as a PDF. The plan generator (lesson 19.2), the final exam (19.4) and the certificate form (19.4) are lesson tools; the plan prints after the Module 19 cheat sheet |
 | `/sources`, `/disclaimer`, `/about` | Sources and further reading, disclaimer, about |
 
 Navigation is a bottom tab bar on phones (Learn · Today · Practice · Glossary · Me) and a side rail on wide screens, where Sanskrit glosses also sit in the margin. Moving between folios moves focus to the folio heading and announces "Folio 3 of 14". Back and forward work as expected because each folio is a URL.
@@ -92,7 +92,7 @@ Navigation is a bottom tab bar on phones (Learn · Today · Practice · Glossary
 
 ## 4. State and storage
 
-- **Stores.** One Zustand store per slice (`profile`, `settings`, `progress`, `cards`, `habits`, `plan`). Each persists to its own `localStorage` key with a `version` and a `migrate` function, so a schema change never loses data.
+- **Stores.** One Zustand store per slice (`profile`, `settings`, `progress`, `cards`, `habits`); the saved plan lives in the profile, and exam attempts and the certificate in progress. Each persists to its own `localStorage` key with a `version` and a `migrate` function, so a schema change never loses data.
 - **Derived state is never stored.** Whether a lesson is locked, the personal focus dosha, today's season and badge eligibility are computed from stored facts, so they cannot drift out of date.
 - **Several tabs.** A `storage` event listener reloads a slice when another tab changes it.
 - **When storage fails** (private browsing, a full disk): the app keeps working in memory and shows a quiet banner suggesting an export.
@@ -287,6 +287,7 @@ Code: `src/engine/routine.ts` (tested in `routine.test.ts`).
 - **Routine:** dinacharya steps from Module 11, timed from the wake and sleep times and adapted to the dosha.
 - **7-day meals:** dishes are filtered by diet and meal, then scored: food advice for the focus (largest weight), a seasonal fit bonus, a variety penalty (no dish twice within 3 days, no grain twice in a day) and a taste-balance bonus that aims for all six tastes across each day. The planner fills the week greedily, breaking ties with a seeded random generator, so the same inputs and seed always give the same plan. "Regenerate" changes the seed. Swaps the learner makes are saved as edits and kept when the plan is regenerated.
 - **Practices:** a breath practice, a pose sequence and a meditation for the dosha, with minutes and times. **Seasonal tweaks:** a few changes for each season, with the next junction dated.
+- **As built (Module 19):** the routine is the learner's saved one from lesson 11.4, or one suggested from the wake and sleep times. Each part of each meal is chosen with its own seeded generator, so swapping one dish never reshuffles the rest of the week, and a swap back to the menu's own choice is not kept as a swap. "New menu" changes the seed and keeps the swaps; "Undo my swaps" clears them. The learner chooses the kitchen (Indian or global), which of the five sections show, and one line of intention. The plan is saved in the profile and prints on a page of its own after the Module 19 cheat sheet; until it is saved, the general plan prints there.
 
 ### 7.10 Flashcards (SM-2)
 
@@ -303,6 +304,7 @@ Cards come from lesson takeaways and glossary terms and become due after the les
 
 - **Draw:** 40 of about 120 bank questions, by level in proportion to lesson count (8 · 6 · 7 · 4 · 6 · 7 · 2), avoiding questions from the previous attempt where possible.
 - **Pass mark:** 70 % (28 of 40). Retake any time with a fresh draw. Results show every explanation.
+- **As built:** the bank is every quiz question marked for the exam, 178 across the course and at least three times each level's share, so every level's places always fill. One question shows at a time, with no marking until the end; answers are kept in the tab (session storage) until the exam is finished, so a reload carries on. The result shows the score by level and every question with its explanations, and the attempt (questions, answers, score) is saved in progress.
 - **Certificate:** the learner's name, the date and a locally generated serial. It reads "Certificate of completion. Svastha is an educational course; this is not a professional or medical qualification." It downloads as a PNG (the SVG design drawn onto a canvas, with fonts embedded) and as a PDF through print. There is no verification server, and the page says so.
 
 ---
@@ -367,6 +369,8 @@ Only the first-load budget is enforced automatically; the others are targets, ch
 | **Print** | Every cheat sheet fits on one page |
 | **Browsers** | Chromium in CI on every push; WebKit and Firefox smoke tests before each phase hand-off |
 | **Content accuracy** | A checklist per module before hand-off: tags present, citations checked, no invented quotes or verse numbers, safety notes present, anchors respected. Anything uncertain is listed in the phase report |
+
+- **As built (final quality pass):** the end-to-end suite plays every interactive with the mouse and the keyboard, so the planned component tests were folded into it; the unit tests cover the logic behind the interactives. The 375 px crawl visits every folio of all 83 lessons and every module page, cheat sheet, practice tool, glossary entry and search it lists, in light and in dark, and fails on a console error, sideways scrolling, raw markup, a missing or broken page, or unfinished text (an "in preparation" note or a placeholder). The light pass then opens every internal link on those pages that it has not already visited. axe runs on 411 pages in both themes. Every cheat sheet and the certificate are printed to PDF and their pages counted: one page, or the sheet and then the learner's own page in Modules 9, 17, 18 and 19. Only Chromium runs: WebKit and Firefox are not installed where the course is built, and there is no CI until there is a host.
 
 ---
 

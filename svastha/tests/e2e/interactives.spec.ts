@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { RESULTS, seed, watchErrors } from './helpers';
 
@@ -2229,5 +2230,306 @@ test('rasayana wheel: a tick joins the habits and the Today page, fills the jar,
   await expect(page.locator('.wheel-listed')).toHaveCount(0);
   await page.goto('/');
   await expect(page.locator('.habit-list label').filter({ hasText: 'In bed by about ten' })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+/** Accessibility problems (axe, WCAG 2.1 AA) on the page as it stands, in light and then dark. */
+async function axeBothWays(page: Page, label: string): Promise<string[]> {
+  const found: string[] = [];
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    // @axe-core/playwright types against its own copy of playwright-core; the page is the same object.
+    const { violations } = await new AxeBuilder({ page: page as never }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    for (const v of violations) found.push(`${label} (${scheme}): ${v.id} (${v.impact}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
+  }
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
+  return found;
+}
+
+/** Answer the exam question on screen (the first choice, or the order as it stands), then move on. */
+async function answerExamQuestion(page: Page, button: string) {
+  const selects = page.locator('.match select');
+  if (await selects.count()) {
+    for (const s of await selects.all()) await s.selectOption({ index: 1 });
+  } else if (!(await page.locator('.order-list').count())) {
+    await page.locator('.opts button.opt').first().click();
+  }
+  await page.getByRole('button', { name: button }).click();
+}
+
+test('concept map: twenty-one topics in a chain, each with what it builds on and leads to, its lessons and its flashcards', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/19/1/interactive');
+  const panel = page.locator('.map-panel');
+  const name = panel.locator('.map-name');
+  await expect(page.locator('.map-node')).toHaveCount(21);
+  await expect(page.locator('.map-key li')).toHaveCount(7);
+  await expect(page.locator('.map-progress')).toHaveText('Topics with every lesson complete: 0 of 21');
+  // The chain starts at health: nothing before it.
+  await expect(name).toHaveText('Health svastha');
+  await expect(page.getByRole('button', { name: '1. Health' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Previous topic' })).toBeDisabled();
+  await expect(panel.locator('.map-lessons li')).toHaveCount(4);
+  // A topic chosen on the map: its level, what it builds on and leads to, and a way along the chain.
+  await page.getByRole('button', { name: '9. Imbalance to illness' }).click();
+  await expect(page.getByRole('button', { name: '9. Imbalance to illness' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: '1. Health' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(panel.locator('> .label').first()).toHaveText('Topic 9 of 21 · Level 2: Inner Workings');
+  await expect(panel.locator('.map-links dt')).toHaveText(['Builds on', 'Leads to']);
+  await panel.locator('.map-links').getByRole('button', { name: 'Tissues and ojas' }).click();
+  await expect(name).toHaveText('Tissues and ojas dhātu');
+  await expect(panel.locator('.map-lessons a')).toHaveText([/^6\.1 /, /^6\.2 /, /^6\.3 /, /^6\.4 /]);
+  // Its flashcards, made from the takeaways of those lessons.
+  await panel.getByRole('button', { name: 'Flashcards from these lessons' }).click();
+  const cards = panel.locator('.map-cards');
+  await expect(cards.locator('.label')).toHaveText(/^Card 1 of \d+ · 6\.1$/);
+  const front = await cards.locator('.fc-prompt').textContent();
+  await cards.getByRole('button', { name: 'Show the answer' }).click();
+  await expect(cards.locator('.fc-prompt')).not.toHaveText(front!);
+  await cards.getByRole('button', { name: 'Next card' }).click();
+  await expect(cards.locator('.label')).toHaveText(/^Card 2 of \d+ · 6\.\d$/);
+  // The keyboard chooses a topic too, and Next topic walks the chain.
+  await page.getByRole('button', { name: '12. When and how to eat' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(name).toHaveText('When and how to eat');
+  await page.getByRole('button', { name: '20. Cleansing and renewal' }).focus();
+  await page.keyboard.press(' ');
+  await expect(name).toHaveText('Cleansing and renewal rasāyana');
+  await page.getByRole('button', { name: 'Next topic' }).click();
+  await expect(name).toHaveText('Your plan svasthavṛtta');
+  await expect(page.getByRole('button', { name: 'Next topic' })).toBeDisabled();
+  expect(await axeBothWays(page, 'concept map')).toEqual([]);
+  // Lessons 1.1 to 1.4 complete: the first topic is ticked and counted.
+  await page.evaluate(() => {
+    const done = { status: 'completed', attempts: [], mastered: false, completedAt: '2026-12-01T09:00:00.000Z' };
+    localStorage.setItem('svastha:progress', JSON.stringify({ state: { lessons: { '1.1': done, '1.2': done, '1.3': done, '1.4': done } }, version: 1 }));
+  });
+  await page.goto('/practice/concept-map');
+  await expect(page.locator('.map-progress')).toHaveText('Topics with every lesson complete: 1 of 21');
+  await expect(page.getByRole('button', { name: '1. Health, All its lessons are complete' })).toBeVisible();
+  await expect(page.locator('.map-tick')).toHaveCount(1);
+  await expect(panel.locator('.map-done')).toHaveText('All its lessons are complete');
+  expect(errors).toEqual([]);
+});
+
+test('plan generator: built from the profile, a swap kept through a new menu, sections hidden, an intention, and the plan on the cheat sheet', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/19/2/interactive');
+  // No result yet: general guidance, with the quick quiz offered.
+  await expect(page.locator('.plan-basis')).toHaveText(/^General guidance, in [a-z ]+\.$/);
+  await expect(page.locator('.plan-ix > .note-box')).toContainText('Take the Quick Dosha Quiz');
+  await expect(page.locator('.plan-sec h2')).toHaveText(['Daily routine', 'Seven days of meals', 'Practices', /This season: /, 'Habits']);
+  // Today is chosen; another day can be.
+  const days = page.getByRole('group', { name: 'Days of the week' });
+  await expect(days.locator('button')).toHaveCount(7);
+  await expect(days.locator('button.is-today')).toHaveAttribute('aria-pressed', 'true');
+  await days.getByRole('button', { name: 'Friday' }).click();
+  await expect(page.locator('.plan-day-name')).toHaveText('Friday');
+  await expect(days.getByRole('button', { name: 'Friday' })).toHaveAttribute('aria-pressed', 'true');
+  // Swap a dish: the menu says what came in, marks it, and offers to undo.
+  const status = page.locator('.plan-status');
+  const firstDish = page.locator('.plan-dishes li').first();
+  const before = (await firstDish.locator('.plan-dish').textContent())!.trim();
+  await page.getByRole('button', { name: `Swap ${before}` }).click();
+  await expect(status).toHaveText(/^Breakfast: .+$/);
+  const swappedIn = (await status.textContent())!.replace('Breakfast: ', '');
+  expect(swappedIn).not.toBe(before);
+  await expect(firstDish.locator('.plan-dish')).toHaveText(`${swappedIn} · your swap`);
+  // A new menu keeps the swap; undo puts the menu's own choice back.
+  await page.getByRole('button', { name: 'New menu' }).click();
+  await expect(status).toHaveText('A new menu. Your swaps are kept.');
+  await expect(firstDish.locator('.plan-dish')).toHaveText(`${swappedIn} · your swap`);
+  await page.getByRole('button', { name: 'Undo my swaps' }).click();
+  await expect(status).toHaveText('Your swaps are undone.');
+  await expect(page.locator('.plan-swapped')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Undo my swaps' })).toHaveCount(0);
+  // The global kitchen gives another menu.
+  const indian = await page.locator('.plan-meals').textContent();
+  await page.getByRole('group', { name: 'Kitchen' }).getByRole('button', { name: 'Global' }).click();
+  await expect(page.locator('.plan-meals')).not.toHaveText(indian!);
+  // Hide a section, add an intention: both are kept.
+  await page.getByRole('checkbox', { name: 'Habits' }).uncheck();
+  await expect(page.locator('.plan-sec h2')).toHaveText(['Daily routine', 'Seven days of meals', 'Practices', /This season: /]);
+  await page.getByLabel('My intention').fill('To sleep by ten and wake rested');
+  await expect(page.locator('.plan-intention')).toHaveText('My intention To sleep by ten and wake rested');
+  await expect(page.locator('.plan-saved')).toHaveText('Saved on this device.');
+  await page.reload();
+  await expect(page.getByLabel('My intention')).toHaveValue('To sleep by ten and wake rested');
+  await expect(page.getByRole('checkbox', { name: 'Habits' })).not.toBeChecked();
+  await expect(page.getByRole('group', { name: 'Kitchen' }).getByRole('button', { name: 'Global' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await axeBothWays(page, 'plan generator')).toEqual([]);
+  // With a result, the plan says what it is built for, and why.
+  await withProfile(page, { results: RESULTS, diet: 'vegetarian' });
+  await expect(page.locator('.plan-basis')).toHaveText(/^Built for Vata, in [a-z ]+\. Your current state shows Vata running high, so the plan calms it first\.$/);
+  await expect(page.locator('.plan-ix > .note-box')).toHaveCount(0);
+  await expect(page.locator('.plan-controls')).toContainText('Diet: Vegetarian (with dairy).');
+  await expect(page.locator('.plan-pairs').first().locator('dd').first()).toHaveText('Slow breathing, alternate-nostril breathing');
+  // The cheat sheet carries the same plan, without the hidden section.
+  await page.getByRole('link', { name: 'Print or save as PDF' }).click();
+  await expect(page).toHaveURL(/\/learn\/19\/cheat-sheet$/);
+  const sheet = page.locator('.no-print .sheet-plan');
+  await expect(sheet.locator('.plan-intention')).toHaveText('My intention To sleep by ten and wake rested');
+  await expect(sheet.locator('h3')).toHaveText(['Daily routine', 'Seven days of meals', 'Practices', /This season: /]);
+  await expect(sheet).not.toContainText('Your full plan prints here');
+  // The same tool, on its own in the practice section.
+  await page.goto('/practice/plan-generator');
+  await expect(page.getByLabel('My intention')).toHaveValue('To sleep by ten and wake rested');
+  expect(errors).toEqual([]);
+});
+
+test('habit tracker: starter habits, a tick today, an anchor, a pause, a habit of your own, and the same habits on Today', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/19/3/interactive');
+  await expect(page.locator('.habit-ix > .note-box')).toHaveText('No habits yet. Choose one or two to start with: agni, sleep and routine first.');
+  await expect(page.locator('.habit-starters li')).toHaveCount(8);
+  await expect(page.locator('.habit-week')).toHaveText(/^Week of \d{1,2} \w{3} to \d{1,2} \w{3}$/);
+  // A starter habit, added and ticked today; days to come wait.
+  await page.getByRole('button', { name: 'Add: Six slow breaths' }).click();
+  await expect(page.locator('.habit-starters li', { hasText: 'Six slow breaths' }).locator('.habit-in')).toHaveText('In your list');
+  const card = page.locator('.habit-card', { hasText: 'Six slow breaths' });
+  await expect(card.getByRole('link', { name: 'From Lesson 3.4' })).toBeVisible();
+  await expect(card.locator('.habit-stats')).toHaveText('No streak yet · 0 of 7 this week');
+  await expect(card.locator('.habit-nudge')).toHaveText('Start small: the smallest version of a habit still counts.');
+  const week = card.getByRole('group', { name: 'Six slow breaths' });
+  await expect(week.locator('input')).toHaveCount(7);
+  for (const box of await week.locator('.is-today ~ label input').all()) await expect(box).toBeDisabled();
+  await week.locator('.is-today input').check();
+  await expect(card.locator('.habit-stats')).toHaveText('1 day · 1 of 7 this week');
+  await expect(card.locator('.habit-nudge')).toHaveText('Done today.');
+  // Tied to something already done every day.
+  await card.locator('.habit-anchor summary').click();
+  await card.getByLabel('After I…').fill('brush my teeth');
+  await card.getByLabel('After I…').press('Enter');
+  await expect(card.locator('.habit-anchor summary')).toHaveText('After I brush my teeth');
+  // Last week, and back.
+  const heading = await page.locator('.habit-week').textContent();
+  await page.getByRole('button', { name: 'Previous week' }).click();
+  await expect(page.locator('.habit-week')).not.toHaveText(heading!);
+  await expect(card.locator('.habit-stats')).toHaveText('1 day');
+  await page.getByRole('button', { name: 'Back to this week' }).click();
+  await expect(page.locator('.habit-week')).toHaveText(heading!);
+  await expect(page.getByRole('button', { name: 'Next week' })).toBeDisabled();
+  // Paused and resumed, with its ticks kept.
+  await page.getByRole('button', { name: 'Pause: Six slow breaths' }).click();
+  await expect(page.locator('.habit-card')).toHaveCount(0);
+  await expect(page.locator('.habit-paused li')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Resume: Six slow breaths' }).click();
+  await expect(card.locator('.habit-stats')).toHaveText('1 day · 1 of 7 this week');
+  // A habit of the learner's own, removed and brought back.
+  await page.getByLabel('Your own habit').fill('A ten-minute walk after dinner');
+  await page.getByRole('button', { name: 'Add my habit' }).click();
+  await expect(page.locator('.habit-card .habit-name')).toHaveText(['Six slow breaths', 'A ten-minute walk after dinner']);
+  await expect(page.getByLabel('Your own habit')).toHaveValue('');
+  await page.getByRole('button', { name: 'Pause: A ten-minute walk after dinner' }).click();
+  await page.getByRole('button', { name: 'Remove: A ten-minute walk after dinner' }).click();
+  await expect(page.locator('.habit-paused')).toHaveCount(0);
+  await page.locator('.toast').getByRole('button', { name: 'Undo' }).click();
+  await expect(page.locator('.habit-paused li')).toHaveText(/^A ten-minute walk after dinner/);
+  expect(await axeBothWays(page, 'habit tracker')).toEqual([]);
+  // The same habits on the Today page, ticked for today.
+  await page.goto('/');
+  const habit = page.locator('.habit-list label').filter({ hasText: 'Six slow breaths' });
+  await expect(habit.locator('input')).toBeChecked();
+  await expect(page.locator('.habit-list label').filter({ hasText: 'A ten-minute walk after dinner' })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('final exam: forty questions from every level, kept in the tab, marked at the end with every explanation, and recorded', async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors = watchErrors(page);
+  await page.goto('/learn/19/4/interactive');
+  await page.getByRole('button', { name: 'Start the exam' }).click();
+  const top = page.locator('.exam-top');
+  await expect(top.locator('.label')).toHaveText('Question 1 of 40 · Level 1: Foundations');
+  await expect(top).toBeFocused();
+  expect(await axeBothWays(page, 'exam question')).toEqual([]);
+  // An answer is kept: back to it, and after a reload in the same tab.
+  await answerExamQuestion(page, 'Next question');
+  await expect(top.locator('.label')).toHaveText('Question 2 of 40 · Level 1: Foundations');
+  await expect(top).toBeFocused();
+  await page.getByRole('button', { name: 'Previous question' }).click();
+  await expect(top.locator('.label')).toHaveText('Question 1 of 40 · Level 1: Foundations');
+  await expect(page.locator('.exam-q .opt[aria-pressed="true"], .exam-q .match select, .exam-q .order-list').first()).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.exam-resume')).toContainText('You have an exam under way in this tab: 1 of 40 answered.');
+  await page.getByRole('button', { name: 'Carry on with your exam' }).click();
+  await expect(top.locator('.label')).toHaveText('Question 1 of 40 · Level 1: Foundations');
+  // Every question, in course order, to the end.
+  const levels: number[] = [];
+  for (let i = 0; i < 40; i++) {
+    const label = (await top.locator('.label').textContent())!;
+    expect(label).toMatch(new RegExp(`^Question ${i + 1} of 40 · Level \\d: `));
+    levels.push(Number(label.match(/Level (\d)/)![1]));
+    await answerExamQuestion(page, i === 39 ? 'Finish and see my result' : 'Next question');
+  }
+  expect([...levels].sort((a, b) => a - b)).toEqual(levels);
+  expect([1, 2, 3, 4, 5, 6, 7].map((n) => levels.filter((x) => x === n).length)).toEqual([8, 6, 7, 4, 6, 7, 2]);
+  // The result: the verdict takes the focus, then the score by level and every question explained.
+  const verdict = page.locator('.exam-verdict');
+  await expect(verdict).toBeFocused();
+  await expect(verdict).toHaveText(/^\s*(Passed: \d+ of 40, \d+%\.|Not this time: \d+ of 40, \d+%\. You need 28 to pass\.)$/);
+  await expect(page.locator('.exam-levels li')).toHaveCount(7);
+  await expect(page.locator('.exam-level-score')).toHaveText([/ of 8$/, / of 6$/, / of 7$/, / of 4$/, / of 6$/, / of 7$/, / of 2$/]);
+  await page.locator('.exam-review summary').click();
+  await expect(page.locator('.exam-review-list > li')).toHaveCount(40);
+  const right = await page.locator('.exam-review-list > li.is-right').count();
+  expect(right + (await page.locator('.exam-review-list > li.is-wrong').count())).toBe(40);
+  await expect(verdict).toContainText(`${right} of 40`);
+  expect(await axeBothWays(page, 'exam result')).toEqual([]);
+  // Recorded: the attempt is listed, and a fresh draw starts from the first question.
+  await expect(page.locator('.exam-attempts li')).toHaveText([new RegExp(`^\\d{1,2} \\w+ \\d{4}: ${right} of 40 · (passed|not passed)$`)]);
+  await page.getByRole('button', { name: 'Take a fresh exam' }).click();
+  await expect(top.locator('.label')).toHaveText('Question 1 of 40 · Level 1: Foundations');
+  expect(errors).toEqual([]);
+});
+
+test('certificate: locked until the exam is passed, then made with the learner\'s name, saved as a PNG and printed landscape on one page', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/19/4/interactive-2');
+  await expect(page.locator('.cert-locked')).toHaveText('Pass the final exam to unlock your certificate. Final exam');
+  await page.goto('/certificate');
+  await expect(page.locator('.cert-page .note-box')).toHaveText('Pass the final exam to unlock your certificate. Final exam');
+  // A passed attempt on record.
+  await page.evaluate(() => {
+    const ids = Array.from({ length: 40 }, (_, i) => `q${i}`);
+    const attempt = { at: '2026-12-09T08:00:00.000Z', questionIds: ids, answers: ids.map(() => '0'), score: 33, passed: true };
+    localStorage.setItem('svastha:progress', JSON.stringify({ state: { exam: { attempts: [attempt] } }, version: 1 }));
+  });
+  await page.goto('/learn/19/4/interactive-2');
+  const field = page.getByLabel('Your name, as it should appear');
+  await expect(page.getByRole('button', { name: 'Make my certificate' })).toBeDisabled();
+  await field.fill('  Asha   Rao ');
+  await page.getByRole('button', { name: 'Make my certificate' }).click();
+  await expect(page.locator('.cert-ready')).toHaveText('Your certificate is ready.');
+  const art = page.getByRole('img', { name: /^Certificate of completion for Asha Rao, dated / });
+  const alt = (await art.getAttribute('aria-label'))!;
+  expect(alt).toMatch(/^Certificate of completion for Asha Rao, dated \d{1,2} \w+ \d{4}, serial SV-\d{4}-[0-9A-Z]{3}-[0-9A-Z]{4}\.$/);
+  await expect(art).toContainText('Asha Rao');
+  await expect(art).toContainText('not a professional or medical qualification');
+  expect(await axeBothWays(page, 'certificate')).toEqual([]);
+  // A PNG at twice the size, drawn on this device.
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download as PNG' }).click()]);
+  expect(download.suggestedFilename()).toBe('svastha-certificate.png');
+  const png = await (await download.createReadStream()).toArray().then((chunks) => Buffer.concat(chunks as Buffer[]));
+  expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([2246, 1588]);
+  // Its own page prints landscape, on one page.
+  await page.getByRole('link', { name: 'Open the printable certificate' }).click();
+  await expect(page).toHaveURL(/\/certificate$/);
+  await expect(page.getByRole('img', { name: alt })).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  const pdf = (await page.pdf({ printBackground: true, preferCSSPageSize: true })).toString('latin1');
+  expect((pdf.match(/\/Type\s*\/Page(?!s)/g) ?? []).length).toBe(1);
+  const [, , w, h] = pdf.match(/\/MediaBox\s*\[([^\]]+)\]/)![1]!.trim().split(/\s+/).map(Number);
+  expect(w).toBeGreaterThan(h!);
+  await page.emulateMedia({ media: 'screen' });
+  // The name can change; the date stays.
+  await page.goto('/learn/19/4/interactive-2');
+  await page.getByRole('button', { name: 'Change the name' }).click();
+  await expect(field).toHaveValue('Asha Rao');
+  await field.fill('Asha R. Rao');
+  await page.getByRole('button', { name: 'Make my certificate' }).click();
+  const date = alt.match(/dated (.+), serial/)![1]!;
+  await expect(page.getByRole('img', { name: new RegExp(`^Certificate of completion for Asha R\\. Rao, dated ${date}, serial `) })).toBeVisible();
   expect(errors).toEqual([]);
 });

@@ -18,5 +18,6 @@ export const DIAGRAM_IDS = [
   'dosha-practice-dial', 'surya-cycle', 'sequence-strips', 'breath-ratios', 'meditation-styles',
   'plant-to-effect', 'spice-energetics', 'herb-drawings', 'triphala-fruits', 'formula-ratios',
   'two-paths', 'panchakarma-phases', 'kitchari-bowl', 'rasayana-spokes',
+  'course-tree', 'first-things-first', 'plan-parts', 'quarter-ladder', 'certificate-parts',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

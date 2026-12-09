@@ -2341,6 +2341,204 @@ html[data-theme="dark"] {
   .wheel-listed .icon { width: 1em; height: 1em; vertical-align: -.12em; }
   .wheel-listed .btn { min-height: 36px; font-size: .875rem; }
 
+  /* A button that reads as a link, inside running text. */
+  .link-btn { font: inherit; color: var(--indigo); background: none; border: 0; padding: 2px 0; margin: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; min-height: 24px; }
+  .link-btn:hover { text-decoration-thickness: 2px; }
+  .link-btn:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; border-radius: 3px; }
+
+  /* Pairs of a label and its text, a row each. */
+  .plan-pairs { margin: 6px 0 0; display: grid; gap: 8px; }
+  .plan-pairs > div { display: grid; gap: 1px; }
+  @media (min-width: 520px) { .plan-pairs > div { grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; } }
+  .plan-pairs dt { font-weight: 600; }
+  .plan-pairs dd { margin: 0; line-height: 1.45; overflow-wrap: break-word; }
+  .plan-pairs ul { margin: 2px 0 0; padding-left: 1.1em; }
+  .plan-pairs li { margin: 0 0 4px; }
+
+  /* Plan generator: the choices, then the plan as a document of sections. */
+  .plan-basis { margin: 6px 0 10px; line-height: 1.5; }
+  .plan-ix > .note-box { margin: 0 0 12px; }
+  .plan-controls { display: grid; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-sunk); }
+  .plan-controls .hint { margin: 0; }
+  .plan-show { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .plan-show legend { padding: 0; margin: 0 0 2px; }
+  .plan-show { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); column-gap: 12px; }
+  .plan-show .check { min-height: 40px; }
+  .plan-intention-field .input { max-width: 40em; }
+  .plan-doc { margin-top: 18px; display: grid; gap: 4px; }
+  .plan-intention { margin: 0 0 8px; padding: 10px 14px; border-left: 4px solid var(--d, var(--indigo)); background: var(--surface); border-radius: 0 8px 8px 0; font: 400 1.1rem/1.45 var(--f-display); }
+  .plan-intention .label { display: block; margin: 0 0 2px; font-family: var(--f-body); }
+  .plan-sec { padding: 14px 0 16px; border-top: 1px solid var(--line); }
+  .plan-sec h2 { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; margin: 0 0 4px; }
+  .plan-sec h2 .icon { color: var(--d-text, var(--indigo)); }
+  .plan-sec > .hint { margin: 0 0 8px; }
+  .plan-routine { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 2px; }
+  .plan-routine li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 8px; margin: 0; padding: 4px 0; line-height: 1.4; }
+  .plan-time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-muted); }
+  .plan-start { font-weight: 600; color: var(--neem); }
+  .plan-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 4px 0 10px; }
+  .plan-days button { font: 600 .8125rem/1.1 var(--f-body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 8px; min-height: 44px; padding: 4px 0; cursor: pointer; }
+  .plan-days button.is-today { border-color: var(--indigo); }
+  .plan-days button[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--on-solid); }
+  .plan-days button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+  .plan-day-name { font-size: 1.05rem; margin: 0 0 6px; }
+  .plan-meals { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .plan-meal { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .plan-meal-name { display: block; font: 600 .75rem/1.3 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--sandal-text); margin: 0 0 4px; }
+  .plan-dishes { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .plan-dishes li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; margin: 0; }
+  .plan-dish { min-width: 0; line-height: 1.4; overflow-wrap: break-word; }
+  .plan-swapped { font-size: .875rem; color: var(--ink-muted); }
+  .plan-swap { min-height: 40px; font-size: .875rem; }
+  .plan-menu-actions { margin: 12px 0 0; }
+  .plan-status { margin: 6px 0 0; min-height: 1.4em; font-size: .9375rem; color: var(--ink-muted); }
+  .plan-junction { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--turmeric-tint); line-height: 1.45; }
+  .plan-habits { margin: 4px 0 0; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.4; }
+  .plan-habits li { margin: 0; }
+  .plan-print { display: grid; justify-items: start; gap: 6px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .plan-print .hint, .plan-print p { margin: 0; }
+  .plan-saved { display: inline-flex; align-items: center; gap: 6px; color: var(--neem); }
+  .plan-saved .icon { width: 1.1em; height: 1.1em; }
+
+  /* The week's menu as a table: a row a day; on a phone, each day is a block with its meals labelled. */
+  .plan-menu-table { width: 100%; border-collapse: collapse; font-size: .875rem; margin: 6px 0; }
+  .plan-menu-table th, .plan-menu-table td { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid var(--line); line-height: 1.35; overflow-wrap: break-word; }
+  .plan-menu-table thead th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sandal-text); }
+  .plan-menu-table tbody th { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 560px) {
+    .plan-menu-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .plan-menu-table, .plan-menu-table tbody, .plan-menu-table tr, .plan-menu-table th, .plan-menu-table td { display: block; }
+    .plan-menu-table tr { padding: 6px 0; border-bottom: 1px solid var(--line); }
+    .plan-menu-table tbody th, .plan-menu-table td { border: 0; padding: 1px 0; white-space: normal; }
+    .plan-menu-table td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--sandal-text); }
+  }
+  /* The plan on the cheat sheet: one column, each part under the last. */
+  .sheet-personal.sheet-plan { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
+  .sheet-plan h3 { font-size: 1rem; margin: 0 0 2px; }
+  .sheet-plan > div > p { margin: 0 0 4px; }
+  .sheet-plan .plan-intention { margin: 6px 0 0; font-size: 1rem; }
+  .sheet-plan .sheet-foot { margin-top: 4px; }
+
+  /* Concept map: the chain of topics beside the panel for the chosen one. */
+  .map-progress { margin: 4px 0 10px; font-weight: 600; }
+  .map-layout { display: grid; gap: 14px; align-items: start; }
+  @media (min-width: 760px) { .map-layout { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); } }
+  .map-svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; overflow: visible; }
+  .map-chain { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .map-cross { fill: none; stroke: var(--indigo); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: .75; }
+  .map-node { cursor: pointer; outline: none; }
+  .map-hit { fill: transparent; stroke: none; }
+  .map-ring { fill: none; stroke: var(--lv); stroke-width: 2.5; opacity: 0; }
+  .map-node.is-linked .map-ring { opacity: .5; stroke-dasharray: 3 3; }
+  .map-node.is-active .map-ring { opacity: 1; stroke-dasharray: none; }
+  .map-node:focus-visible .map-ring { opacity: 1; stroke: var(--indigo); stroke-width: 3; stroke-dasharray: none; }
+  .map-node:hover .map-dot { filter: brightness(1.12); }
+  .map-dot { fill: var(--lv); stroke: var(--surface); stroke-width: 2; }
+  .map-num { fill: var(--on-solid); font: 700 13px var(--f-body); pointer-events: none; }
+  /* A halo the colour of the page keeps each name readable where the chain runs behind it. */
+  .map-label { fill: var(--ink); font: 400 11px var(--f-body); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .map-node.is-active .map-label { font-weight: 700; }
+  .map-tick circle { fill: var(--neem); stroke: var(--surface); stroke-width: 1.5; }
+  .map-tick path { fill: none; stroke: var(--on-solid); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .map-panel { min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-top: 5px solid var(--lv, var(--indigo)); border-radius: 10px; background: var(--surface); scroll-margin: 12px; }
+  .map-panel > .label { margin: 0 0 2px; }
+  .map-name { font-size: 1.35rem; margin: 0 0 6px; }
+  .map-name .iast { font-weight: 400; font-size: 1rem; color: var(--ink-muted); }
+  .map-panel > p { line-height: 1.5; }
+  .map-done { display: flex; align-items: center; gap: 6px; color: var(--neem); font-weight: 600; margin: 4px 0; }
+  .map-done .icon { width: 1.1em; height: 1.1em; }
+  .map-links { margin: 10px 0; }
+  .map-lessons { list-style: none; padding: 0; margin: 2px 0 8px; display: grid; gap: 2px; }
+  .map-lessons li { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 32px; }
+  .map-lessons .icon { color: var(--neem); }
+  .map-cards-open { margin: 2px 0 0; }
+  .map-cards { margin: 8px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--paper-sunk); }
+  .map-cards .label { margin: 0 0 4px; }
+  .map-cards .fc-prompt { font-size: 1.1rem; margin: 0 0 10px; max-width: none; }
+  .map-walk { justify-content: space-between; margin-top: 12px; }
+  .map-key-title { margin: 14px 0 4px; }
+  .map-key { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .875rem; }
+  .map-key li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+  .map-swatch { display: inline-block; flex: none; width: .9em; height: .9em; border-radius: 50%; }
+
+  /* Habit tracker: the week, a card for each habit, starters to add, and habits put away. */
+  .habit-weeknav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+  .habit-weeknav .btn { min-width: 44px; }
+  .habit-week { margin: 0; text-align: center; }
+  .habit-this-week { margin: -4px 0 8px; text-align: center; }
+  .habit-ix .habit-list { gap: 10px; }
+  .habit-card { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .habit-name { margin: 0; font-weight: 600; line-height: 1.35; }
+  .habit-card > .hint { font-size: .8125rem; }
+  .habit-anchor { margin: 6px 0 8px; font-size: .9375rem; }
+  .habit-anchor summary { cursor: pointer; color: var(--indigo); min-height: 32px; display: flex; align-items: center; }
+  .habit-anchor .food-field { margin-top: 6px; }
+  .habit-anchor .hint { margin: 4px 0 0; }
+  .habit-days { margin: 4px 0 0; }
+  .habit-stats { margin: 6px 0 0; font-size: .875rem; font-weight: 600; }
+  .habit-nudge { margin: 2px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--ink-muted); }
+  .habit-pause { min-height: 36px; font-size: .875rem; margin-top: 4px; }
+  .habit-sub { margin: 18px 0 6px; }
+  .habit-starters { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .habit-starters li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .habit-area { flex-basis: 100%; font: 600 .6875rem/1.3 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--sandal-text); }
+  .habit-starter-name { flex: 1 1 10em; min-width: 0; line-height: 1.4; }
+  .habit-in { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; font-weight: 600; color: var(--neem); }
+  .habit-in .icon { width: 1em; height: 1em; }
+  .habit-add { min-height: 40px; font-size: .875rem; }
+  .habit-own { margin: 16px 0 0; }
+  .habit-own-row { display: flex; gap: 8px; margin-top: 4px; }
+  .habit-own-row .input { flex: 1; min-width: 0; }
+  .habit-own .hint { margin: 4px 0 0; }
+  .habit-paused { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .habit-paused li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; margin: 0; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .habit-paused .btn { min-height: 40px; font-size: .875rem; }
+
+  /* Final exam: one question at a time with a progress bar; the result, by level, and a review. */
+  .exam-top { margin: 0 0 10px; border-radius: 6px; }
+  .exam-top:focus { outline: none; }
+  .exam-top:focus-visible { outline: 2px solid var(--indigo); outline-offset: 4px; }
+  .exam-top .label { margin: 0 0 6px; }
+  .exam-bar { display: block; height: 6px; border-radius: 3px; background: var(--paper-sunk); border: 1px solid var(--line); overflow: hidden; }
+  .exam-bar > span { display: block; height: 100%; background: var(--indigo); }
+  .exam-nav { margin: 10px 0 0; min-height: 44px; }
+  .exam-resume p { margin: 0 0 8px; }
+  .exam-attempts-title { margin: 18px 0 4px; }
+  .exam-attempts { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; font-size: .9375rem; }
+  .exam-pass { color: var(--neem); font-weight: 600; }
+  .exam-fail { color: var(--kumkum); font-weight: 600; }
+  .exam-verdict { display: flex; align-items: center; gap: 8px; font: 600 1.25rem/1.35 var(--f-display); margin: 0 0 6px; border-radius: 6px; }
+  .exam-verdict:focus { outline: none; }
+  .exam-verdict:focus-visible { outline: 2px solid var(--indigo); outline-offset: 4px; }
+  .exam-verdict.good { color: var(--neem); }
+  .exam-verdict.bad { color: var(--kumkum); }
+  .exam-result > p { line-height: 1.5; }
+  .exam-result > .label { margin: 18px 0 6px; }
+  .exam-levels { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .exam-levels li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; margin: 0; font-size: .9375rem; }
+  .exam-levels .exam-bar { grid-column: 1 / -1; }
+  .exam-level-score { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .exam-review { margin: 16px 0 0; }
+  .exam-review summary { cursor: pointer; color: var(--indigo); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .exam-review-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 14px; }
+  .exam-review-list > li { margin: 0; padding: 0 0 0 12px; border-left: 4px solid var(--line-strong); }
+  .exam-review-list > li.is-right { border-left-color: var(--neem); }
+  .exam-review-list > li.is-wrong { border-left-color: var(--kumkum); }
+  .exam-review-list .label { margin: 0 0 6px; }
+  .exam-review-list .quiz-q { font-size: 1.05rem; }
+
+  /* Certificate: the name form, then the certificate drawn, ready to save or print. */
+  .cert-locked { display: flex; gap: 10px; align-items: flex-start; }
+  .cert-locked .icon { margin-top: 1px; }
+  .cert-form { display: grid; gap: 10px; max-width: 32em; }
+  .cert-ready { display: flex; align-items: center; gap: 6px; color: var(--neem); font-weight: 600; margin: 0 0 10px; }
+  .cert-ready .icon { width: 1.1em; height: 1.1em; }
+  .cert-frame { padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-sunk); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+  .cert-svg { display: block; width: 100%; height: auto; }
+  .cert-actions { margin: 12px 0 6px; }
+  .cert-page .cert-svg { max-width: 1000px; margin: 0 auto; border: 1px solid var(--line); box-shadow: 0 1px 4px rgb(0 0 0 / .1); }
+  .cert-page > .note-box { margin-top: 12px; }
+
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {
     .page { padding-inline: 12px; }
@@ -2412,5 +2610,22 @@ html[data-motion="reduce"] .mt-ring::after { animation: none; }
   .sheet-own-page .sheet-foods-table tbody th { white-space: normal; }
   .sheet-own-page .sheet-day { columns: 2; column-gap: 14pt; margin: 0; padding-left: 1.2em; }
   .sheet-own-page .sheet-day li { break-inside: avoid; }
+  /* My Plan on a page of its own: the routine in two columns, the week's menu as a table, the rest below. */
+  .sheet-own-page.sheet-plan > div { break-inside: avoid; margin: 0 0 5pt; }
+  .sheet-own-page.sheet-plan h3 { font-size: 11pt; margin: 6pt 0 2pt; }
+  .sheet-own-page .plan-intention { font-size: 11pt; padding: 3pt 8pt; margin: 4pt 0 0; background: none; }
+  .sheet-own-page .plan-routine { display: block; columns: 2; column-gap: 14pt; font-size: 9pt; margin: 0; }
+  .sheet-own-page .plan-routine li { break-inside: avoid; grid-template-columns: 15mm minmax(0, 1fr); gap: 4pt; padding: 1pt 0; line-height: 1.3; }
+  .sheet-own-page .plan-menu-table { table-layout: fixed; font-size: 8.5pt; line-height: 1.3; margin: 2pt 0; }
+  .sheet-own-page .plan-menu-table thead th:nth-child(1) { width: 9%; }
+  .sheet-own-page .plan-menu-table th, .sheet-own-page .plan-menu-table td { padding: 2pt 4pt; }
+  .sheet-own-page .plan-pairs { gap: 2pt; font-size: 9pt; margin: 0; }
+  .sheet-own-page .plan-pairs > div { grid-template-columns: 30mm minmax(0, 1fr); gap: 6pt; }
+  .sheet-own-page .plan-pairs dd { line-height: 1.3; }
+  .sheet-own-page .plan-junction { background: none; padding: 0; margin: 3pt 0 0; }
+  .sheet-own-page .plan-habits { display: block; columns: 2; column-gap: 14pt; font-size: 9pt; margin: 0; }
+  .sheet-own-page .plan-habits li { break-inside: avoid; margin: 0 0 1pt; }
+  /* The certificate fills a landscape page; the page sets the landscape size while it is open. */
+  .cert-page .cert-print { width: 268mm; max-width: 100%; height: auto; margin: 0 auto; border: 0; box-shadow: none; break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }

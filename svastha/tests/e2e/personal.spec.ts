@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { RESULTS, seed, watchErrors } from './helpers';
+import { BUILT_LESSONS, pageProblems, RESULTS, seed, watchErrors } from './helpers';
 
 // Pages that adapt to a saved Prakriti and Vikriti result. Each test seeds its own learner.
 
@@ -73,5 +73,38 @@ test('agni toolkit: the kit follows the saved state, and a habit goes to the tra
   await expect(page.locator('.toolkit-habits .added')).toHaveCount(1);
   await page.goto('/');
   await expect(page.getByText(label).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Today, once every lesson is done: the final exam first, then the certificate, and the plan', async ({ page, context }) => {
+  const errors = watchErrors(page);
+  await seed(context, { profile: { name: 'Asha' } });
+  await page.goto('/');
+  const finish = (extra: Record<string, unknown>) =>
+    page.evaluate(({ ids, extra }) => {
+      const lessons = Object.fromEntries(ids.map((id) => [id, { status: 'completed', attempts: [], mastered: false }]));
+      localStorage.setItem('svastha:progress', JSON.stringify({ state: { lessons, ...extra }, version: 1 }));
+    }, { ids: BUILT_LESSONS, extra });
+  const card = page.locator('section.card', { has: page.getByRole('heading', { name: 'You have finished the course' }) });
+
+  await finish({});
+  await page.reload();
+  await expect(card).toContainText('All 83 lessons are complete. Next comes the final exam: pass it, and you can make your certificate.');
+  await expect(card.getByRole('link', { name: 'Take the final exam' })).toHaveAttribute('href', '/practice/final-exam');
+  await expect(card.getByRole('link', { name: 'Your plan', exact: true })).toHaveAttribute('href', '/practice/plan-generator');
+  expect(await pageProblems(page)).toEqual([]);
+
+  const ids = Array.from({ length: 40 }, (_, i) => `q${i}`);
+  const exam = { attempts: [{ at: '2026-12-09T08:00:00.000Z', questionIds: ids, answers: ids.map(() => '0'), score: 33, passed: true }] };
+  await finish({ exam });
+  await page.reload();
+  await expect(card).toContainText('All 83 lessons are complete and the final exam is passed.');
+  await expect(card.getByRole('link', { name: 'Make your certificate' })).toHaveAttribute('href', '/learn/19/4/interactive-2');
+
+  await finish({ exam, certificate: { issuedAt: '2026-12-09T09:00:00.000Z', name: 'Asha Rao', serial: 'SV-2026-ABC-1234' } });
+  await page.reload();
+  await card.getByRole('link', { name: 'Your certificate' }).click();
+  await expect(page).toHaveURL(/\/certificate$/);
+  await expect(page.locator('svg.cert-svg')).toBeVisible();
   expect(errors).toEqual([]);
 });

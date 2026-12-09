@@ -5,12 +5,17 @@ import { type Streak, emptyStreak, touchStreak } from '@/engine/badges';
 import { todayISO } from '@/engine/dates';
 import { jsonStorage, KEYS, wholesale } from './storage';
 
+export type ExamAttempt = { at: string; questionIds: string[]; answers: string[]; score: number; passed: boolean };
+export type Certificate = { issuedAt: string; name: string; serial: string };
+/** Attempts kept, newest last. */
+export const MAX_EXAM_ATTEMPTS = 20;
+
 export type Progress = {
   lessons: Record<string, LessonProgress>;
   badges: Record<string, { earnedAt: string }>;
   streak: Streak;
-  exam?: { attempts: { at: string; questionIds: string[]; answers: string[]; score: number; passed: boolean }[] };
-  certificate?: { issuedAt: string; name: string; serial: string };
+  exam?: { attempts: ExamAttempt[] };
+  certificate?: Certificate;
 };
 
 const empty = (): Progress => ({ lessons: {}, badges: {}, streak: emptyStreak });
@@ -22,6 +27,8 @@ type Actions = {
   recordQuiz: (id: string, score: number, answers: string[]) => void;
   award: (badgeId: string) => void;
   touchDay: (tz?: string) => void;
+  recordExam: (attempt: ExamAttempt) => void;
+  setCertificate: (c: Certificate) => void;
   reset: () => void;
   replace: (p: Progress) => void;
 };
@@ -52,6 +59,8 @@ export const useProgress = create<Progress & Actions>()(
         const next = touchStreak(get().streak, todayISO(tz));
         if (next !== get().streak) set({ streak: next });
       },
+      recordExam: (attempt) => set({ exam: { attempts: [...(get().exam?.attempts ?? []), attempt].slice(-MAX_EXAM_ATTEMPTS) } }),
+      setCertificate: (c) => set({ certificate: c }),
       reset: () => set((s) => wholesale(s, empty())),
       replace: (p) => set((s) => wholesale(s, { ...empty(), ...p })),
     }),

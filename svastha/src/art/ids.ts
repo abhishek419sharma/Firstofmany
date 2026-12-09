@@ -18,5 +18,6 @@ export const HOOK_ART = [
   'three-mats', 'sunrise-terrace', 'fifteen-minutes', 'exam-breath', 'two-cushions',
   'label-check', 'masala-dabba', 'ashwagandha-gummies', 'three-fruits', 'golden-milk',
   'detox-feed', 'treatment-room', 'kitchari-pot', 'temple-walk',
+  'full-notebook', 'fridge-door', 'new-year-list', 'framed-degree',
 ] as const;
 export type HookArt = (typeof HOOK_ART)[number];

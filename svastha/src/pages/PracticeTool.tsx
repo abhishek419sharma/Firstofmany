@@ -35,6 +35,10 @@ const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
   'meditation-timer': lazy(() => import('@/interactives/m16/MeditationTimer')),
   'herb-cards': lazy(() => import('@/interactives/m17/HerbCards')),
   'kitchari-builder': lazy(() => import('@/interactives/m18/KitchariBuilder')),
+  'concept-map': lazy(() => import('@/interactives/m19/ConceptMap')),
+  'plan-generator': lazy(() => import('@/interactives/m19/PlanGenerator')),
+  'habit-tracker': lazy(() => import('@/interactives/m19/HabitTracker')),
+  'final-exam': lazy(() => import('@/interactives/m19/FinalExam')),
 };
 
 export default function PracticeTool() {

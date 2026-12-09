@@ -106,6 +106,26 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     title: { en: 'Kitchari Builder' },
     text: { en: 'The recipe for a pot of kitchari for your dosha, with ghee, vegan or Jain, the method, and a plan for a gentle reset of one to three days.' },
   },
+  {
+    id: 'concept-map', module: 19, lesson: '19.1', built: true,
+    title: { en: 'Concept Map' },
+    text: { en: 'The whole course as a chain of twenty-one topics: what each is, how it connects, which lessons to revise and flashcards to flip through.' },
+  },
+  {
+    id: 'plan-generator', module: 19, lesson: '19.2', built: true,
+    title: { en: 'Plan Generator' },
+    text: { en: 'Your personal plan: a daily routine, seven days of meals, practices, this season’s changes and your habits, made from your profile. Editable, saved on this device and printable.' },
+  },
+  {
+    id: 'habit-tracker', module: 19, lesson: '19.3', built: true,
+    title: { en: 'Habit Tracker' },
+    text: { en: 'Your habits from across the course in a weekly grid, with streaks, a cue for each habit and gentle nudges.' },
+  },
+  {
+    id: 'final-exam', module: 19, lesson: '19.4', built: true,
+    title: { en: 'Final Exam' },
+    text: { en: '40 questions from every level of the course; 70% passes. Retake it any time with a fresh draw, and read the explanation for every answer.' },
+  },
 ];
 
 export const TOOL_BY_ID: Record<string, PracticeTool> = Object.fromEntries(PRACTICE_TOOLS.map((x) => [x.id, x]));

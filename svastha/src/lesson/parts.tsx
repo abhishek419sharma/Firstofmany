@@ -186,6 +186,7 @@ export function CompleteView({ lesson, session, onRetake }: { lesson: Lesson; se
   const lastInModule = mod.lessons[mod.lessons.length - 1]!.id === lesson.id;
   const badge = BADGES.find((b) => b.rule.kind === 'module-complete' && b.rule.module === lesson.module);
   const doneInModule = mod.lessons.filter((x) => lessons[x.id]?.status === 'completed').length;
+  const courseDone = !nextId && LESSON_ORDER.every((id) => lessons[id]?.status === 'completed');
 
   return (
     <div className="complete">
@@ -235,7 +236,7 @@ export function CompleteView({ lesson, session, onRetake }: { lesson: Lesson; se
         </button>
         <Link className="btn btn-quiet" to={moduleUrl(lesson.module)}>{t('complete.backToModule')}</Link>
       </div>
-      {lastInModule && moduleDone && <p style={{ marginTop: 12 }}>{t('complete.moduleDone')}</p>}
+      {lastInModule && moduleDone && <p style={{ marginTop: 12 }}>{t(courseDone ? 'complete.courseDone' : 'complete.moduleDone')}</p>}
       {nextId && !nextBuilt && (
         <p className="muted" style={{ marginTop: 12 }}>
           {t('complete.nextPreparing', { n: Number(LESSON_OUTLINE[nextId]!.module.slice(1)) })} <Link to="/learn">{t('learn.title')}</Link>

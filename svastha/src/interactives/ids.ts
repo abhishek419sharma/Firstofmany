@@ -17,6 +17,7 @@ export const BUILT_INTERACTIVES = [
   'pose-three-ways', 'surya-namaskar', 'pose-player', 'breath-pacer', 'meditation-timer',
   'read-the-label', 'spice-rack', 'herb-cards', 'formula-builder',
   'which-path', 'panchakarma-flow', 'kitchari-builder', 'rasayana-wheel',
+  'concept-map', 'plan-generator', 'habit-tracker', 'final-exam', 'certificate',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 

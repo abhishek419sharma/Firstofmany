@@ -10,11 +10,15 @@ export type Habit = {
   days: number[]; // 0 = Sunday
   createdAt: string;
   archived?: boolean;
+  /** The cue it is tied to (Lesson 19.3), in the learner's words: "brush my teeth" in "After I brush my teeth". */
+  anchor?: string;
 };
 export type Habits = { list: Habit[]; log: Record<string, string[]> };
 
 const empty = (): Habits => ({ list: [], log: {} });
 export const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
+export const MAX_ANCHOR = 80;
+export const MAX_HABIT_LABEL = 80;
 
 type Actions = {
   add: (h: Omit<Habit, 'createdAt' | 'days'> & { days?: number[] }) => void;
@@ -22,6 +26,7 @@ type Actions = {
   /** Ticks a habit for a day, leaving it ticked if it already is. */
   mark: (day: string, id: string) => void;
   archive: (id: string, archived: boolean) => void;
+  setAnchor: (id: string, anchor: string) => void;
   remove: (id: string) => void;
   reset: () => void;
   replace: (h: Habits) => void;
@@ -49,6 +54,10 @@ export const useHabits = create<Habits & Actions>()(
         if (!done.includes(id)) set({ log: { ...get().log, [day]: [...done, id] } });
       },
       archive: (id, archived) => set({ list: get().list.map((x) => (x.id === id ? { ...x, archived } : x)) }),
+      setAnchor: (id, anchor) => {
+        const a = anchor.trim().slice(0, MAX_ANCHOR);
+        set({ list: get().list.map((x) => (x.id === id ? { ...x, anchor: a || undefined } : x)) });
+      },
       remove: (id) => set({ list: get().list.filter((x) => x.id !== id) }),
       reset: () => set((s) => wholesale(s, empty())),
       replace: (h) => set((s) => wholesale(s, { ...empty(), ...h })),

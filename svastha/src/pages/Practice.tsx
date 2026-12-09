@@ -34,19 +34,23 @@ export default function Practice() {
           </li>
         ))}
       </ul>
-      <h2 className="tools-later-title">{t('practice.laterTitle')}</h2>
-      <ul className="tool-list later">
-        {later.map((x) => (
-          <li key={x.id} className="card-flat tool">
-            <Icon name={TOOL_ICON[x.id] ?? 'tune'} className="icon-lg" />
-            <div>
-              <h3>{l(x.title)}</h3>
-              <p>{l(x.text)}</p>
-              <p className="hint"><Link to={moduleUrl(`m${x.module}`)}>{t('practice.later', { n: x.module })}</Link></p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      {later.length > 0 && (
+        <>
+          <h2 className="tools-later-title">{t('practice.laterTitle')}</h2>
+          <ul className="tool-list later">
+            {later.map((x) => (
+              <li key={x.id} className="card-flat tool">
+                <Icon name={TOOL_ICON[x.id] ?? 'tune'} className="icon-lg" />
+                <div>
+                  <h3>{l(x.title)}</h3>
+                  <p>{l(x.text)}</p>
+                  <p className="hint"><Link to={moduleUrl(`m${x.module}`)}>{t('practice.later', { n: x.module })}</Link></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

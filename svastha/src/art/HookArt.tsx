@@ -19,6 +19,7 @@ import { EveningOm, QuietCorner, RainbowPoster, TwoCharts, YantraSheet } from '.
 import { ExamBreath, FifteenMinutes, SunriseTerrace, ThreeMats, TwoCushions } from './hooks-m16';
 import { AshwagandhaGummies, GoldenMilk, LabelCheck, MasalaDabba, ThreeFruits } from './hooks-m17';
 import { DetoxFeed, KitchariPot, TempleWalk, TreatmentRoom } from './hooks-m18';
+import { FramedDegree, FridgeDoor, FullNotebook, NewYearList } from './hooks-m19';
 
 function TurmericMilk() {
   return (
@@ -185,6 +186,10 @@ const ART: Record<HookArtId, () => JSX.Element> = {
   'treatment-room': TreatmentRoom,
   'kitchari-pot': KitchariPot,
   'temple-walk': TempleWalk,
+  'full-notebook': FullNotebook,
+  'fridge-door': FridgeDoor,
+  'new-year-list': NewYearList,
+  'framed-degree': FramedDegree,
 };
 
 export function HookArt({ id }: { id: string }) {

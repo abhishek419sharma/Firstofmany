@@ -96,6 +96,16 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 18, Cleansing & Rejuvenation.' },
   },
   {
+    id: 'whole-picture', emblem: 'knot', rule: { kind: 'module-complete', module: 'm19' },
+    title: { en: 'The Whole Picture' },
+    description: { en: 'Completed Module 19, Your Personal Ayurveda Plan.' },
+  },
+  {
+    id: 'svastha', emblem: 'star', rule: { kind: 'exam-passed' },
+    title: { en: 'Svastha' },
+    description: { en: 'Passed the final exam: the course is complete.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

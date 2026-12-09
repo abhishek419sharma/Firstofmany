@@ -43,6 +43,14 @@ export const ProfileSchema = z.object({
   routine: z.object({ items: z.array(z.object({ id: z.string().max(40), at: hm })).max(40), focus: z.array(z.string().max(40)).max(3), savedAt: iso }).optional(),
   windDown: z.array(z.string().max(40)).max(12).optional(),
   pharmacy: z.array(z.string().max(40)).max(40).optional(),
+  plan: z.object({
+    cuisine: z.enum(['indian', 'global']),
+    seed: z.number().int(),
+    edits: z.record(z.string().regex(/^\d:(breakfast|lunch|dinner):[a-z]+$/), z.string().max(60)),
+    hidden: z.array(z.enum(['routine', 'meals', 'practices', 'season', 'habits'])).max(5),
+    intention: z.string().max(140),
+    savedAt: iso,
+  }).optional(),
   createdAt: iso,
   updatedAt: iso,
 });
@@ -88,6 +96,7 @@ export const HabitsSchema = z.object({
     days: z.array(z.number().int().min(0).max(6)),
     createdAt: iso,
     archived: z.boolean().optional(),
+    anchor: z.string().max(80).optional(),
   })),
   log: z.record(day, z.array(z.string())),
 });

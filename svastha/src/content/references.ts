@@ -1019,6 +1019,35 @@ export const REFERENCES: Reference[] = [
     why: { en: 'India’s hospital accreditation board has published standards for panchakarma clinics since 2017; its 2025 standards cover Ayush treatment and wellness centres.' },
     checked: '2026-12-09',
   },
+  // ── Module 19 (checked 2026-12-09; see docs/05-source-checks.md) ──
+  {
+    id: 'gollwitzer-2006', kind: 'meta-analysis', authors: 'Gollwitzer PM, Sheeran P', year: 2006,
+    title: 'Implementation intentions and goal achievement: a meta-analysis of effects and processes',
+    venue: 'Advances in Experimental Social Psychology 38: 69–119', url: 'https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes',
+    why: { en: 'Across 94 independent tests, plans that say when, where and how to act (if-then plans) had a medium to large effect on reaching goals compared with goal intentions alone.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'harkin-2016', kind: 'meta-analysis', authors: 'Harkin B, Webb TL, Chang BPI, et al.', year: 2016,
+    title: 'Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence',
+    venue: 'Psychological Bulletin 142(2): 198–229', doi: '10.1037/bul0000025', url: 'https://eprints.whiterose.ac.uk/91437/',
+    why: { en: '138 randomised studies with 19,951 people, mostly on health goals: prompting people to monitor their progress helped them reach their goals, more so when progress was written down or shared.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'gardner-2012', kind: 'review', authors: 'Gardner B, Lally P, Wardle J', year: 2012,
+    title: 'Making health habitual: the psychology of “habit-formation” and general practice',
+    venue: 'British Journal of General Practice 62(605): 664–666', doi: '10.3399/bjgp12X659466', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3505409/',
+    why: { en: 'Explains how habits form: repeating an action in the same setting until the setting itself triggers it, so that it no longer needs a decision.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'roediger-2006', kind: 'trial', authors: 'Roediger HL, Karpicke JD', year: 2006,
+    title: 'Test-enhanced learning: taking memory tests improves long-term retention',
+    venue: 'Psychological Science 17(3): 249–255', doi: '10.1111/j.1467-9280.2006.01693.x', url: 'https://pubmed.ncbi.nlm.nih.gov/16507066/',
+    why: { en: 'Students who were tested on a prose passage remembered more of it two days and a week later than students who restudied it, although restudying did better on a test five minutes later.' },
+    checked: '2026-12-09',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

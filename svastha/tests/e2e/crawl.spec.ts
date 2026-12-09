@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { answerQuestion, BUILT_LESSONS, LATER_ROUTES, lessonPath, layoutProblems, RESULTS, ROUTES, seed, watchErrors } from './helpers';
+import { answerQuestion, BUILT_LESSONS, internalLinks, LATER_ROUTES, lessonPath, pageProblems, RESULTS, ROUTES, seed, watchErrors } from './helpers';
 
 /** The given pages, and every folio of the given lessons. */
 async function allUrls(page: Page, lessons: string[], routes: string[]): Promise<string[]> {
@@ -18,25 +18,39 @@ const moduleOf = (id: string) => Number(id.split('.')[0]);
 /** The course in two halves, crawled side by side. */
 const CRAWLS = [
   { name: 'Modules 1–11', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) <= 11), routes: ROUTES, min: 340 },
-  { name: 'Modules 12–18', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) >= 12), routes: LATER_ROUTES, min: 340 },
+  { name: 'Modules 12–19', lessons: BUILT_LESSONS.filter((id) => moduleOf(id) >= 12), routes: LATER_ROUTES, min: 340 },
 ];
 
 // Light without a saved result, dark with one, so the pages that adapt to the learner are seen both ways.
+// The light pass also follows every link on those pages, once, to see that each one opens a real page.
 for (const crawl of CRAWLS) {
   for (const scheme of ['light', 'dark'] as const) {
-    test(`every page at 375 px, ${crawl.name} (${scheme}): no console errors, no sideways scroll, no raw markup`, async ({ page, context }) => {
-      test.setTimeout(1_200_000);
+    const links = scheme === 'light' ? ', every link opens a page' : '';
+    test(`every page at 375 px, ${crawl.name} (${scheme}): no console errors, no sideways scroll, no raw markup, nothing unfinished${links}`, async ({ page, context }) => {
+      test.setTimeout(1_800_000);
       await page.emulateMedia({ colorScheme: scheme });
       await seed(context, { profile: { name: 'Asha', ...(scheme === 'dark' ? { results: RESULTS } : {}) }, settings: { skipAhead: true } });
       const errors = watchErrors(page);
       const urls = await allUrls(page, crawl.lessons, crawl.routes);
       expect(urls.length).toBeGreaterThan(crawl.min);
       const problems: string[] = [];
-      for (const url of urls) {
+      const linked = new Map<string, string>();
+      const visit = async (url: string) => {
         await page.goto(url);
         await page.waitForLoadState('networkidle');
-        for (const p of await layoutProblems(page)) problems.push(`${url}: ${p}`);
+        for (const p of await pageProblems(page, { notFound: url === '/no-such-page' })) problems.push(`${url}: ${p}`);
+      };
+      for (const url of urls) {
+        await visit(url);
+        if (scheme === 'light') for (const href of await internalLinks(page)) if (!linked.has(href)) linked.set(href, url);
       }
+      const unseen = [...linked.keys()].filter((href) => !urls.includes(href));
+      for (const href of unseen) {
+        const before = problems.length;
+        await visit(href);
+        for (let i = before; i < problems.length; i++) problems[i] += ` (linked from ${linked.get(href)})`;
+      }
+      if (scheme === 'light') expect(linked.size).toBeGreaterThan(100);
       expect([...problems, ...errors]).toEqual([]);
     });
   }
@@ -120,6 +134,12 @@ const AXE_PAGES = [
   '/learn/18/2/interactive', '/learn/18/3/interactive', '/learn/18/4/interactive', '/learn/18/1/evidence',
   '/learn/18/2/evidence', '/learn/18/3/evidence', '/learn/18/4/evidence', '/learn/18/3/for-you',
   '/practice/kitchari-builder', '/glossary/panchakarma',
+  '/learn/19', '/learn/19/1', '/learn/19/cheat-sheet', '/learn/19/1/hook', '/learn/19/2/hook', '/learn/19/3/hook',
+  '/learn/19/4/hook', '/learn/19/1/concept', '/learn/19/1/concept-2', '/learn/19/2/concept', '/learn/19/2/concept-2',
+  '/learn/19/3/concept', '/learn/19/3/concept-2', '/learn/19/4/concept', '/learn/19/4/concept-2', '/learn/19/1/interactive',
+  '/learn/19/2/interactive', '/learn/19/3/interactive', '/learn/19/4/interactive', '/learn/19/4/interactive-2',
+  '/learn/19/1/evidence', '/learn/19/2/evidence', '/learn/19/3/evidence', '/learn/19/4/evidence', '/learn/19/2/for-you',
+  '/certificate', '/glossary/svasthavritta',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -310,6 +330,60 @@ test('the Module 18 cheat sheet prints on one page, and my reset and rejuvenatio
     'Time with someone you love: 1 of 7 days',
   ]);
   await expect(page.locator('.print-only .sheet-own-page .sheet-foot')).toHaveCount(1);
+  expect(await pages()).toEqual([2, 2]);
+});
+
+test('the Module 19 cheat sheet prints on one page, and my plan on a page of its own', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await seed(context, { profile: { name: 'Asha', diet: 'vegetarian', results: RESULTS }, settings: { skipAhead: true } });
+  const pages = async () => {
+    await page.emulateMedia({ media: 'print' });
+    const counts: number[] = [];
+    for (const format of ['A4', 'Letter'] as const) {
+      const pdf = await page.pdf({ format, printBackground: true });
+      counts.push((pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length);
+    }
+    await page.emulateMedia({ media: 'screen' });
+    return counts;
+  };
+  // Before the plan is saved, the general plan prints after the sheet, with a way to make it yours on screen.
+  await page.goto('/learn/19/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  const mine = page.locator('.no-print .sheet-plan');
+  await expect(mine.locator('h2')).toHaveText('My plan');
+  await expect(mine).toContainText('Your full plan prints here');
+  await expect(page.locator('.print-only .sheet-plan')).toHaveCount(1);
+  expect(await pages()).toEqual([2, 2]);
+  // As full as a plan gets: every starter habit and one of the learner's own, an anchor and a long intention.
+  await page.goto('/learn/19/3/interactive');
+  await page.locator('.habit-starters').waitFor();
+  const adds = page.getByRole('button', { name: /^Add: / });
+  while (await adds.count()) await adds.first().click();
+  await page.getByLabel('Your own habit').fill('A ten-minute walk after dinner, every day of the week');
+  await page.getByRole('button', { name: 'Add my habit' }).click();
+  const first = page.locator('.habit-card').first();
+  await first.locator('.habit-anchor summary').click();
+  await first.getByLabel('After I…').fill('finish breakfast and wash my bowl');
+  await first.getByLabel('After I…').press('Enter');
+  await page.goto('/learn/19/2/interactive');
+  await page.getByLabel('My intention').fill('To sleep by ten and wake rested, and to cook at home five days a week');
+  await page.goto('/learn/19/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  const printed = page.locator('.print-only .sheet-plan');
+  await expect(printed).toContainText('For Asha · Built for Vata, in');
+  await expect(printed.locator('.plan-intention')).toHaveText('My intention To sleep by ten and wake rested, and to cook at home five days a week');
+  await expect(printed.locator('.plan-menu-table tbody tr')).toHaveCount(7);
+  await expect(printed.locator('.plan-habits li')).toHaveCount(9);
+  await expect(printed.locator('.plan-habits li').first()).toContainText('After I finish breakfast and wash my bowl');
+  await expect(printed.locator('.sheet-foot')).toHaveCount(2);
+  expect(await pages()).toEqual([2, 2]);
+  // A section hidden in the generator is left out of the printed plan too.
+  await page.goto('/learn/19/2/interactive');
+  await page.getByRole('checkbox', { name: 'Seven days of meals' }).uncheck();
+  await page.goto('/learn/19/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.print-only .sheet-plan h3')).toHaveText(['Daily routine', 'Practices', /This season: /, 'Habits']);
+  await expect(page.locator('.print-only .plan-menu-table')).toHaveCount(0);
   expect(await pages()).toEqual([2, 2]);
 });
 

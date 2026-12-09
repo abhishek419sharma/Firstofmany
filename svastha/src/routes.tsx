@@ -29,6 +29,7 @@ export const routes: RouteObject[] = [
           { path: 'glossary/:term', lazy: page(() => import('./pages/GlossaryTerm')) },
           { path: 'search', lazy: page(() => import('./pages/Search')) },
           { path: 'cards', lazy: page(() => import('./pages/Cards')) },
+          { path: 'certificate', lazy: page(() => import('./pages/Certificate')) },
           { path: 'me', lazy: page(() => import('./pages/Me')) },
           { path: 'sources', lazy: page(() => import('./pages/Sources')) },
           { path: 'disclaimer', lazy: page(() => import('./pages/Disclaimer')) },

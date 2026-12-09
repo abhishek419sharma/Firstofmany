@@ -175,14 +175,26 @@ function seasonName6(s: (typeof SEASON_INFO)[keyof typeof SEASON_INFO], l: Retur
 function ContinueCard() {
   const { t } = useTranslation();
   const lessons = useProgress((s) => s.lessons);
+  const passed = useProgress((s) => !!s.exam?.attempts.some((a) => a.passed));
+  const certificate = useProgress((s) => !!s.certificate);
   const id = nextLesson(LESSON_ORDER, lessons);
   const started = Object.keys(lessons).length > 0;
   if (!id || !BUILT_LESSONS.includes(id)) {
+    // Every lesson is complete: the final exam, then the certificate, and the plan to keep going.
     return (
       <section className="card" aria-labelledby="cont-h">
-        <h2 id="cont-h">{t('today.continue')}</h2>
-        <p>{t('today.allDone')}</p>
-        <Link className="btn btn-secondary" to="/learn">{t('learn.title')}</Link>
+        <h2 id="cont-h">{t('today.finished')}</h2>
+        <p>{t(passed ? 'today.finishedPassed' : 'today.finishedExam', { n: LESSON_ORDER.length })}</p>
+        <div className="btn-row">
+          {!passed ? (
+            <Link className="btn btn-primary" to="/practice/final-exam">{t('today.examCta')} <Icon name="right" /></Link>
+          ) : (
+            <Link className="btn btn-primary" to={certificate ? '/certificate' : lessonUrl('19.4', 'interactive-2')}>
+              {t(certificate ? 'today.certificateCta' : 'today.makeCertificateCta')} <Icon name="right" />
+            </Link>
+          )}
+          <Link className="btn btn-secondary" to="/practice/plan-generator">{t('today.planCta')}</Link>
+        </div>
       </section>
     );
   }

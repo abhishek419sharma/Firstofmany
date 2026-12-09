@@ -31,9 +31,12 @@ export async function answerQuestion(page: Page) {
   await page.getByRole('button', { name: 'Check answer' }).click();
 }
 
-/** Problems a reader would see: sideways scrolling, and rich-text markup shown as raw symbols. */
-export async function layoutProblems(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
+/**
+ * Problems a reader would see: sideways scrolling, rich-text markup shown as raw symbols, a missing or broken page,
+ * and text that is not finished. `notFound` marks the one page that should say it is not in the book.
+ */
+export async function pageProblems(page: Page, { notFound = false } = {}): Promise<string[]> {
+  return page.evaluate((notFound) => {
     const out: string[] = [];
     const vw = document.documentElement.clientWidth;
     if (document.documentElement.scrollWidth > vw) {
@@ -53,8 +56,24 @@ export async function layoutProblems(page: Page): Promise<string[]> {
     }
     const raw = (document.querySelector('main') ?? document.body).innerText.match(/\{(sa|deva|hi|hi-Latn)\||\[\[|\]\]|\*\*|\[\^|\{\{/g);
     if (raw) out.push(`raw markup on screen: ${[...new Set(raw)].join(' ')}`);
+    // The not-found page, the 'no such module, lesson, entry or tool' notes, and the error screen.
+    const text = document.body.innerText;
+    const missing = text.match(
+      /This page is not in the book|There is no (?:module|lesson|glossary entry|tool) with that (?:name|number)\.|Something went wrong/,
+    );
+    if (notFound && !missing) out.push('should say the page is not in the book, and does not');
+    if (!notFound && missing) out.push(`missing or broken page: “${missing[0]}”`);
+    const unfinished = text.match(/lorem ipsum|coming soon|in preparation/i) ?? text.match(/\bTODO\b|\bTBD\b/);
+    if (unfinished) out.push(`unfinished text on screen: “${unfinished[0]}”`);
     return out;
-  });
+  }, notFound);
+}
+
+/** Where the page's links lead inside the app, without #fragments: downloads and outside links are left out. */
+export async function internalLinks(page: Page): Promise<string[]> {
+  return page
+    .locator('a[href^="/"]:not([download])')
+    .evaluateAll((as) => as.map((a) => a.getAttribute('href')!.replace(/#.*$/, '')).filter((h) => h && !h.startsWith('//')));
 }
 
 export const ROUTES = [
@@ -76,7 +95,7 @@ export const BUILT_LESSONS = [
   '6.1', '6.2', '6.3', '6.4', '7.1', '7.2', '7.3', '7.4', '8.1', '8.2', '8.3', '8.4', '8.5', '9.1', '9.2', '9.3', '9.4', '9.5',
   '10.1', '10.2', '10.3', '10.4', '10.5', '11.1', '11.2', '11.3', '11.4', '12.1', '12.2', '12.3', '12.4', '13.1', '13.2', '13.3', '13.4',
   '14.1', '14.2', '14.3', '14.4', '15.1', '15.2', '15.3', '15.4', '15.5', '16.1', '16.2', '16.3', '16.4', '16.5',
-  '17.1', '17.2', '17.3', '17.4', '17.5', '18.1', '18.2', '18.3', '18.4',
+  '17.1', '17.2', '17.3', '17.4', '17.5', '18.1', '18.2', '18.3', '18.4', '19.1', '19.2', '19.3', '19.4',
 ];
 /** Module pages, cheat sheets, tools, terms and searches from Module 12 on, crawled with the later lessons. */
 export const LATER_ROUTES = [
@@ -90,6 +109,8 @@ export const LATER_ROUTES = [
   '/search?q=turmeric', '/search?q=triphala',
   '/learn/18', '/learn/18/cheat-sheet', '/practice/kitchari-builder', '/glossary/panchakarma', '/glossary/shodhana', '/glossary/mudga',
   '/glossary/vayahsthapana', '/search?q=panchakarma', '/search?q=kitchari',
+  '/learn/19', '/learn/19/cheat-sheet', '/practice/concept-map', '/practice/plan-generator', '/practice/habit-tracker',
+  '/practice/final-exam', '/certificate', '/glossary/svasthavritta', '/search?q=habit', '/search?q=plan',
 ];
 export const lessonPath = (id: string, folio = '') => `/learn/${id.replace('.', '/')}${folio ? `/${folio}` : ''}`;
 

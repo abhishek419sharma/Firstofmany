@@ -83,6 +83,21 @@ either left out of the lessons or worded as a later teaching.
   not come back and the new one is fully adopted.
   [Charaka Samhita Online: Padamshika krama](https://www.carakasamhitaonline.com/index.php/Padamshika_krama) ·
   [Charaka Samhita Online: Naveganadharaniya Adhyaya](https://www.carakasamhitaonline.com/index.php/Naveganadharaniya_Adhyaya)
+- **The regimen of the healthy (svasthavritta)**: Charaka gives four chapters of the Sutrasthana to keeping the
+  healthy well, the "tetrad on health" (svastha chatushka): ch. 5 on the quantity of food and the daily regimen, ch. 6 on
+  the seasonal regimen, ch. 7 on urges not to suppress and those to restrain, and ch. 8 on the care of the senses and
+  good conduct. Cited by chapter only (Lessons 19.1 and 19.2).
+  [Charaka Samhita Online: Sutra Sthana abstracts](https://www.carakasamhitaonline.com/index.php/Abstracts-_Sutra_Sthana) ·
+  [Charaka Samhita Online: Matrashiteeya](https://carakasamhitaonline.com/index.php?title=Matrashiteeya) ·
+  [JAIMS review](https://jaims.in/jaims/article/download/4417/7854)
+- **Three ways of gaining knowledge** (Charaka, Vimanasthana ch. 8, Rogabhishagjitiya; cited by chapter only): study
+  (adhyayana), teaching (adhyapana) and discussion with those who know the subject (tadvidya sambhasha). Lesson 19.4.
+  [Planet Ayurveda: Vimana ch. 8](https://www.planetayurveda.com/library/charak-samhita-vimanasthana-chapter-8-rogabhishagjitiya-vimanam/) ·
+  [wisdomlib: Charaka Samhita, Vimana 8](https://www.wisdomlib.org/hinduism/book/charaka-samhita-english/d/doc730011.html) ·
+  [PMC6891990](https://pmc.ncbi.nlm.nih.gov/articles/PMC6891990)
+- **Where to begin** (Lesson 19.1): agni first, sleep second, routine third is the course's own suggestion, built on
+  points checked earlier (agni as the root of life, Charaka, Chikitsasthana ch. 15; sleep as one of the three supports,
+  Sutrasthana ch. 11). The lesson says it is a suggestion, not a classical ranking.
 
 ### Research used
 - **Detox diets** (Klein and Kiat, J Hum Nutr Diet 2015, 28(6): 675–686): no compelling evidence that commercial detox
@@ -112,6 +127,21 @@ either left out of the lessons or worded as a later teaching.
   [UCL news](https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit) ·
   [UCL blog: busting the 21 days myth](https://blogs.ucl.ac.uk/bsh/2012/06/29/busting-the-21-days-habit-formation-myth/) ·
   [core.ac.uk: the paper](https://core.ac.uk/download/70653523.pdf)
+- **If-then plans** (Gollwitzer and Sheeran 2006, Advances in Experimental Social Psychology 38: 69–119): across 94
+  independent tests, plans that say when, where and how to act had a medium to large effect on reaching goals (d = 0.65)
+  compared with goal intentions alone. Lessons 19.2 and 19.3.
+  [University of Konstanz](https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes) ·
+  [NCI: implementation intentions](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions)
+- **Tracking progress** (Harkin and others 2016, Psychological Bulletin 142(2): 198–229): 138 randomised studies,
+  19,951 people, mostly health goals; prompting people to monitor their progress helped them reach their goals, more so
+  when progress was written down or shared. Lesson 19.3.
+  [White Rose eprints](https://eprints.whiterose.ac.uk/91437/) ·
+  [APA press release](https://www.apa.org/news/press/releases/2015/10/progress-goals)
+- **How habits form** (Gardner, Lally and Wardle 2012, British Journal of General Practice 62(605): 664–666): repeat
+  an action in the same setting until the setting itself sets it off. Lesson 19.3. [PMC3505409](https://pmc.ncbi.nlm.nih.gov/articles/PMC3505409/)
+- **Testing helps memory** (Roediger and Karpicke 2006, Psychological Science 17(3): 249–255): students tested on a
+  passage remembered more of it two days and a week later than students who restudied it, though restudying did better
+  five minutes later. Lesson 19.4. [PubMed 16507066](https://pubmed.ncbi.nlm.nih.gov/16507066/)
 
 ### Not confirmed (left out)
 - Milk as Charaka's single "best of vitalisers", and "ghee is the best rejuvenator" as a single ranking: not found.

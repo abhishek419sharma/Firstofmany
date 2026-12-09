@@ -62,3 +62,15 @@ export function encodeAnswer(a: Answer): string {
     case 'match': return a.picks.join(',');
   }
 }
+
+/** The saved string read back as an answer to this question (the inverse of encodeAnswer). */
+export function decodeAnswer(q: QuizQuestion, s: string): Answer | null {
+  const nums = () => (s ? s.split(',').map(Number) : []);
+  switch (q.kind) {
+    case 'single': return s !== '' && Number.isInteger(Number(s)) ? { kind: 'single', chosen: Number(s) } : null;
+    case 'multi': return { kind: 'multi', chosen: nums() };
+    case 'true-false': return s === 'true' || s === 'false' ? { kind: 'true-false', chosen: s === 'true' } : null;
+    case 'order': return nums().length === q.items.length ? { kind: 'order', order: nums() } : null;
+    case 'match': return nums().length === q.pairs.length ? { kind: 'match', picks: nums() } : null;
+  }
+}

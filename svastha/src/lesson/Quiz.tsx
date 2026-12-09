@@ -17,7 +17,13 @@ type Props = {
   attempt: number;
   saved?: Answer;
   onCheck: (a: Answer, correct: boolean) => void;
-  headingProps: HTMLAttributes<HTMLHeadingElement> & { 'data-announce'?: string };
+  headingProps?: HTMLAttributes<HTMLHeadingElement> & { 'data-announce'?: string };
+  /** The question's heading: h1 on a quiz folio; lower where it sits inside a page, as in the final exam. */
+  as?: 'h1' | 'h2' | 'h3';
+  /** The final exam's button ("Next question") in place of Check; the exam shows no feedback until the end. */
+  submitLabel?: string;
+  /** An answer to start from, when the learner comes back to an exam question. */
+  initial?: Answer;
 };
 
 function initialDraft(q: QuizQuestion, order: number[]): Answer | null {
@@ -26,11 +32,11 @@ function initialDraft(q: QuizQuestion, order: number[]): Answer | null {
   return null;
 }
 
-export function QuizQuestionView({ q, attempt, saved, onCheck, headingProps }: Props) {
+export function QuizQuestionView({ q, attempt, saved, onCheck, headingProps, as: Heading = 'h1', submitLabel, initial }: Props) {
   const { t } = useTranslation();
   const l = useL();
   const order = useMemo(() => displayOrder(q, attempt), [q, attempt]);
-  const [draft, setDraft] = useState<Answer | null>(() => initialDraft(q, order));
+  const [draft, setDraft] = useState<Answer | null>(() => initial ?? initialDraft(q, order));
   const feedback = useRef<HTMLDivElement>(null);
   const justChecked = useRef(false);
   const checked = !!saved;
@@ -237,13 +243,13 @@ export function QuizQuestionView({ q, attempt, saved, onCheck, headingProps }: P
 
   return (
     <div className="quiz">
-      <h1 className="quiz-q" {...headingProps}><Rich text={q.prompt} /></h1>
+      <Heading className="quiz-q" {...headingProps}><Rich text={q.prompt} /></Heading>
       {hint && !checked && <p className="hint" style={{ marginTop: -6 }}>{hint}</p>}
       {body}
       {!checked && (
         <div className="btn-row" style={{ marginTop: 14 }}>
           <button type="button" className="btn btn-primary" disabled={!ready} onClick={check}>
-            {t('quiz.check')}
+            {submitLabel ?? t('quiz.check')}
           </button>
         </div>
       )}

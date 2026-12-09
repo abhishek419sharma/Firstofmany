@@ -76,7 +76,9 @@ describe('schemas', () => {
     expect(MODULES).toHaveLength(19);
     expect(LESSON_ORDER).toHaveLength(83);
   });
-  it('built modules and lessons', () => {
+  it('built modules and lessons: the whole course, every module and lesson written', () => {
+    expect(BUILT_MODULES).toEqual(MODULES.map((m) => m.id));
+    expect(lessons.map((l) => l.id)).toEqual(LESSON_ORDER);
     for (const m of modules) {
       const parsed = S.ModuleContent.safeParse(m);
       if (!parsed.success) throw new Error(z.prettifyError(parsed.error));

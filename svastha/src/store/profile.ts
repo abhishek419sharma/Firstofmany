@@ -15,6 +15,9 @@ export const MAX_CHECKINS = 26;
  * to start with (three at most), and when it was saved.
  */
 export type SavedRoutine = { items: { id: string; at: string }[]; focus: string[]; savedAt: string };
+export type PlanSectionId = 'routine' | 'meals' | 'practices' | 'season' | 'habits';
+export type SavedPlan = { cuisine: 'indian' | 'global'; seed: number; edits: Record<string, string>; hidden: PlanSectionId[]; intention: string; savedAt: string };
+export const MAX_INTENTION = 140;
 
 export type Profile = {
   onboarded: boolean;
@@ -34,6 +37,8 @@ export type Profile = {
   windDown?: string[];
   /** The learner's kitchen pharmacy (Lesson 17.2): the ids of the spices and herbs they keep, in the course's order. */
   pharmacy?: string[];
+  /** The personal plan (Lesson 19.2): kitchen, menu seed, dish swaps by day, meal and part, hidden sections and an intention. */
+  plan?: SavedPlan;
   createdAt: string;
   updatedAt: string;
 };
@@ -103,6 +108,6 @@ export const useProfile = create<Profile & Actions>()(
 );
 
 export function pickProfile(s: Profile): Profile {
-  const { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, pharmacy, createdAt, updatedAt } = s;
-  return { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, pharmacy, createdAt, updatedAt };
+  const { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, pharmacy, plan, createdAt, updatedAt } = s;
+  return { onboarded, name, goals, diet, region, location, sunrise, wake, sleep, results, history, checkins, routine, windDown, pharmacy, plan, createdAt, updatedAt };
 }

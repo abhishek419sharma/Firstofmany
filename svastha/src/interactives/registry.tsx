@@ -23,6 +23,7 @@ import { EXPLORER_TITLE as CHAKRA_EXPLORER_TITLE, MATRIX_TITLE, MEDITATION_TITLE
 import { PACER_TITLE, PLAYER_TITLE, SURYA_TITLE, THREE_WAYS_TITLE, TIMER_TITLE } from '@/content/visuals/m16';
 import { BUILDER_TITLE, CARDS_TITLE, LABEL_TITLE, RACK_TITLE, type CardSet } from '@/content/visuals/m17';
 import { FLOW_TITLE as PK_FLOW_TITLE, KITCHARI_TITLE, WHEEL_TITLE as RASAYANA_WHEEL_TITLE, WHICH_TITLE } from '@/content/visuals/m18';
+import { CERT_TITLE, EXAM_TITLE, HABIT_TITLE, MAP_TITLE, PLAN_TITLE } from '@/content/visuals/m19';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -110,6 +111,11 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'panchakarma-flow': { C: lazy(() => import('./m18/PanchakarmaFlow')), title: PK_FLOW_TITLE },
   'kitchari-builder': { C: lazy(() => import('./m18/KitchariBuilder')), title: KITCHARI_TITLE },
   'rasayana-wheel': { C: lazy(() => import('./m18/RasayanaWheel')), title: RASAYANA_WHEEL_TITLE },
+  'concept-map': { C: lazy(() => import('./m19/ConceptMap')), title: MAP_TITLE },
+  'plan-generator': { C: lazy(() => import('./m19/PlanGenerator')), title: PLAN_TITLE },
+  'habit-tracker': { C: lazy(() => import('./m19/HabitTracker')), title: HABIT_TITLE },
+  'final-exam': { C: lazy(() => import('./m19/FinalExam')), title: EXAM_TITLE },
+  certificate: { C: lazy(() => import('./m19/Certificate')), title: CERT_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

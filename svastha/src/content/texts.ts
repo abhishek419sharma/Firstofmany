@@ -13,6 +13,7 @@ export const TEXT_NAMES: Record<Citation['text'], string> = {
   'hatha-yoga-pradipika': 'Hatha Yoga Pradipika',
   'yoga-sutra': 'Yoga Sutra',
   atharvaveda: 'Atharvaveda',
+  'bhagavad-gita': 'Bhagavad Gita',
 };
 
 const SECTION_NAMES: Record<NonNullable<Citation['sthana']>, string> = {
@@ -33,6 +34,6 @@ export function formatCitation(c: Citation): string {
   let s = TEXT_NAMES[c.text];
   if (c.sthana) s += `, ${c.text === 'sushruta' && c.sthana === 'uttara' ? 'Uttaratantra' : SECTION_NAMES[c.sthana]}`;
   if (c.chapter) s += ` ch. ${c.chapter}`;
-  if (c.verse && c.checkedIn) s += `, verse ${c.verse} (${c.checkedIn})`;
+  if (c.verse && c.checkedIn) s += `, ${/[–,-]/.test(c.verse) ? 'verses' : 'verse'} ${c.verse} (${c.checkedIn})`;
   return s;
 }

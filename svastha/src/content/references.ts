@@ -507,6 +507,63 @@ export const REFERENCES: Reference[] = [
     why: { en: 'Daily energy use measured in more than 6,000 people aged from eight days to 95 years. Adjusted for body size, it peaked at about one year of age, fell to adult levels by about 20, held steady from 20 to 60 and declined after 60.' },
     checked: '2026-12-08',
   },
+  // ── Module 13 ──
+  {
+    id: 'deshpande-2008', kind: 'trial', authors: 'Deshpande S, Nagendra HR, Raghuram N', year: 2008,
+    title: 'A randomized control trial of the effect of yoga on Gunas (personality) and Health in normal healthy volunteers',
+    venue: 'International Journal of Yoga 1(1): 2–10', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3144604',
+    why: { en: '226 healthy adults did eight weeks of integrated yoga or of physical exercise, and filled in a questionnaire that scores the three qualities (the Vedic Personality Inventory). Sattva scores rose in both groups, a little more with yoga; rajas fell in both, more with exercise; tamas fell with exercise.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'rasmussen-2009', kind: 'meta-analysis', authors: 'Rasmussen HN, Scheier MF, Greenhouse JB', year: 2009,
+    title: 'Optimism and physical health: a meta-analytic review',
+    venue: 'Annals of Behavioral Medicine 37(3): 239–256', doi: '10.1007/s12160-009-9111-x',
+    why: { en: '83 studies combined: more optimistic people had somewhat better physical health. The link was stronger when health was self-reported than when it was measured objectively.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'jacka-2017', kind: 'trial', authors: 'Jacka FN, O’Neil A, Opie R, et al.', year: 2017,
+    title: 'A randomised controlled trial of dietary improvement for adults with major depression (the ‘SMILES’ trial)',
+    venue: 'BMC Medicine 15: 23', doi: '10.1186/s12916-017-0791-y',
+    why: { en: '67 adults with moderate to severe depression had seven sessions of dietary support or of social support over 12 weeks. A third of the diet group, against one in twelve of the others, no longer met the criteria for depression at the end. A small trial, and the diet support was added to whatever treatment people already had.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'ried-2016', kind: 'meta-analysis', authors: 'Ried K', year: 2016,
+    title: 'Garlic lowers blood pressure in hypertensive individuals, regulates serum cholesterol, and stimulates immunity: an updated meta-analysis and review',
+    venue: 'Journal of Nutrition 146(2): 389S–396S', doi: '10.3945/jn.114.202192',
+    why: { en: 'Across 20 trials, garlic supplements lowered blood pressure by a few points on average, and by more in people with high blood pressure. The review also found modest falls in cholesterol.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'holt-lunstad-2010', kind: 'meta-analysis', authors: 'Holt-Lunstad J, Smith TB, Layton JB', year: 2010,
+    title: 'Social relationships and mortality risk: a meta-analytic review',
+    venue: 'PLoS Medicine 7(7): e1000316', doi: '10.1371/journal.pmed.1000316',
+    why: { en: '148 studies following 308,849 people for an average of 7.5 years: those with stronger social relationships were about 50% more likely to survive over the study period.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'white-2019', kind: 'observational', authors: 'White MP, Alcock I, Grellier J, et al.', year: 2019,
+    title: 'Spending at least 120 minutes a week in nature is associated with good health and wellbeing',
+    venue: 'Scientific Reports 9: 7730', doi: '10.1038/s41598-019-44097-3',
+    why: { en: 'A survey of 19,806 people in England: those who spent at least two hours a week in nature, in one visit or several, were more likely to report good health and high well-being. Below two hours there was no such link.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'hunt-2018', kind: 'trial', authors: 'Hunt MG, Marx R, Lipson C, Young J', year: 2018,
+    title: 'No more FOMO: limiting social media decreases loneliness and depression',
+    venue: 'Journal of Social and Clinical Psychology 37(10): 751–768', doi: '10.1521/jscp.2018.37.10.751',
+    why: { en: '143 university students either limited Facebook, Instagram and Snapchat to ten minutes each a day for three weeks or carried on as usual. Those who cut back reported less loneliness and depression.' },
+    checked: '2026-12-08',
+  },
+  {
+    id: 'goyal-2014', kind: 'meta-analysis', authors: 'Goyal M, Singh S, Sibinga EMS, et al.', year: 2014,
+    title: 'Meditation programs for psychological stress and well-being: a systematic review and meta-analysis',
+    venue: 'JAMA Internal Medicine 174(3): 357–368', doi: '10.1001/jamainternmed.2013.13018',
+    why: { en: '47 trials with 3,515 people: mindfulness meditation programmes brought small to moderate improvements in anxiety, depression and pain, but did no better than other active treatments such as exercise or other therapies.' },
+    checked: '2026-12-08',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

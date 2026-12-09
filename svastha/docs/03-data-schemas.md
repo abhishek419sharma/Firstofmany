@@ -121,7 +121,7 @@ type EvidenceLevel = 'strong' | 'moderate' | 'limited' | 'none';
 type ClassicalText =
   | 'charaka' | 'sushruta' | 'ashtanga-hridayam' | 'ashtanga-sangraha'
   | 'bhavaprakasha' | 'madhava-nidana' | 'sharngadhara'
-  | 'shat-chakra-nirupana' | 'hatha-yoga-pradipika' | 'yoga-sutra' | 'atharvaveda';
+  | 'shat-chakra-nirupana' | 'hatha-yoga-pradipika' | 'yoga-sutra' | 'atharvaveda' | 'bhagavad-gita';
 
 type Sthana =
   | 'sutra' | 'nidana' | 'vimana' | 'sharira' | 'indriya'

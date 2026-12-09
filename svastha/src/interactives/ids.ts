@@ -11,6 +11,7 @@ export const BUILT_INTERACTIVES = [
   'dosha-clock', 'meal-timing-planner', 'eight-factors-wheel', 'combination-checker', 'mindful-bite', 'fasting-guide',
   'day-vs-clock', 'abhyanga-guide', 'wind-down-planner', 'routine-builder',
   'season-wheel', 'dosha-tides', 'seasonal-menus', 'junction-planner', 'life-stage-slider',
+  'guna-dial', 'guna-mirror', 'three-bowls', 'sattva-planner',
 ] as const;
 export type BuiltInteractive = (typeof BUILT_INTERACTIVES)[number];
 

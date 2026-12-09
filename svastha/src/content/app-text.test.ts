@@ -16,6 +16,7 @@ import * as V9 from './visuals/m09';
 import * as V10 from './visuals/m10';
 import * as V11 from './visuals/m11';
 import * as V12 from './visuals/m12';
+import * as V13 from './visuals/m13';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
@@ -170,12 +171,19 @@ const VISUALS: Record<string, Record<string, unknown>> = {
     JUNCTION_TITLE: V12.JUNCTION_TITLE, JUNCTION_TEXT: V12.JUNCTION_TEXT, LIFE_STAGE_ARC: V12.LIFE_STAGE_ARC, LIFE_TITLE: V12.LIFE_TITLE,
     LIFE_TEXT: V12.LIFE_TEXT,
   },
+  '13.1': { GUNAS: V13.GUNAS, GUNA_INFO: V13.GUNA_INFO, GUNA_TRIANGLE: V13.GUNA_TRIANGLE, GUNA_DIAL_TITLE: V13.GUNA_DIAL_TITLE, GUNA_SCENES: V13.GUNA_SCENES, GUNA_DIAL_TEXT: V13.GUNA_DIAL_TEXT },
+  '13.2': {
+    DOSHA_GUNA: V13.DOSHA_GUNA, DOSHA_GUNA_GRID: V13.DOSHA_GUNA_GRID, MIRROR_TITLE: V13.MIRROR_TITLE, RATING_POINTS: V13.RATING_POINTS,
+    MIRROR_STATEMENTS: V13.MIRROR_STATEMENTS, MIRROR_TEXT: V13.MIRROR_TEXT, MIND_SHEET: V13.MIND_SHEET,
+  },
+  '13.3': { THREE_BOWLS: V13.THREE_BOWLS, BOWLS_TITLE: V13.BOWLS_TITLE, BOWL_ITEMS: V13.BOWL_ITEMS, BOWLS_TEXT: V13.BOWLS_TEXT },
+  '13.4': { SATTVA_LADDER: V13.SATTVA_LADDER, SATTVA_PLANNER_TITLE: V13.SATTVA_PLANNER_TITLE, SATTVA_PRACTICES: V13.SATTVA_PRACTICES, SATTVA_PLANNER_TEXT: V13.SATTVA_PLANNER_TEXT },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -742,7 +750,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'my-plate', 'quick-dosha-quiz', 'routine-builder', 'season-wheel']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'guna-mirror', 'my-plate', 'quick-dosha-quiz', 'routine-builder', 'season-wheel']);
   });
 
   it('the clock text lints cleanly', () => {
@@ -965,5 +973,54 @@ describe('interactive data (Module 12)', () => {
 
   it('the season grid has a tile for every season', () => {
     expect(Object.keys(V12.SEASON_GRID.tiles).sort()).toEqual([...SEASONS].sort());
+  });
+});
+
+describe('interactive data (Module 13)', () => {
+  const GUNAS = ['sattva', 'rajas', 'tamas'] as const;
+  const DOSHAS = ['vata', 'pitta', 'kapha'] as const;
+
+  it('eight scenes, each mix adding up to 100 with one quality clearly leading', () => {
+    expect(V13.GUNA_SCENES).toHaveLength(8);
+    expect(new Set(V13.GUNA_SCENES.map((x) => x.id)).size).toBe(8);
+    for (const sc of V13.GUNA_SCENES) {
+      expect(GUNAS.reduce((a, g) => a + sc.mix[g], 0), sc.id).toBe(100);
+      const sorted = GUNAS.map((g) => sc.mix[g]).sort((a, b) => b - a);
+      expect(sorted[0]! - sorted[1]!, `${sc.id} has a lead`).toBeGreaterThanOrEqual(10);
+    }
+    for (const g of GUNAS) {
+      const leads = V13.GUNA_SCENES.filter((sc) => GUNAS.every((h) => h === g || sc.mix[g] > sc.mix[h]));
+      expect(leads.length, `${g} leads some scenes`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('the grid has a face for every dosha in every quality, three or four words each', () => {
+    for (const d of DOSHAS) for (const g of GUNAS) {
+      const n = V13.DOSHA_GUNA[d][g].en.split(', ').length;
+      expect(n, `${d} ${g}`).toBeGreaterThanOrEqual(3);
+      expect(n, `${d} ${g}`).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('twenty bowl items, each in at least one bowl, and only the disputed ones in two', () => {
+    expect(V13.BOWL_ITEMS).toHaveLength(20);
+    expect(new Set(V13.BOWL_ITEMS.map((x) => x.id)).size).toBe(20);
+    for (const it of V13.BOWL_ITEMS) {
+      expect(it.accept.length, it.id).toBe(it.disputed ? 2 : 1);
+      for (const g of it.accept) expect(GUNAS, it.id).toContain(g);
+    }
+    expect(V13.BOWL_ITEMS.filter((x) => x.disputed).map((x) => x.id).sort()).toEqual(['garlic', 'onion']);
+    for (const g of GUNAS) expect(V13.BOWL_ITEMS.filter((x) => x.accept.length === 1 && x.accept[0] === g).length, g).toBeGreaterThanOrEqual(5);
+  });
+
+  it('the ladder has seven rungs, and the planner offers practices with real doshas', () => {
+    expect(V13.SATTVA_LADDER.rungs).toHaveLength(7);
+    expect(new Set(V13.SATTVA_PRACTICES.map((p) => p.id)).size).toBe(V13.SATTVA_PRACTICES.length);
+    expect(V13.SATTVA_PRACTICES.length).toBeGreaterThanOrEqual(6);
+    for (const p of V13.SATTVA_PRACTICES) {
+      expect(p.suits.length, p.id).toBeGreaterThan(0);
+      for (const d of p.suits) expect(DOSHAS, p.id).toContain(d);
+    }
+    for (const d of DOSHAS) expect(V13.SATTVA_PRACTICES.some((p) => p.suits.includes(d)), d).toBe(true);
   });
 });

@@ -1087,6 +1087,53 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail: { en: 'Kapha predominates in childhood, Pitta in the middle years and Vata in old age (Ashtanga Hridayam, Sutrasthana ch. 1). Sushruta starts old age at 70, Charaka at 60.' },
     category: 'time', introducedIn: '12.4', seeAlso: ['ritu'],
   },
+  {
+    id: 'triguna', sa: { deva: 'त्रिगुण', iast: 'triguṇa' }, say: 'tri-GOO-nuh',
+    meaning: { en: 'The three great qualities of nature and of the mind: sattva, rajas and tamas.' },
+    literal: { en: 'the three qualities' },
+    detail: { en: 'Ayurveda takes the idea from Samkhya philosophy, in which all of nature is woven from the three. The Bhagavad Gita gives them a chapter of their own (ch. 14).' },
+    category: 'mind', introducedIn: '13.1', seeAlso: ['sattva', 'rajas', 'tamas'],
+  },
+  {
+    id: 'rajas', sa: { deva: 'रजस्', iast: 'rajas' }, say: 'RUH-jus',
+    meaning: { en: 'The quality of movement, desire and drive. One of the mind’s two doshas: in excess, thoughts race.' },
+    detail: { en: 'Charaka names rajas and tamas as the doshas of the mind (Charaka Samhita, Sutrasthana ch. 1). In its place, rajas gets you up and through a busy day.' },
+    category: 'mind', introducedIn: '13.1', seeAlso: ['tamas', 'triguna'],
+  },
+  {
+    id: 'tamas', sa: { deva: 'तमस्', iast: 'tamas' }, say: 'TUH-mus',
+    meaning: { en: 'The quality of heaviness, inertia and dullness. The mind’s second dosha: it brings rest, and in excess fog.' },
+    literal: { en: 'darkness' },
+    category: 'mind', introducedIn: '13.1', seeAlso: ['rajas', 'triguna'],
+  },
+  {
+    id: 'manasa-prakriti', sa: { deva: 'मानस प्रकृति', iast: 'mānasa prakṛti' }, say: 'MAA-nuh-suh PRUK-ri-tee',
+    meaning: { en: 'Mental constitution: the character of mind a person is born with.' },
+    literal: { en: 'the nature of the mind' },
+    detail: { en: 'Charaka describes sixteen kinds of mind: seven sattvic, six rajasic and three tamasic, each named after a being whose character it shares (Charaka Samhita, Sharirasthana ch. 4).' },
+    category: 'mind', introducedIn: '13.2', seeAlso: ['prakriti', 'sattva-bala'],
+  },
+  {
+    id: 'sattva-bala', sa: { deva: 'सत्त्व बल', iast: 'sattva bala' }, say: 'SUT-vuh BUH-luh',
+    meaning: { en: 'Strength of mind: how well the mind bears pain, fear and setbacks. Graded superior, medium or inferior.' },
+    literal: { en: 'strength of mind' },
+    detail: { en: 'One of the ten things Charaka’s physician examines before treatment (Charaka Samhita, Vimanasthana ch. 8). It falls with illness and grief, and can be built up.' },
+    category: 'mind', introducedIn: '13.2', seeAlso: ['manasa-prakriti', 'sattva'],
+  },
+  {
+    id: 'achara-rasayana', sa: { deva: 'आचार रसायन', iast: 'ācāra rasāyana' }, say: 'aa-CHAA-ruh ruh-SAA-yuh-nuh',
+    meaning: { en: 'Rejuvenation through conduct: a truthful, calm, kind and moderate life, which Charaka says rejuvenates.' },
+    literal: { en: 'rejuvenation by conduct' },
+    detail: { en: 'The list of conduct is in the Charaka Samhita, Chikitsasthana ch. 1, at the end of the chapter on rejuvenating medicines; the name is how it is known today.' },
+    category: 'practices', introducedIn: '13.4', seeAlso: ['rasayana', 'sattvavajaya'],
+  },
+  {
+    id: 'sattvavajaya', sa: { deva: 'सत्त्वावजय', iast: 'sattvāvajaya' }, say: 'sut-TVAA-vuh-juh-yuh',
+    meaning: { en: 'Mastering the mind: holding it back from harmful objects. The third of Charaka’s three kinds of therapy.' },
+    literal: { en: 'conquest of the mind' },
+    detail: { en: 'Charaka Samhita, Sutrasthana ch. 11. The other two kinds are spiritual therapy, such as prayer and good deeds, and reasoned therapy with diet and medicine.' },
+    category: 'practices', introducedIn: '13.4', seeAlso: ['achara-rasayana', 'manas'],
+  },
 ];
 
 export const TERMS: Record<string, GlossaryTerm> = Object.fromEntries(GLOSSARY.map((t) => [t.id, t]));

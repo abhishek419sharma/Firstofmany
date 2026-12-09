@@ -28,6 +28,7 @@ const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
   'combination-checker': lazy(() => import('@/interactives/m10/CombinationChecker')),
   'routine-builder': lazy(() => import('@/interactives/m11/RoutineBuilder')),
   'season-wheel': lazy(() => import('@/interactives/m12/SeasonWheel')),
+  'guna-mirror': lazy(() => import('@/interactives/m13/GunaMirror')),
 };
 
 export default function PracticeTool() {

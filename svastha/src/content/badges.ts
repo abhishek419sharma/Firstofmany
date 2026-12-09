@@ -66,6 +66,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 12, Ritucharya, Living with the Seasons.' },
   },
   {
+    id: 'clear-mind', emblem: 'moon', rule: { kind: 'module-complete', module: 'm13' },
+    title: { en: 'Clear Mind' },
+    description: { en: 'Completed Module 13, Mind & the Three Gunas.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

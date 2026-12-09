@@ -12,5 +12,6 @@ export const HOOK_ART = [
   'night-owl', 'late-dinner', 'midnight-biryani', 'smoothie-clash', 'fasting-challenge',
   'scattered-week', 'grandmother-morning', 'phone-in-bed', 'habit-list',
   'two-calendars', 'spring-sniffles', 'monsoon-pakoras', 'first-hot-day',
+  'three-minds', 'two-beds', 'garlic-question', 'phone-drawer',
 ] as const;
 export type HookArt = (typeof HOOK_ART)[number];

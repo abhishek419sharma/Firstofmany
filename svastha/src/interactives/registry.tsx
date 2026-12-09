@@ -17,6 +17,7 @@ import { EXPLORER_TITLE, MENUS_TITLE, MY_PLATE_TITLE, RESOLVER_TITLE, type Explo
 import { CHECKER_TITLE, CLOCK_EXPLORER_TITLE, FACTORS_TITLE, FASTING_TITLE, MINDFUL_TITLE, PLANNER_TITLE } from '@/content/visuals/m10';
 import { ABHYANGA_TITLE, DAY_TITLE, ROUTINE_TITLE, WIND_DOWN_TITLE } from '@/content/visuals/m11';
 import { JUNCTION_TITLE, LIFE_TITLE, SEASON_MENUS_TITLE, SEASON_WHEEL_TITLE, TIDES_TITLE } from '@/content/visuals/m12';
+import { BOWLS_TITLE, GUNA_DIAL_TITLE, MIRROR_TITLE, SATTVA_PLANNER_TITLE } from '@/content/visuals/m13';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -79,6 +80,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'seasonal-menus': { C: lazy(() => import('./m12/SeasonalMenus')), title: SEASON_MENUS_TITLE },
   'junction-planner': { C: lazy(() => import('./m12/JunctionPlanner')), title: JUNCTION_TITLE },
   'life-stage-slider': { C: lazy(() => import('./m12/LifeStageSlider')), title: LIFE_TITLE },
+  'guna-dial': { C: lazy(() => import('./m13/GunaDial')), title: GUNA_DIAL_TITLE },
+  'guna-mirror': { C: lazy(() => import('./m13/GunaMirror')), title: MIRROR_TITLE },
+  'three-bowls': { C: lazy(() => import('./m13/ThreeBowls')), title: BOWLS_TITLE },
+  'sattva-planner': { C: lazy(() => import('./m13/SattvaPlanner')), title: SATTVA_PLANNER_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

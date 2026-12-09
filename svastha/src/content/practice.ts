@@ -72,6 +72,11 @@ export const PRACTICE_TOOLS: PracticeTool[] = [
     text: { en: 'The six seasons as a wheel: what builds, flares and settles in each, and how to adjust food and routine.' },
   },
   {
+    id: 'guna-mirror', module: 13, lesson: '13.2', built: true,
+    title: { en: 'Guna Mirror' },
+    text: { en: 'Twelve questions about the past two weeks, shown as a point in the triangle of sattva, rajas and tamas, with prompts for your journal. A reflection, not a test; nothing is saved.' },
+  },
+  {
     id: 'breath-pacer', module: 16, built: false,
     title: { en: 'Breath Pacer' },
     text: { en: 'Slow, even breathing with a visual guide, and patterns suited to each dosha.' },

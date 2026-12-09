@@ -12,5 +12,6 @@ export const DIAGRAM_IDS = [
   'clock-overlay', 'three-part-stomach', 'eight-factor-wheel', 'combination-chart', 'place-setting',
   'ideal-day-ring', 'morning-strip', 'evening-lamps', 'routine-timeline',
   'year-wheel', 'dosha-tide-curves', 'season-grid', 'junction-band', 'life-stage-arc',
+  'guna-triangle', 'dosha-guna-grid', 'three-bowls', 'sattva-ladder',
 ] as const;
 export type DiagramId = (typeof DIAGRAM_IDS)[number];

@@ -116,6 +116,12 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'The classical seasonal cleanses, such as therapeutic vomiting, purging and medicated enemas, are **medical procedures**. They need a qualified Ayurvedic doctor to judge whether you are fit for them and to supervise them. **Never try them at home.** Module 18 explains what they involve. The everyday seasonal advice in these lessons, about food, routine and sleep, is safe for most healthy adults.' },
     placement: 'inline',
   },
+  {
+    id: 'mental-health',
+    title: { en: 'When the mind needs a doctor' },
+    text: { en: 'If you feel low, hopeless or anxious **most days for two weeks or more**, or no longer enjoy things you used to, see a doctor: these can be signs of depression or an anxiety disorder, which are common and treatable. If you have **thoughts of harming yourself**, call a crisis line or your local emergency number now. The practices in this module can support treatment; they do not replace it.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

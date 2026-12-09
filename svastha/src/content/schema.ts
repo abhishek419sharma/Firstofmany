@@ -38,7 +38,7 @@ export const EvidenceLevel = z.enum(['strong', 'moderate', 'limited', 'none']);
 export type EvidenceLevel = z.infer<typeof EvidenceLevel>;
 export const ClassicalText = z.enum([
   'charaka', 'sushruta', 'ashtanga-hridayam', 'ashtanga-sangraha', 'bhavaprakasha', 'madhava-nidana',
-  'sharngadhara', 'shat-chakra-nirupana', 'hatha-yoga-pradipika', 'yoga-sutra', 'atharvaveda',
+  'sharngadhara', 'shat-chakra-nirupana', 'hatha-yoga-pradipika', 'yoga-sutra', 'atharvaveda', 'bhagavad-gita',
 ]);
 export type ClassicalText = z.infer<typeof ClassicalText>;
 export const Sthana = z.enum(['sutra', 'nidana', 'vimana', 'sharira', 'indriya', 'chikitsa', 'kalpa', 'siddhi', 'kalpa-siddhi', 'uttara']);

@@ -69,11 +69,21 @@ const AXE_PAGES = [
   '/learn/11/2/concept', '/learn/11/2/concept-2', '/learn/11/3/concept', '/learn/11/3/concept-2', '/learn/11/4/concept',
   '/learn/11/1/interactive', '/learn/11/2/interactive', '/learn/11/3/interactive', '/learn/11/4/interactive',
   '/learn/11/1/evidence', '/learn/11/3/evidence', '/practice/routine-builder', '/glossary/dinacharya',
+  '/learn/12', '/learn/12/1', '/learn/12/cheat-sheet', '/learn/12/1/hook', '/learn/12/1/concept', '/learn/12/1/concept-2',
+  '/learn/12/2/concept', '/learn/12/2/concept-2', '/learn/12/3/concept', '/learn/12/3/concept-2', '/learn/12/4/concept',
+  '/learn/12/4/concept-2', '/learn/12/1/interactive', '/learn/12/2/interactive', '/learn/12/3/interactive',
+  '/learn/12/4/interactive', '/learn/12/4/interactive-2', '/learn/12/1/evidence', '/learn/12/3/evidence',
+  '/practice/season-wheel', '/glossary/ritu',
+  '/learn/13', '/learn/13/1', '/learn/13/cheat-sheet', '/learn/13/1/hook', '/learn/13/2/hook', '/learn/13/3/hook',
+  '/learn/13/4/hook', '/learn/13/1/concept', '/learn/13/1/concept-2', '/learn/13/2/concept', '/learn/13/2/concept-2',
+  '/learn/13/3/concept', '/learn/13/3/concept-2', '/learn/13/4/concept', '/learn/13/4/concept-2', '/learn/13/1/interactive',
+  '/learn/13/2/interactive', '/learn/13/3/interactive', '/learn/13/4/interactive', '/learn/13/2/evidence',
+  '/learn/13/4/evidence', '/learn/13/4/for-you', '/practice/guna-mirror', '/glossary/triguna',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`accessibility (axe, WCAG 2.1 AA) on the main pages (${scheme})`, async ({ page, context }) => {
-    test.setTimeout(480_000);
+    test.setTimeout(600_000);
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await seed(context, { settings: { skipAhead: true } });
     const found: string[] = [];
@@ -88,7 +98,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -146,6 +156,24 @@ test('the Module 11 cheat sheet with a saved routine and wind-down still prints 
   }
 });
 
+test('the Module 13 cheat sheet with a saved result and three practices still prints on one page', async ({ page, context }) => {
+  await seed(context, { profile: { results: RESULTS }, settings: { skipAhead: true } });
+  await page.goto('/learn/13/4/interactive');
+  for (const name of ['Five quiet minutes before breakfast', 'Two hours a week outdoors', 'Three breaths before answering in anger']) {
+    await page.getByLabel(name).check();
+  }
+  await page.getByRole('button', { name: 'Add to my habits' }).click();
+  await page.goto('/learn/13/cheat-sheet');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.sheet-mind li')).toHaveCount(3);
+  await page.emulateMedia({ media: 'print' });
+  for (const format of ['A4', 'Letter'] as const) {
+    const pdf = await page.pdf({ format, printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+    expect(pages, `${format} pages`).toBe(1);
+  }
+});
+
 test('on a wide screen the top bar keeps its height on a short page', async ({ page, context }) => {
   await seed(context);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -158,7 +186,7 @@ test('on a wide screen the top bar keeps its height on a short page', async ({ p
 });
 
 test('accessibility of interactive states: feedback, open panels, popover, dialog', async ({ page, context }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(900_000);
   await seed(context, { settings: { skipAhead: true } });
   const found: string[] = [];
   const axe = async (label: string) => {
@@ -322,6 +350,28 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
     ['seasons of a life at 65', '/learn/12/4/interactive-2', async () => {
       await page.getByRole('slider', { name: 'Age' }).fill('65');
       await expect(page.locator('.life-dosha')).toContainText('Turning from Pitta to Vata');
+    }],
+    ['guna dial on the last scene', '/learn/13/1/interactive', async () => {
+      await page.getByRole('slider', { name: 'Scene' }).fill('7');
+      await expect(page.locator('.gd-title')).toHaveText('Teaching a child to ride a bike');
+    }],
+    ['guna mirror with the result and the care note', '/learn/13/2/interactive', async () => {
+      for (const group of await page.locator('.mirror-list fieldset').all()) await group.getByRole('radio', { name: 'Often', exact: true }).check();
+      await page.getByRole('button', { name: 'Show my mirror' }).click();
+      await page.locator('.mirror-result .safety').waitFor();
+    }],
+    ['three bowls, right then wrong', '/learn/13/3/interactive', async () => {
+      const card = page.locator('.bowls-card');
+      await card.getByRole('button', { name: 'Sattvic', exact: true }).click();
+      await card.locator('.sort-feedback.right').waitFor();
+      await axe('three bowls right');
+      await card.getByRole('button', { name: 'Next', exact: true }).click();
+      await card.getByRole('button', { name: 'Tamasic', exact: true }).click();
+      await card.locator('.sort-feedback.wrong').waitFor();
+    }],
+    ['sattva planner, three chosen', '/learn/13/4/interactive', async () => {
+      for (const name of ['Five quiet minutes before breakfast', 'Two hours a week outdoors', 'One kind act a day']) await page.getByLabel(name).check();
+      await expect(page.locator('.sp-head [role=status]')).toHaveText('3 of 3 chosen');
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

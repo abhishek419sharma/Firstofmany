@@ -1075,7 +1075,7 @@ test('seasonal menus: the season under way, filters for diet, dosha and cooking,
   await expect(status).toHaveText('1 dish for late winter');
   const dish = page.locator('.season-dish');
   await expect(dish).toHaveCount(1);
-  await dish.getByRole('button', { name: /^Try .+ this week$/ }).click();
+  await dish.getByRole('button', { name: /^Try this week ?: .+$/ }).click();
   await expect(dish.getByRole('button')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.season-pick')).toHaveText(/^Your pick for this week: .+\.$/);
   await season.selectOption('hemanta');
@@ -1145,5 +1145,150 @@ test('seasons of a life: each classic’s stage and the leading dosha by age, wh
   await slider.fill('0');
   await expect(slider).toHaveAttribute('aria-valuetext', 'Birth');
   await expect(page.locator('.life-ix > svg')).toHaveAttribute('aria-label', 'At Birth: Sushruta, childhood (birth to 16); Charaka, the young years (birth to 30)');
+  expect(errors).toEqual([]);
+});
+
+test('guna dial: eight scenes by button and slider, each with its mix, the leading quality and what helps', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/13/1/interactive');
+  const slider = page.getByRole('slider', { name: 'Scene' });
+  const title = page.locator('.gd-title');
+  const lead = page.locator('.gd-lead');
+  const prev = page.getByRole('button', { name: 'Previous scene' });
+  const next = page.getByRole('button', { name: 'Next scene' });
+  await expect(slider).toHaveAttribute('aria-valuetext', 'A calm morning');
+  await expect(prev).toBeDisabled();
+  await expect(lead).toHaveText('Sattva leads');
+  await next.click();
+  await expect(title).toHaveText('The deadline rush');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'The deadline rush');
+  await expect(lead).toHaveText('Rajas leads');
+  await expect(page.locator('.guna-bars li.g-rajas')).toContainText('75%');
+  await expect(page.locator('.gd-body > svg')).toHaveAttribute('aria-label', 'The triangle of the three qualities, with the dot for The deadline rush: sattva 15%, rajas 75%, tamas 10%.');
+  await expect(page.locator('.gd-shows dt')).toHaveText(['Thought', 'Speech', 'Action']);
+  await expect(page.locator('.gd-nudge')).toContainText('What helps:');
+  await slider.fill('6');
+  await expect(title).toHaveText('Scrolling at 1 a.m.');
+  await expect(lead).toHaveText('Tamas leads');
+  await slider.fill('7');
+  await expect(page.locator('.gd-slider .label')).toHaveText('Scene 8 of 8');
+  await expect(next).toBeDisabled();
+  await prev.click();
+  await expect(title).toHaveText('Scrolling at 1 a.m.');
+  expect(errors).toEqual([]);
+});
+
+test('guna mirror: twelve answers, the point in the triangle with scores and prompts, care for heaviness, start again', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/13/2/interactive');
+  const groups = page.locator('.mirror-list fieldset');
+  const show = page.getByRole('button', { name: 'Show my mirror' });
+  const status = page.locator('.mirror-actions .muted');
+  const result = page.locator('.mirror-result');
+  const answerAll = async (ratings: string[]) => {
+    // The statements run sattva, rajas, tamas in turn.
+    for (let i = 0; i < 12; i++) await groups.nth(i).getByRole('radio', { name: ratings[i % 3], exact: true }).check();
+  };
+  await expect(groups).toHaveCount(12);
+  await expect(show).toBeDisabled();
+  await expect(status).toHaveText('0 of 12 answered. Answer all twelve to see your mirror.');
+  await answerAll(['Sometimes', 'Often', 'Rarely']);
+  await expect(status).toHaveText('12 of 12 answered');
+  await show.click();
+  await expect(result.getByRole('heading', { name: 'Your two weeks in the triangle' })).toBeFocused();
+  await expect(result.locator('.mirror-lead')).toContainText('Rajas has led these two weeks');
+  await expect(result).toContainText('Sattva 4 of 8, rajas 8 of 8, tamas 0 of 8.');
+  await expect(result.locator('.mirror-body > svg')).toHaveAttribute('aria-label', 'Your answers as a point in the triangle of the three qualities: sattva 33%, rajas 60%, tamas 7%.');
+  await expect(result.locator('.mirror-prompts li')).toHaveCount(2);
+  await expect(result).toContainText('Take the assessment in Module 4 to see your own row of the grid.');
+  await expect(result.locator('.safety')).toHaveCount(0);
+  // Loss of interest rated often hides the old result, and the new one brings the advice to see a doctor.
+  await groups.nth(11).getByRole('radio', { name: 'Often', exact: true }).check();
+  await expect(result).toHaveCount(0);
+  await show.click();
+  await expect(result.locator('.safety')).toContainText('Heaviness that lasts can be more than a mood');
+  await result.getByRole('button', { name: 'Start again' }).click();
+  await expect(result).toHaveCount(0);
+  await expect(show).toBeDisabled();
+  await expect(page.locator('.mirror-list input:checked')).toHaveCount(0);
+  // With a saved constitution, the learner's own row of the grid.
+  await withProfile(page, { results: RESULTS });
+  await answerAll(['Often', 'Sometimes', 'Rarely']);
+  await show.click();
+  await expect(result).toContainText('In the Pitta row of the grid, Sattva looks like this: clear, focused, a fair and warm leader.');
+  await page.goto('/practice/guna-mirror');
+  await expect(groups).toHaveCount(12);
+  expect(errors).toEqual([]);
+});
+
+test('three bowls: one at a time, every answer explained, garlic and onion either way, and the score at the end', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/13/3/interactive');
+  const card = page.locator('.bowls-card');
+  const bowl = (name: string) => card.getByRole('button', { name, exact: true });
+  const next = () => card.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(card.locator('.label')).toHaveText('1 of 20 · Food');
+  await expect(card.getByRole('heading')).toHaveText('Freshly cooked mung dal and rice');
+  await bowl('Sattvic').click();
+  await expect(card.locator('.sort-feedback.right')).toContainText('Yes: Sattvic.');
+  await expect(card.locator('.sort-feedback')).toContainText('a classic sattvic meal');
+  await next();
+  await expect(card.getByRole('heading')).toHaveText('A double espresso');
+  await bowl('Tamasic').click();
+  await expect(card.locator('.sort-feedback.wrong')).toContainText('Usually Rajasic.');
+  await next();
+  for (const name of ['Tamasic', 'Sattvic', 'Rajasic']) {
+    await bowl(name).click();
+    await next();
+  }
+  await expect(card.getByRole('heading')).toHaveText('Garlic');
+  await bowl('Tamasic').click();
+  await expect(card.locator('.sort-feedback.right')).toContainText('Yes: Rajasic and Tamasic both count, because the traditions disagree.');
+  await next();
+  const rest = ['Sattvic', 'Rajasic', 'Tamasic', 'Rajasic', 'Sattvic', 'Tamasic', 'Rajasic', 'Rajasic', 'Sattvic', 'Tamasic', 'Rajasic', 'Sattvic', 'Tamasic', 'Rajasic'];
+  for (const [i, name] of rest.entries()) {
+    await bowl(name).click();
+    if (i < rest.length - 1) await next();
+  }
+  await card.getByRole('button', { name: 'See my bowls' }).click();
+  await expect(page.locator('.bowls-ix .ix-result')).toContainText('19 of 20 in a bowl the teaching would choose.');
+  const tamasic = page.locator('.bowl-col.g-tamas');
+  await expect(tamasic.locator('li.missed')).toContainText('A double espresso');
+  await expect(tamasic.locator('li', { hasText: 'Garlic' })).toContainText('Disputed');
+  await page.getByRole('button', { name: 'Sort again' }).click();
+  await expect(card.locator('.label')).toHaveText('1 of 20 · Food');
+  await expect(page.locator('.bowl-col li')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('sattva planner: up to three practices, the learner’s dosha marked, the week into the habits and the cheat sheet', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/13/4/interactive');
+  const count = page.locator('.sp-head [role="status"]');
+  const week = page.locator('.sp-week');
+  const chosen = ['Five quiet minutes before breakfast', 'Three breaths before answering in anger', 'One kind act a day'];
+  await expect(count).toHaveText('0 of 3 chosen');
+  await expect(week).toContainText('Nothing chosen yet.');
+  await expect(page.locator('.sp-yours')).toHaveCount(0);
+  await withProfile(page, { results: RESULTS });
+  await expect(page.locator('.sp-yours')).toHaveCount(7);
+  for (const name of ['Five quiet minutes before breakfast', 'Two hours a week outdoors', 'Three breaths before answering in anger']) await page.getByLabel(name).check();
+  await expect(count).toHaveText('3 of 3 chosen');
+  await expect(page.getByText('Three chosen. Untick one to choose another.')).toBeVisible();
+  await expect(page.getByLabel('One kind act a day')).toBeDisabled();
+  await page.getByLabel('Two hours a week outdoors').uncheck();
+  await expect(page.getByLabel('One kind act a day')).toBeEnabled();
+  await page.getByLabel('One kind act a day').check();
+  await expect(week.locator('ol li')).toHaveText(chosen);
+  await page.getByRole('button', { name: 'Add to my habits' }).click();
+  await expect(week.locator('.added')).toHaveText('Added to your habits.');
+  await page.goto('/me#habits');
+  await expect(page.locator('#habits')).toContainText('Three breaths before answering in anger');
+  await page.goto('/learn/13/cheat-sheet');
+  await expect(page.locator('.sheet-mind')).toContainText('Your row of the grid, Pitta: at its best clear, focused, a fair and warm leader;');
+  await expect(page.locator('.sheet-mind li')).toHaveText(chosen);
+  await page.goto('/learn/13/4/interactive');
+  await expect(count).toHaveText('3 of 3 chosen');
+  await expect(week.locator('.added')).toHaveText('Already in your habits');
   expect(errors).toEqual([]);
 });

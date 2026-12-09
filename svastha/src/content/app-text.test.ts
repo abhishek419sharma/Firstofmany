@@ -382,7 +382,7 @@ describe('interactive data (Modules 2–3)', () => {
       [V12.TIDES_TEXT.mine, ['{{dosha}}', '{{act}}', '{{watch}}']], [V12.SEASON_MENUS_TEXT.now, ['{{season}}']],
       [V12.SEASON_MENUS_TEXT.yours, ['{{dosha}}']], [V12.SEASON_MENUS_TEXT.count, ['{{n}}', '{{season}}']], [V12.SEASON_MENUS_TEXT.countOne, ['{{season}}']],
       [V12.SEASON_MENUS_TEXT.tastes, ['{{tastes}}']], [V12.SEASON_MENUS_TEXT.calms, ['{{doshas}}']], [V12.SEASON_MENUS_TEXT.raises, ['{{doshas}}']],
-      [V12.SEASON_MENUS_TEXT.pickFor, ['{{dish}}']], [V12.SEASON_MENUS_TEXT.picked, ['{{dish}}']], [V12.JUNCTION_TEXT.inNow, ['{{day}}']],
+      [V12.SEASON_MENUS_TEXT.picked, ['{{dish}}']], [V12.JUNCTION_TEXT.inNow, ['{{day}}']],
       [V12.JUNCTION_TEXT.heading, ['{{from}}', '{{to}}']], [V12.JUNCTION_TEXT.window, ['{{start}}', '{{end}}', '{{to}}', '{{boundary}}']],
       [V12.JUNCTION_TEXT.step, ['{{n}}', '{{date}}']], [V12.JUNCTION_TEXT.doneFor, ['{{n}}', '{{title}}']], [V12.JUNCTION_TEXT.progress, ['{{n}}']],
       [V12.LIFE_TEXT.years, ['{{n}}']], [V12.LIFE_TEXT.leads, ['{{dosha}}']], [V12.LIFE_TEXT.turning, ['{{from}}', '{{to}}']],

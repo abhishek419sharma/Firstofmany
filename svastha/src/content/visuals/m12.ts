@@ -206,7 +206,6 @@ export const SEASON_MENUS_TEXT = {
   raises: { en: 'Raises {{doshas}}' } as LText,
   none: { en: 'No dish in this list fits all your choices. Try another diet, dosha or style of cooking.' } as LText,
   pick: { en: 'Try this week' } as LText,
-  pickFor: { en: 'Try {{dish}} this week' } as LText,
   picked: { en: 'Your pick for this week: {{dish}}.' } as LText,
   pickedTag: { en: 'Your pick' } as LText,
   note: { en: 'Suggestions in the spirit of each season’s regimen, not classical prescriptions: the classics list foods and qualities, not these dishes.' } as LText,

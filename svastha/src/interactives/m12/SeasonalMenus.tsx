@@ -97,10 +97,10 @@ export default function SeasonalMenus() {
                   type="button"
                   className={`btn ${isPicked ? 'btn-primary' : 'btn-secondary'}`}
                   aria-pressed={isPicked}
-                  aria-label={fill(l(SEASON_MENUS_TEXT.pickFor), { dish: itemName(id) })}
                   onClick={() => setPicked(isPicked ? null : id)}
                 >
                   {isPicked && <Icon name="check" />} {l(isPicked ? SEASON_MENUS_TEXT.pickedTag : SEASON_MENUS_TEXT.pick)}
+                  <span className="sr-only">: {itemName(id)}</span>
                 </button>
               </li>
             );

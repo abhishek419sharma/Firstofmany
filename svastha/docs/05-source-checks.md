@@ -4,6 +4,131 @@ What was checked before writing each module, where, and what could not be confir
 chapter only; a verse number appears only where the wording was confirmed. Anything below marked *not confirmed* is
 either left out of the lessons or worded as a later teaching.
 
+## Phase 8: Modules 12–13 (checked 2026-12-08)
+
+### Confirmed (several secondary sources agree)
+- **The six seasons and the two half-years** (Ashtanga Hridayam, Sutrasthana ch. 3; Charaka Samhita, Sutrasthana ch. 6):
+  Shishira, Vasanta and Grishma make the half-year of taking (adana, the sun's northward course); Varsha, Sharad and
+  Hemanta the half-year of giving back (visarga, the southward course). Strength falls through adana and rises through
+  visarga: lowest at the end of adana and the start of visarga (Grishma, Varsha), middling in Vasanta and Sharad,
+  highest in Hemanta and Shishira.
+  [easyayurveda AH Su 3](https://www.easyayurveda.com/ritucharya-ayurvedic-seasonal-regimen-3rd-chapter-ashtang-hriday/) ·
+  [PMC3361919 (Thakkar 2011)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3361919/) ·
+  [Charaka Samhita Online: Tasyashiteeya](https://www.carakasamhitaonline.com/index.php/Tasyashiteeya_Adhyaya)
+- **The taste of each season**: bitter in Shishira, astringent in Vasanta, pungent in Grishma (adana); sour in Varsha,
+  salty in Sharad, sweet in Hemanta (visarga).
+  [easyayurveda AH Su 3](https://www.easyayurveda.com/ritucharya-ayurvedic-seasonal-regimen-3rd-chapter-ashtang-hriday/) ·
+  [PMC3361919](https://pmc.ncbi.nlm.nih.gov/articles/PMC3361919/) ·
+  [ayurveda-origin AH Su 3](https://ayurveda-origin.pages.dev/chapters/ritucharya-adhyaya-seasonal)
+- **Build, flare and settle** (Ashtanga Hridayam, Sutrasthana ch. 12): Vata builds in Grishma, flares in Varsha, settles
+  in Sharad; Pitta builds in Varsha, flares in Sharad, settles in Hemanta; Kapha builds in Shishira, flares in Vasanta,
+  settles in Grishma. Vata does not flare in summer because of the heat; Pitta does not flare in the rains because of
+  the cool; Kapha builds in the cold, which holds it solid until spring.
+  [easyayurveda AH Su 12](https://www.easyayurveda.com/dosha-types-increase-and-decrease/) ·
+  [easyayurveda: doshas and seasons](https://easyayurveda.com/2019/01/11/relationship-doshas-rutus) ·
+  [ayurveda-origin AH Su 12](https://ayurveda-origin.pages.dev/chapters/doshabhediya-dosha-types)
+- **Changing habits by degrees** (Charaka Samhita, Sutrasthana ch. 7): give up an unsuitable habit and take up a
+  suitable one a quarter at a time, over several days, because a sudden change can itself cause illness.
+  [Charaka Samhita Online: Padamshika krama](https://www.carakasamhitaonline.com/index.php/Padamshika_krama) ·
+  [siva.sh Ch Su 7.36–40](https://www.siva.sh/caraka-samhita/sutra-sthana/7/36-40)
+- **The season regimens** (Ashtanga Hridayam, Sutrasthana ch. 3; Charaka Samhita, Sutrasthana ch. 6): strong
+  digestion and nourishing, unctuous, sour and salty food with oil massage and warm clothes in Hemanta, the same and more
+  so in Shishira; light food, exercise, a dry powder rub and no day sleep in Vasanta; sweet, cool, liquid food, little
+  exercise and no strong sun in Grishma; boiled water, warm light food and no day sleep in Varsha; sweet, bitter, light,
+  cool food, bitter ghee and purgation in Sharad, with no day sleep and little sun.
+  [PMC3361919](https://pmc.ncbi.nlm.nih.gov/articles/PMC3361919/) ·
+  [JAIMS: Sharad ritucharya](https://www.jaims.in/jaims/article/view/3124) ·
+  [JAIMS: Grishma ritucharya](https://www.jaims.in/jaims/article/view/3099) ·
+  [nepjol review](https://www.nepjol.info/index.php/bheshaja/article/download/93595/70969/268973)
+- **Hamsodaka** (Charaka Samhita, Sutrasthana ch. 6): in Sharad, water warmed by the sun by day and cooled by the moon by
+  night. [planetayurveda: autumn](https://www.planetayurveda.com/library/ayurvedic-diet-lifestyle-for-autumn-season) ·
+  [Charaka Samhita Online: Tasyashiteeya](https://www.carakasamhitaonline.com/index.php/Tasyashiteeya_Adhyaya)
+- **The seasons of life** (Ashtanga Hridayam, Sutrasthana ch. 1, confirmed in Phase 7): Kapha in childhood, Pitta in the
+  middle years, Vata in old age. Age bands differ between the classics: Sushruta counts childhood to 16, the middle
+  years to 70 and old age after; Charaka puts the start of old age at 60.
+  [PMC3202253](https://pmc.ncbi.nlm.nih.gov/articles/PMC3202253) ·
+  [dharmawiki: Vayas](https://dharmawiki.org/index.php/Vayas_(वयः))
+- **Rajas and tamas, the doshas of the mind** (Charaka Samhita, Sutrasthana ch. 1); the mind's three qualities.
+  [Charaka Samhita Online: Dosha](https://www.carakasamhitaonline.com/index.php/Dosha) ·
+  [Charaka Samhita Online: Rajas](https://www.carakasamhitaonline.com/index.php/Rajas) ·
+  [PMC4649565](https://pmc.ncbi.nlm.nih.gov/articles/PMC4649565) ·
+  [dharmawiki: Tamas](https://dharmawiki.org/index.php/Tamas_(तमः))
+- **Sixteen kinds of mind** (Charaka Samhita, Sharirasthana ch. 4): seven sattvic (Brahma, Arsha, Aindra, Yamya, Varuna,
+  Kaubera, Gandharva), six rajasic (Asura, Rakshasa, Paishacha, Sarpa, Praita, Shakuna), three tamasic (Pashava, Matsya,
+  Vanaspatya). [Charaka Samhita Online: Mahatigarbhavakranti](https://carakasamhitaonline.com/index.php/Mahatigarbhavakranti_Sharira) ·
+  [Charaka Samhita Online: Sattva](https://www.carakasamhitaonline.com/index.php/Sattva) ·
+  [JAIMS review](https://jaims.in/jaims/article/download/51/53)
+- **Mental strength graded** (Charaka Samhita, Vimanasthana ch. 8): sattva is one of the ten things examined before
+  treatment, graded superior, medium or inferior.
+  [Charaka Samhita Online: Rogabhishagjitiya](https://www.carakasamhitaonline.com/index.php/Rogabhishagjitiya_Vimana) ·
+  [AYU 2016 survey](https://www.wisdomlib.org/uploads/journals/ayu/volume-37-3-4-2016-jul-dec/AYU-37-170.pdf)
+- **Three kinds of therapy** (Charaka Samhita, Sutrasthana ch. 11): spiritual (daivavyapashraya), reasoned
+  (yuktivyapashraya) and mastering the mind (sattvavajaya), defined as withdrawing the mind from harmful objects.
+  [wisdomlib essay](https://www.wisdomlib.org/hinduism/essay/charaka-samhita-and-sushruta-samhita/d/doc1147002.html) ·
+  [JAIMS: sattvavajaya](https://jaims.in/jaims/article/download/4581/8011?inline=1)
+- **Conduct as rejuvenation** (Charaka Samhita, Chikitsasthana ch. 1, fourth part): achara rasayana, a code of conduct
+  that works as a rasayana without any drug: truthfulness, freedom from anger, no alcohol or excess, non-violence,
+  calm, kind speech and similar. [core.ac.uk review](https://core.ac.uk/download/333819862.pdf) ·
+  [PMC4492019](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492019) ·
+  [ayurtimes](https://www.ayurtimes.com/achara-rasayana/)
+- **Food and the three qualities** (Bhagavad Gita 17.8–10): foods that increase life, strength, health, happiness and
+  satisfaction, savoury, smooth, substantial and agreeable, are dear to the sattvic; very bitter, sour, salty, hot,
+  pungent, dry and burning food, which brings pain, grief and illness, to the rajasic; stale, tasteless, putrid,
+  left-over and impure food to the tamasic. The Gita names no particular foods.
+  [holy-bhagavad-gita 17.8](https://www.holy-bhagavad-gita.org/chapter/17/verse/8/) ·
+  [holy-bhagavad-gita 17.9](https://www.holy-bhagavad-gita.org/chapter/17/verse/9/) ·
+  [sacred-texts 17](https://sacred-texts.com/hin/sbg/sbg22.htm)
+- **Garlic as medicine**: the Ashtanga Hridayam's chapter on rejuvenation (Uttarasthana ch. 39) and the Kashyapa Samhita's
+  garlic chapter use garlic as a rasayana, above all for Vata; yogic and some devotional traditions avoid garlic and
+  onion as rajasic or tamasic. [IJAPR review](https://core.ac.uk/download/333819583.pdf) ·
+  [hridaya-yoga](https://hridaya-yoga.com/onions-garlic-ayurveda/)
+- **Festival foods** (custom, not classical): Ugadi pachadi, eaten at the spring new year, holds all six tastes (neem
+  flowers, jaggery, tamarind, raw mango, chilli or pepper, salt); kheer left in the moonlight on Sharad Purnima.
+  [Wikipedia: Ugadi](https://en.wikipedia.org/wiki/Ugadi) · [Britannica: Ugadi](https://www.britannica.com/topic/Ugadi) ·
+  [Wikipedia: Sharad Purnima](https://en.wikipedia.org/wiki/Sharada_Purnima)
+
+### Research used
+- Seasons: [Dopico 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4432600) (about a quarter of genes in blood cells
+  vary with the season; inflammatory activity higher in the European winter; patterns flip in the southern
+  hemisphere).
+- Life stages: [Pontzer 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8370708) (energy use per kilo of lean mass peaks
+  near age one, falls to adult levels by about 20, holds steady from 20 to 60 and declines after).
+- Mind: [Goyal 2014](https://pubmed.ncbi.nlm.nih.gov/24395196/) (meditation programmes: moderate evidence for small
+  improvements in anxiety and depression, no better than other active treatments);
+  [Holt-Lunstad 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2910600) (stronger social ties, 50% greater odds of
+  survival; observational); [White 2019](https://ore.exeter.ac.uk/repository/handle/10871/37706) (at least 120
+  minutes a week in nature linked to better health and wellbeing; cross-sectional);
+  [Hunt 2018](https://www.health.harvard.edu/blog/is-a-steady-diet-of-social-media-unhealthy-2018122115600) (limiting
+  three social apps to 10 minutes each a day for three weeks lowered loneliness and depression in 143 students);
+  [Jacka 2017](https://pubmed.ncbi.nlm.nih.gov/28137247/) (dietary support improved moderate to severe depression in a
+  small 12-week trial); guna questionnaires such as the Vedic Personality Inventory are research tools, not diagnoses.
+  [Deshpande 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC3144604) (eight weeks of yoga or of physical exercise in
+  226 healthy adults: sattva scores rose and rajas scores fell in both groups, rajas more with exercise; mean tamas
+  scores fell only with exercise, though more people in the yoga group improved on sattva and tamas; the same trial was
+  reported again in 2009 with a focus on gunas and self-esteem,
+  [IJOY 2009](https://doaj.org/article/9e3387475a6b405fb7aa6bb7dcab4a61));
+  [Rasmussen 2009](https://pubmed.ncbi.nlm.nih.gov/19711142/) (across 83 studies, more optimistic people had somewhat
+  better physical health; the link was weaker with objective measures);
+  [Ried 2016](https://digital.library.adelaide.edu.au/items/244922da-05fa-498d-9265-3e1569374a8b) (garlic lowers blood
+  pressure in people with hypertension; meta-analysis).
+
+### Not confirmed (left out, or worded as later teaching)
+- The verse that defines ritu sandhi as the last seven days of one season and the first seven of the next: secondary
+  sources trace it to the Ashtanga Hridayam or to Charaka; not confirmed, so lesson 12.4 gives it as traditional
+  teaching. The gradual change itself rests on Charaka's quarter-by-quarter rule (Sutrasthana ch. 7).
+- Exact per-season lists verse by verse (meat soups, alcohol, clothing): the lessons keep to points several sources
+  share and leave out meat and alcohol advice.
+- Charaka's own descriptions of each grade of mental strength: only the three grades are confirmed; the lesson
+  describes them in plain words without quoting.
+- The dosha × guna grid (sattvic Vata creative, rajasic Vata anxious, tamasic Vata fearful, and so on): modern teaching,
+  popularised by David Frawley, not classical. [vedanet](https://www.vedanet.com/?p=182)
+- Navratri fasts as a seasonal-junction practice: a popular explanation, not a classical one; left out.
+- Charaka's portrait of each of the sixteen kinds of mind (for example the Matsya, fish-like, mind): only the names and
+  the three groups are given in lesson 13.2, in general words.
+- The name achara rasayana: Charaka lists the conduct in Chikitsasthana ch. 1, but the name may be a later label for that
+  list, so lesson 13.4 gives it as the name the list is known by today.
+
+
 ## Phase 7: Modules 10–11 (checked 2026-12-08)
 
 ### Confirmed (several secondary sources agree)

@@ -19,6 +19,7 @@ import { useProgress } from '@/store/progress';
 import { Icon } from '@/ui/Icon';
 import { Safety, Segmented } from '@/ui/kit';
 import { fill } from '../m08/shared';
+import { withStop } from '@/i18n/hindi';
 
 /** Days in a row with a finished sitting, counted back from today, or from yesterday if today has none yet. */
 export function streakOf(log: Record<string, string[]>, today: string, id = MEDITATION_HABIT.id) {
@@ -210,7 +211,7 @@ export default function MeditationTimer() {
             </h3>
             <p className="muted">{l(s.from)}</p>
             <p>{l(s.how)}</p>
-            {mine && <p><b>{t(`dosha.${mine}`)}: {l(FIT_TEXT[s.fit[mine]])}.</b> {l(s.why[mine])}</p>}
+            {mine && <p><b>{t(`dosha.${mine}`)}: {withStop(l(FIT_TEXT[s.fit[mine]]))}</b> {l(s.why[mine])}</p>}
           </div>
           {s.care && <Safety text={s.care} />}
           <div className="sn-controls">

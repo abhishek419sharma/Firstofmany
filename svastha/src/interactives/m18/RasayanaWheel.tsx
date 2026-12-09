@@ -13,7 +13,7 @@ import { useProgress } from '@/store/progress';
 import { Icon } from '@/ui/Icon';
 import { OjasJar } from '@/ui/OjasJar';
 import { Tags } from '@/ui/kit';
-import { localeTag } from '@/i18n/hindi';
+import { localeTag, withStop } from '@/i18n/hindi';
 
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(vars[k] ?? ''));
 const SPOKE = Object.fromEntries(SPOKES.map((s) => [s.id, s]));
@@ -82,7 +82,7 @@ export default function RasayanaWheel() {
         <div className="wheel-meter">
           <OjasJar level={level} />
           <p className={`ojas-band${ticks ? ` ojas-${ojasBand(level)}` : ''}`} role="status" aria-live="polite">
-            {ticks === 0 ? l(WHEEL_TEXT.empty) : <>{fill(l(WHEEL_TEXT.meter), { level: l(OJAS_TEXT.levels[ojasBand(level)]) })}. {ticks === 1 ? l(WHEEL_TEXT.tick) : fill(l(WHEEL_TEXT.ticks), { n: ticks })}.</>}
+            {ticks === 0 ? l(WHEEL_TEXT.empty) : <>{withStop(fill(l(WHEEL_TEXT.meter), { level: l(OJAS_TEXT.levels[ojasBand(level)]) }))} {ticks === 1 ? l(WHEEL_TEXT.tick) : fill(l(WHEEL_TEXT.ticks), { n: ticks })}.</>}
           </p>
         </div>
       </div>

@@ -92,7 +92,7 @@ export default function ModulePage() {
       <div className="module-extras">
         <section className="card" aria-labelledby="mx-int">
           <h2 id="mx-int">{t('module.interactives')}</h2>
-          <ul>{mod.interactives.map((x) => <li key={x}>{x}</li>)}</ul>
+          <ul>{mod.interactives.map((x) => <li key={x}>{l(x)}</li>)}</ul>
         </section>
         <section className="card" aria-labelledby="mx-sheet">
           <h2 id="mx-sheet">{t('module.cheatSheet')}</h2>

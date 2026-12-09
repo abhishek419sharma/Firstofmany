@@ -21,11 +21,11 @@ import { useSettings, type Settings } from '@/store/settings';
 import { Icon } from '@/ui/Icon';
 import { BadgeEmblem, Dialog, PageHead, Segmented } from '@/ui/kit';
 import { PlacePicker, SeasonPicker, TimesPicker } from '@/ui/PlaceSettings';
-import { localeTag } from '@/i18n/hindi';
+import { localeTag, withHindi } from '@/i18n/hindi';
 
-const QuickResult = lazy(() => import('@/interactives/m01/QuickDoshaQuiz').then((m) => ({ default: m.QuickResult })));
-const MyResults = lazy(() => import('@/interactives/m04/MyResults'));
-const RoutineSummary = lazy(() => import('@/interactives/m11/RoutineSummary'));
+const QuickResult = lazy(() => withHindi('m1', import('@/interactives/m01/QuickDoshaQuiz')).then((m) => ({ default: m.QuickResult })));
+const MyResults = lazy(() => withHindi('m4', import('@/interactives/m04/MyResults')));
+const RoutineSummary = lazy(() => withHindi('m11', import('@/interactives/m11/RoutineSummary')));
 
 const longDate = (iso: string) => formatDate(iso.slice(0, 10), localeTag(), { day: 'numeric', month: 'long', year: 'numeric' });
 

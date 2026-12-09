@@ -4,6 +4,7 @@ import { useL } from '@/app/hooks';
 import { Icon } from './Icon';
 import { Rich } from './Rich';
 import { Safety } from './kit';
+import { withStop } from '@/i18n/hindi';
 
 /* Kept out of ui/kit so the text of every safety note loads with the pages that show one, not at start-up. */
 
@@ -22,7 +23,7 @@ export function SafetyBanner({ id }: { id: string }) {
     <aside className="safety safety-banner" role="note">
       <Icon name="alert" />
       <p>
-        <strong>{l(note.title)}.</strong> <Rich text={note.text} />
+        <strong>{withStop(l(note.title))}</strong> <Rich text={note.text} />
       </p>
     </aside>
   );

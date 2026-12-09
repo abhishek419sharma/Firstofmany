@@ -9,6 +9,7 @@ import { idsFromParams, moduleUrl } from '@/app/urls';
 import { Icon } from '@/ui/Icon';
 import { HindiNote, Loading } from '@/ui/kit';
 import { Rich } from '@/ui/Rich';
+import { withHindi } from '@/i18n/hindi';
 import NotFound from './NotFound';
 
 /**
@@ -18,16 +19,16 @@ import NotFound from './NotFound';
  * `print` copy takes a page of its own once it is long.
  */
 const PERSONAL: Record<string, { C: ReturnType<typeof lazy>; ownPage?: boolean | 'when-long' }> = {
-  m4: { C: lazy(() => import('@/interactives/m04/SheetPersonal')) },
-  m9: { C: lazy(() => import('@/interactives/m09/SheetPersonal')), ownPage: true },
-  m10: { C: lazy(() => import('@/interactives/m10/SheetPersonal')) },
-  m11: { C: lazy(() => import('@/interactives/m11/SheetPersonal')) },
-  m12: { C: lazy(() => import('@/interactives/m12/SheetPersonal')) },
-  m13: { C: lazy(() => import('@/interactives/m13/SheetPersonal')) },
-  m16: { C: lazy(() => import('@/interactives/m16/SheetPersonal')) },
-  m17: { C: lazy(() => import('@/interactives/m17/SheetPersonal')), ownPage: 'when-long' },
-  m18: { C: lazy(() => import('@/interactives/m18/SheetPersonal')), ownPage: true },
-  m19: { C: lazy(() => import('@/interactives/m19/SheetPersonal')), ownPage: true },
+  m4: { C: lazy(() => withHindi('m4', import('@/interactives/m04/SheetPersonal'))) },
+  m9: { C: lazy(() => withHindi('m9', import('@/interactives/m09/SheetPersonal'))), ownPage: true },
+  m10: { C: lazy(() => withHindi('m10', import('@/interactives/m10/SheetPersonal'))) },
+  m11: { C: lazy(() => withHindi('m11', import('@/interactives/m11/SheetPersonal'))) },
+  m12: { C: lazy(() => withHindi('m12', import('@/interactives/m12/SheetPersonal'))) },
+  m13: { C: lazy(() => withHindi('m13', import('@/interactives/m13/SheetPersonal'))) },
+  m16: { C: lazy(() => withHindi('m16', import('@/interactives/m16/SheetPersonal'))) },
+  m17: { C: lazy(() => withHindi('m17', import('@/interactives/m17/SheetPersonal'))), ownPage: 'when-long' },
+  m18: { C: lazy(() => withHindi('m18', import('@/interactives/m18/SheetPersonal'))), ownPage: true },
+  m19: { C: lazy(() => withHindi('m19', import('@/interactives/m19/SheetPersonal'))), ownPage: true },
 };
 
 export default function CheatSheet() {

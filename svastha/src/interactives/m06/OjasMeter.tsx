@@ -8,6 +8,7 @@ import { ojasBand, ojasLevel } from '@/engine/ojas';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { OjasJar } from '@/ui/OjasJar';
+import { withStop } from '@/i18n/hindi';
 
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? '');
 
@@ -54,7 +55,7 @@ export default function OjasMeter() {
             {habits.map((h) => (
               <li key={h.id}>
                 <span className={`ojas-sign ${h.effect > 0 ? 'up' : 'down'}`} aria-hidden="true">{h.effect > 0 ? '+' : '−'}</span>
-                <span><strong>{l(h.label)}.</strong> {l(h.why)}</span>
+                <span><strong>{withStop(l(h.label))}</strong> {l(h.why)}</span>
               </li>
             ))}
           </ul>
@@ -65,7 +66,7 @@ export default function OjasMeter() {
           <button type="button" className="btn btn-secondary" onClick={() => setChosen([])}><Icon name="undo" /> {l(OJAS_TEXT.reset)}</button>
         </div>
       )}
-      <p className="hint">{l(OJAS_TEXT.note)} {l(OJAS_TEXT.source)}.</p>
+      <p className="hint">{l(OJAS_TEXT.note)} {withStop(l(OJAS_TEXT.source))}</p>
     </div>
   );
 }

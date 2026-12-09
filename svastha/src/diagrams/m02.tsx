@@ -4,16 +4,18 @@
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import type { Dosha } from '@/content/schema';
 import { ELEMENT_DOSHA_MAP, ELEMENTS, GUNA_PAIRS, SEESAW, YANTRA_DIAGRAM, type ElementId } from '@/content/visuals/m02';
 import { DoshaMark, Yantra } from '@/art/symbols';
+import { Sanskrit } from '@/ui/Rich';
 import type { DiagramProps } from './registry';
 import { head, iast, INK, label, note, wrap } from './kit';
 
 // ── 2.1 The five elements on their yantras ────────────────────────────
 export function ElementYantras({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const y = (i: number) => 52 + i * 54;
   return (
     <svg viewBox="0 0 340 300" role="img" aria-label={alt} style={{ maxWidth: 520, margin: '0 auto' }}>
@@ -24,7 +26,7 @@ export function ElementYantras({ alt }: DiagramProps) {
           {i > 0 && <path d={`M8 ${y(i) - 27}H332`} stroke="var(--line)" strokeWidth="1" strokeDasharray="2 4" />}
           <Yantra id={e.id} cx={32} cy={y(i)} r={19} />
           <text x="66" y={y(i) - 2} style={{ ...label, fontSize: 15 }}>{l(e.name)}</text>
-          <text x="66" y={y(i) + 15} lang="sa-Latn" style={{ ...iast, fontSize: 12.5 }}>{e.sa.iast}</text>
+          <text x="66" y={y(i) + 15} lang={lang} style={{ ...iast, fontSize: 12.5 }}>{sa(e.sa, l(e.name))}</text>
           <text x="222" y={y(i) + 5} style={{ ...label, fontWeight: 500, fontSize: 13.5 }}>{l(e.sense)}</text>
           <text x="284" y={y(i) + 5} style={{ ...label, fontWeight: 500, fontSize: 13.5 }}>{l(e.organ)}</text>
         </g>
@@ -52,12 +54,12 @@ export function GunaBeams({ alt }: DiagramProps) {
       {GUNA_PAIRS.map((p) => (
         <li key={p.left.id}>
           <span className="gb-side">
-            <b>{l(p.left.name)}</b> <i className="iast" lang="sa-Latn">{p.left.sa.iast}</i>
+            <b>{l(p.left.name)}</b> <Sanskrit x={p.left.sa} beside={l(p.left.name)} />
             <span className="gb-eg">{l(p.left.example)}</span>
           </span>
           <Beam />
           <span className="gb-side gb-right">
-            <b>{l(p.right.name)}</b> <i className="iast" lang="sa-Latn">{p.right.sa.iast}</i>
+            <b>{l(p.right.name)}</b> <Sanskrit x={p.right.sa} beside={l(p.right.name)} />
             <span className="gb-eg">{l(p.right.example)}</span>
           </span>
         </li>

@@ -10,6 +10,7 @@ import { FactorWheelArt, type FactorState } from '@/diagrams/m10';
 import { Icon } from '@/ui/Icon';
 import { Segmented } from '@/ui/kit';
 import { fill } from '../m08/shared';
+import { withStop } from '@/i18n/hindi';
 
 type Answer = 'fine' | 'strike';
 
@@ -37,7 +38,7 @@ export default function EightFactorsWheel() {
   return (
     <div className="factors-ix">
       <Segmented label={l(FACTORS_TEXT.meal)} value={mealId} onChange={choose} options={FACTOR_MEALS.map((m) => ({ value: m.id, label: l(m.short) }))} />
-      <p className="factors-scene"><b>{l(meal.name)}.</b> {l(meal.scene)}</p>
+      <p className="factors-scene"><b>{withStop(l(meal.name))}</b> {l(meal.scene)}</p>
 
       <div className="factors-body">
         <div className="factors-wheel">

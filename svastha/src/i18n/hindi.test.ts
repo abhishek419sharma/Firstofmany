@@ -11,6 +11,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as V1 from '@/content/visuals/m01';
+import { ASSESSMENT_TEXT, PROFILE_TEXT, TYPE_PORTRAITS } from '@/content/visuals/m04';
+import { PRACTICE_TEXT, ROUTINE_SUMMARY, WIND_DOWN_CARDS } from '@/content/visuals/m11';
 import * as QUICK from '@/content/assessment/quick';
 import * as PAGES from '@/content/pages';
 import * as SAFETY from '@/content/safety';
@@ -55,16 +57,28 @@ function texts(roots: unknown[], plain: string[] = []): string[] {
 const outline = LEVELS.flatMap((lv) => [
   lv.title,
   lv.meaning,
-  ...lv.modules.flatMap((m) => [m.title, m.goal, m.cheatSheet, ...m.lessons.flatMap((o) => [o.title, o.summary])]),
+  ...lv.modules.flatMap((m) => [m.title, m.goal, m.cheatSheet, ...m.interactives, ...m.lessons.flatMap((o) => [o.title, o.summary])]),
 ]);
+
+/** What the Me page shows from later modules, so that it reads in Hindi before they are translated: the saved routine and the assessment results. */
+const ME_PAGE = [
+  ROUTINE_SUMMARY,
+  Object.values(PRACTICE_TEXT).map((p) => p.name),
+  WIND_DOWN_CARDS.map((c) => c.text),
+  [ASSESSMENT_TEXT.prakriti, ASSESSMENT_TEXT.vikriti, ASSESSMENT_TEXT.steady, ASSESSMENT_TEXT.closeCall, ASSESSMENT_TEXT.needsPrakriti],
+  [ASSESSMENT_TEXT.vikritiAbove, ASSESSMENT_TEXT.vikritiNear, ASSESSMENT_TEXT.keyNature, ASSESSMENT_TEXT.keyNow],
+  [PROFILE_TEXT.provisional, PROFILE_TEXT.noVikriti, PROFILE_TEXT.chart, PROFILE_TEXT.takenOn],
+  Object.values(TYPE_PORTRAITS).map((p) => p.tagline),
+];
 
 /** What each dictionary must cover. A module's dictionary exists once the module is translated. */
 const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m1: async () => [await loadModule('m1'), V1, QUICK],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
-  core: async () => texts([PAGES, SAFETY, BADGES, PRACTICE, CLOCK, SEASONS], [...outline, ...CITATION_WORDS]),
+  core: async () => texts([PAGES, SAFETY, BADGES, PRACTICE, CLOCK, SEASONS, ME_PAGE], [...outline, ...CITATION_WORDS]),
   glossary: async () => texts(GLOSSARY.filter((t) => HINDI_MODULES.has(moduleOf(t.introducedIn) ?? ''))),
+  sources: async () => texts(REFERENCES.map((r) => r.why)),
   ...Object.fromEntries([...HINDI_MODULES].map((id) => [id, async () => texts(await MODULE_SOURCES[id]!())])),
 };
 const fileName = (id: string) => (/^m\d$/.test(id) ? `m0${id.slice(1)}` : /^m\d+$/.test(id) ? `m${id.slice(1)}` : id);

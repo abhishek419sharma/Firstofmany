@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { WHICH_ITEMS, WHICH_TEXT, type PathId } from '@/content/visuals/m18';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
+import { withStop } from '@/i18n/hindi';
 
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(vars[k] ?? ''));
 const PATHS: PathId[] = ['home', 'clinic'];
@@ -57,7 +58,7 @@ export default function WhichPath() {
                   {!isShown && (
                     <>
                       <strong>
-                        <Icon name={ok ? 'check' : 'cross'} /> {l(ok ? WHICH_TEXT.right : WHICH_TEXT.wrong)}.
+                        <Icon name={ok ? 'check' : 'cross'} /> {withStop(l(ok ? WHICH_TEXT.right : WHICH_TEXT.wrong))}
                       </strong>{' '}
                     </>
                   )}

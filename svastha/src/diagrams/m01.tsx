@@ -2,10 +2,11 @@
  * Module 1 diagrams. Ink line work with pigment washes; every label comes from content (visuals/m01.ts),
  * so nothing is baked into the drawing. Sized for a 300 px wide frame on a phone.
  */
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { EIGHT_BRANCHES, FOUR_STRANDS, HEALTH_VERSE, SOURCE_TAG_PROMISES, TRIPOD } from '@/content/visuals/m01';
 import type { SourceTag } from '@/content/schema';
 import { SourceTagChip } from '@/ui/kit';
+import { Sanskrit } from '@/ui/Rich';
 import { deg, MANDALA_LAYOUT, ringSegment } from '@/ui/geometry';
 import type { DiagramProps } from './registry';
 import { iast, INK, label, note, wrap } from './kit';
@@ -15,6 +16,7 @@ const STRAND_COLOURS = ['var(--sandal-strong)', 'var(--turmeric-strong)', 'var(-
 
 export function FourStrands({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const X0 = 196, X1 = 300, Y = 112, A = 7, P = 34;
   const ys = [38, 88, 138, 188];
   const strand = (k: number) => {
@@ -29,7 +31,7 @@ export function FourStrands({ alt }: DiagramProps) {
       {FOUR_STRANDS.strands.map((s, k) => (
         <g key={s.id}>
           <text x="4" y={ys[k]! - 2} style={{ ...label, fontSize: 14 }}>{l(s.label)}</text>
-          <text x="4" y={ys[k]! + 14} lang="sa-Latn" style={{ ...iast, fontSize: 12.5 }}>{s.sa}</text>
+          <text x="4" y={ys[k]! + 14} lang={lang} style={{ ...iast, fontSize: 12.5 }}>{sa(s.sa, l(s.label))}</text>
         </g>
       ))}
       {[0, 1, 2, 3].map((k) => (
@@ -41,7 +43,7 @@ export function FourStrands({ alt }: DiagramProps) {
       <circle cx="306" cy={Y} r="7" fill="var(--sandal-tint)" stroke={INK} strokeWidth="1.5" />
       <path d={`M309 ${Y + 6}l6 18M304 ${Y + 7}l1 19M312 ${Y + 3}l11 15`} stroke={INK} strokeWidth="1.3" strokeLinecap="round" />
       <text x="262" y="70" textAnchor="middle" style={{ ...label, fontSize: 15 }}>{l(FOUR_STRANDS.cord.label)}</text>
-      <text x="262" y="87" textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontSize: 13 }}>{FOUR_STRANDS.cord.sa}</text>
+      <text x="262" y="87" textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 13 }}>{sa(FOUR_STRANDS.cord.sa, l(FOUR_STRANDS.cord.label))}</text>
       <text x="170" y="228" textAnchor="middle" style={{ ...note, fontSize: 12.5 }}>{l(FOUR_STRANDS.note)}</text>
     </svg>
   );
@@ -62,6 +64,7 @@ const SPOKES: SpokeLayout[] = [
 
 export function EightBranches({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const cx = 170, cy = 165, R = 68, hub = 27;
   return (
     <svg viewBox="0 0 340 320" role="img" aria-label={alt} style={{ maxWidth: 560, margin: '0 auto' }}>
@@ -93,7 +96,7 @@ export function EightBranches({ alt }: DiagramProps) {
                 <tspan key={j} x={pos.x} dy={j === 0 ? 0 : 14}>{ln}</tspan>
               ))}
             </text>
-            <text x={pos.x} y={y0 + lines.length * 14 + 1} textAnchor={pos.anchor} lang="sa-Latn" style={{ ...iast, fontSize: 12 }}>{s.sa}</text>
+            <text x={pos.x} y={y0 + lines.length * 14 + 1} textAnchor={pos.anchor} lang={lang} style={{ ...iast, fontSize: 12 }}>{sa(s.sa, l(s.label))}</text>
           </g>
         );
       })}
@@ -104,6 +107,7 @@ export function EightBranches({ alt }: DiagramProps) {
 // ── 1.3 Sushruta's verse mapped onto the Health Mandala ───────────────
 export function HealthVerseMap({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const cx = 150, cy = 140;
   const seg = (centre: number, r0: number, r1: number) => ringSegment(cx, cy, r0, r1, deg(centre - 58), deg(centre + 58));
   const num = (centre: number, r: number, n: number) => {
@@ -122,8 +126,10 @@ export function HealthVerseMap({ alt }: DiagramProps) {
         {MANDALA_LAYOUT.outer.map((c) => <path key={c} d={seg(c, 80, 122)} fill="var(--sandal-tint)" stroke={INK} strokeWidth="1.4" />)}
         {MANDALA_LAYOUT.inner.map((c) => <path key={c} d={seg(c, 44, 76)} fill="var(--indigo-tint)" stroke={INK} strokeWidth="1.4" />)}
         <circle cx={cx} cy={cy} r="38" fill="var(--turmeric-tint)" stroke={INK} strokeWidth="1.5" />
-        <text x={cx} y={cy - 1} textAnchor="middle" lang="sa-Latn" style={{ ...iast, fill: INK, fontSize: 15 }}>{HEALTH_VERSE.centre.iast}</text>
-        <text x={cx} y={cy + 15} textAnchor="middle" style={{ ...label, fontWeight: 400, fontSize: 11.5 }}>{l(HEALTH_VERSE.centre.label)}</text>
+        <text x={cx} y={cy - 1} textAnchor="middle" lang={lang} style={{ ...iast, fill: INK, fontSize: 15 }}>{sa(HEALTH_VERSE.centre.iast)}</text>
+        {sa(HEALTH_VERSE.centre.iast, l(HEALTH_VERSE.centre.label)) && (
+          <text x={cx} y={cy + 15} textAnchor="middle" style={{ ...label, fontWeight: 400, fontSize: 11.5 }}>{l(HEALTH_VERSE.centre.label)}</text>
+        )}
         {MANDALA_LAYOUT.outer.map((c, i) => num(c, 101, i + 1))}
         {MANDALA_LAYOUT.inner.map((c, i) => num(c, 60, i + 4))}
       </svg>
@@ -134,7 +140,7 @@ export function HealthVerseMap({ alt }: DiagramProps) {
             <ol start={r * 3 + 1}>
               {HEALTH_VERSE.phrases.slice(r * 3, r * 3 + 3).map((p) => (
                 <li key={p.iast}>
-                  <i className="iast" lang="sa-Latn">{p.iast}</i> <span className="muted">· {l(p.label)}</span>
+                  <Sanskrit x={p.iast} /> <span className="muted">· {l(p.label)}</span>
                 </li>
               ))}
             </ol>
@@ -148,6 +154,7 @@ export function HealthVerseMap({ alt }: DiagramProps) {
 // ── 1.4 The three pillars, as a stool ─────────────────────────────────
 export function PillarsTripodDiagram({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const leg = (x1: number, x2: number, top: number, bottom: number, w = 9) =>
     `M${x1 - w / 2} ${top}L${x1 + w / 2} ${top}L${x2 + w / 2 - 2} ${bottom}L${x2 - w / 2 + 2} ${bottom}Z`;
   return (
@@ -170,7 +177,7 @@ export function PillarsTripodDiagram({ alt }: DiagramProps) {
             <text x={x} y={y} textAnchor="middle" style={{ ...label, fontSize: 13.5 }}>
               {lines.map((ln, j) => <tspan key={j} x={x} dy={j === 0 ? 0 : 15}>{ln}</tspan>)}
             </text>
-            <text x={x} y={y + lines.length * 15 + 1} textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontSize: 12.5 }}>{g.sa}</text>
+            <text x={x} y={y + lines.length * 15 + 1} textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 12.5 }}>{sa(g.sa, l(g.label))}</text>
           </g>
         );
       })}

@@ -12,6 +12,7 @@ import { canSpeak, useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { Segmented } from '@/ui/kit';
 import { fill } from '../m08/shared';
+import { withStop } from '@/i18n/hindi';
 
 const mmss = (s: number) => {
   const n = Math.max(0, Math.ceil(s));
@@ -75,7 +76,7 @@ export default function ChakraMeditation() {
     spoken.current = index;
     const synth = window.speechSynthesis;
     if (talking.current) synth.cancel();
-    const u = new SpeechSynthesisUtterance(forSpeech(`${l(step.title)}. ${l(step.text)}`));
+    const u = new SpeechSynthesisUtterance(forSpeech(`${withStop(l(step.title))} ${l(step.text)}`));
     u.rate = 0.85;
     synth.speak(u);
     talking.current = true;

@@ -13,6 +13,7 @@ import { useFocus, useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { Safety } from '@/ui/kit';
 import { fill } from '../m08/shared';
+import { withStop } from '@/i18n/hindi';
 
 const RATINGS: Rating[] = ['rarely', 'sometimes', 'often'];
 
@@ -70,7 +71,7 @@ export default function GunaMirror() {
         <button type="button" className="btn btn-primary" disabled={!complete} onClick={show}>
           <Icon name="mirror" /> {l(MIRROR_TEXT.show)}
         </button>
-        <span className="muted">{complete ? fill(l(MIRROR_TEXT.progress), { n: count }) : `${fill(l(MIRROR_TEXT.progress), { n: count })}. ${l(MIRROR_TEXT.missing)}`}</span>
+        <span className="muted">{complete ? fill(l(MIRROR_TEXT.progress), { n: count }) : `${withStop(fill(l(MIRROR_TEXT.progress), { n: count }))} ${l(MIRROR_TEXT.missing)}`}</span>
       </div>
       <p className="hint">{l(MIRROR_TEXT.notSaved)}</p>
 

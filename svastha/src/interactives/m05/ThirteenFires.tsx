@@ -7,6 +7,7 @@ import { useState, type KeyboardEvent } from 'react';
 import { FIRE_GROUPS, FIRES, FIRES_TEXT, type Fire } from '@/content/visuals/m05';
 import { Flame } from '@/art/flame';
 import { useL } from '@/app/hooks';
+import { withStop } from '@/i18n/hindi';
 
 const CX = 180, CY = 156;
 /** The flame is drawn 38 units tall at scale 1 (art/flame.tsx). */
@@ -99,8 +100,8 @@ export default function ThirteenFires() {
           )}
         </dl>
       </section>
-      <p className="hint">{l(falter ? FIRES_TEXT.falterNote : FIRES_TEXT.steadyNote)} {l(FIRES_TEXT.source)}.</p>
-      <p className="hint">{l(FIRES_TEXT.choose)} {l(FIRES_TEXT.count)}.</p>
+      <p className="hint">{l(falter ? FIRES_TEXT.falterNote : FIRES_TEXT.steadyNote)} {withStop(l(FIRES_TEXT.source))}</p>
+      <p className="hint">{l(FIRES_TEXT.choose)} {withStop(l(FIRES_TEXT.count))}</p>
     </div>
   );
 }

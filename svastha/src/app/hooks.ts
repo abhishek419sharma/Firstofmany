@@ -5,6 +5,7 @@ import { getLoadedModule, isBuilt, loadModule, LESSON_ORDER } from '@/content/co
 import { getLibrary, loadLibrary } from './library';
 import { deviceTimeZone, todayISO, ymdFromISO, zonedParts } from '@/engine/dates';
 import { flaringIn, seasonToday } from '@/engine/seasons';
+import { iastToDeva } from '@/engine/translit';
 import { personalFocus } from '@/engine/focus';
 import { lessonState, type LessonState } from '@/engine/unlock';
 import { useProfile } from '@/store/profile';
@@ -31,6 +32,28 @@ export function useL() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- version is the dictionary's state
     [hi, version],
   );
+}
+
+/** Devanagari spellings compared loosely: a nasal before a consonant equals the anusvara (इन्द्रिय = इंद्रिय). */
+const fold = (s: string) => s.normalize('NFC').replace(/[\s-]/g, '').replace(/[ङञणनम]्(?=[क-ह])/g, 'ं');
+
+/**
+ * Sanskrit for display next to course text: in Hindi in Devanagari (the content's own Devanagari when it has
+ * one, else converted from the IAST), otherwise the IAST. Put `lang` and `className` on the element that shows
+ * it. `sa(x, beside)` gives '' in Hindi when the Devanagari would only repeat the Hindi words shown beside it
+ * (शरीर under "शरीर").
+ */
+export function useSanskrit() {
+  const { i18n } = useTranslation();
+  const hi = i18n.language === 'hi';
+  return useMemo(() => {
+    const sa = (x: string | { deva: string; iast: string }, beside?: string) => {
+      if (!hi) return typeof x === 'string' ? x : x.iast;
+      const deva = typeof x === 'string' ? iastToDeva(x) : x.deva;
+      return beside !== undefined && fold(deva) === fold(beside) ? '' : deva;
+    };
+    return { hi, sa, lang: hi ? 'sa' : 'sa-Latn', className: hi ? 'deva' : 'iast' };
+  }, [hi]);
 }
 
 

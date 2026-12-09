@@ -5,6 +5,7 @@ import { useL } from '@/app/hooks';
 import { announce } from '@/app/notify';
 import { YantraIcon } from '@/art/symbols';
 import { Icon } from '@/ui/Icon';
+import { Sanskrit } from '@/ui/Rich';
 
 export default function ChaiElements() {
   const l = useL();
@@ -51,7 +52,7 @@ export default function ChaiElements() {
           <>
             <h2 className="ix-panel-title ix-title-row">
               <YantraIcon id={element.id} className="yantra-lg" />
-              <span>{l(element.name)} <i className="ix-sa" lang="sa-Latn">{element.sa.iast}</i></span>
+              <span>{l(element.name)} <Sanskrit x={element.sa} beside={l(element.name)} className="ix-sa" /></span>
             </h2>
             <p>{l(step.text)}</p>
           </>

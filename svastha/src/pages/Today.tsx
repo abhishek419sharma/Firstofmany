@@ -14,7 +14,7 @@ import { formatClock, formatDate } from '@/engine/dates';
 import { typeName } from '@/engine/scoring';
 import { cycleIn } from '@/engine/seasons';
 import { nextLesson } from '@/engine/unlock';
-import { useFocus, useL, useNow, useSeason, useTitle } from '@/app/hooks';
+import { useFocus, useL, useNow, useSanskrit, useSeason, useTitle } from '@/app/hooks';
 import { useCardQueue } from '@/app/useCardPool';
 import { lessonUrl } from '@/app/urls';
 import { useHabits } from '@/store/habits';
@@ -25,7 +25,7 @@ import { ClockDial, useClock } from '@/ui/DoshaClock';
 import { SEASON_INFO, usePlaceLabel } from '@/ui/PlaceSettings';
 import { Icon } from '@/ui/Icon';
 import { DoshaBars, Segmented, Tags, doshaClass } from '@/ui/kit';
-import { localeTag } from '@/i18n/hindi';
+import { localeTag, withStop } from '@/i18n/hindi';
 
 export default function Today() {
   const onboarded = useProfile((s) => s.onboarded);
@@ -99,7 +99,7 @@ function NowCard() {
       <Tags tags={mode === 'simple' ? ['modern'] : ['classical']} />
       <div className="now-foot">
         <p className="muted small">
-          {sunLine}. {sourceNote}
+          {withStop(sunLine)} {sourceNote}
           {sun.source === 'default' && <> <Link to="/me#place">{t('today.setCity')}</Link></>}
         </p>
         <Segmented<'simple' | 'classical'>
@@ -117,25 +117,25 @@ function NowCard() {
 function SeasonCard({ today }: { today: string }) {
   const { t } = useTranslation();
   const l = useL();
+  const sanskrit = useSanskrit();
   const season = useSeason(today);
   const six = SEASON_INFO[season.six.key];
   const now = season.three ?? season.six;
   const cycle = cycleIn(season.six.key);
   const seasonName = (key: string) => {
     if (season.three) return l(TEMPERATE_SEASONS[key as Dosha].name);
-    const s = SEASON_INFO[key as keyof typeof SEASON_INFO];
-    return `${s.sa.iast} (${l(s.english).toLowerCase()})`;
+    return seasonName6(SEASON_INFO[key as keyof typeof SEASON_INFO], l, sanskrit);
   };
   const info = season.three
     ? { title: l(TEMPERATE_SEASONS[season.three.key].name), sub: l(TEMPERATE_SEASONS[season.three.key].months), ...TEMPERATE_SEASONS[season.three.key] }
-    : { title: six.sa.iast, sub: l(six.english), ...six };
+    : { title: six.sa.iast, sub: sanskrit.sa(six.sa, l(six.english)) && l(six.english), ...six }; // in Hindi the name may be its own gloss
   return (
     <section className="card season-card" aria-labelledby="season-h">
       <p className="label">{t('today.season')}</p>
       <h2 id="season-h">
-        {season.three ? info.title : <><span className="iast" lang="sa-Latn">{info.title}</span> <span className="deva" lang="sa">{six.sa.deva}</span></>}
+        {season.three ? info.title : sanskrit.hi ? <span className="deva" lang="sa">{six.sa.deva}</span> : <><span className="iast" lang="sa-Latn">{info.title}</span> <span className="deva" lang="sa">{six.sa.deva}</span></>}
       </h2>
-      <p className="muted">{info.sub} · {t('today.seasonDay', { day: now.dayOfSeason, length: now.lengthDays })}</p>
+      <p className="muted">{info.sub && `${info.sub} · `}{t('today.seasonDay', { day: now.dayOfSeason, length: now.lengthDays })}</p>
       {now.junction && (
         <div className="junction">
           <strong>{t('today.junction', { day: now.junction.day })}</strong>
@@ -161,7 +161,7 @@ function SeasonCard({ today }: { today: string }) {
       </details>
       <Tags tags={info.tags} />
       {season.three ? (
-        <p className="hint">{t('today.temperateNote')} {t('today.sixSeasonRef', { season: seasonName6(six, l) })}</p>
+        <p className="hint">{t('today.temperateNote')} {t('today.sixSeasonRef', { season: seasonName6(six, l, sanskrit) })}</p>
       ) : (
         six.cite && <p className="hint">{six.cite.map((c) => formatCitation(c, l)).join('; ')}</p>
       )}
@@ -169,8 +169,11 @@ function SeasonCard({ today }: { today: string }) {
   );
 }
 
-function seasonName6(s: (typeof SEASON_INFO)[keyof typeof SEASON_INFO], l: ReturnType<typeof useL>) {
-  return `${s.sa.iast} (${l(s.english).toLowerCase()})`;
+/** A classical season by name, with its meaning: "hemanta (early winter)"; in Hindi "हेमन्त (शुरुआती सर्दी)". */
+function seasonName6(s: (typeof SEASON_INFO)[keyof typeof SEASON_INFO], l: ReturnType<typeof useL>, { hi, sa }: ReturnType<typeof useSanskrit>) {
+  const gloss = l(s.english);
+  if (!hi) return `${s.sa.iast} (${gloss.toLowerCase()})`;
+  return sa(s.sa, gloss) ? `${s.sa.deva} (${gloss})` : s.sa.deva;
 }
 
 function ContinueCard() {

@@ -12,6 +12,7 @@ import { useL } from '@/app/hooks';
 import { announce } from '@/app/notify';
 import { Icon } from '@/ui/Icon';
 import { Segmented } from '@/ui/kit';
+import { Sanskrit } from '@/ui/Rich';
 import { doshasAt, FIND_ORDER, LAYER_SEATS, type Layer } from './bodymap';
 
 type Mode = 'explore' | 'find';
@@ -126,7 +127,7 @@ export default function BodyMap() {
                   <li key={s.id} className={`d-${s.dosha}`}>
                     <p className="bm-sub-name">
                       <strong>{l(s.name)}</strong>{' '}
-                      <i className="iast" lang="sa-Latn">{s.sa.iast}</i>{' '}
+                      <Sanskrit x={s.sa} beside={l(s.name)} />{' '}
                       <span className="dosha-word">{t(`dosha.${s.dosha}`)}</span>
                     </p>
                     <p className="bm-sub-where">{l(s.where)}</p>

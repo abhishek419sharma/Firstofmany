@@ -10,6 +10,8 @@ const START = -3000, END = 2030;
 const W = 320, PAD = 14;
 const xOf = (year: number) => PAD + ((year - START) / (END - START)) * (W - 2 * PAD);
 const TICKS = [-3000, -2000, -1000, 1000, 2000];
+/** Years labelled under their ticks. The ends sit flush with the edges so that no label is cut off. */
+const LABELLED = [-3000, -1000, 1000, 2000];
 
 function CertaintyMark({ c }: { c: Certainty }) {
   return <span className={`certainty certainty-${c}`} aria-hidden="true" />;
@@ -42,7 +44,16 @@ export default function HistoryTimeline() {
           {TICKS.map((y) => (
             <g key={y}>
               <path d={`M${xOf(y)} 42v5`} stroke="var(--ink-muted)" strokeWidth="1" />
-              <text x={xOf(y)} y="60" textAnchor="middle" style={{ font: '600 10.5px var(--f-body)', fill: 'var(--ink-muted)' }}>{year(y)}</text>
+              {LABELLED.includes(y) && (
+                <text
+                  x={y === START ? 1 : y === LABELLED.at(-1) ? W - 1 : xOf(y)}
+                  y="60"
+                  textAnchor={y === START ? 'start' : y === LABELLED.at(-1) ? 'end' : 'middle'}
+                  style={{ font: '600 10.5px var(--f-body)', fill: 'var(--ink-muted)' }}
+                >
+                  {year(y)}
+                </text>
+              )}
             </g>
           ))}
           {TIMELINE.map((e) => (
@@ -81,7 +92,7 @@ export default function HistoryTimeline() {
                   <CertaintyMark c={e.certainty} />
                   {l(CERTAINTY[e.certainty])}
                   {e.refs?.map((r) => REF_BY_ID[r] && (
-                    <span key={r}> · {t('ix.timeline.source')}: {REF_BY_ID[r]!.authors} ({REF_BY_ID[r]!.year})</span>
+                    <span key={r}> · {t('ix.timeline.source')}: <span className="ref-text" lang="en">{REF_BY_ID[r]!.authors} ({REF_BY_ID[r]!.year})</span></span>
                   ))}
                 </p>
               </div>

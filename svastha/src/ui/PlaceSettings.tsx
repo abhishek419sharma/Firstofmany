@@ -10,7 +10,7 @@ import { SIX_SEASONS } from '@/content/time/seasons';
 import { deviceTimeZone, parseHM } from '@/engine/dates';
 import { normalizeTerm } from '@/engine/search';
 import { SIX, SIX_STARTS } from '@/engine/seasons';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { PREVIEW } from '@/app/target';
 import { announce } from '@/app/notify';
 import { useProfile, type Location } from '@/store/profile';
@@ -139,6 +139,7 @@ const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 export function SeasonPicker({ legend, hideLegend = false }: { legend: string; hideLegend?: boolean }) {
   const { t, i18n } = useTranslation();
   const l = useL();
+  const sanskrit = useSanskrit();
   const region = useProfile((s) => s.region);
   const update = useProfile((s) => s.update);
   const name = useId();
@@ -179,7 +180,7 @@ export function SeasonPicker({ legend, hideLegend = false }: { legend: string; h
           <legend className="field-label">{t('seasons.customTitle')}</legend>
           {SIX.map((s) => {
             const info = SEASON_INFO[s];
-            const label = `${info.sa.iast} (${l(info.english)})`;
+            const label = sanskrit.hi ? (sanskrit.sa(info.sa, l(info.english)) ? `${info.sa.deva} (${l(info.english)})` : info.sa.deva) : `${info.sa.iast} (${l(info.english)})`;
             const startsOn = t('seasons.startsOn', { season: label });
             return (
               <div key={s} className="season-date">

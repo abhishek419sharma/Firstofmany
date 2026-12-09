@@ -9,6 +9,7 @@ import { useL } from '@/app/hooks';
 import { announce } from '@/app/notify';
 import { Icon } from '@/ui/Icon';
 import { urgeChoices } from './urges';
+import { withStop } from '@/i18n/hindi';
 
 const BY_ID = Object.fromEntries(URGES.map((u) => [u.id, u]));
 
@@ -75,7 +76,7 @@ export default function NaturalUrges() {
           <h4>{l(URGES_TEXT.holdTitle)}</h4>
           <p>{l(URGES_TEXT.hold)}</p>
         </section>
-        <p className="hint">{l(URGES_TEXT.why)} {l(URGES_TEXT.source)}.</p>
+        <p className="hint">{l(URGES_TEXT.why)} {withStop(l(URGES_TEXT.source))}</p>
         <div className="btn-row ix-tools">
           <button type="button" className="btn btn-secondary" onClick={again}><Icon name="undo" /> {l(URGES_TEXT.again)}</button>
         </div>
@@ -131,7 +132,7 @@ export default function NaturalUrges() {
           </div>
         )}
       </div>
-      <p className="hint">{l(URGES_TEXT.source)}.</p>
+      <p className="hint">{withStop(l(URGES_TEXT.source))}</p>
     </div>
   );
 }

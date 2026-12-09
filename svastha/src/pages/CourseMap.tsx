@@ -12,6 +12,8 @@ import { Icon } from '@/ui/Icon';
 import { PageHead, ProgressRing } from '@/ui/kit';
 import { Rich } from '@/ui/Rich';
 
+const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export default function CourseMap() {
   const { t, i18n } = useTranslation();
   const l = useL();
@@ -79,7 +81,7 @@ function ModuleNode({ m, lessons, current }: { m: ModuleOutline; lessons: Record
         </details>
       )}
       {built && done < total && current && (
-        <p className="node-lessons node-goal"><Rich text={m.goal.charAt(0).toUpperCase() + m.goal.slice(1)} /></p>
+        <p className="node-lessons node-goal"><Rich text={upperFirst(l(m.goal))} /></p>
       )}
     </li>
   );

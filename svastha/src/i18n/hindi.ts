@@ -3,8 +3,8 @@
  *   · ui.json: the interface strings, the same keys as en.json.
  *   · core.json, glossary.json, m01.json …: course text, as dictionaries from the English text to its Hindi.
  *     core holds what every page can show (the course outline, pages, safety notes, badges, the practice list,
- *     seasons); glossary the terms of the translated modules; one file per translated module its lessons, cheat
- *     sheet and the text of its diagrams and interactives.
+ *     seasons); glossary the terms of the translated modules; sources the notes on the Sources page; one file
+ *     per translated module its lessons, cheat sheet and the text of its diagrams and interactives.
  * Content files keep only English, so a text with no Hindi yet simply shows in English. A part of the course is
  * fetched the first time a page asks for it (needHindi), so a reader downloads only what they open.
  * docs/06-hindi-style.md has the style and word list; src/i18n/hindi.test.ts checks every file.
@@ -19,6 +19,7 @@ type Dict = Record<string, string>;
 const DICTS: Record<string, () => Promise<{ default: Dict }>> = {
   core: () => import('./hi/core.json'),
   glossary: () => import('./hi/glossary.json'),
+  sources: () => import('./hi/sources.json'),
   m1: () => import('./hi/m01.json'),
 };
 
@@ -36,6 +37,12 @@ export const useHindiText = create<{ version: number }>(() => ({ version: 0 }));
 export const currentLang = (): Lang => (i18n.language === 'hi' ? 'hi' : 'en');
 /** BCP 47 tag for dates, times and numbers: Indian English or Hindi. */
 export const localeTag = (): string => (currentLang() === 'hi' ? 'hi-IN' : 'en-IN');
+
+/**
+ * A text the code ends with a full stop: the danda (।) after Hindi, a full stop after English, so a module that
+ * is not translated yet keeps its English stop in Hindi.
+ */
+export const withStop = (s: string): string => s + (/[\u0900-\u097F]/.test(s) ? '।' : '.');
 
 /** The Hindi for an English course text, once its file has loaded. */
 export const hindiFor = (en: string): string | undefined => text.get(en);

@@ -28,7 +28,7 @@ export const ABOUT: Block[] = [
   { type: 'heading', text: { en: 'The name' } },
   { type: 'p', text: { en: 'Sushruta defines a healthy person as [[svastha]], “established in oneself”: steady in your own nature, in body and in mind. The course takes its name from that word.' } },
   { type: 'heading', text: { en: 'Credits' } },
-  { type: 'p', text: { en: 'Type is set in Literata, Source Sans 3 and Noto Serif Devanagari, all released under the SIL Open Font License. The diagrams and illustrations were drawn for this course.' } },
+  { type: 'p', text: { en: 'Type is set in Literata, Source Sans 3, Noto Serif Devanagari and Noto Sans Devanagari, all released under the SIL Open Font License. The diagrams and illustrations were drawn for this course.' } },
 ];
 
 export const DISCLAIMER_INTRO: Block[] = [

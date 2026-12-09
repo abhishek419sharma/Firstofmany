@@ -11,6 +11,7 @@ import { useL, useReducedMotion } from '@/app/hooks';
 import { TASTE_TONE, TasteGlyph } from '@/art/tastes';
 import { Icon } from '@/ui/Icon';
 import { fill } from './shared';
+import { withStop } from '@/i18n/hindi';
 
 const NODE_X = [48, 160, 272];
 
@@ -74,7 +75,7 @@ export default function FoodJourney() {
         <h3 className="ix-panel-title">
           {values[stage]} <i className="iast" lang="sa-Latn">{s.sa.iast}</i>
         </h3>
-        <p className="journey-when">{l(s.when)}. {l(s.text)}</p>
+        <p className="journey-when">{withStop(l(s.when))} {l(s.text)}</p>
         {stage === 0 && (
           <>
             <ul className="chip-list">

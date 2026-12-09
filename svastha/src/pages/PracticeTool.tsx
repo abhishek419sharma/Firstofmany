@@ -14,31 +14,32 @@ import { Icon } from '@/ui/Icon';
 import { doshaClass, HindiNote, Segmented, Tags } from '@/ui/kit';
 import { usePlaceLabel } from '@/ui/PlaceSettings';
 import { Rich } from '@/ui/Rich';
+import { withHindi, withStop } from '@/i18n/hindi';
 import NotFound from './NotFound';
 
 /** Tools that are interactives from a lesson, shown full size. */
 const TOOL_VIEWS: Record<string, LazyExoticComponent<ComponentType>> = {
-  'quick-dosha-quiz': lazy(() => import('@/interactives/m01/QuickDoshaQuiz')),
-  'dosha-simulator': lazy(() => import('@/interactives/m03/DoshaSimulator')),
-  assessment: lazy(() => import('@/interactives/m04/Assessment')),
-  'dosha-profile': lazy(() => import('@/interactives/m04/DoshaProfile')),
-  'agni-simulator': lazy(() => import('@/interactives/m05/AgniSimulator')),
-  'food-explorer': lazy(() => import('@/interactives/m09/FoodExplorer')),
-  'my-plate': lazy(() => import('@/interactives/m09/MyPlate')),
-  'combination-checker': lazy(() => import('@/interactives/m10/CombinationChecker')),
-  'routine-builder': lazy(() => import('@/interactives/m11/RoutineBuilder')),
-  'season-wheel': lazy(() => import('@/interactives/m12/SeasonWheel')),
-  'guna-mirror': lazy(() => import('@/interactives/m13/GunaMirror')),
-  'self-marma': lazy(() => import('@/interactives/m14/SelfMarma')),
-  'pose-player': lazy(() => import('@/interactives/m16/PosePlayer')),
-  'breath-pacer': lazy(() => import('@/interactives/m16/BreathPacer')),
-  'meditation-timer': lazy(() => import('@/interactives/m16/MeditationTimer')),
-  'herb-cards': lazy(() => import('@/interactives/m17/HerbCards')),
-  'kitchari-builder': lazy(() => import('@/interactives/m18/KitchariBuilder')),
-  'concept-map': lazy(() => import('@/interactives/m19/ConceptMap')),
-  'plan-generator': lazy(() => import('@/interactives/m19/PlanGenerator')),
-  'habit-tracker': lazy(() => import('@/interactives/m19/HabitTracker')),
-  'final-exam': lazy(() => import('@/interactives/m19/FinalExam')),
+  'quick-dosha-quiz': lazy(() => withHindi('m1', import('@/interactives/m01/QuickDoshaQuiz'))),
+  'dosha-simulator': lazy(() => withHindi('m3', import('@/interactives/m03/DoshaSimulator'))),
+  assessment: lazy(() => withHindi('m4', import('@/interactives/m04/Assessment'))),
+  'dosha-profile': lazy(() => withHindi('m4', import('@/interactives/m04/DoshaProfile'))),
+  'agni-simulator': lazy(() => withHindi('m5', import('@/interactives/m05/AgniSimulator'))),
+  'food-explorer': lazy(() => withHindi('m9', import('@/interactives/m09/FoodExplorer'))),
+  'my-plate': lazy(() => withHindi('m9', import('@/interactives/m09/MyPlate'))),
+  'combination-checker': lazy(() => withHindi('m10', import('@/interactives/m10/CombinationChecker'))),
+  'routine-builder': lazy(() => withHindi('m11', import('@/interactives/m11/RoutineBuilder'))),
+  'season-wheel': lazy(() => withHindi('m12', import('@/interactives/m12/SeasonWheel'))),
+  'guna-mirror': lazy(() => withHindi('m13', import('@/interactives/m13/GunaMirror'))),
+  'self-marma': lazy(() => withHindi('m14', import('@/interactives/m14/SelfMarma'))),
+  'pose-player': lazy(() => withHindi('m16', import('@/interactives/m16/PosePlayer'))),
+  'breath-pacer': lazy(() => withHindi('m16', import('@/interactives/m16/BreathPacer'))),
+  'meditation-timer': lazy(() => withHindi('m16', import('@/interactives/m16/MeditationTimer'))),
+  'herb-cards': lazy(() => withHindi('m17', import('@/interactives/m17/HerbCards'))),
+  'kitchari-builder': lazy(() => withHindi('m18', import('@/interactives/m18/KitchariBuilder'))),
+  'concept-map': lazy(() => withHindi('m19', import('@/interactives/m19/ConceptMap'))),
+  'plan-generator': lazy(() => withHindi('m19', import('@/interactives/m19/PlanGenerator'))),
+  'habit-tracker': lazy(() => withHindi('m19', import('@/interactives/m19/HabitTracker'))),
+  'final-exam': lazy(() => withHindi('m19', import('@/interactives/m19/FinalExam'))),
 };
 
 export default function PracticeTool() {
@@ -58,7 +59,7 @@ export default function PracticeTool() {
       </header>
       {!tool.built ? (
         <p className="note-box">
-          {t('app.inPreparation')}. <Link to={moduleUrl(`m${tool.module}`)}>{t('practice.later', { n: tool.module })}</Link>
+          {withStop(t('app.inPreparation'))} <Link to={moduleUrl(`m${tool.module}`)}>{t('practice.later', { n: tool.module })}</Link>
         </p>
       ) : (
         <>
@@ -108,7 +109,7 @@ function ClockTool() {
         <ClockDial blocks={blocks} current={current} minute={minute} sun={sun} large />
       </div>
       <p className="muted center">
-        {t('today.sunriseSunset', { sunrise: formatClock(sun.sunrise), sunset: formatClock(sun.sunset) })}. {sourceNote}
+        {withStop(t('today.sunriseSunset', { sunrise: formatClock(sun.sunrise), sunset: formatClock(sun.sunset) }))} {sourceNote}
         {sun.source === 'default' && <> <Link to="/me#place">{t('today.setCity')}</Link></>}
       </p>
       <Tags tags={mode === 'simple' ? ['modern'] : ['classical']} />

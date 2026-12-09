@@ -13,8 +13,9 @@ import { useProfile } from '@/store/profile';
 import { Emblem, Icon } from '@/ui/Icon';
 import { SafetyNoteView } from '@/ui/SafetyNote';
 import { PlacePicker, SeasonPicker, TimesPicker } from '@/ui/PlaceSettings';
+import { withHindi } from '@/i18n/hindi';
 
-const QuickDoshaQuiz = lazy(() => import('@/interactives/m01/QuickDoshaQuiz'));
+const QuickDoshaQuiz = lazy(() => withHindi('m1', import('@/interactives/m01/QuickDoshaQuiz')));
 
 const STEPS = ['intro', 'goals', 'diet', 'place', 'seasons', 'times', 'quiz', 'done'] as const;
 type Step = (typeof STEPS)[number];

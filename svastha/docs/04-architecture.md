@@ -384,13 +384,15 @@ and the course text at once; the choice is saved with the other settings (`local
   English.
 - **Course text stays English in the content files.** Its Hindi lives in dictionaries from the English text to
   the Hindi (`src/i18n/hindi.ts`): `hi/core.json` for what any page can show (the course outline, pages, safety
-  notes, badges, the practice list, seasons and citation names), `hi/glossary.json` for the terms of translated
-  modules, and one file per translated module (`hi/m01.json` …) for its lessons, cheat sheet and the text of its
-  diagrams and interactives. `useL()` looks a text up there; a text with no Hindi shows in English.
+  notes, badges, the practice list, seasons, citation names, and the routine and results the Me page shows from
+  later modules), `hi/glossary.json` for the terms of translated modules, `hi/sources.json` for the notes on the
+  Sources page, and one file per translated module (`hi/m01.json` …) for its lessons, cheat sheet and the text of
+  its diagrams and interactives. `useL()` looks a text up there; a text with no Hindi shows in English.
 - **Nothing Hindi loads for English readers.** Each file is its own chunk, fetched when a reader switches to Hindi
   or, in Hindi, when a page first needs it: a module's file comes with the module, its diagrams or its
-  interactives (`loadModule`, `withHindi`), the glossary's with the library. Switching waits for the files, so
-  the page changes language in one step; offline, it stays in English and says why.
+  interactives (`loadModule`, `withHindi`, also on the practice, Me and cheat-sheet pages), the glossary's with the
+  library, the Sources notes with that page. Switching waits for the files, so the page changes language in one
+  step; offline, it stays in English and says why.
 - **Honest about what is missing.** In Hindi, a lesson, module page, cheat sheet or tool from a module not yet
   translated shows a note that it is in English, and the course map lists what is in Hindi so far. Rich text
   that fell back to English, and reference entries (whose titles stay English), are marked `lang="en"`, so screen

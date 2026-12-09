@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { CHANNELS, FLOW_CHANNELS, FLOW_TEXT, FLOWS, type FlowId } from '@/content/visuals/m06';
 import { useL, useLoopTime, useReducedMotion } from '@/app/hooks';
 import { Segmented } from '@/ui/kit';
+import { withStop } from '@/i18n/hindi';
 
 const STATES: FlowId[] = ['healthy', 'flood', 'block', 'knot', 'divert'];
 const PERIOD = 4;
@@ -133,7 +134,7 @@ export default function ChannelFlow() {
           <dd>{l(channel.carries)}</dd>
         </dl>
       </section>
-      <p className="hint">{l(FLOW_TEXT.modern)} {l(FLOW_TEXT.source)}.</p>
+      <p className="hint">{l(FLOW_TEXT.modern)} {withStop(l(FLOW_TEXT.source))}</p>
     </div>
   );
 }

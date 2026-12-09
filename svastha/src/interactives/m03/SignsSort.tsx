@@ -9,6 +9,7 @@ import { SIGNS, SIGNS_TEXT } from '@/content/visuals/m03';
 import { useL } from '@/app/hooks';
 import { announce } from '@/app/notify';
 import { Icon } from '@/ui/Icon';
+import { withStop } from '@/i18n/hindi';
 
 export default function SignsSort({ dosha = 'vata' }: { dosha?: Dosha }) {
   const l = useL();
@@ -41,7 +42,7 @@ export default function SignsSort({ dosha = 'vata' }: { dosha?: Dosha }) {
     setAnswers(next);
     if (Object.keys(next).length === signs.length) {
       const n = signs.filter((s) => next[s.id] === s.balanced).length;
-      announce(`${fill(l(SIGNS_TEXT.score), n)}. ${l(SIGNS_TEXT.allDone)}`);
+      announce(`${withStop(fill(l(SIGNS_TEXT.score), n))} ${l(SIGNS_TEXT.allDone)}`);
     }
   };
   const again = () => {
@@ -83,7 +84,7 @@ export default function SignsSort({ dosha = 'vata' }: { dosha?: Dosha }) {
             <>
               <p className={`quiz-feedback ${answer === sign.balanced ? 'good' : 'bad'}`}>
                 <Icon name={answer === sign.balanced ? 'check' : 'cross'} className="icon-sm" />
-                <span><strong>{l(answer === sign.balanced ? SIGNS_TEXT.right : SIGNS_TEXT.notQuite)}</strong> {l(sign.balanced ? SIGNS_TEXT.inBalance : SIGNS_TEXT.outOfBalance)}.</span>
+                <span><strong>{l(answer === sign.balanced ? SIGNS_TEXT.right : SIGNS_TEXT.notQuite)}</strong> {withStop(l(sign.balanced ? SIGNS_TEXT.inBalance : SIGNS_TEXT.outOfBalance))}</span>
               </p>
               <p>{l(sign.why)}</p>
               <p className="sign-qualities">
@@ -107,7 +108,7 @@ export default function SignsSort({ dosha = 'vata' }: { dosha?: Dosha }) {
 
       {done && (
         <>
-          <p className="ix-done"><Icon name="check" className="icon-md" /> <span><strong>{fill(l(SIGNS_TEXT.score), score)}.</strong> {l(SIGNS_TEXT.allDone)}</span></p>
+          <p className="ix-done"><Icon name="check" className="icon-md" /> <span><strong>{withStop(fill(l(SIGNS_TEXT.score), score))}</strong> {l(SIGNS_TEXT.allDone)}</span></p>
           <div className="btn-row ix-tools">
             <button ref={againBtn} type="button" className="btn btn-secondary" onClick={again}><Icon name="undo" /> {l(SIGNS_TEXT.again)}</button>
           </div>

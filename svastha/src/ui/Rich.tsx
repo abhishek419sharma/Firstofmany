@@ -9,7 +9,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { GlossaryTerm, LText } from '@/content/schema';
 import { parseRich, type Token } from '@/engine/richtext';
-import { canSpeak, useL } from '@/app/hooks';
+import { canSpeak, useL, useSanskrit } from '@/app/hooks';
 import { useLibrary } from '@/app/library';
 import { termUrl } from '@/app/urls';
 import { useSettings } from '@/store/settings';
@@ -340,4 +340,15 @@ export function TermCard({ id }: { id: string }) {
       </div>
     </aside>
   );
+}
+
+/**
+ * Sanskrit beside course text (useSanskrit): Devanagari for Hindi readers, italic IAST otherwise. Nothing in
+ * Hindi when it would only repeat `beside`, the Hindi words already shown next to it.
+ */
+export function Sanskrit({ x, beside, className = '' }: { x: string | { deva: string; iast: string }; beside?: string; className?: string }) {
+  const { hi, sa } = useSanskrit();
+  const text = sa(x, beside);
+  if (!text) return null;
+  return hi ? <span className={`deva ${className}`.trim()} lang="sa">{text}</span> : <i className={`iast ${className}`.trim()} lang="sa-Latn">{text}</i>;
 }

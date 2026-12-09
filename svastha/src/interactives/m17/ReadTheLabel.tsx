@@ -9,6 +9,7 @@ import { LABEL_CHECKLIST, LABEL_PARTS, LABEL_PRODUCT, LABEL_TEXT } from '@/conte
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { fill } from './shared';
+import { withStop } from '@/i18n/hindi';
 
 const FLAGS = LABEL_PARTS.filter((p) => p.flag).length;
 
@@ -36,7 +37,7 @@ export default function ReadTheLabel() {
                 {on && (
                   <p className="product-why">
                     <strong>
-                      <Icon name={p.flag ? 'alert' : 'check'} /> {l(p.flag ? LABEL_TEXT.flag : LABEL_TEXT.fine)}.
+                      <Icon name={p.flag ? 'alert' : 'check'} /> {withStop(l(p.flag ? LABEL_TEXT.flag : LABEL_TEXT.fine))}
                     </strong>{' '}
                     {l(p.why)}
                   </p>

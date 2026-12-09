@@ -10,7 +10,7 @@ import { toPlain } from '@/engine/richtext';
 import { TERMS } from '@/content/library';
 import { typeName } from '@/engine/scoring';
 import { MASTERY } from '@/engine/unlock';
-import { useFocus, useL } from '@/app/hooks';
+import { useFocus, useL, useSanskrit } from '@/app/hooks';
 import { toast } from '@/app/notify';
 import { cheatSheetUrl, lessonUrl, moduleUrl } from '@/app/urls';
 import { useHabits } from '@/store/habits';
@@ -154,6 +154,7 @@ export function TakeawaysView({ lesson }: { lesson: Lesson }) {
 export function CompleteView({ lesson, session, onRetake }: { lesson: Lesson; session: QuizSession; onRetake: () => void }) {
   const { t } = useTranslation();
   const l = useL();
+  const { sa } = useSanskrit();
   const progress = useProgress((s) => s.lessons[lesson.id]);
   const lessons = useProgress((s) => s.lessons);
   const answered = Object.keys(session.answers).length;
@@ -213,7 +214,7 @@ export function CompleteView({ lesson, session, onRetake }: { lesson: Lesson; se
             {lesson.quiz.map((q, i) => (
               <li key={q.id}>
                 <Link to={lessonUrl(lesson.id, `quiz-${i + 1}`)}>
-                  {session.correct[i] ? t('quiz.correct') : t('quiz.incorrect')} <span className="muted">· {toPlain(l(q.prompt), (id) => TERMS[id]?.sa.iast ?? id)}</span>
+                  {session.correct[i] ? t('quiz.correct') : t('quiz.incorrect')} <span className="muted">· {toPlain(l(q.prompt), (id) => (TERMS[id] ? sa(TERMS[id].sa) : id))}</span>
                 </Link>
               </li>
             ))}

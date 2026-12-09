@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { QuizQuestion } from '@/content/schema';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { Rich } from '@/ui/Rich';
 import { Icon } from '@/ui/Icon';
 import { displayOrder, isCorrect, isPartly, type Answer } from './quiz-logic';
@@ -35,6 +35,7 @@ function initialDraft(q: QuizQuestion, order: number[]): Answer | null {
 export function QuizQuestionView({ q, attempt, saved, onCheck, headingProps, as: Heading = 'h1', submitLabel, initial }: Props) {
   const { t } = useTranslation();
   const l = useL();
+  const { sa } = useSanskrit();
   const order = useMemo(() => displayOrder(q, attempt), [q, attempt]);
   const [draft, setDraft] = useState<Answer | null>(() => initial ?? initialDraft(q, order));
   const feedback = useRef<HTMLDivElement>(null);
@@ -64,7 +65,7 @@ export function QuizQuestionView({ q, attempt, saved, onCheck, headingProps, as:
 
   const correct = saved ? isCorrect(q, saved) : false;
   const partly = saved ? isPartly(q, saved) : false;
-  const plain = (s: { en: string }) => toPlain(l(s), (id) => TERMS[id]?.sa.iast ?? id);
+  const plain = (s: { en: string }) => toPlain(l(s), (id) => (TERMS[id] ? sa(TERMS[id].sa) : id));
 
   let body: ReactNode = null;
   if (q.kind === 'single' || q.kind === 'multi') {

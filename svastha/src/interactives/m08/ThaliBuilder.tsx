@@ -16,6 +16,7 @@ import { TASTE_TONE, TasteGlyph } from '@/art/tastes';
 import { Icon } from '@/ui/Icon';
 import { Segmented, Tags } from '@/ui/kit';
 import { CalmMeter, fill } from './shared';
+import { withStop } from '@/i18n/hindi';
 
 type Slots = Partial<Record<ThaliSlot, string>>;
 type Meal = 'lunch' | 'dinner';
@@ -248,7 +249,7 @@ export default function ThaliBuilder() {
 
           <section className="thali-read">
             <h3 className="label">{l(THALI_TEXT.heat)}</h3>
-            <div className="heat-track" role="img" aria-label={`${l(heatWord)}. ${fill(l(THALI_TEXT.heatCount), { hot: heat.heating, cool: heat.cooling })}`}>
+            <div className="heat-track" role="img" aria-label={`${withStop(l(heatWord))} ${fill(l(THALI_TEXT.heatCount), { hot: heat.heating, cool: heat.cooling })}`}>
               <span className="heat-mid" />
               <span className="heat-cool" style={{ width: `${(heat.cooling / heatMax) * 50}%` }} />
               <span className="heat-hot" style={{ width: `${(heat.heating / heatMax) * 50}%` }} />

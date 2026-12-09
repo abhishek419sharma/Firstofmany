@@ -18,6 +18,7 @@ import { Icon } from '@/ui/Icon';
 import { doshaClass, Segmented, Tags } from '@/ui/kit';
 import { usePlaceLabel } from '@/ui/PlaceSettings';
 import { fill } from '../m08/shared';
+import { withStop } from '@/i18n/hindi';
 
 /** The minute of the day under a point on the dial: midnight at the bottom, noon at the top, clockwise. */
 function minuteAt(e: PointerEvent<HTMLDivElement>, el: HTMLDivElement): number {
@@ -108,7 +109,7 @@ export default function DoshaClockExplorer() {
         </section>
       </div>
       <p className="muted">
-        {t('today.sunriseSunset', { sunrise: formatClock(sun.sunrise), sunset: formatClock(sun.sunset) })}. {sourceNote}
+        {withStop(t('today.sunriseSunset', { sunrise: formatClock(sun.sunrise), sunset: formatClock(sun.sunset) }))} {sourceNote}
         {sun.source === 'default' && <> <Link to="/me#place">{t('today.setCity')}</Link></>}
       </p>
       <p className="hint">{l(CLOCK_EXPLORER_TEXT.model)}</p>

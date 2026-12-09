@@ -115,6 +115,15 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | warm water | गुनगुना पानी |
 | sesame oil | तिल का तेल |
 | tongue scraper | जीभी |
+| Quick Dosha Quiz | झटपट दोष प्रश्नोत्तरी |
+| full assessment | पूरा आकलन |
+| Me (the page and tab) | मेरा (‘मेरा’ पेज) |
+| streak; mastered | सिलसिला; महारत हासिल |
+| rejuvenation (rasayana, as a branch) | कायाकल्प |
+| surgery; internal medicine | शल्य चिकित्सा; आंतरिक चिकित्सा |
+| mandala; stool, leg (of the stool) | मंडल; स्टूल, पाया |
+| channels of the body (srotas) | नलिकाएँ (संस्कृत: स्रोतस्) |
+| BCE, CE | ईसा पूर्व, ईसवी (in a tight diagram: ई.पू., ई.) |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

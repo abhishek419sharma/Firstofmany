@@ -5,9 +5,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MANDALA, MANDALA_CENTRE, MANDALA_RATINGS, type MandalaPart } from '@/content/visuals/m01';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
+import { Sanskrit } from '@/ui/Rich';
 import { deg, MANDALA_LAYOUT, ringSegment } from '@/ui/geometry';
 import { LearnMoreLink } from './KitchenAyurveda';
+import { withStop } from '@/i18n/hindi';
 
 type Rating = 1 | 2 | 3;
 const FILL: Record<Rating, string> = { 3: 'var(--neem-tint)', 2: 'var(--turmeric-tint)', 1: 'var(--kumkum-tint)' };
@@ -16,6 +18,7 @@ const MARK: Record<Rating, string> = { 3: '●●●', 2: '●●○', 1: '●�
 export default function HealthMandala() {
   const { t } = useTranslation();
   const l = useL();
+  const { hi, sa } = useSanskrit();
   const [sel, setSel] = useState<MandalaPart['id'] | null>(null);
   const [ratings, setRatings] = useState<Partial<Record<MandalaPart['id'], Rating>>>({});
   const part = MANDALA.find((p) => p.id === sel);
@@ -71,7 +74,7 @@ export default function HealthMandala() {
         {part ? (
           <>
             <h2 className="ix-panel-title">{l(part.title)}</h2>
-            <p className="ix-sa"><span className="deva" lang="sa">{part.sa.deva}</span> · <i className="iast" lang="sa-Latn">{part.sa.iast}</i></p>
+            <p className="ix-sa"><span className="deva" lang="sa">{part.sa.deva}</span>{!hi && <> · <i className="iast" lang="sa-Latn">{part.sa.iast}</i></>}</p>
             <p>{l(part.meaning)}</p>
             <h3 className="label">{t('ix.mandala.sign')}</h3>
             <p>{l(part.sign)}</p>
@@ -89,7 +92,7 @@ export default function HealthMandala() {
           </>
         ) : (
           <>
-            <h2 className="ix-panel-title">{l(MANDALA_CENTRE.title)} · <i className="iast" lang="sa-Latn">{MANDALA_CENTRE.sa.iast}</i></h2>
+            <h2 className="ix-panel-title">{l(MANDALA_CENTRE.title)}{sa(MANDALA_CENTRE.sa, l(MANDALA_CENTRE.title)) && <> · <Sanskrit x={MANDALA_CENTRE.sa} /></>}</h2>
             <p>{l(MANDALA_CENTRE.text)}</p>
             <p className="muted">{t('ix.mandala.start')}</p>
           </>
@@ -99,7 +102,7 @@ export default function HealthMandala() {
       {rated.length > 0 && (
         <div className="ix-result" role="status">
           {startWith.length > 0 ? (
-            <p><strong>{t('ix.mandala.startWith')}</strong> {startWith.map((p) => l(p.title)).join(', ')}.</p>
+            <p><strong>{t('ix.mandala.startWith')}</strong> {withStop(startWith.map((p) => l(p.title)).join(', '))}</p>
           ) : (
             <p>{t('ix.mandala.allSteady', { n: rated.length, total: MANDALA.length })}</p>
           )}

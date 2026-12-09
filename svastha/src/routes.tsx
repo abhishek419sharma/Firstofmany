@@ -3,6 +3,7 @@ import { PREVIEW } from './app/target';
 import type { ComponentType } from 'react';
 import Layout from './app/Layout';
 import { PageError, RootError } from './app/ErrorPage';
+import { withHindi } from './i18n/hindi';
 
 /** Each page is its own lazy chunk. */
 const page = (load: () => Promise<{ default: ComponentType }>): RouteObject['lazy'] => async () => ({ Component: (await load()).default });
@@ -31,7 +32,7 @@ export const routes: RouteObject[] = [
           { path: 'cards', lazy: page(() => import('./pages/Cards')) },
           { path: 'certificate', lazy: page(() => import('./pages/Certificate')) },
           { path: 'me', lazy: page(() => import('./pages/Me')) },
-          { path: 'sources', lazy: page(() => import('./pages/Sources')) },
+          { path: 'sources', lazy: page(() => withHindi('sources', import('./pages/Sources'))) },
           { path: 'disclaimer', lazy: page(() => import('./pages/Disclaimer')) },
           { path: 'about', lazy: page(() => import('./pages/About')) },
           { path: '*', lazy: page(() => import('./pages/NotFound')) },

@@ -6,7 +6,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PILLARS, PILLARS_TEXT, TRIPOD, type Pillar } from '@/content/visuals/m01';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
+import { Sanskrit } from '@/ui/Rich';
 import { announce } from '@/app/notify';
 
 type Ratings = Record<Pillar['id'], number>;
@@ -17,6 +18,7 @@ const legLength = (r: number) => 46 + r * 14;
 export default function PillarsTripod() {
   const { t } = useTranslation();
   const l = useL();
+  const { sa } = useSanskrit();
   const [r, setR] = useState<Ratings>({ food: 3, sleep: 3, energy: 3 });
   const [touched, setTouched] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -72,7 +74,7 @@ export default function PillarsTripod() {
         {PILLARS.map((p) => (
           <div key={p.id} className="field">
             <label htmlFor={`pillar-${p.id}`}>
-              {l(p.title)} <i className="iast muted" lang="sa-Latn">({p.sa.iast})</i>
+              {l(p.title)}{sa(p.sa, l(p.title)) && <> <span className="muted">(<Sanskrit x={p.sa} />)</span></>}
             </label>
             <small id={`pillar-${p.id}-q`}>{l(p.question)}</small>
             <input

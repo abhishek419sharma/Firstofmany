@@ -8,6 +8,7 @@ import { useL } from '@/app/hooks';
 import { TriangleChart, TriangleKey } from '@/ui/TriangleChart';
 import { fill } from './profile';
 import { useDoshaNames } from './ResultView';
+import { withStop } from '@/i18n/hindi';
 
 export default function NatureToNow() {
   const l = useL();
@@ -34,7 +35,7 @@ export default function NatureToNow() {
       <p className="muted">{l(learner.about)}</p>
       <figure className="tri-figure">
         <TriangleChart
-          title={`${fill(l(NATURE_TEXT.chart), { name })}. ${reading}`}
+          title={`${withStop(fill(l(NATURE_TEXT.chart), { name }))} ${reading}`}
           names={names}
           markers={[{ percent: learner.nature, kind: 'dot' }, { percent: s.now, kind: 'ring' }]}
           trail={learner.steps.slice(0, at).map((x) => x.now)}

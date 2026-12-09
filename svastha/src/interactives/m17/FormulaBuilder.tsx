@@ -17,6 +17,7 @@ import { useFocus, useL } from '@/app/hooks';
 import { EvidenceDots, Segmented, Tags } from '@/ui/kit';
 import { Icon } from '@/ui/Icon';
 import { DOSHAS, EffectList, fill } from './shared';
+import { withStop } from '@/i18n/hindi';
 
 const MAX_PARTS = 8;
 const classic = (f: Formula) => f.items.map((it) => it.parts);
@@ -66,7 +67,7 @@ function RecipeCard({ f, mine }: { f: Formula; mine: Dosha | null }) {
       <p>{l(f.uses)}</p>
       <h4 className="label">{l(BUILDER_TEXT.evidence)}</h4>
       <p>
-        <EvidenceDots level={f.evidence} /> <span aria-hidden="true">{t(`evidence.${f.evidence}`)}.</span> {l(f.research.summary)}
+        <EvidenceDots level={f.evidence} /> <span aria-hidden="true">{withStop(t(`evidence.${f.evidence}`))}</span> {l(f.research.summary)}
       </p>
       <SourceLine refs={f.research.refs} />
       <h4 className="label">{l(BUILDER_TEXT.cautions)}</h4>

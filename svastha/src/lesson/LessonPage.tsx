@@ -10,7 +10,7 @@ import type { Lesson } from '@/content/schema';
 import { TERMS } from '@/content/library';
 import { LESSON_ORDER, LESSON_OUTLINE, MODULE_BY_ID } from '@/content/course';
 import { SAFETY_BY_ID } from '@/content/safety';
-import { useL, useLessonState, useModuleContent, useTimeZone, useTitle } from '@/app/hooks';
+import { useL, useLessonState, useModuleContent, useSanskrit, useTimeZone, useTitle } from '@/app/hooks';
 import { idsFromParams, lessonUrl, moduleUrl, termUrl } from '@/app/urls';
 import { useProgress } from '@/store/progress';
 import { HookArt } from '@/art/HookArt';
@@ -67,6 +67,7 @@ function LessonPreparing({ lessonId }: { lessonId: string }) {
 function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }) {
   const { t } = useTranslation();
   const l = useL();
+  const { sa } = useSanskrit();
   const navigate = useNavigate();
   const tz = useTimeZone();
   const plan = folioPlan(lesson);
@@ -127,7 +128,7 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
       case 'title': case 'hook': return l(lesson.title);
       case 'concept': return f.blocks?.[0]?.type === 'heading' ? l(f.blocks[0].text) : t('lesson.names.concept');
       case 'interactive': return interactiveTitle(f.interactive!);
-      case 'quiz': return toPlain(l(lesson.quiz[f.q!]!.prompt), (id) => TERMS[id]?.sa.iast ?? id);
+      case 'quiz': return toPlain(l(lesson.quiz[f.q!]!.prompt), (id) => (TERMS[id] ? sa(TERMS[id].sa) : id));
       default: return t(`lesson.names.${f.kind}`);
     }
   }
@@ -172,7 +173,7 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
           <Tags tags={lesson.tags} />
           <div className="objectives" style={{ marginTop: 14 }}>
             <p className="label" style={{ margin: 0 }}>{t('lesson.objectives')}</p>
-            <ul>{lesson.objectives.map((o, i) => <li key={i}>{l(o)}</li>)}</ul>
+            <ul>{lesson.objectives.map((o, i) => <li key={i}><Rich text={o} /></li>)}</ul>
           </div>
           {locked ? <LockedGate lesson={lesson} onOpen={() => open(lesson.id)} /> : (
             <Link className="btn btn-primary" to={lessonUrl(lesson.id, next!.slug)}>

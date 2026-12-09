@@ -15,6 +15,7 @@ import { useProfile } from '@/store/profile';
 import { Segmented } from '@/ui/kit';
 import { Icon } from '@/ui/Icon';
 import { fill, useFoodName, useItemList } from './shared';
+import { withStop } from '@/i18n/hindi';
 
 type Pair = 'VP' | 'PK' | 'VK';
 const PAIRS: Record<Pair, [Dosha, Dosha]> = { VP: ['vata', 'pitta'], PK: ['pitta', 'kapha'], VK: ['vata', 'kapha'] };
@@ -87,7 +88,7 @@ function SortFoods({ pair, setPair, season, setSeason, mine, pairName, name }: {
         {mine === pair && <> <strong>{l(RESOLVER_TEXT.yours)}</strong></>}
       </p>
       <p className="sr-only" role="status" aria-live="polite">
-        {`${pairName(pair)}. ${fill(l(RESOLVER_TEXT.summary), { f: groups.favour.length, m: groups.moderate.length, r: groups.reduce.length })}`}
+        {`${withStop(pairName(pair))} ${fill(l(RESOLVER_TEXT.summary), { f: groups.favour.length, m: groups.moderate.length, r: groups.reduce.length })}`}
       </p>
       <div className="resolver-cols">
         {VERDICTS.map((v) => (

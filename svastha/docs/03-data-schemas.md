@@ -404,7 +404,7 @@ type InteractiveId =
   | 'season-wheel' | 'dosha-tides' | 'seasonal-menus' | 'junction-planner' | 'life-stage-slider'
   // Level 5
   | 'guna-dial' | 'guna-mirror' | 'three-bowls' | 'sattva-planner'
-  | 'vayu-directions' | 'nadi-animation' | 'self-marma'
+  | 'vayu-directions' | 'nadi-animation' | 'marma-layer' | 'self-marma'
   | 'chakra-explorer' | 'energy-rising' | 'correspondences-matrix' | 'chakra-meditation'
   // Level 6
   | 'pose-three-ways' | 'surya-namaskar' | 'pose-player' | 'breath-pacer' | 'meditation-timer'
@@ -439,7 +439,7 @@ interface DiagramDef {
 }
 ```
 
-Repeated interactives take props: `signs-sort` (`dosha`), `food-explorer` (`view`), `body-map` (`layers`, `focus`), `chakra-explorer` (`range`), `herb-cards` (`set`). Lesson 14.3's "Marma Layer" is `body-map` with `{ layers: ['marma'] }`, and 14.2's nostril check is part of `nadi-animation`.
+Repeated interactives take props: `signs-sort` (`dosha`), `food-explorer` (`view`), `chakra-explorer` (`range`), `herb-cards` (`set`). Lesson 14.3's "Marma Layer" is its own interactive, `marma-layer`, with drawings of each region, and 14.2's nostril check is part of `nadi-animation`.
 
 ---
 

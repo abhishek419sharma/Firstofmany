@@ -18,6 +18,7 @@ import { CHECKER_TITLE, CLOCK_EXPLORER_TITLE, FACTORS_TITLE, FASTING_TITLE, MIND
 import { ABHYANGA_TITLE, DAY_TITLE, ROUTINE_TITLE, WIND_DOWN_TITLE } from '@/content/visuals/m11';
 import { JUNCTION_TITLE, LIFE_TITLE, SEASON_MENUS_TITLE, SEASON_WHEEL_TITLE, TIDES_TITLE } from '@/content/visuals/m12';
 import { BOWLS_TITLE, GUNA_DIAL_TITLE, MIRROR_TITLE, SATTVA_PLANNER_TITLE } from '@/content/visuals/m13';
+import { MARMA_TITLE, NADI_TITLE, SELF_MARMA_TITLE, VAYU_TITLE } from '@/content/visuals/m14';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import type { BuiltInteractive } from './ids';
@@ -84,6 +85,10 @@ const REGISTRY: Record<BuiltInteractive, Entry> = {
   'guna-mirror': { C: lazy(() => import('./m13/GunaMirror')), title: MIRROR_TITLE },
   'three-bowls': { C: lazy(() => import('./m13/ThreeBowls')), title: BOWLS_TITLE },
   'sattva-planner': { C: lazy(() => import('./m13/SattvaPlanner')), title: SATTVA_PLANNER_TITLE },
+  'vayu-directions': { C: lazy(() => import('./m14/VayuDirections')), title: VAYU_TITLE },
+  'nadi-animation': { C: lazy(() => import('./m14/NadiAnimation')), title: NADI_TITLE },
+  'marma-layer': { C: lazy(() => import('./m14/MarmaLayer')), title: MARMA_TITLE },
+  'self-marma': { C: lazy(() => import('./m14/SelfMarma')), title: SELF_MARMA_TITLE },
 };
 
 export const isBuiltInteractive = (id: string): id is BuiltInteractive => id in REGISTRY;

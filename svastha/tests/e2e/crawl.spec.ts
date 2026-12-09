@@ -79,6 +79,12 @@ const AXE_PAGES = [
   '/learn/13/3/concept', '/learn/13/3/concept-2', '/learn/13/4/concept', '/learn/13/4/concept-2', '/learn/13/1/interactive',
   '/learn/13/2/interactive', '/learn/13/3/interactive', '/learn/13/4/interactive', '/learn/13/2/evidence',
   '/learn/13/4/evidence', '/learn/13/4/for-you', '/practice/guna-mirror', '/glossary/triguna',
+  '/learn/14', '/learn/14/1', '/learn/14/cheat-sheet', '/learn/14/1/hook', '/learn/14/2/hook', '/learn/14/3/hook',
+  '/learn/14/4/hook', '/learn/14/1/concept', '/learn/14/1/concept-2', '/learn/14/1/concept-3', '/learn/14/2/concept',
+  '/learn/14/2/concept-2', '/learn/14/3/concept', '/learn/14/3/concept-2', '/learn/14/3/concept-3', '/learn/14/4/concept',
+  '/learn/14/4/concept-2', '/learn/14/1/interactive', '/learn/14/2/interactive', '/learn/14/3/interactive',
+  '/learn/14/4/interactive', '/learn/14/1/evidence', '/learn/14/2/evidence', '/learn/14/4/evidence', '/learn/14/4/for-you',
+  '/practice/self-marma', '/glossary/marma',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -98,7 +104,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
+for (const module of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
   test(`the Module ${module} cheat sheet prints on one page (A4 and Letter)`, async ({ page, context }) => {
     await seed(context);
     await page.goto(`/learn/${module}/cheat-sheet`);
@@ -372,6 +378,35 @@ test('accessibility of interactive states: feedback, open panels, popover, dialo
     ['sattva planner, three chosen', '/learn/13/4/interactive', async () => {
       for (const name of ['Five quiet minutes before breakfast', 'Two hours a week outdoors', 'One kind act a day']) await page.getByLabel(name).check();
       await expect(page.locator('.sp-head [role=status]')).toHaveText('3 of 3 chosen');
+    }],
+    ['vayu directions on vyana, breathing', '/learn/14/1/interactive', async () => {
+      await page.getByRole('button', { name: 'Vyana', exact: true }).click();
+      await page.getByRole('button', { name: 'Begin four breaths' }).click();
+      await expect(page.locator('.vayu-phase')).toContainText('Breath 1 of 4');
+    }],
+    ['nadi check answered and logged', '/learn/14/2/interactive', async () => {
+      await page.getByRole('button', { name: 'Right', exact: true }).click();
+      await page.locator('.nadi-result').waitFor();
+      await expect(page.locator('.nadi-log li')).toHaveCount(1);
+    }],
+    ['marma layer: the head by vessel, counted by effect', '/learn/14/3/interactive', async () => {
+      await page.getByRole('group', { name: 'Region' }).getByRole('button', { name: 'Head and neck' }).click();
+      await page.getByRole('group', { name: 'Structure' }).getByRole('button', { name: 'Vessel' }).click();
+      await page.getByRole('group', { name: 'Count all 107 by' }).getByRole('button', { name: 'Effect' }).click();
+      await expect(page.locator('.marma-total')).toHaveText('107 points');
+    }],
+    ['self-marma: ask first', '/learn/14/4/interactive', async () => {
+      await page.getByLabel(/bleeding disorder/).check();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('heading', { name: 'Ask your doctor first' }).waitFor();
+    }],
+    ['self-marma routine under way', '/learn/14/4/interactive', async () => {
+      await page.getByLabel('None of these apply to me').check();
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await page.getByRole('button', { name: 'Start the timer' }).click();
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.getByRole('button', { name: 'Next step' }).click();
+      await expect(page.locator('.mindful-steps li[aria-current="step"]')).toContainText('Web of the thumb');
     }],
   ];
   for (const scheme of ['light', 'dark'] as const) {

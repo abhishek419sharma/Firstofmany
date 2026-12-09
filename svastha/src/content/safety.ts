@@ -122,6 +122,12 @@ export const SAFETY_NOTES: SafetyNote[] = [
     text: { en: 'If you feel low, hopeless or anxious **most days for two weeks or more**, or no longer enjoy things you used to, see a doctor: these can be signs of depression or an anxiety disorder, which are common and treatable. If you have **thoughts of harming yourself**, call a crisis line or your local emergency number now. The practices in this module can support treatment; they do not replace it.' },
     placement: 'inline',
   },
+  {
+    id: 'marma-self-care',
+    title: { en: 'Gentle touch only' },
+    text: { en: 'Touch marma points **lightly**, in slow circles, and never press hard or strike them. **Skip marma work in pregnancy** unless a qualified practitioner guides you, and leave out any area that is injured, swollen, inflamed or has broken skin. If you have a bleeding disorder, take blood thinners, or have numb hands or feet, ask your doctor first. Stop if anything hurts.' },
+    placement: 'inline',
+  },
 ];
 
 export const SAFETY_BY_ID: Record<string, SafetyNote> = Object.fromEntries(SAFETY_NOTES.map((s) => [s.id, s]));

@@ -13,5 +13,6 @@ export const HOOK_ART = [
   'scattered-week', 'grandmother-morning', 'phone-in-bed', 'habit-list',
   'two-calendars', 'spring-sniffles', 'monsoon-pakoras', 'first-hot-day',
   'three-minds', 'two-beds', 'garlic-question', 'phone-drawer',
+  'singer-breath', 'blocked-nostril', 'marma-chart', 'oil-palms',
 ] as const;
 export type HookArt = (typeof HOOK_ART)[number];

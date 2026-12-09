@@ -14,6 +14,7 @@ import { FastingChallenge, LateDinner, MidnightBiryani, NightOwl, SmoothieClash 
 import { GrandmotherMorning, HabitList, PhoneInBed, ScatteredWeek } from './hooks-m11';
 import { FirstHotDay, MonsoonPakoras, SpringSniffles, TwoCalendars } from './hooks-m12';
 import { GarlicQuestion, PhoneDrawer, ThreeMinds, TwoBeds } from './hooks-m13';
+import { BlockedNostril, MarmaChart, OilPalms, SingerBreath } from './hooks-m14';
 
 function TurmericMilk() {
   return (
@@ -157,6 +158,10 @@ const ART: Record<HookArtId, () => JSX.Element> = {
   'two-beds': TwoBeds,
   'garlic-question': GarlicQuestion,
   'phone-drawer': PhoneDrawer,
+  'singer-breath': SingerBreath,
+  'blocked-nostril': BlockedNostril,
+  'marma-chart': MarmaChart,
+  'oil-palms': OilPalms,
 };
 
 export function HookArt({ id }: { id: string }) {

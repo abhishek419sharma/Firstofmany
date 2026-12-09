@@ -1900,6 +1900,69 @@ html[data-theme="dark"] {
   .sheet-mind p { margin: 0; font-size: .9375rem; }
   .sheet-mind ul { margin: 4px 0 0; padding-left: 1.2em; font-size: .9375rem; }
 
+  /* ── Module 14: vayu directions, nadi animation, marma layer, self-marma routine ── */
+  .vayu-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1px solid var(--ink); vertical-align: -1px; }
+  .vayu-stage, .marma-stage { display: grid; gap: 12px 18px; align-items: start; }
+  @media (min-width: 720px) { .vayu-stage { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); } }
+  .vayu-svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+  .vayu-side > .label { margin: 0 0 6px; }
+  .vayu-panel { border-top: 4px solid var(--line-strong); }
+  .vayu-panel .ix-panel-title .iast { font-weight: 700; }
+  .vayu-gloss { font-family: var(--f-display); font-style: italic; color: var(--ink-muted); }
+  .vayu-on .vayu-shaft { stroke-dasharray: 7 5; animation: vayu-flow 1.1s linear infinite; }
+  @keyframes vayu-flow { to { stroke-dashoffset: -12; } }
+  .vayu-breath { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 16px 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-sunk); }
+  .vayu-ring { flex: none; width: 112px; height: 112px; }
+  .vayu-ring-fill { transform-box: fill-box; transform-origin: center; transition-property: transform; transition-timing-function: ease-in-out; }
+  .vayu-count { font: 700 22px var(--f-body); fill: var(--ink); }
+  .vayu-breath-text { flex: 1 1 200px; min-width: 0; }
+  .vayu-breath-text .label { margin: 0 0 2px; }
+  .vayu-breath-text p { margin: 0 0 6px; }
+  .vayu-phase { min-height: 1.5em; font-size: 1.05rem; }
+
+  .nadi-ix { display: grid; gap: 12px 20px; }
+  @media (min-width: 720px) { .nadi-ix { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; } .nadi-ix > .safety { grid-column: 1 / -1; } }
+  .nadi-svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto 8px; }
+  .nadi-stage .btn-row { justify-content: center; }
+  .nadi-check h3 { font-size: 1.15rem; margin: 0 0 6px; }
+  .nadi-steps { margin: 0 0 10px; padding-left: 1.3em; display: grid; gap: 4px; }
+  .nadi-sides { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
+  .nadi-sides legend { padding: 0; margin: 0 0 6px; }
+  .nadi-result { margin: 0 0 10px; border-left: 4px solid var(--indigo); }
+  .nadi-log ul { margin: 2px 0 0; padding-left: 1.2em; font-variant-numeric: tabular-nums; }
+  .nadi-log .label { margin: 0; }
+
+  .marma-ix > .seg { margin: 0 0 8px; }
+  .marma-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .marma-sum { margin: 0 0 8px; font-weight: 600; }
+  @media (min-width: 640px) { .marma-stage { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); } }
+  .marma-svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+  .marma-n { font: 700 9.5px var(--f-body); fill: var(--ink); pointer-events: none; }
+  .marma-n.on { fill: var(--on-solid); }
+  .marma-side > .label { margin: 0 0 6px; }
+  .marma-list { list-style: none; padding: 0; margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .marma-list li { margin: 0; }
+  .marma-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 3px 10px 3px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 .8125rem var(--f-body); cursor: pointer; }
+  .marma-btn:hover { border-color: var(--line-strong); }
+  .marma-btn[aria-pressed="true"] { background: var(--indigo-tint); border-color: var(--indigo); }
+  .marma-btn .muted { font-weight: 400; }
+  .marma-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); font: 700 .75rem/1 var(--f-body); }
+  .marma-panel .ix-panel-title .iast { font-weight: 400; color: var(--ink-muted); }
+  .marma-panel .vayu-dot { width: 9px; height: 9px; }
+  .marma-count { margin: 14px 0 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-sunk); }
+  .marma-count .seg { margin: 0 0 10px; }
+  .marma-bars { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 6px; }
+  .marma-bars li { display: grid; grid-template-columns: minmax(6em, 11em) minmax(0, 1fr) 2.2em; align-items: center; gap: 8px; margin: 0; font-size: .9375rem; }
+  .marma-bars li b { text-align: right; font-variant-numeric: tabular-nums; }
+  .marma-bar { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
+  .marma-bar span { display: block; height: 100%; border-radius: inherit; transition: width .3s var(--ease); }
+  .marma-total { margin: 0; text-align: right; }
+
+  .sm-how { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 12px; padding: 8px 10px; border-left: 4px solid var(--neem); background: var(--neem-tint); border-radius: 0 8px 8px 0; }
+  .sm-how .icon { flex: none; color: var(--neem); margin-top: .2em; }
+  .sm-pulse { fill: none; stroke: var(--kumkum); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: sm-pulse 2s ease-out infinite; }
+  @keyframes sm-pulse { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.5); } }
+
   /* Narrow phones: give the content the width */
   @media (max-width: 400px) {
     .page { padding-inline: 12px; }

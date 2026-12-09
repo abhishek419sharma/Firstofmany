@@ -139,7 +139,7 @@ export const BODY_MAP_TEXT = {
   score: { en: '{{n}} of {{total}} found first time' } as LText,
   done: { en: 'You found all fifteen.' } as LText,
   again: { en: 'Play again' } as LText,
-  later: { en: 'Later modules add layers for the tissues, the chakras, the channels and the marma points.' } as LText,
+  later: { en: 'Other modules map the tissues and channels (Module 6), the marma points (Module 14) and the chakras (Module 15).' } as LText,
 };
 
 // ── 3.5 Dosha Balance Simulator ───────────────────────────────────────

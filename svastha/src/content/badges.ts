@@ -71,6 +71,11 @@ export const BADGES: Badge[] = [
     description: { en: 'Completed Module 13, Mind & the Three Gunas.' },
   },
   {
+    id: 'life-breath', emblem: 'knot', rule: { kind: 'module-complete', module: 'm14' },
+    title: { en: 'Life-Breath' },
+    description: { en: 'Completed Module 14, Prana, Nadis & Marma.' },
+  },
+  {
     id: 'first-look', emblem: 'mandala', rule: { kind: 'assessment-complete', set: 'quick' },
     title: { en: 'First Look' },
     description: { en: 'Took the Quick Dosha Quiz.' },

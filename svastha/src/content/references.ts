@@ -564,6 +564,78 @@ export const REFERENCES: Reference[] = [
     why: { en: '47 trials with 3,515 people: mindfulness meditation programmes brought small to moderate improvements in anxiety, depression and pain, but did no better than other active treatments such as exercise or other therapies.' },
     checked: '2026-12-08',
   },
+  // ── Module 14 ──
+  {
+    id: 'weitzberg-2002', kind: 'laboratory', authors: 'Weitzberg E, Lundberg JO', year: 2002,
+    title: 'Humming greatly increases nasal nitric oxide',
+    venue: 'American Journal of Respiratory and Critical Care Medicine 166(2): 144–145', doi: '10.1164/rccm.200202-138BC', url: 'https://pubmed.ncbi.nlm.nih.gov/12119224/',
+    why: { en: 'In ten healthy people, nitric oxide in the nose rose about fifteen-fold during humming compared with quiet breathing out, probably because the vibration airs the sinuses.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'kahana-zweig-2016', kind: 'observational', authors: 'Kahana-Zweig R, Geva-Sagiv M, Weissbrod A, et al.', year: 2016,
+    title: 'Measuring and characterizing the human nasal cycle',
+    venue: 'PLoS ONE 11(10): e0162918', doi: '10.1371/journal.pone.0162918', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5053491',
+    why: { en: '33 healthy adults wore a small airflow recorder in the nose for 24 hours. The more open side switched about every two hours while they were awake and about every four and a half hours while they slept, and on average they spent a little more time breathing mainly through the left side.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'vanutelli-2024', kind: 'trial', authors: 'Vanutelli, Grigis and Lucchiari', year: 2024,
+    title: 'Breathing right… or left! The effects of unilateral nostril breathing on psychological and cognitive wellbeing: a pilot study',
+    venue: 'Brain Sciences 14(4): 302', doi: '10.3390/brainsci14040302', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11048276',
+    why: { en: '20 people breathed through one nostril for eight days, some through the right and some through the left. The right-nostril group reported more upbeat, high-energy feelings, such as happiness, and less mind-wandering. A small pilot study.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'muley-2011', kind: 'observational', authors: 'Muley, Ingale and Bhingare', year: 2011,
+    title: 'Study of Vaikalyakara Marma with special reference to Kurpara Marma',
+    venue: 'AYU 32(4): 472–477', doi: '10.4103/0974-8520.96118', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3361920',
+    why: { en: 'Compared Sushruta’s elbow marma, kurpara, with modern anatomy, using dissection, X-rays and the records of 80 patients with elbow injuries, to study where the point lies, what lies beneath it, and the signs and deformities that follow injury there.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'mundada-2026', kind: 'document', authors: 'Mundada and colleagues', year: 2026,
+    title: 'Evaluating the efficacy of marma therapy for pain in lumbar disc herniation with radiculopathy: protocol for a randomized controlled trial',
+    venue: 'JMIR Research Protocols 15: e85720', doi: '10.2196/85720', url: 'https://www.researchprotocols.org/2026/1/e85720',
+    why: { en: 'The plan for a randomised trial in Dehradun, India, comparing marma therapy with physiotherapy, each given with the same herbal formula, for back pain with sciatica from a slipped disc. The authors note that no randomised trial had yet tested marma therapy for this condition.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'moyer-2004', kind: 'meta-analysis', authors: 'Moyer CA, Rounds J, Hannum JW', year: 2004,
+    title: 'A meta-analysis of massage therapy research',
+    venue: 'Psychological Bulletin 130(1): 3–18', doi: '10.1037/0033-2909.130.1.3', url: 'https://pubmed.ncbi.nlm.nih.gov/14717648/',
+    why: { en: '37 randomised studies of massage combined: a single session lowered anxiety, blood pressure and heart rate, and a course of sessions lowered pain measured later. The largest effects were on lasting anxiety and depression, similar in size to those of psychotherapy.' },
+    checked: '2026-12-09',
+  },
+  // ── Module 15 ──
+  {
+    id: 'avalon-1919', kind: 'translation', authors: 'Arthur Avalon (Sir John Woodroffe)', year: 1919,
+    title: 'The Serpent Power: being the Ṣaṭ-cakra-nirūpaṇa and Pādukā-pañcaka, two works on Laya-yoga, translated from the Sanskrit, with introduction and commentary',
+    venue: 'Luzac & Co., London; many later reprints',
+    why: { en: 'The translation that carried the chakras to the West: Purnananda’s description of the six centres (1577) and a shorter hymn, with the commentary of Kalicharana and a long introduction.' },
+    furtherReading: true, checked: '2026-12-09',
+  },
+  {
+    id: 'leland-2016', kind: 'book', authors: 'Kurt Leland', year: 2016,
+    title: 'Rainbow Body: A History of the Western Chakra System from Blavatsky to Brennan',
+    venue: 'Ibis Press, Lake Worth, Florida',
+    why: { en: 'A history of how the Western chakra system grew from its tantric roots through Theosophy to the late twentieth century, including where the rainbow colours and the personality themes came from.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'farias-2020', kind: 'systematic-review', authors: 'Farias M, Maraldi E, Wallenkampf KC, Lucchetti G', year: 2020,
+    title: 'Adverse events in meditation practices and meditation-based therapies: a systematic review',
+    venue: 'Acta Psychiatrica Scandinavica 142(5): 374–393', doi: '10.1111/acps.13225', url: 'https://pubmed.ncbi.nlm.nih.gov/32820538/',
+    why: { en: '83 studies with 6,703 people who meditated: about 8% reported an unwanted effect: 3.7% in experimental studies and a third in observational ones. The most common were anxiety, depression and changes in thinking.' },
+    checked: '2026-12-09',
+  },
+  {
+    id: 'lindahl-2017', kind: 'observational', authors: 'Lindahl JR, Fisher NE, Cooper DJ, Rosen RK, Britton WB', year: 2017,
+    title: 'The varieties of contemplative experience: a mixed-methods study of meditation-related challenges in Western Buddhists',
+    venue: 'PLoS ONE 12(5): e0176239', doi: '10.1371/journal.pone.0176239', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5443484',
+    why: { en: 'Interviews with nearly 100 Western Buddhist meditators and teachers described more than fifty kinds of challenging experience, such as fear, changes in perception and in the sense of self; for some people they were brief, for others lasting and distressing.' },
+    checked: '2026-12-09',
+  },
 ];
 
 export const REF_BY_ID: Record<string, Reference> = Object.fromEntries(REFERENCES.map((r) => [r.id, r]));

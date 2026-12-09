@@ -17,6 +17,7 @@ const m10 = () => import('./m10');
 const m11 = () => import('./m11');
 const m12 = () => import('./m12');
 const m13 = () => import('./m13');
+const m14 = () => import('./m14');
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),
@@ -78,6 +79,10 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'dosha-guna-grid': lazy(() => m13().then((m) => ({ default: m.DoshaGunaGrid }))),
   'three-bowls': lazy(() => m13().then((m) => ({ default: m.ThreeBowls }))),
   'sattva-ladder': lazy(() => m13().then((m) => ({ default: m.SattvaLadder }))),
+  'five-vayus': lazy(() => m14().then((m) => ({ default: m.FiveVayus }))),
+  'nadi-spiral': lazy(() => m14().then((m) => ({ default: m.NadiSpiral }))),
+  'marma-counts': lazy(() => m14().then((m) => ({ default: m.MarmaCounts }))),
+  'self-marma-maps': lazy(() => m14().then((m) => ({ default: m.SelfMarmaMaps }))),
 };
 
 export function DiagramView({ id, alt }: { id: string; alt: string }) {

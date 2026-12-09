@@ -17,6 +17,7 @@ import * as V10 from './visuals/m10';
 import * as V11 from './visuals/m11';
 import * as V12 from './visuals/m12';
 import * as V13 from './visuals/m13';
+import * as V14 from './visuals/m14';
 import { DIET_EXCLUDES, DISH_BY_ID, DISHES, FAMILY_POTS, FOODS, FOOD_BY_ID, FOOD_GROUPS, MENUS, PAIRINGS, energetics, pairingsFor, suits, type Food } from './foods';
 import { missingTastes, TASTE_EFFECT, TASTE_ORDER, verdict, vipakaByTaste, viryaByTaste } from '@/engine/food';
 import { ABOUT, DISCLAIMER_INTRO, DISCLAIMER_MORE, SOURCES_INTRO, SOURCE_GROUPS } from './pages';
@@ -178,12 +179,22 @@ const VISUALS: Record<string, Record<string, unknown>> = {
   },
   '13.3': { THREE_BOWLS: V13.THREE_BOWLS, BOWLS_TITLE: V13.BOWLS_TITLE, BOWL_ITEMS: V13.BOWL_ITEMS, BOWLS_TEXT: V13.BOWLS_TEXT },
   '13.4': { SATTVA_LADDER: V13.SATTVA_LADDER, SATTVA_PLANNER_TITLE: V13.SATTVA_PLANNER_TITLE, SATTVA_PRACTICES: V13.SATTVA_PRACTICES, SATTVA_PLANNER_TEXT: V13.SATTVA_PLANNER_TEXT },
+  '14.1': { VAYU_ORDER: V14.VAYU_ORDER, VAYUS: V14.VAYUS, VAYU_BREATH: V14.VAYU_BREATH, VAYU_TITLE: V14.VAYU_TITLE, VAYU_TEXT: V14.VAYU_TEXT, FIVE_VAYUS: V14.FIVE_VAYUS },
+  '14.2': { NADI_ORDER: V14.NADI_ORDER, NADIS: V14.NADIS, NADI_TITLE: V14.NADI_TITLE, NOSTRIL_SIDES: V14.NOSTRIL_SIDES, NADI_TEXT: V14.NADI_TEXT, NADI_SPIRAL: V14.NADI_SPIRAL },
+  '14.3': {
+    MARMA_REGIONS: V14.MARMA_REGIONS, MARMA_STRUCTURES: V14.MARMA_STRUCTURES, MARMA_EFFECTS: V14.MARMA_EFFECTS, MARMA_SIZES: V14.MARMA_SIZES,
+    MARMAS: V14.MARMAS, MARMA_LABELS: V14.MARMA_LABELS, MARMA_TITLE: V14.MARMA_TITLE, MARMA_TEXT: V14.MARMA_TEXT, MARMA_COUNTS: V14.MARMA_COUNTS,
+  },
+  '14.4': {
+    SELF_MARMA_STEPS: V14.SELF_MARMA_STEPS, SELF_MARMA_CHECKS: V14.SELF_MARMA_CHECKS, SELF_MARMA_TITLE: V14.SELF_MARMA_TITLE,
+    SELF_MARMA_TEXT: V14.SELF_MARMA_TEXT, SELF_MARMA_MAPS: V14.SELF_MARMA_MAPS,
+  },
 };
 
 describe('interactive and diagram text (built modules)', () => {
   it('every export is assigned to a lesson', () => {
     const assigned = new Set(Object.values(VISUALS).flatMap((g) => Object.values(g)));
-    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13 })) {
+    for (const [file, mod] of Object.entries({ m01: V, m02: V2, m03: V3, m04: V4, m05: V5, m06: V6, m07: V7, m08: V8, m09: V9, m10: V10, m11: V11, m12: V12, m13: V13, m14: V14 })) {
       const exported = Object.entries(mod).filter(([, v]) => typeof v === 'object');
       expect(exported.filter(([, v]) => !assigned.has(v)).map(([k]) => `${file}.${k}`)).toEqual([]);
     }
@@ -750,7 +761,7 @@ describe('practice tools', () => {
   });
 
   it('the tools that are built are the ones with a page', () => {
-    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'guna-mirror', 'my-plate', 'quick-dosha-quiz', 'routine-builder', 'season-wheel']);
+    expect(PRACTICE_TOOLS.filter((x) => x.built).map((x) => x.id).sort()).toEqual(['agni-simulator', 'assessment', 'combination-checker', 'dosha-clock', 'dosha-profile', 'dosha-simulator', 'food-explorer', 'guna-mirror', 'my-plate', 'quick-dosha-quiz', 'routine-builder', 'season-wheel', 'self-marma']);
   });
 
   it('the clock text lints cleanly', () => {
@@ -1022,5 +1033,48 @@ describe('interactive data (Module 13)', () => {
       for (const d of p.suits) expect(DOSHAS, p.id).toContain(d);
     }
     for (const d of DOSHAS) expect(V13.SATTVA_PRACTICES.some((p) => p.suits.includes(d)), d).toBe(true);
+  });
+});
+
+describe('interactive data (Module 14)', () => {
+  const sum = <K extends 'region' | 'structure' | 'effect' | 'size'>(key: K) => {
+    const out: Record<string, number> = {};
+    for (const m of V14.MARMAS) out[m[key]] = (out[m[key]] ?? 0) + m.count;
+    return out;
+  };
+
+  it('the five vayus run head to foot, each with its seat, path, work, direction and breath', () => {
+    expect([...V14.VAYU_ORDER].sort()).toEqual(Object.keys(V14.VAYUS).sort());
+    expect(V14.VAYU_ORDER).toHaveLength(5);
+    expect(V14.VAYU_BREATH.inhale).toBeLessThan(V14.VAYU_BREATH.exhale);
+  });
+
+  it('the nostril check has four steps and a reading for every answer', () => {
+    expect(V14.NADI_TEXT.steps).toHaveLength(4);
+    expect(Object.keys(V14.NADI_TEXT.results).sort()).toEqual([...V14.NOSTRIL_SIDES].sort());
+    expect([...V14.NADI_ORDER].sort()).toEqual(Object.keys(V14.NADIS).sort());
+  });
+
+  it("Sushruta's 107 marmas add up by region, structure, effect and size", () => {
+    expect(new Set(V14.MARMAS.map((m) => m.id)).size).toBe(V14.MARMAS.length);
+    expect(V14.MARMAS.reduce((n, m) => n + m.count, 0)).toBe(107);
+    expect(sum('region')).toEqual({ arms: 22, legs: 22, chest: 12, back: 14, head: 37 });
+    expect(sum('structure')).toEqual({ muscle: 11, vessel: 41, ligament: 27, bone: 8, joint: 20 });
+    expect(sum('effect')).toEqual({ 'fatal-soon': 19, 'fatal-later': 33, 'fatal-removal': 3, disabling: 44, painful: 8 });
+    expect(sum('size')).toEqual({ half: 56, one: 12, two: 6, three: 4, palm: 20, differ: 9 });
+    // Each limb has the same eleven kinds of point, one of each.
+    const kinds = (r: string) => V14.MARMAS.filter((m) => m.region === r).map((m) => m.iast);
+    expect(kinds('arms')).toHaveLength(11);
+    expect(kinds('legs')).toHaveLength(11);
+    expect(V14.MARMAS.filter((m) => m.region === 'arms' || m.region === 'legs').every((m) => m.count === 2)).toBe(true);
+  });
+
+  it('the self-marma routine is six one-minute steps on real points, after a check with both outcomes', () => {
+    expect(V14.SELF_MARMA_STEPS).toHaveLength(6);
+    expect(V14.SELF_MARMA_STEPS.reduce((n, s) => n + s.seconds, 0)).toBe(360);
+    expect(V14.SELF_MARMA_STEPS.at(-1)!.id).toBe('rest');
+    for (const s of V14.SELF_MARMA_STEPS) if (s.marma) expect(V14.MARMAS.some((m) => m.id === s.marma), s.id).toBe(true);
+    expect(V14.SELF_MARMA_CHECKS.some((c) => c.ask)).toBe(true);
+    expect(V14.SELF_MARMA_CHECKS.some((c) => !c.ask)).toBe(true);
   });
 });

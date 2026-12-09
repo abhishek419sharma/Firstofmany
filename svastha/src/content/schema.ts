@@ -100,7 +100,7 @@ export const INTERACTIVE_IDS = [
   'dosha-clock', 'meal-timing-planner', 'eight-factors-wheel', 'combination-checker', 'mindful-bite', 'fasting-guide',
   'day-vs-clock', 'abhyanga-guide', 'wind-down-planner', 'routine-builder',
   'season-wheel', 'dosha-tides', 'seasonal-menus', 'junction-planner', 'life-stage-slider',
-  'guna-dial', 'guna-mirror', 'three-bowls', 'sattva-planner', 'vayu-directions', 'nadi-animation', 'self-marma',
+  'guna-dial', 'guna-mirror', 'three-bowls', 'sattva-planner', 'vayu-directions', 'nadi-animation', 'marma-layer', 'self-marma',
   'chakra-explorer', 'energy-rising', 'correspondences-matrix', 'chakra-meditation',
   'pose-three-ways', 'surya-namaskar', 'pose-player', 'breath-pacer', 'meditation-timer',
   'read-the-label', 'spice-rack', 'herb-cards', 'formula-builder', 'which-path', 'panchakarma-flow', 'kitchari-builder', 'rasayana-wheel',

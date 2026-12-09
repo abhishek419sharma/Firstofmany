@@ -1292,3 +1292,160 @@ test('sattva planner: up to three practices, the learner’s dosha marked, the w
   await expect(week.locator('.added')).toHaveText('Already in your habits');
   expect(errors).toEqual([]);
 });
+
+test('vayu directions: five vayus by button and figure, each with its seat and direction, and four guided breaths', async ({ page }) => {
+  await page.clock.install();
+  const errors = watchErrors(page);
+  await page.goto('/learn/14/1/interactive');
+  const panel = page.locator('.vayu-panel');
+  await expect(page.getByRole('button', { name: 'Prana', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel).toContainText('The head');
+  for (const [name, seat, direction] of [['Udana', 'The chest', 'Upward'], ['Vyana', 'The heart', 'Outward, from the centre to the limbs'], ['Samana', 'Beside the digestive fire', 'Towards the centre'], ['Apana', 'The large intestine', 'Downward']]) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(panel).toContainText(seat!);
+    await expect(panel).toContainText(direction!);
+  }
+  await expect(page.locator('.vayu-svg')).toHaveAttribute('aria-label', 'A seated figure with arrows showing apāna, the downward breath. Seat: The large intestine. Direction: Downward.');
+  // The figure itself picks a vayu too.
+  await page.locator('.vayu-svg').getByText('prāṇa').click();
+  await expect(page.getByRole('button', { name: 'Prana', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Begin four breaths' }).click();
+  const phase = page.locator('.vayu-phase');
+  await expect(phase).toContainText('Breath 1 of 4');
+  await expect(phase).toContainText('Breathe in');
+  await page.clock.runFor(4_500);
+  await expect(phase).toContainText('Breathe out');
+  await page.clock.runFor(6_000);
+  await expect(phase).toContainText('Breath 2 of 4');
+  await page.clock.runFor(31_000);
+  await expect(phase).toHaveText('Four breaths done. Notice how you feel.');
+  await page.getByRole('button', { name: 'Again' }).click();
+  await expect(phase).toContainText('Breath 1 of 4');
+  await page.getByRole('button', { name: 'Stop' }).click();
+  await expect(page.getByRole('button', { name: 'Begin four breaths' })).toBeVisible();
+  // Choosing another vayu starts its own breaths afresh.
+  await page.getByRole('button', { name: 'Samana', exact: true }).click();
+  await expect(page.locator('.vayu-breath')).toContainText('Rest a hand on the navel.');
+  expect(errors).toEqual([]);
+});
+
+test('nadi animation: the flow pauses and plays, and the nostril check reads each side and logs it for this visit only', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/14/2/interactive');
+  await expect(page.locator('.nadi-svg')).toHaveAttribute('aria-label', /^Three channels run up the spine/);
+  await page.getByRole('button', { name: 'Pause the flow' }).click();
+  await page.getByRole('button', { name: 'Play the flow' }).click();
+  await expect(page.getByRole('button', { name: 'Pause the flow' })).toBeVisible();
+  await expect(page.locator('.nadi-steps li')).toHaveCount(4);
+  const result = page.locator('.nadi-result');
+  const log = page.locator('.nadi-log li');
+  await page.getByRole('button', { name: 'Left', exact: true }).click();
+  await expect(result).toContainText('a time of Ida');
+  await expect(result).toContainText('nasal cycle');
+  await expect(log).toHaveCount(1);
+  await expect(log.first()).toContainText(': Left');
+  await page.getByRole('button', { name: 'Check again' }).click();
+  await page.getByRole('button', { name: 'About the same' }).click();
+  await expect(result).toContainText('Sushumna');
+  await page.getByRole('button', { name: 'Check again' }).click();
+  await page.getByRole('button', { name: 'Right', exact: true }).click();
+  await expect(result).toContainText('a time of Pingala');
+  await expect(log).toHaveCount(3);
+  await expect(page.locator('.nadi-ix .safety')).toContainText('blocked for weeks');
+  await page.reload();
+  await expect(page.locator('.nadi-log')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('marma layer: each region drawn with its points, a filter by structure, every point explained, and all 107 counted', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/14/3/interactive');
+  const regions = page.getByRole('group', { name: 'Region' });
+  const filters = page.getByRole('group', { name: 'Structure' });
+  const list = page.locator('.marma-list li');
+  const panel = page.locator('.marma-panel');
+  for (const [name, n, kinds] of [['Arms', 22, 11], ['Legs', 22, 11], ['Chest and belly', 12, 8], ['Back', 14, 7], ['Head and neck', 37, 14]] as const) {
+    await regions.getByRole('button', { name }).click();
+    await expect(page.locator('.marma-sum')).toHaveText(`${n} points in ${kinds} places`);
+    await expect(list).toHaveCount(kinds);
+    await expect(page.locator('.marma-spot')).toHaveCount(kinds);
+  }
+  await page.getByRole('button', { name: /^\d+ Shankha/ }).click();
+  await expect(panel.locator('h3')).toContainText('Shankha');
+  await expect(panel).toContainText('The temples');
+  await expect(panel).toContainText('Bone');
+  await expect(panel).toContainText('Fatal soon after injury');
+  await filters.getByRole('button', { name: 'Bone' }).click();
+  await expect(list).toHaveCount(1);
+  await regions.getByRole('button', { name: 'Arms' }).click();
+  await expect(page.getByText('This region has no points of this kind.')).toBeVisible();
+  await filters.getByRole('button', { name: 'Joint' }).click();
+  await expect(list).toHaveCount(2);
+  await expect(panel.locator('h3')).toContainText('Manibandha');
+  // A point on the drawing opens too: the elbow is number 7 in the arm.
+  await page.locator('.marma-spot').filter({ hasText: /^7$/ }).click();
+  await expect(panel.locator('h3')).toContainText('Kurpara');
+  await expect(panel).toContainText('Three finger-widths');
+  await filters.getByRole('button', { name: 'All structures' }).click();
+  await expect(list).toHaveCount(11);
+  const bars = page.locator('.marma-bars li');
+  const countBy = page.getByRole('group', { name: 'Count all 107 by' });
+  await expect(bars).toHaveCount(5);
+  await expect(bars.nth(4)).toContainText('Head and neck');
+  await expect(bars.nth(4).locator('b')).toHaveText('37');
+  await countBy.getByRole('button', { name: 'Structure' }).click();
+  await expect(bars.nth(1).locator('b')).toHaveText('41');
+  await countBy.getByRole('button', { name: 'Effect' }).click();
+  await expect(bars.nth(3)).toContainText('Disabling');
+  await expect(bars.nth(3).locator('b')).toHaveText('44');
+  await expect(page.locator('.marma-total')).toHaveText('107 points');
+  expect(errors).toEqual([]);
+});
+
+test('self-marma routine: a safety check with both outcomes, then six timed steps with the point lit', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/learn/14/4/interactive');
+  const go = page.getByRole('button', { name: 'Continue' });
+  await expect(go).toBeDisabled();
+  await page.getByLabel('I am pregnant').check();
+  await go.click();
+  await expect(page.getByRole('heading', { name: 'Please skip the routine for now' })).toBeVisible();
+  await page.getByRole('button', { name: 'Change my answers' }).click();
+  await page.getByLabel('I am pregnant').uncheck();
+  await page.getByLabel(/bleeding disorder/).check();
+  await go.click();
+  await expect(page.getByRole('heading', { name: 'Ask your doctor first' })).toBeVisible();
+  await page.getByRole('button', { name: 'Change my answers' }).click();
+  await page.getByLabel('None of these apply to me').check();
+  await expect(page.getByLabel(/bleeding disorder/)).not.toBeChecked();
+  await go.click();
+  const current = page.locator('.mindful-steps li[aria-current="step"]');
+  const next = page.getByRole('button', { name: 'Next step' });
+  await expect(page.getByText(/^Six minutes, six steps\./)).toBeVisible();
+  await expect(current).toHaveCount(0);
+  await page.getByRole('button', { name: 'Start the timer' }).click();
+  await expect(current).toContainText('Centre of the palms');
+  await expect(page.locator('.sm-figure')).toHaveAttribute('aria-label', 'Where to touch: Centre of the palms.');
+  await expect(page.locator('.sm-pulse')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Pause' }).click();
+  for (const step of ['Web of the thumb', 'Centre of the soles', 'Web of the big toe', 'Between the eyebrows']) {
+    await next.click();
+    await expect(current).toContainText(step);
+  }
+  await expect(page.locator('.mindful-now')).toContainText('Wipe the oil from one fingertip first.');
+  await page.getByRole('button', { name: 'Previous step' }).click();
+  await expect(current).toContainText('Web of the big toe');
+  await next.click();
+  await next.click();
+  await expect(current).toContainText('Rest');
+  await expect(page.locator('.sm-pulse')).toHaveCount(0);
+  await next.click();
+  await expect(page.getByText(/^Done\. Wash the oil from your hands/)).toBeVisible();
+  await expect(page.locator('.mindful-steps li.past')).toHaveCount(6);
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(page.getByRole('button', { name: 'Start the timer' })).toBeVisible();
+  // The same routine is a practice tool of its own.
+  await page.goto('/practice/self-marma');
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
+  expect(errors).toEqual([]);
+});

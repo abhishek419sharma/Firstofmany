@@ -14,6 +14,7 @@ import { announce } from '@/app/notify';
 import { useProfile } from '@/store/profile';
 import { DoshaBars, doshaClass } from '@/ui/kit';
 import { Icon } from '@/ui/Icon';
+import { localeTag } from '@/i18n/hindi';
 
 export function QuickResult({ result, onRetake }: { result: AssessmentResult; onRetake?: () => void }) {
   const { t } = useTranslation();
@@ -26,7 +27,7 @@ export function QuickResult({ result, onRetake }: { result: AssessmentResult; on
       <p style={{ marginTop: 12 }}>{t(`quickQuiz.types.${result.type as ConstitutionType}`)}</p>
       {result.closeCall && <p className="muted">{t('quickQuiz.closeCall')}</p>}
       <p className="muted">
-        {t('quickQuiz.resultNote')} {t('quickQuiz.notDiagnosis')} {t('me.takenOn', { date: formatDate(result.takenAt.slice(0, 10), 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) })}
+        {t('quickQuiz.resultNote')} {t('quickQuiz.notDiagnosis')} {t('me.takenOn', { date: formatDate(result.takenAt.slice(0, 10), localeTag(), { day: 'numeric', month: 'long', year: 'numeric' }) })}
       </p>
       {onRetake && (
         <button type="button" className="btn btn-secondary" onClick={onRetake}>

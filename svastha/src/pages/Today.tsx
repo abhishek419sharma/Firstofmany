@@ -25,6 +25,7 @@ import { ClockDial, useClock } from '@/ui/DoshaClock';
 import { SEASON_INFO, usePlaceLabel } from '@/ui/PlaceSettings';
 import { Icon } from '@/ui/Icon';
 import { DoshaBars, Segmented, Tags, doshaClass } from '@/ui/kit';
+import { localeTag } from '@/i18n/hindi';
 
 export default function Today() {
   const onboarded = useProfile((s) => s.onboarded);
@@ -48,7 +49,7 @@ function TodayView() {
   return (
     <div className="page">
       <header className="page-head">
-        <p className="label">{formatDate(today, 'en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <p className="label">{formatDate(today, localeTag(), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1>{name ? `${greeting}, ${name}` : greeting}</h1>
       </header>
       <div className="dash">
@@ -162,7 +163,7 @@ function SeasonCard({ today }: { today: string }) {
       {season.three ? (
         <p className="hint">{t('today.temperateNote')} {t('today.sixSeasonRef', { season: seasonName6(six, l) })}</p>
       ) : (
-        six.cite && <p className="hint">{six.cite.map(formatCitation).join('; ')}</p>
+        six.cite && <p className="hint">{six.cite.map((c) => formatCitation(c, l)).join('; ')}</p>
       )}
     </section>
   );
@@ -174,6 +175,7 @@ function seasonName6(s: (typeof SEASON_INFO)[keyof typeof SEASON_INFO], l: Retur
 
 function ContinueCard() {
   const { t } = useTranslation();
+  const l = useL();
   const lessons = useProgress((s) => s.lessons);
   const passed = useProgress((s) => !!s.exam?.attempts.some((a) => a.passed));
   const certificate = useProgress((s) => !!s.certificate);
@@ -203,9 +205,9 @@ function ContinueCard() {
   const p = lessons[id];
   return (
     <section className="card" aria-labelledby="cont-h">
-      <p className="label">{t('app.module', { n: mod.number })} · {mod.title}</p>
+      <p className="label">{t('app.module', { n: mod.number })} · {l(mod.title)}</p>
       <h2 id="cont-h">{started ? t('today.continue') : t('today.start')}</h2>
-      <p className="continue-lesson"><strong>{id}</strong> {o.title} <span className="muted">· {t('app.minutes', { count: o.minutes })}</span></p>
+      <p className="continue-lesson"><strong>{id}</strong> {l(o.title)} <span className="muted">· {t('app.minutes', { count: o.minutes })}</span></p>
       <Link className="btn btn-primary" to={lessonUrl(id)}>
         {started && p ? t('today.continueCta') : id === '1.1' ? t('today.startCta') : t('lesson.start')} <Icon name="right" />
       </Link>

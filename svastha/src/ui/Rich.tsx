@@ -36,6 +36,7 @@ export function CiteScope({ ids, children }: { ids: string[]; children: ReactNod
 }
 
 function CiteMark({ id }: { id: string }) {
+  const { t } = useTranslation();
   const ids = useContext(CiteContext);
   const ref = useLibrary().REF_BY_ID[id];
   const n = ids ? ids.indexOf(id) + 1 : 0;
@@ -43,13 +44,13 @@ function CiteMark({ id }: { id: string }) {
   if (n > 0) {
     return (
       <sup className="cite-mark">
-        <a href={`#fn-${id}`} aria-label={`Source ${n}: ${label}`}>{n}</a>
+        <a href={`#fn-${id}`} aria-label={t('cite.numbered', { n, label })}>{n}</a>
       </sup>
     );
   }
   return (
     <sup className="cite-mark">
-      <Link to={`/sources#ref-${id}`} aria-label={`Source: ${label}`}>†</Link>
+      <Link to={`/sources#ref-${id}`} aria-label={t('cite.source', { label })}>†</Link>
     </sup>
   );
 }
@@ -58,8 +59,9 @@ function CiteMark({ id }: { id: string }) {
 export function ReferenceText({ id }: { id: string }) {
   const r = useLibrary().REF_BY_ID[id];
   if (!r) return <>{id}</>;
+  // References keep their original (English) titles, in either language.
   return (
-    <>
+    <span className="ref-text" lang="en">
       {r.authors} ({r.year}). <cite>{r.title}</cite>
       {r.venue ? `. ${r.venue}` : ''}.
       {r.doi && (
@@ -74,7 +76,7 @@ export function ReferenceText({ id }: { id: string }) {
           <a href={r.url} target="_blank" rel="noopener noreferrer">{new URL(r.url).hostname.replace(/^www\./, '')}</a>
         </>
       )}
-    </>
+    </span>
   );
 }
 
@@ -144,11 +146,20 @@ function renderTokens(tokens: Token[], keyBase = ''): ReactNode[] {
   });
 }
 
+/** Text with Latin letters and no Devanagari outside Sanskrit or Hindi markup: English shown on a Hindi page. */
+const isEnglish = (s: string) => {
+  const bare = s.replace(/\{(deva|hi)\|[^}]*\}/g, '');
+  return /[A-Za-z]/.test(bare) && !/[\u0900-\u097F]/.test(bare);
+};
+
 /** Renders one rich-text string (an LRich or a plain string with markup). */
 export function Rich({ text }: { text: LText | string | undefined }) {
+  const { i18n } = useTranslation();
   const l = useL();
   const s = l(text);
-  return <>{renderTokens(parseRich(s))}</>;
+  const nodes = renderTokens(parseRich(s));
+  // Not translated yet: say it is English, so a screen reader reads it with an English voice.
+  return i18n.language === 'hi' && isEnglish(s) ? <span lang="en">{nodes}</span> : <>{nodes}</>;
 }
 
 // ── Speech ────────────────────────────────────────────────────────────
@@ -171,7 +182,7 @@ export function speakTerm(term: Pick<GlossaryTerm, 'sa' | 'say'>) {
 }
 
 export function ListenButton({ term, className = 'btn btn-quiet' }: { term: Pick<GlossaryTerm, 'sa' | 'say'>; className?: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const speech = useSettings((s) => s.speech);
   const [ok, setOk] = useState(false);
   useEffect(() => setOk(canSpeak()), []);
@@ -180,13 +191,14 @@ export function ListenButton({ term, className = 'btn btn-quiet' }: { term: Pick
     <button type="button" className={className} onClick={() => speakTerm(term)}>
       <Icon name="speak" />
       {t('term.listen')}
-      <span className="sr-only">: {term.sa.iast}</span>
+      <span className="sr-only">: {i18n.language === 'hi' ? term.sa.deva : term.sa.iast}</span>
     </button>
   );
 }
 
 // ── Terms ─────────────────────────────────────────────────────────────
 export function Term({ id, label }: { id: string; label?: string }) {
+  const { i18n } = useTranslation();
   const term = useLibrary().TERMS[id];
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -202,7 +214,7 @@ export function Term({ id, label }: { id: string; label?: string }) {
         aria-controls={open ? popId : undefined}
         onClick={() => setOpen((o) => !o)}
       >
-        {label ? label : <i className="iast" lang="sa-Latn">{term.sa.iast}</i>}
+        {label ? label : i18n.language === 'hi' ? term.sa.deva : <i className="iast" lang="sa-Latn">{term.sa.iast}</i>}
       </button>
       {open && (
         <TermPopover
@@ -220,7 +232,8 @@ export function Term({ id, label }: { id: string; label?: string }) {
 }
 
 function TermPopover({ id, term, anchor, onClose }: { id: string; term: GlossaryTerm; anchor: RefObject<HTMLButtonElement | null>; onClose: (refocus: boolean) => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const hi = i18n.language === 'hi';
   const l = useL();
   const pop = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
@@ -289,9 +302,9 @@ function TermPopover({ id, term, anchor, onClose }: { id: string; term: Glossary
         if (next && !pop.current?.contains(next) && next !== anchor.current) close.current(false);
       }}
     >
-      <p className="tp-deva" lang="sa">{term.sa.deva}</p>
-      <p className="tp-iast" lang="sa-Latn" id={headId}>{term.sa.iast}</p>
-      <p className="tp-say">{t('term.say', { say: term.say })}</p>
+      <p className="tp-deva" lang="sa" id={hi ? headId : undefined}>{term.sa.deva}</p>
+      <p className="tp-iast" lang="sa-Latn" id={hi ? undefined : headId}>{term.sa.iast}</p>
+      {!hi && <p className="tp-say">{t('term.say', { say: term.say })}</p>}
       <p>{l(term.meaning)}</p>
       {term.literal && <p className="muted">{t('term.literally', { literal: l(term.literal) })}</p>}
       <div className="tp-actions">
@@ -308,15 +321,16 @@ function TermPopover({ id, term, anchor, onClose }: { id: string; term: Glossary
 
 /** A term introduced in full, inside a lesson. */
 export function TermCard({ id }: { id: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const hi = i18n.language === 'hi';
   const l = useL();
   const term = useLibrary().TERMS[id];
   if (!term) return null;
   return (
-    <aside className="term-card" aria-label={term.sa.iast}>
+    <aside className="term-card" aria-label={hi ? term.sa.deva : term.sa.iast}>
       <p className="tc-deva" lang="sa">{term.sa.deva}</p>
       <p className="tc-iast" lang="sa-Latn">{term.sa.iast}</p>
-      <p className="tc-say">{t('term.say', { say: term.say })}</p>
+      {!hi && <p className="tc-say">{t('term.say', { say: term.say })}</p>}
       <p>{l(term.meaning)}</p>
       {term.literal && <p className="muted">{t('term.literally', { literal: l(term.literal) })}</p>}
       {term.detail && <p><Rich text={term.detail} /></p>}

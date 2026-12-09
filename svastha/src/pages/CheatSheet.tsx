@@ -7,7 +7,7 @@ import { MODULE_BY_ID } from '@/content/course';
 import { useL, useModuleContent, useTitle } from '@/app/hooks';
 import { idsFromParams, moduleUrl } from '@/app/urls';
 import { Icon } from '@/ui/Icon';
-import { Loading } from '@/ui/kit';
+import { HindiNote, Loading } from '@/ui/kit';
 import { Rich } from '@/ui/Rich';
 import NotFound from './NotFound';
 
@@ -49,9 +49,9 @@ export default function CheatSheet() {
     return (
       <div className="page page-narrow">
         <nav className="crumbs"><Link to={moduleUrl(mod.id)}><Icon name="left" className="icon-sm" /> {t('sheet.back')}</Link></nav>
-        <h1>{t('module.cheatSheet')}: {mod.title}</h1>
+        <h1>{t('module.cheatSheet')}: {l(mod.title)}</h1>
         <p className="lede">{t('app.inPreparation')}</p>
-        <p>{mod.cheatSheet.replace(/^"([^"]+)":\s*/, '$1: ')}</p>
+        <p>{l(mod.cheatSheet).replace(/^"([^"]+)":\s*/, '$1: ')}</p>
       </div>
     );
   }
@@ -59,6 +59,7 @@ export default function CheatSheet() {
   return (
     <div className="page page-narrow">
       <nav className="crumbs no-print"><Link to={moduleUrl(mod.id)}><Icon name="left" className="icon-sm" /> {t('sheet.back')}</Link></nav>
+      <HindiNote module={mod.id} />
       <div className="sheet-actions no-print">
         {PREVIEW ? (
           <p className="hint">{t('sheet.previewPrint')}</p>
@@ -72,7 +73,7 @@ export default function CheatSheet() {
         )}
       </div>
       <article className="sheet">
-        <p className="label">{t('app.module', { n: mod.number })} · {mod.title}</p>
+        <p className="label">{t('app.module', { n: mod.number })} · {l(mod.title)}</p>
         <h1>{l(sheet.title)}</h1>
         {sheet.intro && <p className="sheet-intro"><Rich text={sheet.intro} /></p>}
         {Personal && (personal.ownPage === true ? (

@@ -19,6 +19,7 @@ import { QuizQuestionView } from '@/lesson/Quiz';
 import { useProgress, type ExamAttempt } from '@/store/progress';
 import { Icon } from '@/ui/Icon';
 import { fill } from '../m08/shared';
+import { localeTag } from '@/i18n/hindi';
 
 type BankItem = { id: string; level: number; lesson: string; q: QuizQuestion };
 /** An exam under way: the questions drawn, the answers so far (encoded), the question on screen and the seed. */
@@ -76,12 +77,12 @@ function useBank(enabled: boolean, tries: number) {
   return { bank, failed };
 }
 
-const levelName = (l: (x: { en: string }) => string, n: number) => fill(l(EXAM_TEXT.level), { n, name: LEVELS[n - 1]?.title ?? '' });
+const levelName = (l: ReturnType<typeof useL>, n: number) => fill(l(EXAM_TEXT.level), { n, name: l(LEVELS[n - 1]?.title) });
 
 export default function FinalExam() {
   const l = useL();
   const { tz } = useNow();
-  const when = (at: string) => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(new Date(at));
+  const when = (at: string) => new Intl.DateTimeFormat(localeTag(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(new Date(at));
   const attempts = useProgress((s) => s.exam?.attempts ?? NO_ATTEMPTS);
   const recordExam = useProgress((s) => s.recordExam);
   const [draft, setDraft] = useState<Draft | null>(readDraft);

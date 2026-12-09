@@ -10,12 +10,54 @@ import { lessonState, type LessonState } from '@/engine/unlock';
 import { useProfile } from '@/store/profile';
 import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
+import { hindiFor, setLanguage, useHindiText, type Lang } from '@/i18n/hindi';
+import { toast } from './notify';
 
-/** Picks the current language from an LText (falls back to English). */
+/**
+ * Puts course text into the reader's language: an LText, or a plain English string from the course outline.
+ * In Hindi it uses the text's own Hindi, else the Hindi dictionary (src/i18n/hindi.ts), else the English.
+ */
 export function useL() {
   const { i18n } = useTranslation();
-  const lang = i18n.language as keyof LText;
-  return useCallback((x: LText | string | undefined | null) => (x == null ? '' : typeof x === 'string' ? x : (x[lang] ?? x.en)), [lang]);
+  const hi = i18n.language === 'hi';
+  const version = useHindiText((s) => s.version); // new Hindi text has arrived: look again
+  return useCallback(
+    (x: LText | string | undefined | null) => {
+      if (x == null) return '';
+      const en = typeof x === 'string' ? x : x.en;
+      if (!hi) return en;
+      return (typeof x === 'string' ? undefined : x.hi) ?? hindiFor(en) ?? en;
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- version is the dictionary's state
+    [hi, version],
+  );
+}
+
+
+/**
+ * The reader's language and a way to change it. Hindi files load before anything changes, so the page switches
+ * in one step; if they cannot load (offline), the page stays in English and a toast says why.
+ */
+export function useLanguage() {
+  const { t, i18n } = useTranslation();
+  const set = useSettings((s) => s.set);
+  const [busy, setBusy] = useState(false);
+  const lang: Lang = i18n.language === 'hi' ? 'hi' : 'en';
+  const change = useCallback(
+    async (to: Lang) => {
+      setBusy(true);
+      try {
+        await setLanguage(to);
+        set({ locale: to });
+      } catch {
+        toast({ text: t('lang.failed'), icon: 'alert' });
+      } finally {
+        setBusy(false);
+      }
+    },
+    [set, t],
+  );
+  return { lang, busy, change };
 }
 
 /**
@@ -27,7 +69,8 @@ export function useList(type: 'conjunction' | 'disjunction' = 'conjunction') {
   const lang = i18n.language === 'en' ? 'en-GB' : i18n.language;
   return useMemo(() => {
     const format = new Intl.ListFormat(lang, { type });
-    return (xs: readonly string[]) => format.format(xs);
+    // Hindi style likewise has no comma before और or या.
+    return (xs: readonly string[]) => (lang === 'hi' ? format.format(xs).replace(/, (और|या) /, ' $1 ') : format.format(xs));
   }, [lang, type]);
 }
 

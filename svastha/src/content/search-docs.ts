@@ -54,17 +54,17 @@ export function searchDocs(built: ModuleContent[], l: L, labels: { module: (n: n
   for (const m of MODULES) {
     const content = built.find((x) => x.id === m.id);
     docs.push({
-      id: `module:${m.id}`, kind: 'module', title: `${labels.module(m.number)}: ${m.title}`,
+      id: `module:${m.id}`, kind: 'module', title: `${labels.module(m.number)}: ${l(m.title)}`,
       names: m.sa.map((s) => `${s.iast} ${s.deva}`).join(' '),
-      text: plain(`${m.goal} ${m.interactives.join(', ')}`), url: `/learn/${m.number}`,
+      text: plain(`${l(m.goal)} ${m.interactives.join(', ')}`), url: `/learn/${m.number}`,
       hint: content ? undefined : labels.preparing,
     });
     for (const o of m.lessons) {
       const lesson = content?.lessons.find((x) => x.id === o.id);
       docs.push({
-        id: `lesson:${o.id}`, kind: 'lesson', title: `${o.id} ${o.title}`,
+        id: `lesson:${o.id}`, kind: 'lesson', title: `${o.id} ${l(o.title)}`,
         names: lesson ? lesson.introduces.map((t) => `${TERMS[t]?.sa.iast ?? ''} ${TERMS[t]?.sa.deva ?? ''}`).join(' ') : undefined,
-        text: lesson ? lessonText(lesson, l) : plain(o.summary), url: lessonPath(o.id),
+        text: lesson ? lessonText(lesson, l) : plain(l(o.summary)), url: lessonPath(o.id),
         hint: lesson ? labels.module(m.number) : `${labels.module(m.number)} · ${labels.preparing}`,
       });
     }

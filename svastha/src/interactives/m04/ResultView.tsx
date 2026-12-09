@@ -12,13 +12,14 @@ import { useL } from '@/app/hooks';
 import { DoshaBars, doshaClass } from '@/ui/kit';
 import { TriangleChart, TriangleKey, type Marker } from '@/ui/TriangleChart';
 import { fill, vikritiExcess } from './profile';
+import { localeTag } from '@/i18n/hindi';
 
 export function useDoshaNames(): Record<Dosha, string> {
   const { t } = useTranslation();
   return { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha') };
 }
 
-export const takenOn = (r: AssessmentResult) => formatDate(r.takenAt.slice(0, 10), 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+export const takenOn = (r: AssessmentResult) => formatDate(r.takenAt.slice(0, 10), localeTag(), { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** A result's type, bars and portrait line. */
 export function ResultSummary({ result, heading }: { result: AssessmentResult; heading: string }) {

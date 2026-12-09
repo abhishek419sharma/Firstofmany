@@ -16,7 +16,7 @@ import { useProgress } from '@/store/progress';
 import { HookArt } from '@/art/HookArt';
 import { InteractiveView, useInteractiveTitle } from '@/interactives/registry';
 import { CiteScope, collectCites, RefList, Rich } from '@/ui/Rich';
-import { Loading, Tags } from '@/ui/kit';
+import { HindiNote, Loading, Tags } from '@/ui/kit';
 import { SafetyBanner, SafetyNoteView } from '@/ui/SafetyNote';
 import { Corners, Icon, type IconName } from '@/ui/Icon';
 import { toPlain } from '@/engine/richtext';
@@ -49,13 +49,14 @@ export default function LessonPage() {
 
 function LessonPreparing({ lessonId }: { lessonId: string }) {
   const { t } = useTranslation();
+  const l = useL();
   const o = LESSON_OUTLINE[lessonId]!;
   const mod = MODULE_BY_ID[o.module]!;
-  useTitle(`${t('app.lesson', { id: lessonId })}: ${o.title}`);
+  useTitle(`${t('app.lesson', { id: lessonId })}: ${l(o.title)}`);
   return (
     <div className="page page-narrow">
-      <p className="label">{t('app.module', { n: mod.number })} · {mod.title}</p>
-      <h1>{lessonId} {o.title}</h1>
+      <p className="label">{t('app.module', { n: mod.number })} · {l(mod.title)}</p>
+      <h1>{lessonId} {l(o.title)}</h1>
       <p className="lede">{t('lesson.preparing')}</p>
       <p><Rich text={o.summary} /></p>
       <Link className="btn btn-secondary" to={moduleUrl(o.module)}>{t('sheet.back')}</Link>
@@ -307,10 +308,11 @@ function LessonView({ lesson, folioSlug }: { lesson: Lesson; folioSlug: string }
   return (
     <div className={`page lesson-page${introduced.length > 0 ? ' has-notes' : ''}`}>
       <nav className="crumbs no-print" aria-label={t('lesson.breadcrumb')}>
-        <Link to={moduleUrl(lesson.module)}>{t('app.module', { n: mod.number })}: {mod.title}</Link>
+        <Link to={moduleUrl(lesson.module)}>{t('app.module', { n: mod.number })}: {l(mod.title)}</Link>
         <span aria-hidden="true"> › </span>
         <span>{t('app.lesson', { id: lesson.id })}</span>
       </nav>
+      <HindiNote module={lesson.module} />
       <div className="ribbon-wrap">
         <div className="ribbon" aria-hidden="true">
           {plan.map((f) => <span key={f.slug || 'title'} className={f.index < index ? 'done' : f.index === index ? 'now' : undefined} />)}

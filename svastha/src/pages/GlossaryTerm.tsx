@@ -1,4 +1,4 @@
-/** One glossary entry: Devanagari, IAST, how to say it, meaning, the lesson that teaches it, related terms. */
+/** One glossary entry: Devanagari, IAST, how to say it (in English), meaning, the lesson that teaches it, related terms. */
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { TERMS } from '@/content/library';
@@ -10,7 +10,7 @@ import { ListenButton, Rich } from '@/ui/Rich';
 import NotFound from './NotFound';
 
 export default function GlossaryTerm() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const l = useL();
   const { term: id } = useParams();
   const term = id ? TERMS[id] : undefined;
@@ -25,7 +25,8 @@ export default function GlossaryTerm() {
         <p className="label">{t(`glossary.categories.${term.category}`)}</p>
         <p className="te-deva deva" lang="sa">{term.sa.deva}</p>
         <h1 className="te-iast iast" lang="sa-Latn">{term.sa.iast}</h1>
-        <p className="te-say">{t('term.say', { say: term.say })}</p>
+        {/* The respelling is for English readers; Hindi readers have the Devanagari. */}
+        {i18n.language !== 'hi' && <p className="te-say">{t('term.say', { say: term.say })}</p>}
         <ListenButton term={term} className="btn btn-secondary" />
         <p className="lede te-meaning">{l(term.meaning)}</p>
         {term.literal && <p>{t('term.literally', { literal: l(term.literal) })}</p>}
@@ -34,7 +35,7 @@ export default function GlossaryTerm() {
           <Icon name="book" className="icon-md" />
           {BUILT_LESSONS.includes(term.introducedIn) ? (
             <Link to={lessonUrl(term.introducedIn)}>
-              {t('glossary.introducedIn', { id: term.introducedIn })}{lesson ? `: ${lesson.title}` : ''}
+              {t('glossary.introducedIn', { id: term.introducedIn })}{lesson ? `: ${l(lesson.title)}` : ''}
             </Link>
           ) : (
             <span>{t('glossary.introducedInPreparing', { id: term.introducedIn })}</span>

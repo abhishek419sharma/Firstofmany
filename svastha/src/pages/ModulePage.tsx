@@ -9,9 +9,10 @@ import { useL, useLessonState, useTitle } from '@/app/hooks';
 import { cheatSheetUrl, idsFromParams, lessonUrl, moduleUrl } from '@/app/urls';
 import { useProgress } from '@/store/progress';
 import { Icon, type IconName } from '@/ui/Icon';
-import { BadgeEmblem, ProgressRing } from '@/ui/kit';
+import { BadgeEmblem, HindiNote, ProgressRing } from '@/ui/kit';
 import { Rich } from '@/ui/Rich';
 import NotFound from './NotFound';
+import { localeTag } from '@/i18n/hindi';
 
 const STATE_ICON: Record<LessonState, IconName> = { locked: 'lock', available: 'right', 'in-progress': 'right', completed: 'check', mastered: 'star' };
 
@@ -24,7 +25,7 @@ export default function ModulePage() {
   const lessons = useProgress((s) => s.lessons);
   const badges = useProgress((s) => s.badges);
   const stateOf = useLessonState();
-  useTitle(mod ? `${t('app.module', { n: mod.number })}: ${mod.title}` : undefined);
+  useTitle(mod ? `${t('app.module', { n: mod.number })}: ${l(mod.title)}` : undefined);
   if (!mod || ids?.lessonId !== undefined) return <NotFound />;
 
   const built = isBuilt(mod.id);
@@ -36,20 +37,22 @@ export default function ModulePage() {
   const idx = MODULES.indexOf(mod);
   const prev = MODULES[idx - 1];
   const next = MODULES[idx + 1];
-  const goal = mod.goal.charAt(0).toUpperCase() + mod.goal.slice(1);
+  const goalText = l(mod.goal);
+  const goal = goalText.charAt(0).toUpperCase() + goalText.slice(1);
 
   return (
     <div className="page page-narrow">
       <nav className="crumbs" aria-label={t('lesson.breadcrumb')}>
         <Link to="/learn">{t('learn.title')}</Link>
         <span aria-hidden="true"> › </span>
-        <span>{t('app.level', { n: level.id })}: {level.title}</span>
+        <span>{t('app.level', { n: level.id })}: {l(level.title)}</span>
       </nav>
+      <HindiNote module={mod.id} />
       <header className="page-head module-head">
         <ProgressRing value={done} max={total} center={mod.number} mastered={mastered === total} label={t('learn.ringLabel', { done, total, mastered })} />
         <div>
           <p className="label">{t('app.module', { n: mod.number })}</p>
-          <h1>{mod.title}</h1>
+          <h1>{l(mod.title)}</h1>
           <p className="module-sa">
             {mod.sa.map((s, i) => (
               <span key={s.iast}>
@@ -76,7 +79,7 @@ export default function ModulePage() {
             <li key={o.id} className={cls}>
               <span className="lesson-num" aria-hidden="true">{state === 'completed' || state === 'mastered' ? <Icon name="check" /> : i + 1}</span>
               <div>
-                <h3>{built ? <Link to={lessonUrl(o.id)} className="stretched">{o.id} {o.title}</Link> : <>{o.id} {o.title}</>}</h3>
+                <h3>{built ? <Link to={lessonUrl(o.id)} className="stretched">{o.id} {l(o.title)}</Link> : <>{o.id} {l(o.title)}</>}</h3>
                 <p>{t('app.minutes', { count: o.minutes })} · {status}</p>
                 <p className="lesson-summary"><Rich text={o.summary} /></p>
               </div>
@@ -93,7 +96,7 @@ export default function ModulePage() {
         </section>
         <section className="card" aria-labelledby="mx-sheet">
           <h2 id="mx-sheet">{t('module.cheatSheet')}</h2>
-          <p className="muted">{mod.cheatSheet.replace(/^"([^"]+)":\s*/, '$1: ')}</p>
+          <p className="muted">{l(mod.cheatSheet).replace(/^"([^"]+)":\s*/, '$1: ')}</p>
           {built ? (
             <Link className="btn btn-secondary" to={cheatSheetUrl(mod.id)}><Icon name="print" /> {t('module.cheatSheetCta')}</Link>
           ) : (
@@ -109,7 +112,7 @@ export default function ModulePage() {
                 {l(badge.description)}
                 <br />
                 <small className="muted">
-                  {badges[badge.id] ? t('me.earned', { date: formatDate(badges[badge.id]!.earnedAt.slice(0, 10), 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) }) : t('me.notEarned')}
+                  {badges[badge.id] ? t('me.earned', { date: formatDate(badges[badge.id]!.earnedAt.slice(0, 10), localeTag(), { day: 'numeric', month: 'long', year: 'numeric' }) }) : t('me.notEarned')}
                 </small>
               </p>
             </div>
@@ -121,10 +124,10 @@ export default function ModulePage() {
 
       <nav className="module-pager" aria-label={t('module.pager')}>
         {prev ? (
-          <Link to={moduleUrl(prev.id)} rel="prev"><Icon name="left" className="icon-sm" /> {t('app.module', { n: prev.number })}: {prev.title}</Link>
+          <Link to={moduleUrl(prev.id)} rel="prev"><Icon name="left" className="icon-sm" /> {t('app.module', { n: prev.number })}: {l(prev.title)}</Link>
         ) : <span />}
         {next ? (
-          <Link to={moduleUrl(next.id)} rel="next">{t('app.module', { n: next.number })}: {next.title} <Icon name="right" className="icon-sm" /></Link>
+          <Link to={moduleUrl(next.id)} rel="next">{t('app.module', { n: next.number })}: {l(next.title)} <Icon name="right" className="icon-sm" /></Link>
         ) : <span />}
       </nav>
     </div>

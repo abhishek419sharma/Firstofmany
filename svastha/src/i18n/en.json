@@ -578,5 +578,18 @@
   "sources": {
     "further": "Recommended for further reading",
     "tagsTitle": "How the course tags its sources"
+  },
+  "cite": {
+    "numbered": "Source {{n}}: {{label}}",
+    "source": "Source: {{label}}"
+  },
+  "lang": {
+    "switchHint": "read the course in Hindi",
+    "failed": "Hindi could not be loaded. Check your connection and try again.",
+    "setting": "Language",
+    "settingHint": "The interface and the translated modules change language. Untranslated text stays in English.",
+    "notTranslated": "This module is not in Hindi yet, so it is shown in English.",
+    "notTranslatedTool": "This tool is not in Hindi yet, so it is shown in English.",
+    "progress": "In Hindi so far: the interface, the course outline and {{modules}}. More modules are being translated."
   }
 }

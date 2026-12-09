@@ -186,7 +186,7 @@ export default function ConceptMap() {
           <ul className="map-lessons">
             {node.lessons.map((id) => (
               <li key={id}>
-                <Link to={lessonUrl(id)}>{id} {LESSON_OUTLINE[id]?.title}</Link>
+                <Link to={lessonUrl(id)}>{id} {l(LESSON_OUTLINE[id]?.title)}</Link>
                 {progress[id]?.status === 'completed' && <Icon name="check" className="icon-sm" label={l(MAP_TEXT.complete)} />}
               </li>
             ))}

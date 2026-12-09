@@ -4,9 +4,10 @@ import { SEASON_BY_ID, TEMPERATE_SEASONS } from '@/content/time/seasons';
 import { addDays, formatDate, isoFromYMD } from '@/engine/dates';
 import { DOSHA_CYCLE, SIX } from '@/engine/seasons';
 import { useL } from '@/app/hooks';
+import { localeTag } from '@/i18n/hindi';
 
 /** "15 January". */
-export const dayMonth = (iso: string) => formatDate(iso, 'en-IN', { day: 'numeric', month: 'long' });
+export const dayMonth = (iso: string) => formatDate(iso, localeTag(), { day: 'numeric', month: 'long' });
 
 /** A season's name for running text: "late winter", "the rains"; a temperate season's name as it is ("Vata season"). */
 export function useSeasonName() {

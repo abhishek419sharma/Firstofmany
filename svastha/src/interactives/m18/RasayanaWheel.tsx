@@ -13,6 +13,7 @@ import { useProgress } from '@/store/progress';
 import { Icon } from '@/ui/Icon';
 import { OjasJar } from '@/ui/OjasJar';
 import { Tags } from '@/ui/kit';
+import { localeTag } from '@/i18n/hindi';
 
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(vars[k] ?? ''));
 const SPOKE = Object.fromEntries(SPOKES.map((s) => [s.id, s]));
@@ -56,8 +57,8 @@ export default function RasayanaWheel() {
     toggle(day, id);
   };
 
-  const weekday = (d: string, style: 'short' | 'long') => formatDate(d, 'en-IN', { weekday: style });
-  const short = (d: string) => formatDate(d, 'en-IN', { day: 'numeric', month: 'short' });
+  const weekday = (d: string, style: 'short' | 'long') => formatDate(d, localeTag(), { weekday: style });
+  const short = (d: string) => formatDate(d, localeTag(), { day: 'numeric', month: 'short' });
 
   return (
     <div className="wheel-ix">

@@ -1,6 +1,6 @@
 # Svastha — Learn Ayurveda, Step by Step
 
-**Status: complete. All 7 levels, 19 modules and 83 lessons (1.1–19.4) are built, with every cheat sheet and practice tool, the final exam and the certificate, and the whole course has been through a final quality pass.**
+**Status: complete in English. All 7 levels, 19 modules and 83 lessons (1.1–19.4) are built, with every cheat sheet and practice tool, the final exam and the certificate, and the whole course has been through a final quality pass. Hindi is under way: a हिंदी / English switch, the whole interface, the course outline, the everyday pages and Module 1 are in Hindi; the other modules follow, two or three at a time.**
 
 Svastha is an interactive, illustrated course that takes a complete beginner to confident everyday practice of Ayurveda: 7 levels, 19 modules and 83 lessons of 8–12 minutes, each with a custom diagram, a hands-on interactive, a "For you" box personalised to the learner's dosha, a small action for today, an honest "Tradition vs Evidence" panel and a 5-question quiz that explains every answer. It ends with a personal daily routine, seasonal guide and 7-day food plan.
 
@@ -43,6 +43,10 @@ Phase 11 also adds Module 19, *Your Personal Ayurveda Plan* (lessons 19.1–19.4
 
 The final quality pass checks the whole course at 375 px wide, in light and in dark: every page of every lesson, every module page, cheat sheet, practice tool, glossary entry and search, for console errors, sideways scrolling, raw markup and anything left unfinished (an "in preparation" note, a placeholder, a missing page); then it follows every link on those pages to see that each opens a real page. axe checks 411 pages against WCAG 2.1 AA in both themes, every interactive is played through, the cheat sheets and the certificate are printed to PDF and their pages counted, and the build fails if the code needed at start-up goes over its 620 kB budget. The content checks (no placeholders, no claim words without a reviewed exemption, verse numbers only with a checked edition, every term and reference resolving, a diagram, an interactive and a five-question quiz in every lesson) pass on all 83 lessons.
 
+## In Hindi
+
+A switch in the top bar (हिंदी / English), and a Language setting on the Me page, change the whole app to Hindi and back; the choice is remembered. So far the interface, the course outline (every level, module and lesson title and summary), the About, Disclaimer and Sources pages, every safety note, the badges, the practice list, the seasons and Module 1 (lessons 1.1–1.4, its cheat sheet, diagrams, interactives, quick dosha quiz and glossary terms) are in Hindi. A module not translated yet says so and shows in English, marked as English for screen readers, and the course map lists what is in Hindi so far. Sanskrit terms show in Devanagari; Hindi body text is set in Noto Sans Devanagari. Hindi files load only for readers who switch to Hindi. The style guide and word list every translation follows are in `docs/06-hindi-style.md`; how it works is in `docs/04-architecture.md` § 14. A fluent Hindi reader should review the translations, the safety notes first.
+
 ## The plan
 
 | Document | What it covers |
@@ -52,6 +56,7 @@ The final quality pass checks the whole course at 375 px wide, in light and in d
 | [Design specimen](docs/design-specimen.html) | A single page you can open in a browser: the palette, type, icons and key components working in light and dark mode, including a small dosha simulator and a quiz |
 | [03 · Data schemas](docs/03-data-schemas.md) | TypeScript types for lessons, quizzes, the food database, herbs, glossary, assessment, practices and learner data, with example records and the rules that fail the build |
 | [04 · Architecture](docs/04-architecture.md) | Stack, folders, routes, storage, the content pipeline, the models behind every simulation, personalisation, performance budgets, testing, privacy and hosting |
+| [06 · Hindi style](docs/06-hindi-style.md) | How the Hindi reads: register, spelling, the markup a translation must keep, the word list, the names of the classical texts, verses and safety text, type and review |
 
 ## Key decisions
 
@@ -84,6 +89,8 @@ Re-planned during Phase 3 to two modules per phase, so that every module ships c
 | 9 | Modules 14–15: prana, nadis and marma; the seven chakras ✔ |
 | 10 | Modules 16–17: yoga, pranayama (Breath Pacer) and meditation by dosha; herbs, spices and the kitchen pharmacy ✔ |
 | 11 | Modules 18–19: cleansing and rejuvenation; the capstone (Plan Generator, habit tracker, final exam, certificate), then a full QA pass: mobile, accessibility, performance, broken links and content accuracy ✔ |
+| H1 · Hindi | Language switch and setting, the Hindi interface, course outline, everyday pages and safety notes, Module 1 in Hindi, Devanagari type ✔ |
+| H2 onward | Two or three modules per phase, in order, until the whole course is in Hindi |
 
 After each phase: a report of what's done, what's next and anything uncertain. Since Phase 6, work carries straight on into the next phase.
 

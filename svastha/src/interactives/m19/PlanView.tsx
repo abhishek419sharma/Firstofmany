@@ -16,14 +16,15 @@ import type { Habit } from '@/store/habits';
 import { fill } from '../m08/shared';
 import { dayMonth, useSeasonName } from '../m12/shared';
 import type { PlanPractices, usePlan } from './usePlan';
+import { localeTag } from '@/i18n/hindi';
 
 type Plan = ReturnType<typeof usePlan>;
 
 const lowerFirst = (s: string) => s.charAt(0).toLocaleLowerCase('en') + s.slice(1);
 
 /** "Mon", "Tue": the plan's days, Monday first. */
-export const weekdayShort = (iso: string) => formatDate(iso, 'en-IN', { weekday: 'short' });
-export const weekdayLong = (iso: string) => formatDate(iso, 'en-IN', { weekday: 'long' });
+export const weekdayShort = (iso: string) => formatDate(iso, localeTag(), { weekday: 'short' });
+export const weekdayLong = (iso: string) => formatDate(iso, localeTag(), { weekday: 'long' });
 
 export function PlanRoutine({ routine }: { routine: Plan['routine'] }) {
   const l = useL();

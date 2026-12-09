@@ -26,13 +26,24 @@ export function PageError() {
   );
 }
 
-/** Last resort, if the shell itself fails: plain markup, no icons or stores. */
+/** Last resort, if the shell itself fails: plain markup, no icons, stores or translation files. */
 export function RootError() {
+  const hi = document.documentElement.lang === 'hi';
   return (
     <div style={{ maxWidth: '40rem', margin: '3rem auto', padding: '0 1rem', fontFamily: 'Georgia, serif', lineHeight: 1.6 }}>
-      <h1>Something went wrong</h1>
-      <p>Sorry: Svastha hit a problem while starting. Your progress is saved in this browser. Please reload the page.</p>
-      <button type="button" onClick={() => window.location.reload()}>Reload</button>
+      {hi ? (
+        <>
+          <h1>कुछ गड़बड़ हो गई</h1>
+          <p>क्षमा करें: स्वस्थ शुरू होते समय एक समस्या आ गई। आपकी प्रगति इसी ब्राउज़र में सुरक्षित है। कृपया पेज फिर से लोड करें।</p>
+          <button type="button" onClick={() => window.location.reload()}>फिर से लोड करें</button>
+        </>
+      ) : (
+        <>
+          <h1>Something went wrong</h1>
+          <p>Sorry: Svastha hit a problem while starting. Your progress is saved in this browser. Please reload the page.</p>
+          <button type="button" onClick={() => window.location.reload()}>Reload</button>
+        </>
+      )}
     </div>
   );
 }

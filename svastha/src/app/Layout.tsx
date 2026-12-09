@@ -18,7 +18,7 @@ import { startTabSync } from '@/store/sync';
 import { PREVIEW } from './target';
 import { Emblem, Icon, IconSprite, type IconName } from '@/ui/Icon';
 import { Loading } from '@/ui/kit';
-import { useL } from './hooks';
+import { useL, useLanguage } from './hooks';
 import { announce, toast, useNotify } from './notify';
 
 const NAV: { to: string; key: 'learn' | 'today' | 'practice' | 'glossary' | 'me'; icon: IconName; end?: boolean }[] = [
@@ -174,6 +174,22 @@ function LiveRegion() {
   );
 }
 
+/**
+ * The language switch: names the other language in its own script (हिंदी or English). Hindi files load before
+ * the page changes, so the switch either changes everything at once or, offline, says why it could not.
+ */
+function LanguageSwitch() {
+  const { t } = useTranslation();
+  const { lang, busy, change } = useLanguage();
+  const hi = lang === 'hi';
+  return (
+    <button type="button" className="lang-btn" lang={hi ? 'en' : 'hi'} aria-busy={busy || undefined} onClick={() => !busy && void change(hi ? 'en' : 'hi')}>
+      {hi ? 'English' : 'हिंदी'}
+      <span className="sr-only" lang={hi ? 'hi' : 'en'}>, {t('lang.switchHint')}</span>
+    </button>
+  );
+}
+
 function NavProgress() {
   const nav = useNavigation();
   return nav.state === 'loading' ? <div className="nav-progress" aria-hidden="true" /> : null;
@@ -199,6 +215,7 @@ export default function Layout() {
               <span className="sr-only">, {t('nav.today')}</span>
             </span>
           </Link>
+          <LanguageSwitch />
           <Link to="/cards" className="icon-btn" aria-label={t('nav.cards')}>
             <Icon name="cards" />
           </Link>

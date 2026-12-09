@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { Badge, Dosha, DoshaVector, EvidenceLevel, LText, SourceTag } from '@/content/schema';
 import { DOSHAS } from '@/content/vocab';
 import { useL } from '@/app/hooks';
+import { HINDI_MODULES } from '@/i18n/hindi';
 import { Icon, type IconName } from './Icon';
 import { Rich } from './Rich';
 
@@ -95,11 +96,11 @@ export function DoshaBars({ percent }: { percent: DoshaVector }) {
 export const doshaClass = (d: Dosha | null | undefined) => (d ? `d-${d}` : '');
 
 // ── Controls ──────────────────────────────────────────────────────────
-export function Segmented<V extends string>({ label, value, options, onChange }: { label: string; value: V; options: { value: V; label: string }[]; onChange: (v: V) => void }) {
+export function Segmented<V extends string>({ label, value, options, onChange }: { label: string; value: V; options: { value: V; label: string; lang?: string }[]; onChange: (v: V) => void }) {
   return (
     <div className="seg" role="group" aria-label={label}>
       {options.map((o) => (
-        <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}>
+        <button key={o.value} type="button" lang={o.lang} aria-pressed={o.value === value} onClick={() => onChange(o.value)}>
           {o.label}
         </button>
       ))}
@@ -258,6 +259,17 @@ export function BadgeEmblem({ emblem }: { emblem: Badge['emblem'] }) {
       <circle cx="32" cy="32" r="24" fill={EMBLEM_TINT[emblem]} stroke="var(--sandal-strong)" strokeWidth=".8" />
       <Glyph emblem={emblem} />
     </svg>
+  );
+}
+
+/** In Hindi, says that a module (or a tool from it) is not translated yet and so shows in English. */
+export function HindiNote({ module, tool = false }: { module: string; tool?: boolean }) {
+  const { t, i18n } = useTranslation();
+  if (i18n.language !== 'hi' || HINDI_MODULES.has(module)) return null;
+  return (
+    <p className="hindi-note no-print" role="note">
+      <Icon name="earth" className="icon-sm" /> {t(tool ? 'lang.notTranslatedTool' : 'lang.notTranslated')}
+    </p>
   );
 }
 

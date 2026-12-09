@@ -18,9 +18,10 @@ import { MAX_ANCHOR, MAX_HABIT_LABEL, useHabits, type Habit } from '@/store/habi
 import { useProgress } from '@/store/progress';
 import { Icon } from '@/ui/Icon';
 import { fill } from '../m08/shared';
+import { localeTag } from '@/i18n/hindi';
 
-const weekdayName = (d: string, style: 'short' | 'long') => formatDate(d, 'en-IN', { weekday: style });
-const shortDate = (d: string) => formatDate(d, 'en-IN', { day: 'numeric', month: 'short' });
+const weekdayName = (d: string, style: 'short' | 'long') => formatDate(d, localeTag(), { weekday: style });
+const shortDate = (d: string) => formatDate(d, localeTag(), { day: 'numeric', month: 'short' });
 
 export default function HabitTracker() {
   const { t } = useTranslation();

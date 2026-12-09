@@ -25,7 +25,7 @@ Versions are the current releases as of December 2026 and will be pinned in `pac
 | MiniSearch | 7.2 | Site-wide search, indexed in the browser on the first search |
 | Fontsource | 5.3 | Self-hosted Literata, Source Sans 3 and Noto Serif Devanagari |
 | vite-plugin-pwa | 2.0 | Service worker: works offline after the first visit |
-| i18next | 27.2 | Interface strings with ICU plurals; English now, Hindi later |
+| i18next | 27.2 | Interface strings with plurals, in English and Hindi |
 | Vitest | 5.1 | Unit, engine and content tests |
 | Playwright + @axe-core/playwright | 1.65, 4.14 | End-to-end, mobile-width, print and accessibility tests |
 
@@ -60,7 +60,7 @@ svastha/
                          hook illustrations (hooks-mNN.tsx), food and herb drawings, ornaments
     ui/                  design-system components (Button, Card, Tag, EvidenceDots, Term, Popover, Tabs,
                          Dialog, Meter, Slider, Segmented, Toggle, Wheel, TernaryChart, Flame, ProgressRing, PhotoSlot…)
-    i18n/                en.json (hi.json later) and setup
+    i18n/                en.json, hi/ (Hindi interface and course dictionaries), setup and the language switch
     styles/              tokens.css (@theme) · base.css · print.css
   tests/                 e2e/ · a11y/ · print/ (unit tests sit next to the code they test)
 ```
@@ -376,10 +376,35 @@ Only the first-load budget is enforced automatically; the others are targets, ch
 
 ## 14. Internationalisation
 
-- English first, Hindi later. Interface strings live in `src/i18n/en.json` (i18next with ICU plurals). Content uses `LText` objects with an `en` field and room for `hi`.
+English and Hindi. A switch in the top bar (हिंदी / English), and a Language setting on Me, change the interface
+and the course text at once; the choice is saved with the other settings (`locale`) and in backups.
+
+- **Interface strings**: `src/i18n/en.json`, bundled, and `src/i18n/hi/ui.json` with the same keys (i18next;
+  plurals with `_one` / `_other`, which Hindi uses too, `_one` for 0 and 1). An empty Hindi string falls back to
+  English.
+- **Course text stays English in the content files.** Its Hindi lives in dictionaries from the English text to
+  the Hindi (`src/i18n/hindi.ts`): `hi/core.json` for what any page can show (the course outline, pages, safety
+  notes, badges, the practice list, seasons and citation names), `hi/glossary.json` for the terms of translated
+  modules, and one file per translated module (`hi/m01.json` …) for its lessons, cheat sheet and the text of its
+  diagrams and interactives. `useL()` looks a text up there; a text with no Hindi shows in English.
+- **Nothing Hindi loads for English readers.** Each file is its own chunk, fetched when a reader switches to Hindi
+  or, in Hindi, when a page first needs it: a module's file comes with the module, its diagrams or its
+  interactives (`loadModule`, `withHindi`), the glossary's with the library. Switching waits for the files, so
+  the page changes language in one step; offline, it stays in English and says why.
+- **Honest about what is missing.** In Hindi, a lesson, module page, cheat sheet or tool from a module not yet
+  translated shows a note that it is in English, and the course map lists what is in Hindi so far. Rich text
+  that fell back to English, and reference entries (whose titles stay English), are marked `lang="en"`, so screen
+  readers use an English voice for them; `<html lang>` follows the language.
+- **Sanskrit in Hindi** is written in Devanagari: glossary terms show their Devanagari form instead of IAST, and
+  the term popover leads with it.
+- **Checks**: `src/i18n/hindi.test.ts` fails if a translated part of the course has an English text without its
+  Hindi, a leftover entry, or a translation that dropped markup (glossary links, references, links, placeholders,
+  bold) or used IAST; `UPDATE_HI=1` regenerates the lists in course order. `tests/e2e/hindi.spec.ts` checks the
+  switch, Module 1 and the everyday pages at 375 px for leftover English, and axe on Hindi pages.
+- **Type**: Hindi body text in Noto Sans Devanagari beside Source Sans 3, headings in Noto Serif Devanagari beside
+  Literata; taller lines, no letter-spacing, no synthetic italic. Style and word list: `docs/06-hindi-style.md`.
 - No text is baked into SVGs: diagrams receive their labels from content, so they can be translated.
-- Dates, times and numbers use `Intl`. Layouts are tested with strings 30 % longer, as Hindi often runs longer.
-- Hindi body text will add Noto Sans Devanagari; Sanskrit keeps Noto Serif Devanagari.
+- Dates, times and numbers use `Intl` with `en-IN` or `hi-IN` (ordinary digits in both).
 
 ---
 

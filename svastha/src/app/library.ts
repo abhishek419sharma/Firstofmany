@@ -3,6 +3,7 @@
  * browser is idle after start-up; a page that needs it before then waits for it, once.
  */
 import { use } from 'react';
+import { needHindi } from '@/i18n/hindi';
 
 export type Library = typeof import('@/content/library');
 
@@ -14,8 +15,9 @@ let pending: Tracked<Library> | null = null;
 
 export function loadLibrary(): Promise<Library> {
   if (!pending) {
-    const p: Tracked<Library> = import('@/content/library').then(
-      (m) => {
+    // In Hindi, the glossary's Hindi comes with it (needHindi never rejects).
+    const p: Tracked<Library> = Promise.all([import('@/content/library'), needHindi('glossary')]).then(
+      ([m]) => {
         library = m;
         p.status = 'fulfilled';
         p.value = m;

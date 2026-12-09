@@ -1,28 +1,29 @@
 /** Every diagram, loaded on demand (one chunk per module). Lessons reference diagrams by id. */
 import { lazy, Suspense, type ComponentType } from 'react';
+import { withHindi } from '@/i18n/hindi';
 import type { DiagramId } from './ids';
 
 export type DiagramProps = { alt: string };
 
-const m01 = () => import('./m01');
-const m02 = () => import('./m02');
-const m03 = () => import('./m03');
-const m04 = () => import('./m04');
-const m05 = () => import('./m05');
-const m06 = () => import('./m06');
-const m07 = () => import('./m07');
-const m08 = () => import('./m08');
-const m09 = () => import('./m09');
-const m10 = () => import('./m10');
-const m11 = () => import('./m11');
-const m12 = () => import('./m12');
-const m13 = () => import('./m13');
-const m14 = () => import('./m14');
-const m15 = () => import('./m15');
-const m16 = () => import('./m16');
-const m17 = () => import('./m17');
-const m18 = () => import('./m18');
-const m19 = () => import('./m19');
+const m01 = () => withHindi('m1', import('./m01'));
+const m02 = () => withHindi('m2', import('./m02'));
+const m03 = () => withHindi('m3', import('./m03'));
+const m04 = () => withHindi('m4', import('./m04'));
+const m05 = () => withHindi('m5', import('./m05'));
+const m06 = () => withHindi('m6', import('./m06'));
+const m07 = () => withHindi('m7', import('./m07'));
+const m08 = () => withHindi('m8', import('./m08'));
+const m09 = () => withHindi('m9', import('./m09'));
+const m10 = () => withHindi('m10', import('./m10'));
+const m11 = () => withHindi('m11', import('./m11'));
+const m12 = () => withHindi('m12', import('./m12'));
+const m13 = () => withHindi('m13', import('./m13'));
+const m14 = () => withHindi('m14', import('./m14'));
+const m15 = () => withHindi('m15', import('./m15'));
+const m16 = () => withHindi('m16', import('./m16'));
+const m17 = () => withHindi('m17', import('./m17'));
+const m18 = () => withHindi('m18', import('./m18'));
+const m19 = () => withHindi('m19', import('./m19'));
 
 const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   'four-strands': lazy(() => m01().then((m) => ({ default: m.FourStrands }))),

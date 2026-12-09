@@ -3,7 +3,8 @@
  * Font check (docs/02-design-system.md § Type): every character the course text uses must be in the fonts we
  * ship, in the subset file the browser would pick for it (fontsource splits each face by unicode-range).
  *   · Literata (headings, IAST) and Source Sans 3 (body): all IAST letters, plus every Latin letter in content.
- *   · Noto Serif Devanagari: every Devanagari character in content, and the shaping features conjuncts need.
+ *   · Noto Serif Devanagari (Sanskrit, Hindi headings) and Noto Sans Devanagari (Hindi body text): every Devanagari
+ *     character in content and the Hindi files, and the shaping features conjuncts need.
  * IAST is stored precomposed (NFC), so precomposed glyphs are what matter; combining marks are checked too,
  * with GPOS mark positioning, so text typed in decomposed form still renders.
  * Exit code 1 on any gap.
@@ -109,22 +110,23 @@ for (const [name, css] of latinSets) {
   );
 }
 
-{
-  const file = join(nm, '@fontsource-variable/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-wght-normal.woff2');
+// Noto Serif Devanagari sets Sanskrit everywhere and Hindi headings; Noto Sans Devanagari sets Hindi body text.
+for (const [name, pkg] of [['Noto Serif Devanagari', 'noto-serif-devanagari'], ['Noto Sans Devanagari', 'noto-sans-devanagari']]) {
+  const file = join(nm, `@fontsource-variable/${pkg}/files/${pkg}-devanagari-wght-normal.woff2`);
   const font = open(file);
   const deva = [...chars].filter((ch) => isDeva(ch.codePointAt(0)));
   const missing = deva.filter((ch) => !font.hasGlyphForCodePoint(ch.codePointAt(0)));
   // The GSUB feature list, across scripts (availableFeatures covers only the default script).
   const feats = [...new Set([...(font.GSUB?.featureList ?? []), ...(font.GPOS?.featureList ?? [])].map((f) => f.tag))];
   const noFeat = DEVA_FEATURES.filter((f) => !feats.includes(f));
-  if (missing.length) problems.push(`Noto Serif Devanagari: no glyph for ${missing.join(' ')}`);
-  if (noFeat.length) problems.push(`Noto Serif Devanagari: missing shaping features ${noFeat.join(', ')}`);
+  if (missing.length) problems.push(`${name}: no glyph for ${missing.join(' ')}`);
+  if (noFeat.length) problems.push(`${name}: missing shaping features ${noFeat.join(', ')}`);
   // A conjunct and a reph must shape to fewer glyphs than characters.
   for (const word of ['क्ष', 'र्म', 'द्र']) {
     const run = font.layout(word, { script: 'deva' });
-    if (run.glyphs.length >= [...word].length) problems.push(`Noto Serif Devanagari: "${word}" does not form a conjunct`);
+    if (run.glyphs.length >= [...word].length) problems.push(`${name}: "${word}" does not form a conjunct`);
   }
-  report.push(`${'Noto Serif Devanagari'.padEnd(22)} characters ${deva.length - missing.length}/${deva.length} · features ${DEVA_FEATURES.length - noFeat.length}/${DEVA_FEATURES.length} · conjuncts checked`);
+  report.push(`${name.padEnd(22)} characters ${deva.length - missing.length}/${deva.length} · features ${DEVA_FEATURES.length - noFeat.length}/${DEVA_FEATURES.length} · conjuncts checked`);
 }
 
 console.log(report.join('\n'));

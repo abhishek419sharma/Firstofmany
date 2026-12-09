@@ -59,7 +59,7 @@ export const SettingsSchema = z.object({
   theme: z.enum(['system', 'light', 'dark']),
   motion: z.enum(['system', 'reduce']),
   textSize: z.enum(['default', 'large', 'larger']),
-  locale: z.literal('en'),
+  locale: z.enum(['en', 'hi']),
   speech: z.boolean(),
   skipAhead: z.boolean(),
   clockMode: z.enum(['simple', 'classical']),

@@ -43,6 +43,12 @@ export const levelOf = (moduleId: string) => LEVELS.find((l) => l.modules.some((
 const cache = new Map<string, ModuleContent>();
 const pending = new Map<string, Promise<ModuleContent>>();
 
+/** Something to load alongside each module, given its id: the app registers the module's Hindi text here. */
+let companion: (id: string) => Promise<void> = () => Promise.resolve();
+export function setModuleCompanion(load: (id: string) => Promise<void>) {
+  companion = load;
+}
+
 export function getLoadedModule(id: string): ModuleContent | undefined {
   return cache.get(id);
 }
@@ -54,11 +60,17 @@ export function loadModule(id: string): Promise<ModuleContent> {
   if (inflight) return inflight;
   const load = loaders[id];
   if (!load) return Promise.reject(new Error(`Module ${id} is in preparation`));
-  const p = load().then((m) => {
-    cache.set(id, m.default);
-    pending.delete(id);
-    return m.default;
-  });
+  const p = Promise.all([load(), companion(id)]).then(
+    ([m]) => {
+      cache.set(id, m.default);
+      pending.delete(id);
+      return m.default;
+    },
+    (e: unknown) => {
+      pending.delete(id); // a later visit can try again, for example once the reader is back online
+      throw e;
+    },
+  );
   pending.set(id, p);
   return p;
 }

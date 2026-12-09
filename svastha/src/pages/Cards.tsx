@@ -158,7 +158,7 @@ function CardFront({ card }: { card: Flashcard }) {
 }
 
 function CardBack({ card }: { card: Flashcard }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const l = useL();
   if (card.kind === 'term') {
     const term = TERMS[card.termId];
@@ -166,7 +166,7 @@ function CardBack({ card }: { card: Flashcard }) {
     return (
       <>
         <p className="fc-answer">{l(term.meaning)}</p>
-        <p className="muted">{t('term.say', { say: term.say })}</p>
+        {i18n.language !== 'hi' && <p className="muted">{t('term.say', { say: term.say })}</p>}
         {term.literal && <p className="muted">{t('term.literally', { literal: l(term.literal) })}</p>}
         <ListenButton term={term} />
       </>

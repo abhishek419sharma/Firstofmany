@@ -10,7 +10,7 @@ import { BADGES } from '@/content/badges';
 import { liveStreak } from '@/engine/badges';
 import { formatDate } from '@/engine/dates';
 import { typeName } from '@/engine/scoring';
-import { useL, useNow, useTitle } from '@/app/hooks';
+import { useL, useLanguage, useNow, useTitle } from '@/app/hooks';
 import { announce, toast } from '@/app/notify';
 import { lessonUrl } from '@/app/urls';
 import { applyBackup, checkBackup, downloadBackup, resetAll, undoImport, type ImportCheck } from '@/store/backup';
@@ -21,12 +21,13 @@ import { useSettings, type Settings } from '@/store/settings';
 import { Icon } from '@/ui/Icon';
 import { BadgeEmblem, Dialog, PageHead, Segmented } from '@/ui/kit';
 import { PlacePicker, SeasonPicker, TimesPicker } from '@/ui/PlaceSettings';
+import { localeTag } from '@/i18n/hindi';
 
 const QuickResult = lazy(() => import('@/interactives/m01/QuickDoshaQuiz').then((m) => ({ default: m.QuickResult })));
 const MyResults = lazy(() => import('@/interactives/m04/MyResults'));
 const RoutineSummary = lazy(() => import('@/interactives/m11/RoutineSummary'));
 
-const longDate = (iso: string) => formatDate(iso.slice(0, 10), 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const longDate = (iso: string) => formatDate(iso.slice(0, 10), localeTag(), { day: 'numeric', month: 'long', year: 'numeric' });
 
 export default function Me() {
   const { t } = useTranslation();
@@ -189,11 +190,22 @@ function HabitsSection() {
 function SettingsSection() {
   const { t } = useTranslation();
   const s = useSettings();
+  const language = useLanguage();
   const name = useProfile((p) => p.name);
   const update = useProfile((p) => p.update);
   const set = <K extends keyof Settings>(k: K) => (v: Settings[K]) => s.set({ [k]: v } as Partial<Settings>);
   return (
     <Section id="settings" title={t('me.settings')}>
+      <div className="setting">
+        <span className="field-label">{t('lang.setting')}</span>
+        <Segmented
+          label={t('lang.setting')}
+          value={language.lang}
+          onChange={(v) => !language.busy && void language.change(v)}
+          options={[{ value: 'en', label: 'English', lang: 'en' }, { value: 'hi', label: 'हिंदी', lang: 'hi' }]}
+        />
+        <small className="hint" style={{ display: 'block' }}>{t('lang.settingHint')}</small>
+      </div>
       <div className="setting">
         <span className="field-label" id="set-theme">{t('me.theme')}</span>
         <Segmented label={t('me.theme')} value={s.theme} onChange={set('theme')} options={(['system', 'light', 'dark'] as const).map((v) => ({ value: v, label: t(`me.themes.${v}`) }))} />

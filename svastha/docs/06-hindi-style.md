@@ -1,0 +1,168 @@
+# Svastha in Hindi: style guide and word list
+
+This is the reference for every Hindi string in the app: the interface (`src/i18n/hi/ui.json`) and the course text
+(`src/i18n/hi/core.json`, `glossary.json`, `m01.json` …). How the files work is in `src/i18n/hindi.ts`; what they
+must cover, and the markup they must keep, is checked by `src/i18n/hindi.test.ts`.
+
+## 1. Who we are writing for
+
+A Hindi reader in India who is curious about Ayurveda and has no medical training: the same reader as the English
+course, reading on a phone. The Hindi should read as if it were written in Hindi, not translated from English.
+
+- **Standard, everyday Hindi** (मानक हिंदी) of the kind used by good Hindi newspapers and BBC Hindi: clear, warm,
+  plain. Not heavily Sanskritised, and not Hinglish.
+- **Ayurveda's own words stay in their Sanskrit form**, in Devanagari: वात, पित्त, कफ, दोष, अग्नि, आम, धातु, ओज,
+  प्रकृति, विकृति, रस, गुण, दिनचर्या, ऋतुचर्या. These are the words Hindi readers already meet in books and clinics.
+- **Common English loanwords are fine** where Hindi speakers use them: ऐप, ब्राउज़र, डेटा, बैकअप, लिंक, पेज, बटन,
+  मोबाइल, डॉक्टर, कप.
+- Address the reader as **आप**, always. Instructions and buttons use the polite imperative: पढ़ें, चुनें, देखें,
+  आज़माएँ, शुरू करें, जारी रखें.
+- Keep sentences short. Split a long English sentence where Hindi reads better as two.
+- Keep the course's voice: careful, kind, no hype. Never claim a cure: no इलाज करता है, ठीक कर देता है, चमत्कारी,
+  रामबाण, गारंटी.
+
+## 2. Spelling and punctuation
+
+- End a sentence with the danda **।**. Question and exclamation marks as usual. Commas, colons and quotation
+  marks (“ ” ‘ ’) as in the English.
+- Use the nukta in loanwords where standard Hindi does: ज़रूरी, ज़्यादा, फ़्लैशकार्ड, इंटरफ़ेस.
+- Use chandrabindu where it belongs: साँस, आँख, हाँ, पाँच, जाँचें, आज़माएँ.
+- Numbers in ordinary digits (0–9), never Devanagari digits. Times as people say them: सुबह 6 बजे, रात 10 बजे.
+  Durations: 5 मिनट, 3 दिन.
+- Measures: एक चुटकी (a pinch), एक छोटा चम्मच (a teaspoon), एक कप, एक गिलास.
+- Foods by their Hindi names: हल्दी, अदरक, जीरा, धनिया, सौंफ़, घी, मूँग दाल, खिचड़ी, तिल का तेल, तुलसी.
+- Text must be Unicode NFC, with no double spaces and no space before the danda.
+- The app's name is ‘स्वस्थ’; put it in quotes where it could be read as the adjective “healthy”.
+
+## 3. Markup: keep it exactly
+
+Course text uses a small markup (`src/engine/richtext.ts`). The test fails if a translation drops or changes it.
+
+| Markup | What to do in Hindi |
+|---|---|
+| `[[term-id]]` | Keep it, in the place where the Sanskrit word goes in the Hindi sentence. In Hindi it **shows the word in Devanagari** (for `[[ayus]]`, आयुस्), so do not write the word again beside it. English “the body ([[sharira]])” becomes Hindi “[[sharira]]”, not “शरीर ([[sharira]])”. |
+| `[[term-id\|label]]` | Keep the id; translate the label, inflected as the sentence needs: `[[dosha\|दोषों]]`. You may add a label where Hindi grammar needs an inflected form. |
+| `[^reference-id]` | Keep it exactly, at the end of the same claim. |
+| `[label](/path)` | Keep the path exactly; translate the label. |
+| `**bold**` | Keep the same number of bold spans, around the same idea. |
+| `*emphasis*` | Optional. |
+| `{sa\|IAST}` | **Do not keep.** Write the Sanskrit in Devanagari as plain text: `{sa\|āyus}` → आयुस्. No IAST letters (ā ī ū ṛ ṃ ḥ ś ṣ ṇ ṭ ḍ) may appear in Hindi text. |
+| `{deva\|…}`, `{hi\|…}` | Write the Devanagari as plain text (the markup is optional). |
+| `{hi-Latn\|haldi doodh}` | Write it in Devanagari: हल्दी दूध. |
+| `{name}`, `{{name}}` | Placeholders filled in by the app. Keep each one exactly, spelled the same; move it wherever Hindi word order needs it. |
+
+English pronunciation respellings (“say AA-yoor-VAY-duh”) are for English readers: leave them out of the Hindi.
+
+## 4. Word list
+
+Use these words everywhere, so the interface, the outline and the lessons agree.
+
+| English | Hindi |
+|---|---|
+| Ayurveda, Ayurvedic | आयुर्वेद, आयुर्वेदिक |
+| course | पाठ्यक्रम |
+| level | स्तर |
+| module | मॉड्यूल |
+| lesson | पाठ |
+| page (of a lesson) | पन्ना |
+| quiz | प्रश्नोत्तरी |
+| question, answer, option | प्रश्न, उत्तर, विकल्प |
+| correct, not quite | सही, पूरी तरह सही नहीं |
+| flashcards | फ़्लैशकार्ड |
+| glossary | शब्दावली |
+| cheat sheet | सार-पत्र |
+| badge | बैज |
+| certificate | प्रमाणपत्र |
+| final exam | अंतिम परीक्षा |
+| practice (section), tool | अभ्यास, साधन |
+| habit, plan, progress | आदत, योजना, प्रगति |
+| settings | सेटिंग्स |
+| search | खोज, खोजें |
+| sources, reference | स्रोत, संदर्भ |
+| For you | आपके लिए |
+| Try it today | आज आज़माएँ |
+| Tradition and evidence | परंपरा और प्रमाण |
+| takeaways | मुख्य बातें |
+| objectives | आप क्या सीखेंगे |
+| diagram | चित्र |
+| interactive (activity) | गतिविधि |
+| classical (texts), tradition | शास्त्रीय, परंपरा |
+| yoga and tantra traditions | योग और तंत्र परंपरा |
+| modern, research, evidence | आधुनिक, शोध, प्रमाण |
+| health, healthy | स्वास्थ्य, स्वस्थ |
+| disease, illness | रोग, बीमारी |
+| doctor | डॉक्टर |
+| qualified Ayurvedic practitioner | योग्य आयुर्वेदिक वैद्य |
+| safety note | सुरक्षा सूचना |
+| pregnancy | गर्भावस्था |
+| medicine, medication | दवा |
+| body, mind, senses, self | शरीर, मन, इंद्रियाँ, आत्मा |
+| digestion | पाचन |
+| digestive fire | पाचक अग्नि |
+| constitution (prakriti) | प्रकृति |
+| current state (vikriti) | विकृति |
+| balance, imbalance | संतुलन, असंतुलन |
+| element (the five) | महाभूत (पंचमहाभूत) |
+| quality (guna) | गुण |
+| taste (rasa) | रस |
+| season | ऋतु |
+| daily routine | दिनचर्या |
+| seasonal routine | ऋतुचर्या |
+| herb, spice | जड़ी-बूटी, मसाला |
+| breath, breathing | श्वास, साँस |
+| meditation | ध्यान |
+| sleep | नींद |
+| warm water | गुनगुना पानी |
+| sesame oil | तिल का तेल |
+| tongue scraper | जीभी |
+
+The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
+
+## 5. Names of texts
+
+Cite texts by name, exactly as below. Add chapter or verse only where the English has them.
+
+| English | Hindi |
+|---|---|
+| Charaka Samhita | चरक संहिता |
+| Sushruta Samhita | सुश्रुत संहिता |
+| Ashtanga Hridayam | अष्टांग हृदयम् |
+| Ashtanga Sangraha | अष्टांग संग्रह |
+| Bhavaprakasha | भावप्रकाश |
+| Madhava Nidana | माधव निदान |
+| Sharngadhara Samhita | शार्ङ्गधर संहिता |
+| Shat-chakra-nirupana | षट्चक्र निरूपण |
+| Hatha Yoga Pradipika | हठयोग प्रदीपिका |
+| Yoga Sutra | योगसूत्र |
+| Atharvaveda | अथर्ववेद |
+| Bhagavad Gita | भगवद्गीता |
+| Sutrasthana, Nidanasthana, Vimanasthana | सूत्रस्थान, निदानस्थान, विमानस्थान |
+| Sharirasthana, Indriyasthana, Chikitsasthana | शारीरस्थान, इंद्रियस्थान, चिकित्सास्थान |
+| Kalpasthana, Siddhisthana, Kalpasiddhisthana | कल्पस्थान, सिद्धिस्थान, कल्पसिद्धिस्थान |
+| Uttarasthana, Uttaratantra | उत्तरस्थान, उत्तरतंत्र |
+| ch. (chapter) | अध्याय |
+| verse, verses | श्लोक |
+
+Charaka, Sushruta, Vagbhata as people: चरक, सुश्रुत, वाग्भट.
+
+## 6. Verses and safety text
+
+- **Verses**: the Sanskrit is shown as it is; only its translation is translated. Translate from the meaning of the
+  Sanskrit, using the English rendering as the guide; keep it plain. The note under it, “Plain-English rendering
+  for this course”, becomes “इस पाठ्यक्रम के लिए सरल हिंदी अनुवाद”.
+- **Safety notes and medical cautions**: translate exactly. Keep every condition, every “stop if”, every “see a
+  doctor” and every dose or time. Do not soften or strengthen them, and add nothing.
+- **Quiz questions**: keep the meaning of every option exact, so the right answer stays right and the explanations
+  still match.
+
+## 7. Type
+
+Hindi body text is set in Noto Sans Devanagari beside Source Sans 3, and headings in Noto Serif Devanagari beside
+Literata. Lines are taller in Hindi (1.8) because vowel signs reach above and below the line; letter-spacing is
+off, because it would break the headline that joins Devanagari letters; and emphasis is set in a heavier weight,
+because Devanagari has no italic (`src/styles/index.css`, Hindi section).
+
+## 8. Review
+
+A fluent Hindi reader with some Ayurveda background should review the translations, the safety notes first. The
+test checks that nothing is missing and that the markup is intact; it cannot judge the Hindi itself.

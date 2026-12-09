@@ -29,11 +29,17 @@ const SECTION_NAMES: Record<NonNullable<Citation['sthana']>, string> = {
   uttara: 'Uttarasthana',
 };
 
-/** "Charaka Samhita, Sutrasthana ch. 30". A verse number is shown only when it was checked in an edition. */
-export function formatCitation(c: Citation): string {
-  let s = TEXT_NAMES[c.text];
-  if (c.sthana) s += `, ${c.text === 'sushruta' && c.sthana === 'uttara' ? 'Uttaratantra' : SECTION_NAMES[c.sthana]}`;
-  if (c.chapter) s += ` ch. ${c.chapter}`;
-  if (c.verse && c.checkedIn) s += `, ${/[–,-]/.test(c.verse) ? 'verses' : 'verse'} ${c.verse} (${c.checkedIn})`;
+/**
+ * "Charaka Samhita, Sutrasthana ch. 30". A verse number is shown only when it was checked in an edition.
+ * `tr` puts the names and words into the reader's language (the Hindi dictionary has them); English by default.
+ */
+export function formatCitation(c: Citation, tr: (en: string) => string = (en) => en): string {
+  let s = tr(TEXT_NAMES[c.text]);
+  if (c.sthana) s += `, ${tr(c.text === 'sushruta' && c.sthana === 'uttara' ? 'Uttaratantra' : SECTION_NAMES[c.sthana])}`;
+  if (c.chapter) s += ` ${tr('ch.')} ${c.chapter}`;
+  if (c.verse && c.checkedIn) s += `, ${tr(/[–,-]/.test(c.verse) ? 'verses' : 'verse')} ${c.verse} (${c.checkedIn})`;
   return s;
 }
+
+/** Every name and word formatCitation can show, for the Hindi dictionary. */
+export const CITATION_WORDS: string[] = [...Object.values(TEXT_NAMES), ...Object.values(SECTION_NAMES), 'Uttaratantra', 'ch.', 'verse', 'verses'];

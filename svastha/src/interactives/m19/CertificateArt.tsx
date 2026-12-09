@@ -12,6 +12,7 @@ import { CERT_TEXT } from '@/content/visuals/m19';
 import { formatDate } from '@/engine/dates';
 import { useL } from '@/app/hooks';
 import { fill } from '../m08/shared';
+import { localeTag } from '@/i18n/hindi';
 
 export const CERT_W = 1123;
 export const CERT_H = 794;
@@ -26,7 +27,7 @@ const SERIF = "Literata, 'Iowan Old Style', Georgia, serif";
 const SANS = "'Source Sans 3 Variable', 'Source Sans 3', 'Segoe UI', Arial, sans-serif";
 
 /** "9 December 2026" from "2026-12-09". */
-export const certDate = (day: string) => formatDate(day.slice(0, 10), 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+export const certDate = (day: string) => formatDate(day.slice(0, 10), localeTag(), { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** The name's size: as large as fits the line, down to a floor for very long names. */
 const nameSize = (name: string) => Math.max(28, Math.min(56, Math.floor(820 / (0.56 * Math.max(1, [...name].length)))));

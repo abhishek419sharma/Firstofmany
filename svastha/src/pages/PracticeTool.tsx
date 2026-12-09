@@ -11,7 +11,7 @@ import { useProfile } from '@/store/profile';
 import { useSettings } from '@/store/settings';
 import { ClockDial, useClock } from '@/ui/DoshaClock';
 import { Icon } from '@/ui/Icon';
-import { doshaClass, Segmented, Tags } from '@/ui/kit';
+import { doshaClass, HindiNote, Segmented, Tags } from '@/ui/kit';
 import { usePlaceLabel } from '@/ui/PlaceSettings';
 import { Rich } from '@/ui/Rich';
 import NotFound from './NotFound';
@@ -54,6 +54,7 @@ export default function PracticeTool() {
       <header className="page-head">
         <h1>{l(tool.title)}</h1>
         <p className="lede">{l(tool.text)}</p>
+        <HindiNote module={`m${tool.module}`} tool />
       </header>
       {!tool.built ? (
         <p className="note-box">

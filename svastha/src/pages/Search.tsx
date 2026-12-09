@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import type MiniSearch from 'minisearch';
 import { loadAllBuilt } from '@/content/course';
 import { searchDocs } from '@/content/search-docs';
+import { needHindi } from '@/i18n/hindi';
 import { normalizeTerm, snippet, type SearchDoc, type SearchKind } from '@/engine/search';
 import { useL, useTitle } from '@/app/hooks';
 import { PageHead } from '@/ui/kit';
@@ -40,7 +41,7 @@ export default function Search() {
         },
       };
       const p = (async () => {
-        const [{ default: MiniSearchCtor }, built] = await Promise.all([import('minisearch'), loadAllBuilt()]);
+        const [{ default: MiniSearchCtor }, built] = await Promise.all([import('minisearch'), loadAllBuilt(), needHindi('glossary')]);
         const docs = searchDocs(built, l, labels);
         const mini = new MiniSearchCtor<SearchDoc>({
           fields: ['title', 'names', 'text'],

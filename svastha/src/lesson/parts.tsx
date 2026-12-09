@@ -223,7 +223,7 @@ export function CompleteView({ lesson, session, onRetake }: { lesson: Lesson; se
       <div className="btn-row" style={{ marginTop: 16 }}>
         {nextBuilt && nextId && (
           <Link className="btn btn-primary" to={lessonUrl(nextId)}>
-            {t('complete.nextLesson')}: {nextId} {LESSON_OUTLINE[nextId]?.title} <Icon name="right" />
+            {t('complete.nextLesson')}: {nextId} {l(LESSON_OUTLINE[nextId]?.title)} <Icon name="right" />
           </Link>
         )}
         {(moduleDone || lastInModule) && (

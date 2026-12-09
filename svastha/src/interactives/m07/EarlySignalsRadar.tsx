@@ -14,6 +14,7 @@ import { useProfile, type Checkin } from '@/store/profile';
 import { useNotify } from '@/app/notify';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
+import { localeTag } from '@/i18n/hindi';
 
 const DOSHAS: Dosha[] = ['vata', 'pitta', 'kapha'];
 const GROUPS = Object.keys(SIGNAL_GROUPS) as SignalGroup[];
@@ -28,7 +29,7 @@ const fill = (s: string, vars: Record<string, string>) => s.replace(/\{\{(\w+)\}
 const at = (d: Dosha, r: number) => ({ x: C.x + r * Math.cos((ANGLE[d] * Math.PI) / 180), y: C.y + r * Math.sin((ANGLE[d] * Math.PI) / 180) });
 const ring = (r: number) => DOSHAS.map((d) => { const p = at(d, r); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(' ');
 const shape = (c: SignalCounts) => DOSHAS.map((d) => { const p = at(d, Math.max(3, (R * c[d]) / MAX)); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(' ');
-const shortDate = (iso: string) => formatDate(iso, 'en-IN', { day: 'numeric', month: 'short' });
+const shortDate = (iso: string) => formatDate(iso, localeTag(), { day: 'numeric', month: 'short' });
 
 export default function EarlySignalsRadar() {
   const { t } = useTranslation();

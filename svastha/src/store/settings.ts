@@ -6,7 +6,8 @@ export type Settings = {
   theme: 'system' | 'light' | 'dark';
   motion: 'system' | 'reduce';
   textSize: 'default' | 'large' | 'larger';
-  locale: 'en';
+  /** Interface and course language. Hindi text loads on demand (src/i18n/hindi.ts). */
+  locale: 'en' | 'hi';
   speech: boolean;
   skipAhead: boolean;
   clockMode: 'simple' | 'classical';

@@ -10,8 +10,9 @@ import { Rich, TermCard } from '@/ui/Rich';
 import { Callout } from '@/ui/kit';
 
 export function Cites({ cites }: { cites?: Citation[] }) {
+  const l = useL();
   if (!cites?.length) return null;
-  return <span className="cite"> ({cites.map(formatCitation).join('; ')})</span>;
+  return <span className="cite"> ({cites.map((c) => formatCitation(c, l)).join('; ')})</span>;
 }
 
 /** A wrapper that becomes keyboard-scrollable only when its content is wider than the screen. */
@@ -74,7 +75,7 @@ function BlockView({ block }: { block: Block }) {
           <p className="verse-deva" lang="sa">{block.deva}</p>
           <p className="verse-iast" lang="sa-Latn">{block.iast}</p>
           <p className="verse-tr"><Rich text={block.translation} /></p>
-          <figcaption className="verse-src">{formatCitation(block.source)} · {block.translator}</figcaption>
+          <figcaption className="verse-src">{formatCitation(block.source, l)} · {l(block.translator)}</figcaption>
         </figure>
       );
     case 'term':

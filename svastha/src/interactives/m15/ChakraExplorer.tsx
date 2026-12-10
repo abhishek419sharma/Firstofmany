@@ -11,7 +11,7 @@ import { CHAKRA_ELEMENTS, CHAKRA_ORDER, CHAKRA_RANGES, CHAKRAS, EXPLORER_TEXT, t
 import {
   CHAKRA_FIGURE, CHAKRA_PAINT, ChakraFigureArt, centreRadius, glyphOf, lotusPetals, wheelRings, type WheelMode,
 } from '@/diagrams/m15';
-import { useL, useReducedMotion } from '@/app/hooks';
+import { useL, useReducedMotion, useSanskrit } from '@/app/hooks';
 import { Yantra } from '@/art/symbols';
 import { Icon } from '@/ui/Icon';
 import { Segmented } from '@/ui/kit';
@@ -20,6 +20,7 @@ import { fill } from '../m08/shared';
 
 export default function ChakraExplorer({ range = 'all' }: { range?: ChakraRange }) {
   const l = useL();
+  const { lang } = useSanskrit();
   const panelId = useId();
   const headId = useId();
   const reduced = useReducedMotion();
@@ -65,7 +66,7 @@ export default function ChakraExplorer({ range = 'all' }: { range?: ChakraRange 
           <section id={panelId} className="ix-panel chakra-panel" style={{ borderTopColor: modern ? paint.rainbow : paint.petal }} aria-live="polite">
             <p className="label">{fill(l(EXPLORER_TEXT.number), { n })}</p>
             <h3 className="ix-panel-title">
-              <span className="iast" lang="sa-Latn">{c.iast}</span> <span lang="sa-Deva">{c.deva}</span>
+              {lang === 'sa-Latn' && <><span className="iast" lang="sa-Latn">{c.iast}</span> </>}<span lang="sa-Deva">{c.deva}</span>
             </h3>
             {modern ? (
               <dl className="fire-facts">
@@ -97,8 +98,9 @@ export default function ChakraExplorer({ range = 'all' }: { range?: ChakraRange 
                     <dt>{l(EXPLORER_TEXT.bija)}</dt>
                     <dd className="chakra-bija">
                       <span>
-                        <span className="iast" lang="sa-Latn">{c.bija.iast}</span> <span lang="sa-Deva">{c.bija.deva}</span>{' '}
-                        <span className="muted">({fill(l(EXPLORER_TEXT.sounds), { say: c.bija.say })})</span>
+                        {lang === 'sa-Latn' && <><span className="iast" lang="sa-Latn">{c.bija.iast}</span> </>}<span lang="sa-Deva">{c.bija.deva}</span>{' '}
+                        {/* An English respelling of the sound: no help to a Hindi reader, who reads the Devanagari. */}
+                        {lang === 'sa-Latn' && <span className="muted">({fill(l(EXPLORER_TEXT.sounds), { say: c.bija.say })})</span>}
                       </span>
                       <ListenButton term={{ sa: { iast: c.bija.iast, deva: c.bija.deva }, say: c.bija.say }} />
                     </dd>

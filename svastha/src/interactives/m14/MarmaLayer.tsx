@@ -11,7 +11,7 @@ import {
 } from '@/content/visuals/m14';
 import { marmaCount, STRUCTURE_COLOUR } from '@/diagrams/m14';
 import { ink } from '@/art/ink';
-import { useL, useList } from '@/app/hooks';
+import { useL, useList, useSanskrit } from '@/app/hooks';
 import { Segmented } from '@/ui/kit';
 import { fill } from '../m08/shared';
 
@@ -118,6 +118,7 @@ const ART: Record<MarmaRegion, () => ReactNode> = { arms: ArmArt, legs: LegArt, 
 
 export default function MarmaLayer() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const list = useList();
   const panelId = useId();
   const listId = useId();
@@ -190,7 +191,7 @@ export default function MarmaLayer() {
             {current && (
               <>
                 <h3 className="ix-panel-title">
-                  {l(current.name)} <span className="iast" lang="sa-Latn">{current.iast}</span> <span lang="sa-Deva">{current.deva}</span>
+                  {l(current.name)}{lang === 'sa-Latn' && <> <span className="iast" lang="sa-Latn">{current.iast}</span></>}{sa(current, l(current.name)) && <> <span lang="sa-Deva">{current.deva}</span></>}
                 </h3>
                 <dl className="fire-facts">
                   {current.gloss && (<><dt>{l(MARMA_TEXT.means)}</dt><dd>{l(current.gloss)}</dd></>)}
@@ -201,7 +202,7 @@ export default function MarmaLayer() {
                   <dt>{l(MARMA_TEXT.made)}</dt>
                   <dd>
                     <span className="vayu-dot" style={{ background: STRUCTURE_COLOUR[current.structure] }} aria-hidden="true" /> {l(MARMA_LABELS.structures[current.structure].name)}{' '}
-                    <span className="iast" lang="sa-Latn">{MARMA_LABELS.structures[current.structure].iast}</span>
+                    {sa(MARMA_LABELS.structures[current.structure], l(MARMA_LABELS.structures[current.structure].name)) && <span className={saClass} lang={lang}>{sa(MARMA_LABELS.structures[current.structure], l(MARMA_LABELS.structures[current.structure].name))}</span>}
                   </dd>
                   <dt>{l(MARMA_TEXT.size)}</dt>
                   <dd>{l(MARMA_LABELS.sizes[current.size])}</dd>

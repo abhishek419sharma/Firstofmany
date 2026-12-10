@@ -7,7 +7,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { VAYU_BREATH, VAYU_ORDER, VAYU_TEXT, VAYUS, type VayuId } from '@/content/visuals/m14';
 import { VAYU_COLOUR, VAYU_VIEW, VayuFigureArt } from '@/diagrams/m14';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { fill } from '../m08/shared';
 
@@ -16,12 +16,13 @@ const TOTAL = CYCLE * VAYU_BREATH.breaths;
 
 export default function VayuDirections() {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const panelId = useId();
   const headId = useId();
   const [v, setV] = useState<VayuId>('prana');
   const info = VAYUS[v];
   const c = VAYU_COLOUR[v];
-  const figure = fill(l(VAYU_TEXT.figure), { vayu: info.iast, gloss: l(info.gloss), seat: l(info.seat), direction: l(info.direction) });
+  const figure = fill(l(VAYU_TEXT.figure), { vayu: sa(info), gloss: l(info.gloss), seat: l(info.seat), direction: l(info.direction) });
 
   return (
     <div className="vayu-ix">
@@ -43,7 +44,7 @@ export default function VayuDirections() {
           </ul>
           <section id={panelId} className="ix-panel vayu-panel" style={{ borderTopColor: c.c }} aria-live="polite">
             <h3 className="ix-panel-title">
-              <span className="iast" lang="sa-Latn" style={{ color: c.text }}>{info.iast}</span> <span lang="sa-Deva">{info.deva}</span>
+              {lang === 'sa-Latn' && <><span className="iast" lang="sa-Latn" style={{ color: c.text }}>{info.iast}</span> </>}<span lang="sa-Deva" style={lang === 'sa-Latn' ? undefined : { color: c.text }}>{info.deva}</span>
             </h3>
             <p className="vayu-gloss">{l(info.gloss)}</p>
             <dl className="fire-facts">

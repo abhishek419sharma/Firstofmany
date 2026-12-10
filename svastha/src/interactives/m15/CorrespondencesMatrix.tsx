@@ -12,7 +12,7 @@ import { VAYU_ORDER, VAYUS, type VayuId } from '@/content/visuals/m14';
 import { CHAKRA_ELEMENTS, CHAKRA_ORDER, CHAKRAS, CORRESPONDENCES, MATRIX_TEXT, type ChakraId, type DoshaMap } from '@/content/visuals/m15';
 import { VAYU_COLOUR } from '@/diagrams/m14';
 import { CHAKRA_FIGURE, CHAKRA_X, CHAKRA_Y, ChakraBody, ChakraChannel, ChakraWheel } from '@/diagrams/m15';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { Segmented } from '@/ui/kit';
 import { fill } from '../m08/shared';
 
@@ -34,6 +34,7 @@ const ZONES: Record<Dosha, [number, number]> = {
 
 export default function CorrespondencesMatrix() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const { t } = useTranslation();
   const layersId = useId();
   const mapId = useId();
@@ -106,8 +107,8 @@ export default function CorrespondencesMatrix() {
               <g key={v} opacity={on || activeVayus.length === 0 ? 1 : 0.55}>
                 <path d={`M210 ${y}H266`} stroke="var(--ink-subtle)" strokeWidth="1" strokeDasharray="2 3" />
                 <circle cx="206" cy={y} r={on ? 6 : 4.5} fill={c.c} stroke="var(--surface)" strokeWidth="1.5" />
-                <text x="270" y={y + 4} lang="sa-Latn" style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', fontWeight: on ? 700 : 500, fontSize: 13, fill: c.text }}>
-                  {VAYUS[v].iast}
+                <text x="270" y={y + 4} lang={lang} style={{ fontFamily: 'var(--f-display)', fontStyle: 'italic', fontWeight: on ? 700 : 500, fontSize: 13, fill: c.text }}>
+                  {sa(VAYUS[v])}
                 </text>
               </g>
             );
@@ -161,7 +162,7 @@ export default function CorrespondencesMatrix() {
                     {m.vayus.length ? (
                       m.vayus.map((v, k) => (
                         <span key={v}>
-                          <span className="iast" lang="sa-Latn">{VAYUS[v].iast}</span>
+                          <span className={saClass} lang={lang}>{sa(VAYUS[v])}</span>
                           {k < m.vayus.length - 1 ? ', ' : ''}
                         </span>
                       ))

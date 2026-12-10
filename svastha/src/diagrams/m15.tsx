@@ -11,7 +11,7 @@ import {
   ATTENTION_PATH, CHAKRA_ELEMENTS, CHAKRA_ORDER, CHAKRA_RANGES, CHAKRA_SPINE, CHAKRA_TIMELINE, CHAKRAS, CORRESPONDENCE_DIAGRAM,
   CORRESPONDENCES, MATRIX_TEXT, TIMELINE_TAGS, YANTRA_DIAGRAM, type ChakraElement, type ChakraId, type TimelineTag,
 } from '@/content/visuals/m15';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { Yantra } from '@/art/symbols';
 import type { DiagramProps } from './registry';
 import { INK, head, iast, label, note, wrap } from './kit';
@@ -190,6 +190,7 @@ export function ChakraFigureArt({ mode = 'traditional', active = null, faded, on
 // ── 15.1 The seven along the spine, and the history ───────────────────
 export function ChakraSpine({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const dx = -58; // the figure sits on the left, the names on the right
   const cx = CHAKRA_X + dx;
   const LX = 246;
@@ -207,7 +208,7 @@ export function ChakraSpine({ alt }: DiagramProps) {
             <path d={`M${cx + 15} ${y}L${LX - 8} ${f(row - 4)}`} stroke="var(--ink-subtle)" strokeWidth="1" strokeDasharray="2 3" fill="none" />
             <text x={LX} y={row}>
               <tspan style={{ ...label, fontSize: 13 }}>{i + 1}</tspan>
-              <tspan dx="7" lang="sa-Latn" style={{ ...iast, fontWeight: 600, fontSize: 14, fill: INK }}>{CHAKRAS[id].iast}</tspan>
+              <tspan dx="7" lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 14, fill: INK }}>{sa(CHAKRAS[id])}</tspan>
             </text>
             <text x={LX} y={row + 15} style={{ ...note, fontSize: 12 }}>{l(CHAKRAS[id].short)}</text>
           </g>
@@ -272,6 +273,7 @@ export function ChakraTimeline({ alt }: DiagramProps) {
 /** One chakra drawn large, with its name, its element and petals, and its seed sound. */
 function YantraCell({ id, cx, cy, R }: { id: ChakraId; cx: number; cy: number; R: number }) {
   const l = useL();
+  const { sa, lang, hi } = useSanskrit();
   const c = CHAKRAS[id];
   const many = c.petals >= 1000;
   const petals = many ? l(YANTRA_DIAGRAM.thousand) : fill(l(YANTRA_DIAGRAM.petals), { n: c.petals });
@@ -279,13 +281,13 @@ function YantraCell({ id, cx, cy, R }: { id: ChakraId; cx: number; cy: number; R
   return (
     <g>
       <ChakraWheel id={id} cx={cx} cy={cy} r={R} />
-      <text x={cx} y={ty} textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontWeight: 600, fontSize: 15, fill: INK }}>{c.iast}</text>
+      <text x={cx} y={ty} textAnchor="middle" lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 15, fill: INK }}>{sa(c)}</text>
       <text x={cx} y={ty + 17} textAnchor="middle" style={{ ...body, fontSize: 12.5 }}>
         {many ? petals : `${l(CHAKRA_ELEMENTS[c.element])} · ${petals}`}
       </text>
       <text x={cx} y={ty + 33} textAnchor="middle" style={{ ...note, fontSize: 12.5 }}>
-        {c.bija ? fill(l(YANTRA_DIAGRAM.seed), { sound: c.bija.latin }) : l(YANTRA_DIAGRAM.noSeed)}
-        {c.bija && <tspan dx="6" lang="sa-Deva" style={deva}>{c.bija.deva}</tspan>}
+        {c.bija ? fill(l(YANTRA_DIAGRAM.seed), { sound: hi ? c.bija.deva : c.bija.latin }) : l(YANTRA_DIAGRAM.noSeed)}
+        {c.bija && !hi && <tspan dx="6" lang="sa-Deva" style={deva}>{c.bija.deva}</tspan>}
       </text>
     </g>
   );
@@ -322,6 +324,7 @@ export function UpperYantras({ alt }: DiagramProps) {
 // ── 15.4 The correspondences ─────────────────────────────────────────
 export function ChakraCorrespondences({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const { t } = useTranslation();
   const COL = { chakra: 12, element: 104, sense: 176, dosha: 242, vayu: 296 } as const;
   const MODERN = 234;
@@ -347,11 +350,11 @@ export function ChakraCorrespondences({ alt }: DiagramProps) {
         const m = CORRESPONDENCES[id];
         const mid = y + RH / 2 + 4;
         const el = wrap(l(CHAKRA_ELEMENTS[c.element]), 11);
-        const vayus = m.vayus.map((v) => VAYUS[v].iast);
+        const vayus = m.vayus.map((v) => sa(VAYUS[v]));
         return (
           <g key={id}>
             <path d={`M8 ${y}H352`} stroke="var(--line)" strokeWidth="1" />
-            <text x={COL.chakra} y={mid} lang="sa-Latn" style={{ ...iast, fontWeight: 600, fontSize: 13, fill: INK }}>{c.iast}</text>
+            <text x={COL.chakra} y={mid} lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 13, fill: INK }}>{sa(c)}</text>
             {el.map((ln, k) => (
               <text key={k} x={COL.element} y={mid + (k - (el.length - 1) / 2) * 13} style={{ ...body, fontSize: 12.5 }}>{ln}</text>
             ))}
@@ -363,7 +366,7 @@ export function ChakraCorrespondences({ alt }: DiagramProps) {
               <text x={COL.vayu} y={mid} style={{ ...body, fontSize: 12.5 }}>{dash}</text>
             ) : (
               vayus.map((v, k) => (
-                <text key={v} x={COL.vayu} y={mid + (k - (vayus.length - 1) / 2) * 13} lang="sa-Latn" style={{ ...iast, fontSize: 13 }}>
+                <text key={v} x={COL.vayu} y={mid + (k - (vayus.length - 1) / 2) * 13} lang={lang} style={{ ...iast, fontSize: 13 }}>
                   {v}{k < vayus.length - 1 ? ',' : ''}
                 </text>
               ))
@@ -382,6 +385,7 @@ export function ChakraCorrespondences({ alt }: DiagramProps) {
 // ── 15.5 The path of attention ───────────────────────────────────────
 export function AttentionPath({ alt }: DiagramProps) {
   const l = useL();
+  const { hi } = useSanskrit();
   const dx = -50;
   const cx = CHAKRA_X + dx;
   const stages = [ATTENTION_PATH.settle, ATTENTION_PATH.rise, ATTENTION_PATH.rest, ATTENTION_PATH.back].map((s) => wrap(l(s), 16));
@@ -407,7 +411,7 @@ export function AttentionPath({ alt }: DiagramProps) {
           <g key={id}>
             <ChakraWheel id={id} cx={cx} cy={y} r={7.5} />
             {b ? (
-              <text x={cx + 14} y={y + 4} style={{ ...label, fontSize: 12 }}>{b.latin}</text>
+              <text x={cx + 14} y={y + 4} lang={hi ? 'sa' : undefined} style={{ ...label, fontSize: 12 }}>{hi ? b.deva : b.latin}</text>
             ) : (
               <text x={cx + 14} y={y + 4} style={{ ...note, fontSize: 12 }}>{l(ATTENTION_PATH.silence)}</text>
             )}

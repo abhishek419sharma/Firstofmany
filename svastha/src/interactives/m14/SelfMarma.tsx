@@ -8,7 +8,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { MARMAS, SELF_MARMA_CHECKS, SELF_MARMA_STEPS, SELF_MARMA_TEXT, type SelfMarmaSpot } from '@/content/visuals/m14';
 import { SpotDrawing, SPOTS, type SpotArt } from '@/diagrams/m14';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { Safety } from '@/ui/kit';
 import { fill } from '../m08/shared';
@@ -90,6 +90,7 @@ export default function SelfMarma() {
 /** The guided routine: the point for this step lit on its drawing, the step's instructions and a timer. */
 function RoutineTimer() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const [elapsed, setElapsed] = useState(0);
   const [running, setRunning] = useState(false);
   /** Whether the routine has begun: a pause straight after Start still counts as begun. */
@@ -136,7 +137,7 @@ function RoutineTimer() {
         <div className="mindful-now">
           <p className="label">{fill(l(SELF_MARMA_TEXT.step), { n: index + 1, total: SELF_MARMA_STEPS.length })}</p>
           <h3 aria-live="polite">
-            {l(step.title)} {marma && <span className="iast" lang="sa-Latn">{marma.iast}</span>}
+            {l(step.title)} {marma && !l(step.title).includes(sa(marma)) && <span className={saClass} lang={lang}>{sa(marma)}</span>}
           </h3>
           <p>{fresh ? l(SELF_MARMA_TEXT.ready) : done ? l(SELF_MARMA_TEXT.done) : l(step.text)}</p>
           {!fresh && !done && (

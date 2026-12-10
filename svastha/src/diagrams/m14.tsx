@@ -8,7 +8,7 @@ import {
   FIVE_VAYUS, MARMA_COUNTS, MARMA_LABELS, MARMA_STRUCTURES, MARMA_TEXT, MARMAS, NADI_SPIRAL, NADIS, SELF_MARMA_MAPS, VAYU_ORDER, VAYUS,
   type Marma, type MarmaStructure, type NadiId, type SelfMarmaSpot, type VayuId,
 } from '@/content/visuals/m14';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { ink } from '@/art/ink';
 import type { DiagramProps } from './registry';
 import { INK, head, iast, label, note, wrap } from './kit';
@@ -120,6 +120,7 @@ function SeatedFigure() {
  */
 export function VayuFigureArt({ active = null, onPick }: { active?: VayuId | null; onPick?: (v: VayuId) => void }) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   return (
     <g>
       <SeatedFigure />
@@ -144,7 +145,7 @@ export function VayuFigureArt({ active = null, onPick }: { active?: VayuId | nul
             ))}
             <circle cx={a.seat[0]} cy={a.seat[1]} r={on ? 5.5 : 4.5} fill={c.c} stroke="var(--surface)" strokeWidth="1.5" />
             {onPick && <circle cx={a.seat[0]} cy={a.seat[1]} r="16" fill="transparent" />}
-            <text x={a.at.x} y={a.at.y} textAnchor={a.at.anchor} lang="sa-Latn" style={{ ...iast, fontWeight: 600, fontSize: 14, fill: c.text }}>{VAYUS[v].iast}</text>
+            <text x={a.at.x} y={a.at.y} textAnchor={a.at.anchor} lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 14, fill: c.text }}>{sa(VAYUS[v])}</text>
             {wrap(l(VAYUS[v].direction), 14).map((ln, i) => (
               <text key={i} x={a.at.x} y={a.at.y + 15 + i * 13.5} textAnchor={a.at.anchor} style={{ ...note, fontSize: 12 }}>{ln}</text>
             ))}
@@ -217,10 +218,11 @@ export function alongPath(pts: Pt[], u: number): Pt {
  */
 export function NadiSpiralArt({ flow, lit = null }: { flow?: Record<NadiId, number[]>; lit?: NadiId | null }) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const fade = (id: NadiId) => (lit && lit !== id ? 0.25 : 1);
   const label3 = (id: NadiId, x: number, y: number, max = 14) => (
     <g key={id}>
-      <text x={x} y={y} textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontWeight: 600, fontSize: 15, fill: NADI_COLOUR[id].text }}>{NADIS[id].iast}</text>
+      <text x={x} y={y} textAnchor="middle" lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 15, fill: NADI_COLOUR[id].text }}>{sa(NADIS[id])}</text>
       {wrap(l(NADI_SPIRAL.labels[id]), max).map((ln, i) => (
         <text key={i} x={x} y={y + 15 + i * 13.5} textAnchor="middle" style={{ ...note, fontSize: 12 }}>{ln}</text>
       ))}
@@ -307,6 +309,7 @@ export function marmaCount<K extends 'region' | 'structure' | 'effect' | 'size'>
 
 export function MarmaCounts({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const region = marmaCount('region');
   const structure = marmaCount('structure');
   const regionRows = [
@@ -338,7 +341,7 @@ export function MarmaCounts({ alt }: DiagramProps) {
           <g key={s}>
             <text x="190" y={y} style={{ ...label, fontSize: 12 }}>
               {l(MARMA_LABELS.structures[s].name)}
-              <tspan lang="sa-Latn" style={{ ...iast, fontWeight: 400 }}> · {MARMA_LABELS.structures[s].iast}</tspan>
+              {sa(MARMA_LABELS.structures[s], l(MARMA_LABELS.structures[s].name)) && <tspan lang={lang} style={{ ...iast, fontWeight: 400 }}> · {sa(MARMA_LABELS.structures[s], l(MARMA_LABELS.structures[s].name))}</tspan>}
             </text>
             <rect x="190" y={y + 5} width={f(w(structure[s]))} height="14" rx="3" fill={STRUCTURE_COLOUR[s]} />
             <text x={f(190 + w(structure[s]) + 6)} y={y + 17} style={{ ...label, fontSize: 13 }}>{structure[s]}</text>
@@ -433,6 +436,7 @@ export function SpotDrawing({ art, on = null }: { art: SpotArt; on?: SelfMarmaSp
 
 export function SelfMarmaMaps({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const arts: SpotArt[] = ['hand', 'foot', 'face'];
   const titles = { hand: SELF_MARMA_MAPS.hand, foot: SELF_MARMA_MAPS.foot, face: SELF_MARMA_MAPS.face };
   return (
@@ -453,7 +457,7 @@ export function SelfMarmaMaps({ alt }: DiagramProps) {
               return (
                 <g key={s}>
                   {name.map((ln, i) => <text key={i} x={x + 60} y={top + i * 13} textAnchor="middle" style={{ ...body, fontSize: 11.5 }}>{ln}</text>)}
-                  <text x={x + 60} y={top + name.length * 13} textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontSize: 11.5 }}>{m.iast}</text>
+                  <text x={x + 60} y={top + name.length * 13} textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 11.5 }}>{sa(m, name.join(' '))}</text>
                 </g>
               );
             })}

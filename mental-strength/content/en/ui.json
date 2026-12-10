@@ -122,28 +122,366 @@
     "ifThenLabel": "Link it to something you already do (optional)",
     "ifThenHint": "Plans like this make you more likely to follow through. Psychologists call them implementation intentions.",
     "ifThenPlaceholder": "After I make my morning tea, I’ll open the app.",
-    "cta": "Finish setup"
+    "cta": "Start Day 1"
   },
   "home": {
-    "title": "You’re all set",
-    "lead": "Your starting point is saved on this device.",
-    "dayEyebrow": "Day 1 of 60 · Awareness",
-    "dayTitle": "What mental strength really is",
-    "dayBody": "The daily lessons arrive in the next update of the app. When they do, you’ll start here.",
-    "scoresTitle": "Your starting point",
-    "seeDetails": "See details",
-    "rhythmTitle": "Your daily rhythm",
-    "morning": "Morning",
-    "evening": "Evening",
-    "plan": "Your plan",
-    "change": "Change",
     "installTitle": "Add it to your home screen",
     "installBody": "It opens full screen, like an app, and works offline.",
     "installButton": "Install",
-    "installIos": "In Safari, tap Share, then Add to Home Screen. On iPhone this also keeps your answers safe, because Safari can clear data from websites you haven’t opened for a while.",
+    "installIos": "In Safari, tap Share, then Add to Home Screen. On iPhone this also keeps your answers safe, because Safari can clear data from websites you haven’t opened for a while."
+  },
+  "tabs": {
+    "label": "Main",
+    "today": "Today",
+    "journal": "Journal",
+    "library": "Library"
+  },
+  "today": {
+    "eyebrow": "Day {n} of {total}",
+    "minutes": "{n} min",
+    "steps": {
+      "learn": "Learn",
+      "reflect": "Reflect",
+      "act": "Act",
+      "checkin": "Evening check-in"
+    },
+    "stepDone": "done",
+    "start": "Start",
+    "continue": {
+      "reflect": "Continue: Reflect",
+      "act": "Continue: Act",
+      "checkin": "Check in"
+    },
+    "streak": {
+      "one": "day in a row",
+      "other": "days in a row"
+    },
+    "freezes": {
+      "one": "streak freeze",
+      "other": "streak freezes"
+    },
+    "freezeHint": "A freeze covers a missed day automatically. You earn one for every 7 days you complete, and can keep up to 3.",
+    "phaseOf": "Phase {n} of {total}",
+    "phaseDay": "Day {n} of 10 in this phase · {done} done",
+    "phaseProgress": "Progress through {title}",
+    "journeyLink": "Journey map",
+    "resultsLink": "Your scores",
     "supportTitle": "Support is there if you need it",
-    "supportBody": "Your wellbeing answers suggested that talking to a professional could help.",
-    "supportLink": "See where to get support"
+    "supportBody": "Your recent check-ins suggest things have been hard for a while. Talking to a doctor or a mental health professional could help, alongside this app.",
+    "supportScreening": "Your wellbeing answers suggested that talking to a professional could help.",
+    "supportLink": "See where to get support",
+    "doneTitle": "Today’s done",
+    "tomorrow": "Day {n}, “{title}”, opens tomorrow.",
+    "reviewDay": "Look at Day {n} again",
+    "editCheckIn": "Change today’s check-in",
+    "finishedTitle": "You’ve finished the 60 days",
+    "finishedLead": "The lessons, your journal and the Library stay here whenever you want them.",
+    "letterLink": "Read your letter from Day 1"
+  },
+  "journey": {
+    "title": "Your journey",
+    "lead": "{done} of {total} days done. Open a day you’ve finished to look back. Later lessons can be read in the Library.",
+    "status": {
+      "done": "done",
+      "current": "today",
+      "locked": "coming up"
+    }
+  },
+  "away": {
+    "title": "Welcome back",
+    "lead": {
+      "one": "You’ve been away for a day. That’s fine.",
+      "other": "You’ve been away for {n} days. That’s fine."
+    },
+    "frozen": {
+      "one": "A streak freeze covered the day you missed, so your streak is safe.",
+      "other": "{n} streak freezes covered the days you missed, so your streak is safe."
+    },
+    "restarted": "Your streak has started again from zero.",
+    "restartedFrozen": {
+      "one": "A freeze covered one day, then your streak started again from zero.",
+      "other": "Freezes covered {n} days, then your streak started again from zero."
+    },
+    "kept": "Your place in the journey hasn’t changed: you’ll pick up where you left off, and nothing you’ve learned is lost.",
+    "freezesLeft": {
+      "zero": "You have no freezes left. You earn one for every 7 days you complete.",
+      "one": "You have 1 freeze left.",
+      "other": "You have {n} freezes left."
+    },
+    "cta": "Continue Day {n}",
+    "ctaDone": "Continue"
+  },
+  "day": {
+    "eyebrow": "Day {n} · {step}",
+    "dayOf": "Day {n} of {total}",
+    "completedOn": "Completed on {date}",
+    "yourCheckIn": "Your check-in",
+    "moodConfidence": "mood {mood} out of 10, confidence {confidence} out of 10",
+    "feelings": "Feelings: {list}",
+    "editCheckIn": "Change your check-in"
+  },
+  "phase": {
+    "eyebrow": "Phase {n} of {total}",
+    "start": "Start Day {n}",
+    "completeEyebrow": "Phase {n} complete",
+    "completeTitle": "You’ve finished {title}",
+    "sumDays": "{n} of {total} days completed",
+    "sumDid": "Challenges: {yes} done, {partly} partly, {no} not today",
+    "sumLevels": "Levels: {easy} easy, {medium} medium, {hard} hard"
+  },
+  "learn": {
+    "eyebrow": "Day {n} · Learn · {minutes} min read",
+    "strengthTitle": "Why this is strength",
+    "researchTitle": "The research",
+    "sources": {
+      "one": "See the source",
+      "other": "See the {n} sources"
+    },
+    "done": "Done"
+  },
+  "reflect": {
+    "title": "Reflect",
+    "lead": "Write as much or as little as you like. There are no right answers.",
+    "private": "Saved to your journal, on this device only.",
+    "save": "Save",
+    "skip": "Skip for now"
+  },
+  "levels": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "act": {
+    "safetyTitle": "Before you start:",
+    "chooseLevel": "Choose your level for today",
+    "ifThenLabel": "Your if-then plan (optional)",
+    "ifThenPlaceholder": "If it’s 6 pm, then I’ll do it on my way home.",
+    "ifThenHint": "Deciding when and where you’ll do it makes you more likely to follow through.",
+    "commit": "I’ll do it",
+    "tools": {
+      "letter": "Write your letter",
+      "letterSealed": "Your letter is sealed",
+      "journal": "Write in your journal",
+      "results": "See your starting point",
+      "retest": "Take the check again",
+      "review": "Look back at this phase",
+      "emotions": "Open the list of feeling words"
+    }
+  },
+  "letter": {
+    "title": "A letter to your Day {n} self",
+    "lead": "Write to the person who’ll open this on Day {n}. It stays sealed until then.",
+    "prompts": [
+      "Where are you starting from today?",
+      "What do you hope will feel different?",
+      "What would you like to remember when things get hard?"
+    ],
+    "label": "Your letter",
+    "hint": "Only you can read it, from Day {n}.",
+    "empty": "Write a few words first.",
+    "seal": "Seal the letter",
+    "sealedTitle": "Your letter is sealed",
+    "sealedLead": "It opens on Day {n}.",
+    "writtenOn": "Written on {date}",
+    "back": "Back to today’s challenge",
+    "openTitle": "Your letter from Day 1",
+    "replyLabel": "Write back to your Day 1 self (optional)",
+    "replyHint": "What would you tell them now?",
+    "replySave": "Save my reply"
+  },
+  "checkin": {
+    "title": "Evening check-in",
+    "lead": "How did today’s challenge go? “{title}”",
+    "yourLevel": "You chose {level}: {text}",
+    "didItLabel": "Did you do it?",
+    "didIt": {
+      "yes": "Yes",
+      "partly": "Partly",
+      "no": "Not today"
+    },
+    "whatHappenedLabel": "What happened?",
+    "optional": "Optional.",
+    "moodLabel": "Your mood today",
+    "moodLow": "very low",
+    "moodHigh": "very good",
+    "confidenceLabel": "How confident you feel",
+    "confidenceLow": "not at all",
+    "confidenceHigh": "very",
+    "feelingsLabel": "Feelings today (optional)",
+    "feelingsHint": "Choose any that fit, up to {n}.",
+    "moreFeelings": "More words",
+    "bodyLabel": "Body check (optional)",
+    "bodyHint": "Sleep and movement both affect how steady you feel.",
+    "sleepLabel": "Hours of sleep last night",
+    "movedLabel": "Did you move your body today?",
+    "movedYes": "Yes",
+    "movedNo": "Not today",
+    "missing": "Choose whether you did it, your mood and your confidence.",
+    "save": "Save check-in"
+  },
+  "done": {
+    "title": "Day {n} done",
+    "finishedTitle": "Day 60 done: you’ve finished the journey",
+    "yes": "You did what you set out to do. That’s how trust in yourself is built.",
+    "partly": "Partly still counts. You showed up and tried, and that’s the practice.",
+    "no": "Not today is an honest answer. You still learned something, and tomorrow is another go.",
+    "daysDone": {
+      "one": "day of {total} done",
+      "other": "days of {total} done"
+    },
+    "tomorrow": "Tomorrow",
+    "nextDay": "Day {n}: {title}",
+    "nextHint": "It opens tomorrow.",
+    "readLetter": "Open your letter from Day 1",
+    "cta": "Done"
+  },
+  "lookBack": {
+    "title": "Look back",
+    "lead": "Your notes from this phase: what you wrote, how the challenges went and the feelings you named.",
+    "empty": "There’s nothing here yet. Your reflections and check-ins will appear as you go.",
+    "prompt": "As you read, notice what repeats: situations, feelings, and the thoughts that show up. That’s your pattern.",
+    "cta": "Back to the challenge"
+  },
+  "retest": {
+    "eyebrow": "Day {n} check",
+    "title": "Your Day {n} check",
+    "lead": "The same 20 statements you answered at the start. It takes about 3 minutes.",
+    "points": [
+      "Answer for how things are now, not how you’d like them to be.",
+      "Then you’ll see your scores next to your starting point."
+    ],
+    "hint": "Go with your first instinct, as before.",
+    "replaces": "You took this check on {date}. Taking it again replaces those answers.",
+    "start": "Start the check",
+    "resume": "Carry on",
+    "seeLast": "See your last results",
+    "wellbeingBody": "The same 4 optional questions as at the start. They can’t diagnose anything. If your answers suggest that talking to someone could help, the app will say so.",
+    "resultsTitle": "What’s changed",
+    "resultsLead": "Your Day {n} scores next to your starting point, out of 100.",
+    "legendStart": "Start",
+    "legendNow": "Day {n}",
+    "to": "to",
+    "up": {
+      "one": "up 1 point",
+      "other": "up {n} points"
+    },
+    "down": {
+      "one": "down 1 point",
+      "other": "down {n} points"
+    },
+    "noChange": "no change",
+    "colStart": "Start",
+    "colDay": "Day {n}",
+    "noise": "Small shifts of a few points can be noise: scores move with your mood and your week. Look for bigger changes, and for what you’ve noticed in your days.",
+    "done": "Done"
+  },
+  "journal": {
+    "title": "Journal",
+    "lead": "Your reflections and anything else you want to write. It stays on this device.",
+    "new": "New entry",
+    "filterLabel": "Show",
+    "filters": {
+      "all": "All",
+      "reflection": "Reflections",
+      "free": "Free writing",
+      "letter": "Letters"
+    },
+    "search": "Search your journal",
+    "count": {
+      "one": "1 entry",
+      "other": "{n} entries"
+    },
+    "empty": "Nothing here yet. Your reflections will appear here, and you can write freely at any time.",
+    "kinds": {
+      "reflection": "Reflection",
+      "free": "Free writing",
+      "expressive": "Expressive writing",
+      "letter": "Letter"
+    },
+    "dayN": "Day {n}",
+    "letterTitle": "A letter to your Day {n} self",
+    "replyTitle": "Your reply to Day 1",
+    "sealed": "Sealed until Day {n}",
+    "sealedLead": "This letter is sealed. It opens on Day {n}.",
+    "edited": "Edited on {date}",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete this entry?",
+    "deleteBody": "It will be removed from this device. This can’t be undone.",
+    "deleteConfirm": "Delete entry",
+    "editTitle": "Edit entry",
+    "dayTitle": "Journal for Day {n}",
+    "newTitle": "New entry",
+    "newLead": "Write whatever’s on your mind. No one else will read it.",
+    "bodyLabel": "Your entry",
+    "emptyError": "Write something first.",
+    "private": "Saved on this device only.",
+    "save": "Save"
+  },
+  "library": {
+    "title": "Library",
+    "sections": "Library sections",
+    "seg": {
+      "lessons": "Lessons",
+      "research": "Research",
+      "feelings": "Feelings"
+    },
+    "searchLessons": "Search lessons",
+    "searchResearch": "Search the research",
+    "phaseFilter": "Phase",
+    "pillarFilter": "Area",
+    "evidenceFilter": "Evidence",
+    "all": "All",
+    "lessonCount": {
+      "one": "1 lesson",
+      "other": "{n} lessons"
+    },
+    "researchCount": {
+      "one": "1 entry",
+      "other": "{n} entries"
+    },
+    "lessonMeta": "Day {n} · {phase}",
+    "status": {
+      "done": "Done",
+      "current": "Today",
+      "locked": "Coming up"
+    },
+    "noteDone": "You’ve completed this day.",
+    "noteCurrent": "This is today’s lesson.",
+    "noteComing": "Coming up on Day {n} of your journey. You can read it now.",
+    "lessonEyebrow": "Day {n} · {phase}",
+    "challenge": "The challenge: {title}",
+    "reflect": "Questions to reflect on",
+    "group": {
+      "foundation": "Foundations",
+      "supporting": "Supporting ideas"
+    },
+    "evidenceAbout": "What the evidence tags mean",
+    "people": "Key researchers: {list}",
+    "evidenceTitle": "How strong is the evidence?",
+    "references": "References",
+    "usedIn": "Lessons that use this",
+    "feelingsTitle": "Words for feelings",
+    "feelingsLead": "The more precisely you can name a feeling, the easier it is to work with. You can use these words in your check-ins.",
+    "feelingsWhy": "The research behind this:",
+    "milderToStronger": "From milder to stronger"
+  },
+  "evidence": {
+    "strong": "Strong evidence",
+    "moderate": "Moderate evidence",
+    "emerging": "Emerging evidence",
+    "about": {
+      "strong": "Many controlled studies and reviews of them agree.",
+      "moderate": "Good studies exist, but there are fewer of them, they are mostly lab-based or correlational, or some results are mixed.",
+      "emerging": "Early, limited or mixed evidence. Worth trying, but treat it as an experiment."
+    }
+  },
+  "crisis": {
+    "title": "You don’t have to carry this alone",
+    "body": "You can talk to someone right now, for free.",
+    "moreHelp": "More ways to get support",
+    "continue": "I’m safe for now. Continue",
+    "privacy": "This appeared because of words you used or the mood you chose. What you wrote stays on this device."
   },
   "help": {
     "title": "Get help now",
@@ -197,7 +535,20 @@
     "deleteConfirmBody": "This permanently removes your answers, scores and settings from this device. It can’t be undone.",
     "deleteConfirm": "Delete everything",
     "deleteCancel": "Cancel",
-    "version": "Version {version}"
+    "version": "Version {version}",
+    "levelTitle": "Challenge level",
+    "levelLabel": "Start each day’s challenge at",
+    "levelHint": "You can still choose a different level each day.",
+    "testTitle": "Testing tools",
+    "testBody": "Try the journey without waiting a day between lessons. This moves the app’s clock forward, on this device only.",
+    "testAhead": {
+      "one": "The app is 1 day ahead: it thinks today is {date}.",
+      "other": "The app is {n} days ahead: it thinks today is {date}."
+    },
+    "testReal": "The app is using the real date.",
+    "testNext": "Move to the next day",
+    "testReset": "Back to the real date",
+    "testNote": "Days you skip over count as missed, as if they really happened. When you’ve finished testing, use Delete all my data to start fresh."
   },
   "regions": {
     "label": "Country"

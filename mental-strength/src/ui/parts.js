@@ -77,3 +77,85 @@ export function pillarNames(ctx, ids) {
   if (names.length <= 1) return names.join('');
   return `${names.slice(0, -1).join(', ')} ${ctx.t('results.and')} ${names[names.length - 1]}`;
 }
+
+/** The bottom navigation. Tabs are added as their screens arrive. */
+export const TABS = [
+  { id: 'today', path: '/today', icon: 'today' },
+  { id: 'journal', path: '/journal', icon: 'journal' },
+  { id: 'library', path: '/library', icon: 'library' },
+];
+
+export function tabBar(ctx, active, icons) {
+  return html`<nav class="tabbar" aria-label=${ctx.t('tabs.label')}>
+    ${TABS.map(
+      (tab) => html`<a
+        class="tab"
+        href=${ctx.href(tab.path)}
+        @click=${ctx.link(tab.path)}
+        aria-current=${ifDefined(tab.id === active ? 'page' : undefined)}
+        >${icons[tab.icon]()}<span>${ctx.t(`tabs.${tab.id}`)}</span></a
+      >`,
+    )}
+  </nav>`;
+}
+
+/** "Strong evidence" and so on. The words carry the meaning; the style is the same for each. */
+export function evidenceTag(ctx, level) {
+  if (!level) return '';
+  return html`<span class="tag">${ctx.t(`evidence.${level}`)}</span>`;
+}
+
+/** "Authors (Year). Title. Outlet." */
+export function citation(source) {
+  if (!source) return '';
+  const year = source.year ? ` (${source.year})` : '';
+  return html`${source.authors}${year}. ${source.title}. <em>${source.outlet}</em>.`;
+}
+
+/** One research card per framework a lesson draws on, plus the day's own caveat. */
+export function researchCards(ctx, day) {
+  const { t, c } = ctx;
+  const frameworks = c.content.frameworks.frameworks;
+  const sources = c.content.sources.sources;
+  const cards = (day.learn.frameworkIds || []).map((id) => frameworks.find((f) => f.id === id)).filter(Boolean);
+  const cited = (day.learn.sourceIds || []).map((id) => sources.find((s) => s.id === id)).filter(Boolean);
+  return html`<section class="section research" aria-labelledby="research-${day.day}">
+    <h2 id="research-${day.day}">${t('learn.researchTitle')}</h2>
+    <div class="stack">
+      ${cards.map(
+        (f) => html`<div class="card">
+          <div class="research-head">
+            <h3><a href=${ctx.href(`/library/research/${f.id}`)} @click=${ctx.link(`/library/research/${f.id}`)}>${f.name}</a></h3>
+            ${evidenceTag(ctx, f.evidence)}
+          </div>
+          <p class="small">${f.evidenceNote}</p>
+        </div>`,
+      )}
+      ${day.learn.researchNote ? html`<p class="small">${day.learn.researchNote}</p>` : ''}
+      <details class="sources">
+        <summary>${t('learn.sources', { n: cited.length })}</summary>
+        <ul class="refs">
+          ${cited.map((s) => html`<li>${citation(s)}</li>`)}
+        </ul>
+      </details>
+    </div>
+  </section>`;
+}
+
+/** A row of numbered choices (mood, confidence) as real radio buttons. */
+export function scaleRadios(ctx, { name, legend, value, min = 1, max = 10, lowLabel, highLabel, onChange, describedBy }) {
+  const options = [];
+  for (let n = min; n <= max; n += 1) options.push(n);
+  return html`<fieldset class="scale" aria-describedby=${ifDefined(describedBy)}>
+    <legend class="label">${legend}<span class="sr-only"> (${min} ${lowLabel}, ${max} ${highLabel})</span></legend>
+    <div class="scale-row">
+      ${options.map(
+        (n) => html`<label class="scale-opt">
+          <input type="radio" id="${name}-${n}" name=${name} value=${n} .checked=${live(value === n)} @change=${() => onChange(n)} />
+          <span class="num">${n}</span>
+        </label>`,
+      )}
+    </div>
+    <div class="scale-ends" aria-hidden="true"><span>${lowLabel}</span><span>${highLabel}</span></div>
+  </fieldset>`;
+}

@@ -15,3 +15,11 @@ test('falls back to built-in help text when content is missing', () => {
   assert.equal(t('help.title'), FALLBACK_UI.help.title);
   assert.equal(t('help.call', { number: '14416' }), 'Call 14416');
 });
+
+test('plural forms pick by n', async () => {
+  const { createT } = await import('../../src/core/i18n.js');
+  const t = createT({ x: { one: '{n} day', other: '{n} days' } });
+  assert.equal(t('x', { n: 1 }), '1 day');
+  assert.equal(t('x', { n: 0 }), '0 days');
+  assert.equal(t('x', { n: 5 }), '5 days');
+});

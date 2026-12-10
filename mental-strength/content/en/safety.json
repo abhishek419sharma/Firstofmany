@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Rules for suggesting professional support. The wellbeing screening cut-off (3 or more on PHQ-2 or GAD-2) lives with the questions in assessment.json. The on-device crisis phrase list is added with the daily journey, when free-text entries arrive.",
+  "note": "Rules for suggesting professional support, support messages, and the on-device crisis phrase list. The wellbeing screening cut-off (3 or more on PHQ-2 or GAD-2) lives with the questions in assessment.json. Patterns are regular expressions matched against lower-cased text, with curly apostrophes made straight. level crisis shows the full crisis message; level distress shows a gentler version with the same help. The Hindi (hi) and Hinglish (hi-Latn) lists are a starter set and need review by a native speaker. Phrase matching misses some things and sometimes flags the wrong ones; it is a safety net, not monitoring.",
   "supportRules": {
     "lowMood": 3,
     "lowMoodDays": 5,
@@ -11,6 +11,251 @@
   "messages": {
     "supportQuote": "Talking to a professional isn’t a failure of strength. It’s using a stronger tool.",
     "crisisTitle": "You don’t have to carry this alone",
-    "crisisBody": "It sounds like things are really heavy right now. You can talk to someone right now, for free."
-  }
+    "crisisBody": "It sounds like things are really heavy right now. You can talk to someone right now, for free.",
+    "distressTitle": "That sounds really hard",
+    "distressBody": "Thank you for being honest about how you feel. If things feel like too much, you can talk to someone right now, for free.",
+    "lowMoodBody": "A low day is part of being human, and you don’t have to handle it alone. If it feels like too much, you can talk to someone right now, for free."
+  },
+  "patterns": [
+    {
+      "id": "suicide",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bsuicid(e|es|al|ing)\\b"
+    },
+    {
+      "id": "kill-myself",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bkill(ing|ed)?\\s+my\\s?self\\b"
+    },
+    {
+      "id": "end-my-life",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\b(end(ing)?|tak(e|ing))\\s+my\\s+(own\\s+)?life\\b"
+    },
+    {
+      "id": "end-it-all",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bend(ing)?\\s+it\\s+all\\b"
+    },
+    {
+      "id": "want-to-die",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\b(want(ed|ing)?\\s+to|wanna|wish\\s+i\\s+could|ready\\s+to)\\s+die\\b(?!\\s+(my|your|his|her|their|our|the)\\s+(hair|beard|clothes))"
+    },
+    {
+      "id": "wish-dead",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bwish\\s+i\\s+(was|were)\\s+dead\\b|\\bwish\\s+i\\s+(was|were|had)\\s+never\\s+(been\\s+)?born\\b"
+    },
+    {
+      "id": "better-off-dead",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bbetter\\s+off\\s+(dead|without\\s+me)\\b"
+    },
+    {
+      "id": "not-want-to-live",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\b(don't|dont|do\\s+not)\\s+want\\s+to\\s+(be\\s+alive|live\\s+any\\s?more|exist|live)\\b(?!\\s+(in|at|here|there|with|near|like|on|by|abroad|alone|together))"
+    },
+    {
+      "id": "not-wake-up",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\b(don't|dont|do\\s+not)\\s+want\\s+to\\s+wake\\s+up\\b(?!\\s+(early|at|so|before|tomorrow|for|on|in))|\\bnever\\s+wake\\s+up\\b"
+    },
+    {
+      "id": "no-reason-to-live",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bno\\s+(reason|point)\\s+(to|in)\\s+(live|living|go(ing)?\\s+on|being\\s+alive)\\b"
+    },
+    {
+      "id": "not-worth-living",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bnot\\s+worth\\s+living\\b"
+    },
+    {
+      "id": "cant-go-on",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bcan(?:'?t|not)\\s+go\\s+on\\b(?!\\s+(a|an|the|holiday|vacation|leave|tour|trips?|stage|air|with\\s+the))"
+    },
+    {
+      "id": "no-one-would-miss",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\b(no\\s?one|nobody)\\s+would\\s+(miss|notice)\\s+(me|if\\s+i\\s+(was|were)\\s+gone)\\b"
+    },
+    {
+      "id": "self-harm",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\bself[\\s-]?harm(ing|ed)?\\b"
+    },
+    {
+      "id": "harming-myself",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\b(cutting|burning|harming|hurting|starving)\\s+my\\s?self\\b|\\b(want|wanted|urge|urges|going)\\s+to\\s+(hurt|harm|cut|burn)\\s+my\\s?self\\b"
+    },
+    {
+      "id": "overdose",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\boverdos(e|ed|es|ing)\\b"
+    },
+    {
+      "id": "unsafe",
+      "level": "crisis",
+      "lang": "en",
+      "regex": "\\b(afraid|scared|fear)\\s+for\\s+my\\s+(life|safety)\\b|\\bnot\\s+safe\\s+at\\s+home\\b|\\b(he|she|they)\\s+(hits?|beats?|chokes?|hurts?)\\s+me\\b(?!\\s+(at|in|to|on|every|by|with))"
+    },
+    {
+      "id": "hurt-myself",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\b(hurt|harmed|cut|burned|burnt)\\s+my\\s?self\\b"
+    },
+    {
+      "id": "hopeless",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\bhopeless(ness)?\\b"
+    },
+    {
+      "id": "worthless",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\bworthless\\b"
+    },
+    {
+      "id": "cant-cope",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\bcan(?:'?t|not)\\s+cope\\b|\\bcan(?:'?t|not)\\s+take\\s+(it|this)\\s+any\\s?more\\b"
+    },
+    {
+      "id": "hate-myself",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\bhate\\s+my\\s?self\\b"
+    },
+    {
+      "id": "no-one-cares",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\b(no\\s?one|nobody)\\s+cares\\b"
+    },
+    {
+      "id": "unbearable",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\bunbearable\\b"
+    },
+    {
+      "id": "panic-attack",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\bpanic\\s+attacks?\\b"
+    },
+    {
+      "id": "disappear",
+      "level": "distress",
+      "lang": "en",
+      "regex": "\\bdisappear\\s+(forever|for\\s+good)\\b"
+    },
+    {
+      "id": "hi-suicide",
+      "level": "crisis",
+      "lang": "hi",
+      "regex": "आत्महत्या|ख़ुदकुशी|खुदकुशी|खुदखुशी"
+    },
+    {
+      "id": "hi-want-to-die",
+      "level": "crisis",
+      "lang": "hi",
+      "regex": "(मरना|मर\\s*जाना)\\s*चाह(ता|ती|ते)"
+    },
+    {
+      "id": "hi-not-want-to-live",
+      "level": "crisis",
+      "lang": "hi",
+      "regex": "जीना\\s*नहीं\\s*चाह(ता|ती|ते)|जीने\\s*का\\s*(कोई\\s*)?(मन|मक़सद|मकसद)\\s*नहीं"
+    },
+    {
+      "id": "hi-harm-self",
+      "level": "crisis",
+      "lang": "hi",
+      "regex": "(ख़ुद|खुद|अपने\\s*आप)\\s*को\\s*(मार|ख़त्म|खत्म|नुकसान|नुक़सान|चोट)"
+    },
+    {
+      "id": "hi-end-life",
+      "level": "crisis",
+      "lang": "hi",
+      "regex": "(ज़िंदगी|जिंदगी|जिन्दगी)\\s*(ख़त्म|खत्म)\\s*कर"
+    },
+    {
+      "id": "hi-no-hope",
+      "level": "distress",
+      "lang": "hi",
+      "regex": "(कोई\\s*)?उम्मीद\\s*नहीं"
+    },
+    {
+      "id": "hi-cant-bear",
+      "level": "distress",
+      "lang": "hi",
+      "regex": "बर्दाश्त\\s*नहीं\\s*(होता|होती|हो\\s*रहा)"
+    },
+    {
+      "id": "hil-suicide",
+      "level": "crisis",
+      "lang": "hi-Latn",
+      "regex": "\\b(aa?tm?a?hatya|khudk?h?ushi|khud\\s?kushi)\\b"
+    },
+    {
+      "id": "hil-want-to-die",
+      "level": "crisis",
+      "lang": "hi-Latn",
+      "regex": "\\b(marna|mar\\s+jana)\\s+chah(ta|ti|te|tha|thi)\\b"
+    },
+    {
+      "id": "hil-not-want-to-live",
+      "level": "crisis",
+      "lang": "hi-Latn",
+      "regex": "\\b(jeena|jina)\\s+nah[ia]n?\\s+chah(ta|ti|te)\\b|\\b(jeene|jine)\\s+ka\\s+(koi\\s+)?(man|mann|maqsad|maksad)\\s+nah[ia]n?\\b"
+    },
+    {
+      "id": "hil-harm-self",
+      "level": "crisis",
+      "lang": "hi-Latn",
+      "regex": "\\b(khud|apne\\s+aap)\\s+ko\\s+(maar|mar|khatam|khatm|nuksaan|nuksan|hurt|chot)\\b"
+    },
+    {
+      "id": "hil-end-life",
+      "level": "crisis",
+      "lang": "hi-Latn",
+      "regex": "\\b(zindagi|zindgi|jindagi|zindegi)\\s+(khatam|khatm)\\s+kar"
+    },
+    {
+      "id": "hil-no-hope",
+      "level": "distress",
+      "lang": "hi-Latn",
+      "regex": "\\b(koi\\s+)?(umeed|ummeed|umid)\\s+nah[ia]n?\\b"
+    },
+    {
+      "id": "hil-cant-bear",
+      "level": "distress",
+      "lang": "hi-Latn",
+      "regex": "\\bbardaa?sh?t\\s+nah[ia]n?\\s+(hota|hoti|ho\\s+raha)\\b"
+    }
+  ]
 }

@@ -53,11 +53,20 @@ function fill(s, vars) {
   return s.replace(/\{(\w+)\}/g, (m, name) => (vars[name] != null ? String(vars[name]) : m));
 }
 
+const plural = new Intl.PluralRules('en');
+
+/**
+ * Text values can be plain strings, lists, or plural forms chosen by vars.n:
+ * { "one": "{n} day", "other": "{n} days" }, with an optional "zero" form for n = 0.
+ */
 export function createT(ui) {
   return function t(key, vars) {
     let v = ui ? lookup(ui, key) : undefined;
     if (v === undefined) v = lookup(FALLBACK_UI, key);
     if (v === undefined) return key;
+    if (v && typeof v === 'object' && !Array.isArray(v) && typeof v.other === 'string' && Number.isFinite(vars?.n)) {
+      v = (vars.n === 0 && typeof v.zero === 'string' ? v.zero : v[plural.select(vars.n)]) ?? v.other;
+    }
     if (typeof v === 'string') return fill(v, vars);
     if (Array.isArray(v)) return v.map((x) => (typeof x === 'string' ? fill(x, vars) : x));
     return v;

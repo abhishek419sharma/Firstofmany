@@ -6,7 +6,7 @@ import { nextStep } from '../core/onboarding.js';
 import { wellbeingItems } from '../core/scoring.js';
 import { DEFAULT_RHYTHM } from '../controller.js';
 
-const ADVANCE_MS = 250;
+export const ADVANCE_MS = 250;
 
 /** Save, then move to the next step without adding a history entry. */
 async function go(ctx, path, patch) {
@@ -87,7 +87,7 @@ export function howScreen(ctx) {
 }
 
 /** Buttons for one answer scale. Choosing one saves it and moves on after a short pause. */
-function answerOptions(ctx, { scale, current, label, onPick }) {
+export function answerOptions(ctx, { scale, current, label, onPick }) {
   return html`<div class="options" role="group" aria-label=${label}>
     ${scale.map(
       (s) => html`<button

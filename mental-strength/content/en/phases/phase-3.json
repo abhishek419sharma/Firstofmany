@@ -1,0 +1,474 @@
+{
+  "phase": 3,
+  "title": "Thick skin",
+  "goal": "Take in criticism, rejection and judgment without taking them personally. Your worth is not up for review.",
+  "intro": "This phase puts your new tools to work. For ten days you’ll face the things that usually get under your skin: criticism, rejection and other people’s judgment. The aim isn’t to stop caring. It’s to stop treating every comment as a verdict on who you are. You’ll separate what you did from who you are, decode criticism for what’s useful, test how much people really notice, re-read old rejections and ask for things that might get a “no”. It comes now because Phase 2 gave you ways to steady yourself first: name it, breathe, pause, rethink, unhook. You’ll need them. Thick skin here doesn’t mean feeling nothing. It means letting feedback in, keeping what helps and letting the rest go.",
+  "outro": "You’ve reached the halfway point. In this phase you practised separating the deed from the self, decoding criticism, testing the spotlight, re-reading rejection, asking for a “no” on purpose and looking at your own evidence. Criticism and rejection will still sting sometimes. That isn’t failure; it’s being human. What changes is what happens next: you take what’s useful, leave what isn’t yours and keep going. Next comes Phase 4, discomfort tolerance, where you widen your comfort zone one step at a time.",
+  "days": [
+    {
+      "day": 21,
+      "id": "about-what-you-did-not-who-you-are",
+      "title": "About what you did, not who you are",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "criticism",
+        "shame",
+        "guilt",
+        "self-worth",
+        "feedback",
+        "approval"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Guilt says “I did a bad thing”. Shame says “I am bad”. Keep criticism about the deed, not your worth.",
+        "body": "Say your manager hands back a report with one line at the top: “This isn’t good enough.” One voice in your head says, “I rushed the second half.” Another says, “I’m useless. I always get things wrong.” Same comment, two very different stings.\n\nPsychologists draw a line between these two reactions. Guilt is about a deed: “I did a bad thing.” It tends to lead to repair, such as apologising, fixing the mistake or doing better next time. Shame is about the self: “I am bad.” It tends to lead to hiding, defensiveness and anger (Tangney et al., 2007). Hiding and getting defensive can feel like protection, but they leave the actual problem untouched.\n\nThere’s a second reason criticism can hit so hard. People whose self-worth depends on others’ approval swing more with every comment (Crocker & Wolfe, 2001). If your worth feels up for review every time someone gives feedback, each remark becomes a vote on you as a person. No wonder it stings.\n\nThick skin doesn’t mean not caring what people think. It means keeping criticism the size it really is: information about something you did, not a ruling on who you are. You can take the first seriously and still refuse the second.\n\n**How to do it:**\n\n1. Write the criticism down, word for word.\n2. Underline the parts about behaviour: what you did, said or made.\n3. Circle any words that judge your character or overgeneralise, such as “lazy”, “hopeless” or “always”.\n4. Rewrite it so it’s only about behaviour: “The second half of the report was rushed.”\n5. Ask what, if anything, you’d like to repair or improve.\n\nNotice that the rewritten version is easier to act on. “I’m useless” leaves you nowhere to go. “The second half was rushed” comes with a next step.\n\nThis works on your inner critic too. When you catch yourself thinking “I’m such an idiot”, try “I made a mistake in that email.” It’s more accurate, and far more useful.\n\nFeeling bad after a mistake isn’t the problem. Feeling bad about the deed can be the start of putting it right. It’s the jump from “I did” to “I am” that keeps you stuck.",
+        "strengthNote": "Strength isn’t shrugging off criticism. It’s letting it be about what you did, so you can learn from it without putting your worth up for review.",
+        "researchNote": "Moderate: research on shame, guilt and self-worth is mostly correlational, though consistent across many studies. It shows what tends to go together, rather than what causes what.",
+        "frameworkIds": [
+          "shame-guilt"
+        ],
+        "sourceIds": [
+          "tangney-2007",
+          "crocker-2001"
+        ]
+      },
+      "reflect": [
+        "Think of a criticism that still stings. Was it about something you did, or did you hear it as being about who you are?",
+        "Whose approval does your sense of worth lean on most? What would change if their opinion were one piece of information rather than a verdict?"
+      ],
+      "act": {
+        "title": "Separate the deed from the self",
+        "why": "Criticism about behaviour gives you something to fix. Criticism you hear as a judgment of your whole self tends to make you hide or defend instead.",
+        "levels": {
+          "easy": "Rewrite one past criticism so it’s only about behaviour.",
+          "medium": "Rewrite one past criticism so it’s only about behaviour, then add what it doesn’t say about you as a person.",
+          "hard": "The next time you get feedback today, tell yourself, “This is about the work, not my worth”, and notice the difference. If none comes your way, ask for quick feedback on something small."
+        },
+        "ifThenIdea": "If I hear “I’m useless” in my head after a mistake, then I’ll rewrite it as one sentence about what I actually did."
+      },
+      "checkinQuestion": "When you rewrote a criticism as being about behaviour, did it sting less, more or about the same?"
+    },
+    {
+      "day": 22,
+      "id": "the-criticism-decoder",
+      "title": "The Criticism Decoder",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "criticism",
+        "feedback",
+        "decoder",
+        "evidence",
+        "control",
+        "stoicism"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Even harsh criticism can hold something useful. Sort it, instead of defending against it or collapsing under it.",
+        "body": "A friend says you’re always late. A teacher writes that your essay “lacks depth”. A stranger online calls your work “mediocre”. The usual reflex is to defend (“That’s not fair”) or to collapse (“They’re right, I’m hopeless”). Both skip the useful step: working out what, if anything, is worth keeping.\n\nEven harsh criticism can contain something useful. The Criticism Decoder moves you from defending to deciding, in six steps:\n\n1. **The feedback.** Write down what was said, and rate how much it stings, from 0 to 10.\n2. **Is any of it true?** Look at the evidence for and against, as you would for any thought.\n3. **What’s useful?** Even a clumsy or unfair comment can point at something real.\n4. **What’s theirs, and what’s mine?** Their mood, tone and standards belong to them. What you can learn and do belongs to you.\n5. **What will I do?** One concrete action, or a decision to let it go.\n6. **How much does it sting now?** Rate it again, from 0 to 10.\n\nThe decoder borrows from two traditions. From CBT comes weighing the evidence: treating a thought, or a criticism, as a claim to check rather than a fact (Beck, 1976; Greenberger & Padesky, 2015). From Stoicism comes the focus on what’s in your control. Some things are up to us and some are not (Epictetus, Enchiridion 1, paraphrased). You can’t control what someone said, or how they said it. You can control what you take from it and what you do next.\n\nThe decoder doesn’t ask you to agree with every criticism, or to dismiss it. It asks you to sort it. Some criticism is mostly about the critic. Some is useful advice delivered badly. Often it’s a mix of both.\n\n**An example:** a colleague says, in front of others, “Your slides were a mess.” Is any of it true? Two slides were crowded. What’s useful? Fewer words per slide. What’s theirs? Saying it in front of everyone. What’s yours? The crowded slides. What will you do? Trim the next set, and perhaps ask them to give feedback in private next time.\n\nStart with something mild. Decoding is a skill, and it’s easier to learn when the stakes are low. The second sting rating, at the end, shows you what the sorting changed.",
+        "strengthNote": "Strength isn’t being immune to criticism. It’s feeling the sting, sorting what’s useful from what isn’t, and choosing your response.",
+        "researchNote": "Weighing the evidence comes from CBT (Strong), though most CBT trials test therapy with a professional. Stoicism is a philosophy with few direct trials (Emerging). The decoder combines the two; it hasn’t been tested as a tool in its own right.",
+        "frameworkIds": [
+          "cbt",
+          "stoicism"
+        ],
+        "sourceIds": [
+          "beck-1976",
+          "greenberger-2015",
+          "epictetus"
+        ]
+      },
+      "reflect": [
+        "When you’re criticised, is your first reflex to defend, to collapse or something else? What does that reflex protect you from?",
+        "Think of a criticism you once brushed off that turned out to contain something useful. What was the useful part?"
+      ],
+      "act": {
+        "title": "Decode a criticism",
+        "why": "Working through criticism step by step moves you from reacting to deciding. Rating the sting before and after shows you what the sorting changed.",
+        "levels": {
+          "easy": "Decode an old, mild criticism.",
+          "medium": "Decode a recent criticism that still stings.",
+          "hard": "Ask someone for honest feedback on something small, then decode it."
+        },
+        "ifThenIdea": "If a comment stings today, then I’ll run it through the decoder before I reply.",
+        "tool": "decoder"
+      },
+      "checkinQuestion": "How much did the criticism sting before you decoded it, and how much after?"
+    },
+    {
+      "day": 23,
+      "id": "their-stuff-your-stuff",
+      "title": "Their stuff, your stuff",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "criticism",
+        "control",
+        "stoicism",
+        "epictetus",
+        "feedback",
+        "letting go"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Criticism tells you about the critic as well as about you. Act on what’s yours, and let the rest go.",
+        "body": "Say an aunt asks, in front of everyone at a family lunch, why you still haven’t “settled down”, and whether your job is “really a career”. Or your team lead snaps that your work is sloppy, an hour after their own boss shouted at them. The words land on you. But they didn’t start with you.\n\nCriticism carries information about you, and about the critic. Some of it is about you: what you did, said or made. Some of it is about them: their mood, their standards, the pressures they’re under and their own history. A comment about your life choices may say more about the speaker’s worries than about you. A sharp message sent late at night may say more about their week than about your work.\n\nThe Stoic philosopher Epictetus drew a similar line. The Enchiridion, a short handbook of his teachings, opens with it: some things are up to us and some are not. Our judgments and choices are up to us. Our body, possessions, reputation and position are not (Epictetus, Enchiridion 1, paraphrased). Reputation, what other people think of you, is on the second list. That isn’t a reason to stop caring. It’s a reason to put your effort where it counts: how you judge what was said, and what you choose to do about it.\n\nSorting criticism into “about them” and “about me” isn’t a way of dodging responsibility. Done honestly, the “about me” column is where your growth is. Done dishonestly, everything ends up in “about them”, and you learn nothing. The aim is accuracy, not comfort.\n\n**How to do it:**\n\n1. Write the criticism down.\n2. Make two columns: “about them” and “about me”.\n3. Under “about them”, put what reflects the critic: mood, standards, pressures, history, tone and timing.\n4. Under “about me”, put what reflects something you did and could change.\n5. Pick one thing from “about me” to act on. Let the rest go, on purpose.\n\nLetting go doesn’t mean pretending it didn’t hurt. You can tell yourself, “That stung, and it isn’t mine to carry.”\n\nWhen it’s safe and useful, you can also turn criticism into a request. Asking calmly, “What would you like to see instead?” can turn a vague complaint into something specific you can weigh. If they have nothing to offer, that tells you something too. Keep this for people you feel safe with. You don’t owe anyone who has been abusive or threatening a conversation.",
+        "strengthNote": "Not taking things personally doesn’t mean not listening. It means knowing which part is yours to act on, and setting the rest down.",
+        "researchNote": "Emerging: Stoicism is a philosophy, not a tested treatment, and the line from Epictetus is a paraphrase. Related CBT skills, such as weighing the evidence for a thought, are well supported.",
+        "frameworkIds": [
+          "stoicism"
+        ],
+        "sourceIds": [
+          "epictetus"
+        ]
+      },
+      "reflect": [
+        "Think of a criticism that hurt. What might have been going on for the critic at the time: their mood, pressures or history?",
+        "Which column do you tend to overfill, “about them” or “about me”? What does that cost you?"
+      ],
+      "act": {
+        "title": "Sort criticism into two columns",
+        "why": "Separating what reflects the critic from what reflects you shows you what’s worth acting on, and what you can set down.",
+        "levels": {
+          "easy": "Sort one criticism into “about them” and “about me”.",
+          "medium": "Sort one criticism, then pick one thing from “about me” to act on, and let the rest go on purpose.",
+          "hard": "With a critic you feel safe with, reply with curiosity: “What would you like to see instead?”"
+        },
+        "ifThenIdea": "If someone criticises me today, then I’ll ask myself, “How much of this is about them, and how much is about me?” before I respond.",
+        "tool": "decoder"
+      },
+      "checkinQuestion": "What went in your “about me” column, and what did you decide to let go?"
+    },
+    {
+      "day": 24,
+      "id": "notice-you-less-like-you-more",
+      "title": "People notice you less, and like you more, than you think",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "spotlight effect",
+        "embarrassment",
+        "self-consciousness",
+        "liking gap",
+        "nerves",
+        "judgment"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Your slip-ups get noticed less, your nerves show less, and people like you more than you think.",
+        "body": "You spill tea down your shirt before a meeting. Your voice wobbles when you speak up in class. You send a message with an embarrassing typo to the family group chat. For the rest of the day it feels as if everyone saw, and everyone is still thinking about it.\n\nThree related findings suggest your inner audience is much bigger than your real one.\n\n- **The spotlight effect.** We overestimate how much other people notice our appearance and our slip-ups (Gilovich et al., 2000). You’re at the centre of your own attention, so it’s easy to assume you’re at the centre of everyone else’s. They’re at the centre of their own.\n- **The illusion of transparency.** Our nerves show less than we feel. The racing heart and shaky feeling are less visible from the outside than they seem from the inside. In one experiment, simply knowing this helped people give better speeches (Savitsky & Gilovich, 2003).\n- **The liking gap.** After a conversation, the other person tends to like us more than we guess (Boothby et al., 2018). While you replay the awkward pause, they may be remembering that you were easy to talk to.\n\nNone of this means nobody ever notices. Sometimes people do see the stain or hear the wobble. The point is that your sense of being watched and judged is a prediction, and it tends to run higher than reality. These findings come mostly from experiments with students in lab settings, so treat them as a good bet rather than a rule, and test them in your own life.\n\n**How to test it:**\n\n1. Next time you think “everyone noticed”, write down how many people you think noticed.\n2. Look for real evidence: did anyone mention it, react or treat you differently?\n3. Compare your guess with what you found.\n4. After a conversation that felt awkward, remind yourself that the other person may well have liked you more than you think.\n\nYou don’t need to be invisible to feel at ease. It helps to stop overestimating the size of the audience.",
+        "strengthNote": "Staying steady under judgment starts with noticing how much of it you’re imagining. Check your fears against the evidence before you let them steer you.",
+        "researchNote": "Moderate: each finding has been shown in several experiments, mostly with students in lab settings. People do sometimes notice, so treat this as a likely pattern, not a promise.",
+        "frameworkIds": [
+          "spotlight-effect"
+        ],
+        "sourceIds": [
+          "gilovich-2000",
+          "savitsky-2003",
+          "boothby-2018"
+        ]
+      },
+      "reflect": [
+        "Think of a recent moment when you felt everyone was watching. Looking back, how many people really noticed, and how do you know?",
+        "After your last conversation with someone new, how did you think it went? What evidence do you have either way?"
+      ],
+      "act": {
+        "title": "Test the spotlight",
+        "why": "Your sense of being watched is a prediction. Checking it against what actually happens is how you find out whether it’s accurate.",
+        "levels": {
+          "easy": "Next time you think “everyone noticed”, guess how many people did, then check.",
+          "medium": "Wear something slightly unusual today, such as a bright colour or odd socks, and count the comments.",
+          "hard": "In a group, class or meeting, ask a “basic” question you’d normally keep to yourself."
+        },
+        "ifThenIdea": "If I catch myself thinking “everyone noticed”, then I’ll ask, “How many people, exactly, and how do I know?”"
+      },
+      "checkinQuestion": "How many people did you expect to notice today, and how many actually did?"
+    },
+    {
+      "day": 25,
+      "id": "why-rejection-stings",
+      "title": "Why rejection stings",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "rejection",
+        "social pain",
+        "rejection sensitivity",
+        "exclusion",
+        "self-worth"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Rejection really hurts, and that’s normal. Treating the sting as a verdict on your worth is optional.",
+        "body": "You weren’t invited to the wedding. Your message was read and not answered. You didn’t get the job, the second date or the place on the team. Rejection can hurt in a way that seems out of proportion, and then you feel foolish for being hurt.\n\nYou’re not being foolish. Rejection really does hurt. In one study, people were left out of a simple online ball-tossing game while their brains were scanned. Being left out activated brain regions that are also involved in physical pain (Eisenberger et al., 2003). Researchers still debate how much social and physical pain overlap, but the sting itself is real. It isn’t a sign of weakness.\n\nSome people feel that sting more often. People high in “rejection sensitivity” anxiously expect rejection and see it in ambiguous signals (Downey & Feldman, 1996). A friend’s short reply, a colleague’s neutral face or a delayed call gets read as “they’re pulling away”, even when it means nothing of the sort. If that sounds familiar, it isn’t a flaw in you. It’s a pattern, and a pattern can be noticed and checked.\n\nHere’s the key distinction. Feeling the sting is normal. Treating it as a verdict on you is optional. A “no” is an event: one person, one moment, one decision, often made for reasons you’ll never know, such as budgets, timing, a better fit elsewhere or someone else’s bad week. It often tells you much less about your worth than it feels like it does.\n\n**How to re-read a rejection:**\n\n1. Name the sting: “I feel hurt and embarrassed.”\n2. Write down what happened, as facts only.\n3. List what it didn’t prove about you: “It didn’t prove I’m unlikeable. It didn’t prove I’ll never find work.”\n4. List other reasons for the “no” that had nothing to do with your worth.\n5. Ask what you’d say to a friend who got the same “no”, then say it to yourself.\n\nChoose a rejection that still stings a little, not your most painful one. If it starts to feel overwhelming, stop and do something lighter. You can come back to it another day, or talk it through with someone you trust.",
+        "strengthNote": "Strength isn’t not minding rejection. It’s letting it hurt without letting it decide who you are.",
+        "researchNote": "Moderate: how much social and physical pain overlap in the brain is still debated. The safe takeaway is simply that rejection can really hurt.",
+        "frameworkIds": [
+          "social-pain"
+        ],
+        "sourceIds": [
+          "eisenberger-2003",
+          "downey-1996"
+        ]
+      },
+      "reflect": [
+        "Which rejection from your past still stings when you think of it? What did you decide it meant about you at the time?",
+        "When signals are unclear, such as a late reply or a neutral face, what do you usually assume? How often has that turned out to be right?"
+      ],
+      "act": {
+        "title": "Re-read a rejection",
+        "why": "Looking at an old rejection with fresh eyes helps you separate the sting, which is real, from the story about your worth, which you can question.",
+        "levels": {
+          "easy": "Recall a past rejection and write 3 things it didn’t prove about you.",
+          "medium": "Do the easy level, then add other reasons for the “no” that had nothing to do with your worth.",
+          "hard": "Do the medium level, then write what you’d say to a friend who got the same “no”, and read it back to yourself."
+        },
+        "ifThenIdea": "If I read a slow reply or a neutral face as rejection, then I’ll name the feeling and think of two other explanations before I react.",
+        "tool": "journal"
+      },
+      "checkinQuestion": "After re-reading the rejection, how much of the old story about your worth still felt true?"
+    },
+    {
+      "day": 26,
+      "id": "go-for-no",
+      "title": "Go for “no”",
+      "pillars": [
+        "challenge"
+      ],
+      "topics": [
+        "rejection",
+        "asking",
+        "exposure",
+        "comfort zone",
+        "courage",
+        "social anxiety"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Ask for small things that might get a “no”. You win by asking, whatever the answer.",
+        "body": "Think of something small you’ve wanted to ask for and didn’t: a better seat, a discount, a deadline extension, a second helping, someone’s number. Often what stopped you wasn’t the answer. It was the fear of hearing “no”.\n\nToday you go looking for that “no” on purpose.\n\nAsking for small, safe things that might get a “no” is a form of exposure. Exposure means repeated contact with what you fear, and it teaches you that the feared thing is survivable (Craske et al., 2014). Avoiding asks keeps the fear of “no” alive. Every ask you survive is new evidence.\n\nTherapists who treat social anxiety use a related idea: planned social mistakes, sometimes called social mishaps. People deliberately do something mildly awkward and see what happens. They learn that awkward moments cost less than they predicted (Hofmann, 2007; Fang et al., 2013).\n\nYou may have seen “rejection challenge” games online, where people try to collect as many “no”s as they can. To be honest about the evidence, those games haven’t been tested in trials. The principles behind them, exposure and practising social mishaps, are supported in research on social anxiety. So treat today as an experiment.\n\n**The scoring rule:** you win by asking, whatever the answer. A “yes” is a bonus. A “no” is a point scored. Either way, you did the hard part.\n\n**How to do it:**\n\n1. Pick a small, respectful ask that might get a “no”.\n2. Rate your fear before, from 0 to 10.\n3. Ask clearly and simply, once.\n4. If the answer is “no”, say “No problem, thanks”, and mean it.\n5. Log it in the Rejection Challenge: what you asked, how bold it was, the outcome and how it actually felt.\n\n**Ground rules:** keep every ask respectful. Accept “no” gracefully. Don’t pressure, deceive or burden anyone. The aim is to stretch your courage, not someone else’s patience.",
+        "strengthNote": "Not taking rejection personally is a skill. Each “no” you collect on purpose is practice in hearing an answer, not a verdict.",
+        "researchNote": "Exposure: Strong. Planned social mishaps: Moderate. “Rejection challenge” games themselves haven’t been tested in trials (Emerging), so treat today as an experiment.",
+        "frameworkIds": [
+          "rejection-practice",
+          "graded-exposure"
+        ],
+        "sourceIds": [
+          "craske-2014",
+          "hofmann-2007",
+          "fang-2013"
+        ]
+      },
+      "reflect": [
+        "What’s something you’ve wanted to ask for but haven’t, because you were afraid of a “no”?",
+        "What do you imagine will happen if someone says no to you? How bad would that really be?"
+      ],
+      "act": {
+        "title": "Start your Rejection Challenge log",
+        "why": "Each ask is a small dose of exposure. When the “no” comes and you’re still fine, your fear gets new evidence.",
+        "levels": {
+          "easy": "Ask for something small that might get a “no”, such as a discount, something extra or a different table.",
+          "medium": "Ask a stranger or acquaintance for a small favour or a recommendation.",
+          "hard": "Make 3 asks today, and aim to collect at least one “no”."
+        },
+        "ifThenIdea": "If I hear “no” today, then I’ll say “No problem, thanks” and log it as a win.",
+        "tool": "rejections",
+        "safety": "Respectful asks only. Accept “no” gracefully, and don’t pressure, deceive or burden anyone."
+      },
+      "checkinQuestion": "How afraid were you before your ask, and how did the answer actually feel?"
+    },
+    {
+      "day": 27,
+      "id": "be-on-your-own-side",
+      "title": "Be on your own side",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "self-compassion",
+        "inner critic",
+        "kindness",
+        "mistakes",
+        "self-talk"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Treat yourself the way you’d treat a good friend who’s struggling. It’s a skill you can learn.",
+        "body": "Your boss makes a harsh comment, and by evening you’ve added three of your own: “You always do this. You’re not cut out for it. Everyone else manages.” The criticism lasted a minute. Your own version runs all night.\n\nThick skin isn’t only about what others say. It’s also about what you say to yourself afterwards. Self-compassion means treating yourself the way you’d treat a good friend who is struggling. It has three parts (Neff, 2003):\n\n- **Kindness instead of harsh judgment:** speaking to yourself with warmth, not contempt.\n- **Remembering that everyone struggles:** mistakes and pain are part of being human, not a sign that you’re uniquely flawed.\n- **Noticing pain without drowning in it:** admitting “this hurts” without letting it take over.\n\nSelf-compassion isn’t letting yourself off the hook. You can be kind to yourself and still want to do better.\n\nAnd it can be learned. In randomised trials, self-compassion training improved stress, depression and wellbeing. One trial tested an 8-week Mindful Self-Compassion programme (Neff & Germer, 2013), and a meta-analysis brought together the results of randomised trials of self-compassion training (Ferrari et al., 2019). Many of these trials are small, so the evidence is encouraging rather than settled.\n\n**How to take a self-compassion break:** when something stings, pause and say three short things to yourself, silently or out loud.\n\n1. “This is hard.” That’s noticing the pain.\n2. “Everyone struggles sometimes.” That’s remembering you’re not alone.\n3. “Let me be kind to myself.” That’s kindness instead of judgment.\n\nUse your own words if those feel awkward. You could put a hand on your chest as you say them. If kind words won’t come, ask what you’d say to a friend in the same spot, and say that to yourself.\n\nIt may feel strange at first, especially if your inner voice has been harsh for years. That’s normal. It’s a skill, and skills grow with practice.",
+        "strengthNote": "Strength isn’t being hard on yourself. It’s staying on your own side when things go wrong, so a setback doesn’t become an attack on who you are.",
+        "researchNote": "Moderate: self-compassion is consistently linked with less anxiety, depression and stress, but much of that evidence is correlational. Training trials are encouraging, though many are small.",
+        "frameworkIds": [
+          "self-compassion"
+        ],
+        "sourceIds": [
+          "neff-2003",
+          "neff-2013",
+          "ferrari-2019"
+        ]
+      },
+      "reflect": [
+        "What did your inner voice say after the last time you were criticised? Would you say that to a friend?",
+        "What would a wise, kind friend say to you about a mistake you’re still carrying?"
+      ],
+      "act": {
+        "title": "Take a self-compassion break",
+        "why": "Self-compassion is a skill, and skills grow with practice. Each kind response to a sting is one more repetition.",
+        "levels": {
+          "easy": "After a sting today, tell yourself: “This is hard. Everyone struggles sometimes. Let me be kind to myself.”",
+          "medium": "Write yourself a short letter about a criticism, the way a wise, kind friend would.",
+          "hard": "Tell a trusted person about a mistake you’ve been hiding, and notice how they respond."
+        },
+        "ifThenIdea": "If I catch myself piling on after a mistake, then I’ll pause and say, “This is hard. Let me be kind to myself.”",
+        "tool": "journal"
+      },
+      "checkinQuestion": "When you spoke to yourself kindly today, what changed, if anything?"
+    },
+    {
+      "day": 28,
+      "id": "anchor-in-your-values-before-feedback",
+      "title": "Anchor in your values before feedback",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "values",
+        "feedback",
+        "self-affirmation",
+        "defensiveness",
+        "openness"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Remind yourself what matters to you before hearing feedback. It can make the feedback easier to take in.",
+        "body": "You’re about to hear what your manager really thinks of your project. Or your partner says they want to “talk about something”. Or a friend is reading the first draft of your writing. Before a word is said, your shoulders rise and your defences go up. When feedback feels like a threat to who you are, it’s hard to hear anything useful in it.\n\nSelf-affirmation research suggests a simple way to lower those defences. Reflecting on what matters most to you before hearing threatening information can make you less defensive and more open to it (Cohen & Sherman, 2014).\n\nOne way to picture it: when you remind yourself of the bigger picture, such as your honesty, your family, your faith, your craft or your kindness, one piece of criticism becomes one part of a full life rather than a judgment on the whole of you. The feedback still matters. It just isn’t everything.\n\nThe evidence here is mixed. Many studies support self-affirmation, but replications vary and effects differ between settings. So treat this as an experiment worth running, not a sure thing.\n\n**How to do it:**\n\n1. Pick a value that matters to you, such as honesty, family, learning, faith, creativity or fairness. It can come from any part of your life, not just the one being judged.\n2. Write for about 5 minutes about why it matters to you, and a time it guided what you did.\n3. Then, while it’s fresh, ask for the feedback or go into the conversation.\n4. Notice whether you can hear it more openly. It may still sting. That’s fine.\n\nAsking for feedback on purpose is a thick-skin move in itself. You’re choosing to hear it, rather than waiting for criticism to catch you off guard. Start small: “What’s one thing I could do better?” about something low-stakes. Thank the person, whatever they say. You don’t have to agree, and you don’t have to decide anything on the spot. You can run it through the Criticism Decoder later.",
+        "strengthNote": "Thick skin isn’t a wall. It’s being anchored firmly enough in your values that you can let feedback in without losing yourself.",
+        "researchNote": "Emerging: many studies support self-affirmation, but replications are mixed and effects vary between settings. Try it, and see whether it helps you.",
+        "frameworkIds": [
+          "self-affirmation"
+        ],
+        "sourceIds": [
+          "cohen-2014"
+        ]
+      },
+      "reflect": [
+        "Which value would you most want to be true of you, even on a day when you get bad feedback?",
+        "Whose feedback do you most avoid hearing? What are you afraid it would say about you?"
+      ],
+      "act": {
+        "title": "Affirm your values, then ask for feedback",
+        "why": "Reconnecting with what matters to you first can lower your defences, so you can hear feedback as information rather than as an attack.",
+        "levels": {
+          "easy": "Write for 5 minutes about a value you care about, and why.",
+          "medium": "Do the easy level, then ask someone, “What’s one thing I could do better?” about something small.",
+          "hard": "Do the easy level, then ask someone whose view matters for honest feedback on something important."
+        },
+        "ifThenIdea": "If I’m about to get feedback I’m nervous about, then I’ll spend 2 minutes writing about a value that matters to me first.",
+        "tool": "journal"
+      },
+      "checkinQuestion": "Did writing about your values first change how the feedback landed?"
+    },
+    {
+      "day": 29,
+      "id": "criticism-online-and-from-strangers",
+      "title": "Criticism online and from strangers",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "online",
+        "social media",
+        "trolls",
+        "criticism",
+        "strangers",
+        "comments"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "A harsh comment online says a lot about the medium and the writer. Keep the signal; let the noise go.",
+        "body": "You post a photo, a review or an opinion. Among the reactions is one comment that’s cutting, sneering or cruel, from someone you’ve never met. The kind replies fade, and that one is the comment you reread at midnight.\n\nPeople write harsher things online than they would say face to face. This is known as the online disinhibition effect (Suler, 2004). Being anonymous and unseen lowers the brakes that usually keep people civil. In one experiment, the lack of eye contact contributed most of all (Lapidot-Lefler & Barak, 2012). Without a face in front of them, some people type things they would never say to yours.\n\nSo a harsh comment tells you a lot about the medium and about the writer: their mood, their day, how easy it was to type. It may tell you very little about you. A stranger has seen a sliver of your life, through a screen, for a moment.\n\nThat doesn’t mean every online critic is wrong. Sometimes a stranger spots a real mistake or makes a fair point. The skill is sorting signal from noise:\n\n- **Signal** is specific, about something you did, and something you could act on.\n- **Noise** is insults, sweeping labels, guesses about your character, and anything that would sound absurd said to your face.\n\n**How to handle it:**\n\n1. Notice the sting, and name it.\n2. Run the comment through the Criticism Decoder: is any of it true, what’s useful, what’s theirs and what’s mine?\n3. Keep the signal. Let the noise go.\n4. Curate your feed. You’re allowed to mute, unfollow or block accounts that reliably leave you feeling worse.\n5. Step away before replying. Not every comment deserves an answer.\n\nThick skin has limits. If comments turn into threats or harassment, or someone shares your private details, that isn’t something to absorb. Block, report, keep a record and tell someone you trust.",
+        "strengthNote": "Not taking things personally is easier when you remember who you’re hearing from: someone who can’t see you and doesn’t know you. Keep what’s useful; let the rest scroll past.",
+        "researchNote": "Moderate: online disinhibition is a well-known theory with supporting experiments, but online settings vary a lot. Threats and harassment are different: report them and get support.",
+        "frameworkIds": [
+          "online-disinhibition"
+        ],
+        "sourceIds": [
+          "suler-2004",
+          "lapidot-lefler-2012"
+        ]
+      },
+      "reflect": [
+        "Which online comment, about you or someone else, has stayed with you longest? Was it signal or noise?",
+        "Which accounts or spaces online leave you feeling worse more often than better?"
+      ],
+      "act": {
+        "title": "Build thick skin online",
+        "why": "Sorting harsh comments into signal and noise, and choosing what reaches you, puts you back in charge of what you take in.",
+        "levels": {
+          "easy": "Decode one harsh online comment, about you or anyone. What’s signal and what’s noise?",
+          "medium": "Mute or unfollow 3 accounts that reliably leave you feeling worse.",
+          "hard": "Share something you care about, knowing not everyone will like it, and don’t check the reactions for 3 hours."
+        },
+        "ifThenIdea": "If a comment online stings, then I’ll close the app for 10 minutes before deciding whether to reply.",
+        "tool": "decoder"
+      },
+      "checkinQuestion": "How did it feel to keep the signal and let the noise go?"
+    },
+    {
+      "day": 30,
+      "id": "midpoint-retest-and-reflect",
+      "title": "Midpoint: retest and reflect",
+      "pillars": [
+        "control",
+        "commitment",
+        "challenge",
+        "confidence"
+      ],
+      "topics": [
+        "retest",
+        "progress",
+        "midpoint",
+        "confidence",
+        "mastery",
+        "4c"
+      ],
+      "kind": "retest",
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Your best evidence isn’t a score. It’s the hard things you’ve seen yourself do.",
+        "body": "You’re halfway. At the start of this journey you answered 20 statements about how you handle pressure. Today you answer the same statements again, and the app compares your new scores with your baseline.\n\nBefore you look, a word about what these numbers are and aren’t. The check was written for this app, inspired by the 4C model of mental toughness: Control, Commitment, Challenge and Confidence (Clough et al., 2002). It isn’t a validated psychological test. It’s a mirror of how you see yourself today, and that moves with your mood and your week. Small shifts of a few points can be day-to-day noise, so look at the bigger picture rather than every point.\n\nWhatever the numbers say, there’s another kind of evidence: what you’ve actually done. Confidence grows most from “mastery experiences”, which means seeing yourself do hard things (Bandura, 1977). Watching others succeed and being encouraged help too, but less. Today you look at your own evidence.\n\nSince Day 1 you’ve been asked to name feelings, pause before reacting, rethink, decode criticism, re-read old rejections and ask for things that might get a “no”. Some of it may have felt small at the time, and you won’t have done all of it. But whatever you did is a record of you doing things you might once have avoided.\n\nIf your scores went up, notice what helped. If they stayed the same or dipped, that’s information, not failure. A hard week or a bad night can move a score. So can being more honest with yourself than you were on Day 1.\n\n**How to read your comparison:**\n\n1. Look at the overall picture first, then at each C.\n2. Treat small changes lightly. A shift of a few points may be noise.\n3. Ask which changes match what you’ve noticed in your daily life.\n4. Write down your own evidence: things you’ve done since you started that you wouldn’t have done before.\n\nPhase 4 is about discomfort tolerance: widening your comfort zone on purpose. Tomorrow you’ll build a ladder of uncomfortable steps. Today is a good day to choose the level you want to work at.",
+        "strengthNote": "Confidence that lasts isn’t built on feeling sure. It’s built on evidence: times you felt the fear or the sting and acted anyway.",
+        "researchNote": "Self-efficacy: Strong. The 4C model has Moderate, mostly correlational evidence, and the check in this app is inspired by it rather than a validated test. Read changes as a rough mirror, not a measurement.",
+        "frameworkIds": [
+          "self-efficacy",
+          "four-c"
+        ],
+        "sourceIds": [
+          "bandura-1977",
+          "clough-2002"
+        ]
+      },
+      "reflect": [
+        "What’s one thing you did since starting this journey that the person who began it wouldn’t have done?",
+        "Which of the four Cs has moved least, and what do you think is holding it back?"
+      ],
+      "act": {
+        "title": "Retake the 4C check",
+        "why": "Confidence grows most from seeing yourself do hard things. Today you take the time to look at what you’ve done.",
+        "levels": {
+          "easy": "Retake the check and read your comparison.",
+          "medium": "Retake the check, then write 3 things you’ve done since you started that you wouldn’t have done before.",
+          "hard": "Do the medium level, then choose your level for Phase 4 and name one uncomfortable thing you’d like to be able to do by Day 40. It can be the rung you aim for on tomorrow’s ladder."
+        },
+        "ifThenIdea": "If my scores disappoint me, then I’ll read my list of things I’ve done before deciding what they mean.",
+        "tool": "retest"
+      },
+      "checkinQuestion": "Which change, in your scores or in your life, are you proudest of at the halfway point?"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { FALLBACK_HELPLINES } from '../src/core/helplines.js';
 import { FALLBACK_UI } from '../src/core/i18n.js';
 import { VERSION } from '../src/core/version.js';
+import { checkPhase } from './lib/lessons.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const problems = [];
@@ -117,7 +118,78 @@ if (s) {
   for (const k of ['lowMood', 'lowMoodDays', 'windowDays', 'crisisRepeats', 'crisisWindowDays']) {
     if (!Number.isFinite(s.supportRules?.[k])) fail(`safety: supportRules.${k} must be a number`);
   }
-  for (const k of ['supportQuote', 'crisisTitle', 'crisisBody']) if (!s.messages?.[k]) fail(`safety: messages.${k} is missing`);
+  for (const k of ['supportQuote', 'crisisTitle', 'crisisBody', 'distressTitle', 'distressBody', 'lowMoodBody']) {
+    if (!s.messages?.[k]) fail(`safety: messages.${k} is missing`);
+  }
+  const ids = new Set();
+  for (const pat of s.patterns || []) {
+    if (!pat.id || ids.has(pat.id)) fail(`safety: duplicate or missing pattern id ${pat.id}`);
+    ids.add(pat.id);
+    if (!['crisis', 'distress'].includes(pat.level)) fail(`safety: pattern ${pat.id} level must be crisis or distress`);
+    try {
+      new RegExp(pat.regex, 'u');
+    } catch (e) {
+      fail(`safety: pattern ${pat.id} is not a valid regular expression (${e.message})`);
+    }
+  }
+  if (!(s.patterns || []).some((x) => x.level === 'crisis')) fail('safety: no crisis patterns');
+}
+
+// ---------- sources.json and frameworks.json ----------
+const src = await json('content/en/sources.json');
+const fw = await json('content/en/frameworks.json');
+const sourceIds = new Set();
+if (src) {
+  for (const x of src.sources || []) {
+    if (!/^[a-z0-9-]+$/.test(x.id || '') || sourceIds.has(x.id)) fail(`sources: duplicate or bad id ${x.id}`);
+    sourceIds.add(x.id);
+    if (!['article', 'book', 'chapter', 'classic'].includes(x.type)) fail(`sources: ${x.id} has unknown type ${x.type}`);
+    if (!x.authors || !x.title) fail(`sources: ${x.id} needs authors and a title`);
+    if (x.type === 'classic' ? x.year !== null : !Number.isInteger(x.year)) fail(`sources: ${x.id} year must be a number (null for classics)`);
+  }
+}
+if (fw) {
+  const ids = new Set();
+  const used = new Set();
+  for (const f of fw.frameworks || []) {
+    if (!/^[a-z0-9-]+$/.test(f.id || '') || ids.has(f.id)) fail(`frameworks: duplicate or bad id ${f.id}`);
+    ids.add(f.id);
+    if (!['foundation', 'supporting'].includes(f.group)) fail(`frameworks: ${f.id} group must be foundation or supporting`);
+    if (!['strong', 'moderate', 'emerging'].includes(f.evidence)) fail(`frameworks: ${f.id} evidence must be strong, moderate or emerging`);
+    for (const k of ['name', 'summary', 'evidenceNote']) if (!f[k]) fail(`frameworks: ${f.id} needs ${k}`);
+    if (!(f.sourceIds || []).length) fail(`frameworks: ${f.id} needs at least one source`);
+    for (const id of f.sourceIds || []) {
+      if (!sourceIds.has(id)) fail(`frameworks: ${f.id} cites unknown source ${id}`);
+      used.add(id);
+    }
+  }
+  for (const id of sourceIds) if (!used.has(id)) fail(`sources: ${id} isn't used by any framework`);
+}
+
+// ---------- emotions.json ----------
+const em = await json('content/en/emotions.json');
+if (em) {
+  const words = new Set();
+  for (const fam of em.families || []) {
+    if (!fam.id || !fam.name || !(fam.words || []).length) fail(`emotions: family ${fam.id} needs an id, a name and words`);
+    for (const w of fam.words || []) {
+      if (words.has(w.word)) fail(`emotions: "${w.word}" appears twice`);
+      words.add(w.word);
+      if (![1, 2, 3].includes(w.intensity)) fail(`emotions: "${w.word}" intensity must be 1, 2 or 3`);
+    }
+  }
+  for (const w of em.common || []) if (!words.has(w)) fail(`emotions: common word "${w}" isn't in any family`);
+}
+
+// ---------- lessons (phases/phase-1.json … phase-6.json) ----------
+if (src && fw) {
+  const seenIds = new Set();
+  for (let n = 1; n <= 6; n += 1) {
+    const data = await json(`content/en/phases/phase-${n}.json`);
+    if (!data) continue;
+    const r = checkPhase(data, n, { sources: src.sources, frameworks: fw.frameworks, seenIds });
+    r.problems.forEach(fail);
+  }
 }
 
 // ---------- ui.json ----------
@@ -131,6 +203,26 @@ if (ui) {
     for (const m of text.matchAll(/\bt\('([a-zA-Z0-9_.]+)'/g)) {
       if (lookup(ui, m[1]) === undefined) fail(`ui: ${f} uses missing key ${m[1]}`);
     }
+  }
+  // Keys the code builds from data, e.g. t(`levels.${level}`).
+  const dynamic = {
+    levels: ['easy', 'medium', 'hard'],
+    'today.steps': ['learn', 'reflect', 'act', 'checkin'],
+    'today.continue': ['reflect', 'act', 'checkin'],
+    'checkin.didIt': ['yes', 'partly', 'no'],
+    done: ['yes', 'partly', 'no'],
+    evidence: ['strong', 'moderate', 'emerging'],
+    'evidence.about': ['strong', 'moderate', 'emerging'],
+    'journal.kinds': ['reflection', 'free', 'expressive', 'letter'],
+    'journal.filters': ['all', 'reflection', 'free', 'letter'],
+    'journey.status': ['done', 'current', 'locked'],
+    'library.status': ['done', 'current', 'locked'],
+    'library.seg': ['lessons', 'research', 'feelings'],
+    'library.group': ['foundation', 'supporting'],
+    tabs: ['today', 'journal', 'library'],
+  };
+  for (const [prefix, keys] of Object.entries(dynamic)) {
+    for (const k of keys) if (lookup(ui, `${prefix}.${k}`) === undefined) fail(`ui: missing key ${prefix}.${k}`);
   }
   // The built-in fallback text matches ui.json.
   const flat = (obj, prefix = '') =>
@@ -175,4 +267,4 @@ if (problems.length) {
   console.error(`Content check failed (${problems.length}):\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log('Content check passed: assessment, helplines, safety, ui, service worker precache, privacy.');
+console.log('Content check passed: assessment, helplines, safety, sources, frameworks, emotions, lessons, ui, service worker precache, privacy.');

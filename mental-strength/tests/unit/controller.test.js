@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { Controller } from '../../src/controller.js';
 import { memoryAdapter } from '../../src/core/db.js';
 import { resumePath } from '../../src/core/onboarding.js';
-import { CONTENT_URL, fileFetch } from './helpers.js';
+import { CONTENT_URL, stubFetch as fileFetch } from './helpers.js';
 
 async function make(opts = {}) {
   const storage = opts.storage || memoryAdapter();
@@ -43,7 +43,11 @@ test('loads content and picks the country from the time zone', async () => {
 test('missing content is reported, and help still has numbers', async () => {
   const { c } = await make({ fetchImpl: async () => ({ ok: false, status: 503 }) });
   assert.equal(c.state.status, 'error');
-  assert.deepEqual(c.state.missing.sort(), ['assessment', 'safety', 'ui']);
+  assert.deepEqual(c.state.missing.sort(), [
+    'assessment', 'emotions', 'frameworks',
+    'phases/phase-1', 'phases/phase-2', 'phases/phase-3', 'phases/phase-4', 'phases/phase-5', 'phases/phase-6',
+    'safety', 'sources', 'ui',
+  ]);
   assert.equal(c.regionInfo.lines[0].phone.dial, '14416');
 });
 

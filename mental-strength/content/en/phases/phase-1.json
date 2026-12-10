@@ -1,0 +1,470 @@
+{
+  "phase": 1,
+  "title": "Awareness",
+  "goal": "See your patterns clearly before trying to change them.",
+  "intro": "Welcome to Phase 1: Awareness. Over the next 10 days, you’ll learn what mental strength really means, take your reactions apart, map what sets you off, meet your inner critic and spot the thinking traps your mind falls into under stress. You’ll also check your foundations: habits, sleep and movement. This phase comes first because you can’t change what you can’t see. There’s nothing to fix yet. Your job is to notice, write things down and stay curious. On Day 10, you’ll look back at your notes and sketch your patterns.",
+  "outro": "Phase 1 is complete. You can now take a reaction apart, name your triggers and thinking traps, and answer your inner critic in a coach’s voice. You’ve also made plans to keep showing up. This clear view of your patterns is the foundation for everything that follows. Next comes Phase 2: Emotional control, where you’ll learn tools to steady yourself in the moment: naming feelings, breathing, pausing, rethinking and unhooking from sticky thoughts.",
+  "days": [
+    {
+      "day": 1,
+      "id": "what-mental-strength-really-is",
+      "title": "What mental strength really is",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "mental strength",
+        "emotions",
+        "reappraisal",
+        "suppression",
+        "4c model",
+        "letter"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Mental strength means feeling your emotions fully, then choosing what you do.",
+        "body": "Welcome to Day 1. Maybe you’re here because criticism stays with you for days, or because pressure knocks you off balance more than you’d like. Maybe you simply want to feel steadier. Whatever brought you here, you’re in the right place.\n\nLet’s start by being clear about what mental strength is, because it’s often misunderstood. It isn’t pushing feelings down, pretending not to care or never getting upset. In this app, mental strength means:\n\n- feeling your emotions fully, without being controlled by them\n- not taking criticism, rejection or other people’s opinions personally\n- staying steady under pressure, and recovering quickly from setbacks\n- acting on your values, even when it’s uncomfortable\n\nWhy not just bottle things up? Research on two everyday habits helps answer that. Some people tend to hide or push down what they feel. Others tend to rethink the situation: they look at it from another angle, which changes how they feel about it. People who habitually rethink situations, rather than bottling up their feelings, tend to report better wellbeing and relationships (Gross & John, 2003). So the goal isn’t to feel less. It’s to handle what you feel well.\n\nThis journey is also built on the 4C model of mental toughness (Clough et al., 2002). It describes four linked qualities:\n\n- **Control:** staying steady, and feeling you can influence your life\n- **Commitment:** following through\n- **Challenge:** seeing difficulty as a chance to grow\n- **Confidence:** believing in your abilities, and standing your ground\n\nOver the next 60 days, you’ll practise all four, a little at a time. Each day you’ll learn one idea, reflect on it and choose a real-world challenge at an easy, medium or hard level. In the evening, you’ll check in. If you miss a day, you simply pick up where you left off.\n\nToday’s challenge is a letter to your Day-60 self. It stays sealed until the last day of the journey, when you’ll open it and see what has changed.",
+        "strengthNote": "Strength isn’t feeling nothing. It’s feeling what you feel, fully, and still choosing what you do next.",
+        "researchNote": "Gross & John (2003) found a link between these habits and wellbeing; it doesn’t show cause and effect. The 4C model is widely used, but most of its research is correlational, so it’s tagged Moderate.",
+        "frameworkIds": [
+          "reappraisal",
+          "four-c"
+        ],
+        "sourceIds": [
+          "gross-2003",
+          "clough-2002"
+        ]
+      },
+      "reflect": [
+        "Think of a recent moment that knocked you off balance. What happened, and what did you do next?",
+        "Which part of today’s definition of mental strength feels furthest from how you are now? Why?"
+      ],
+      "act": {
+        "title": "Write to your Day-60 self",
+        "why": "Putting your reasons into words makes them clearer. On Day 60 you’ll open the letter and see how far you’ve come.",
+        "levels": {
+          "easy": "Write three sentences: why you’re starting, and what you hope will be different by Day 60.",
+          "medium": "Also describe one situation that knocks you off balance now, and how you’d like to handle it by Day 60.",
+          "hard": "Also describe someone you admire for their steadiness, and exactly what they do differently."
+        },
+        "ifThenIdea": "If I keep putting the letter off, then I’ll write one honest sentence before bed and build from there.",
+        "tool": "letter"
+      },
+      "checkinQuestion": "How did it feel to write to your future self?"
+    },
+    {
+      "day": 2,
+      "id": "anatomy-of-a-reaction",
+      "title": "Anatomy of a reaction",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "reactions",
+        "thoughts",
+        "feelings",
+        "body",
+        "cbt",
+        "self-awareness"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Every reaction has five linked parts. Pulling them apart shows you where you can step in.",
+        "body": "Say you message a friend and see that they’ve read it, but there’s no reply. A few minutes later, your stomach tightens. A thought arrives: “They’re annoyed with me.” You feel anxious, and you send a second message to smooth things over.\n\nIt feels like one big reaction. In fact, it has five linked parts:\n\n1. **Situation:** your message was read, with no reply yet.\n2. **Thoughts:** “They’re annoyed with me.”\n3. **Feelings:** anxious, a little hurt.\n4. **Body sensations:** a tight stomach.\n5. **Actions:** sending a second message.\n\nThis is the five-part model used in cognitive behavioural therapy, or CBT (Greenberger & Padesky, 2015). It starts from the idea that these parts all feed each other. An anxious thought tightens your stomach. A tight stomach feels like a sign that something really is wrong. That pushes you to act, and the action can set off new thoughts.\n\nPulling the parts apart is the first step to changing any one of them. When everything is tangled together, a reaction feels like something that just happens to you. Once you can see the parts, you have more places to step in: a thought to check, a breath to slow, an action to choose.\n\nYou don’t need to change anything yet. Today is about seeing clearly.\n\n**How to do it:**\n\n1. Pick one moment when you reacted, big or small.\n2. Write the situation as plain facts, the way a camera would record it.\n3. Note what went through your mind, word for word if you can.\n4. Name what you felt, in a word or two.\n5. Note what your body did: heat, tension, a racing heart, a heavy feeling.\n6. Write what you did, or what you felt the urge to do.\n\nLike any skill, this takes practice. Start with small, everyday reactions before you try the big ones.",
+        "strengthNote": "Strength starts with seeing clearly. When you can tell a thought from a feeling, and a feeling from an action, you can choose your response.",
+        "frameworkIds": [
+          "cbt"
+        ],
+        "sourceIds": [
+          "greenberger-2015"
+        ]
+      },
+      "reflect": [
+        "Think of a reaction this week that surprised you, or that you later regretted. Which of the five parts was loudest?",
+        "Which part do you usually notice first: the thought, the feeling, the body or the action?"
+      ],
+      "act": {
+        "title": "Break reactions into five parts",
+        "why": "Seeing the parts separately turns one overwhelming reaction into smaller pieces you can work with.",
+        "levels": {
+          "easy": "Break down one reaction from today, of any size, into its five parts.",
+          "medium": "Break down two reactions, including one that involved another person.",
+          "hard": "Break down three reactions, and note which part came first each time."
+        },
+        "ifThenIdea": "If I notice a strong reaction today, then I’ll jot down its five parts before bed.",
+        "tool": "journal"
+      },
+      "checkinQuestion": "Which of the five parts was easiest to spot today, and which was hardest?"
+    },
+    {
+      "day": 3,
+      "id": "map-your-triggers",
+      "title": "Map your triggers",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "triggers",
+        "patterns",
+        "self-monitoring",
+        "cbt",
+        "hunger",
+        "tiredness"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Strong reactions often follow predictable triggers. A pattern you can see is a pattern you can plan for.",
+        "body": "Maybe one relative can unsettle you with a single question about your job or your marriage. Maybe you snap far more easily at the end of a long day than in the morning. Maybe a certain kind of email makes your heart sink before you’ve even opened it.\n\nThese are triggers, and strong reactions often follow predictable ones:\n\n- **People:** a particular colleague, parent or friend.\n- **Topics:** money, your looks, your career, how you raise your children.\n- **Times of day:** late evening, Monday morning, the hour before a deadline.\n- **Body states:** hunger, tiredness, feeling unwell.\n\nHaving triggers isn’t a weakness. They’re clues about what matters to you, and about when you’re running low.\n\nSpotting them takes self-monitoring: writing down what happened, when, and how you reacted, so that patterns can show up. Self-monitoring is a core skill in cognitive behavioural therapy, because a pattern you can see is a pattern you can plan for (J. S. Beck, 2020). If you know that Sunday evening calls with family tend to leave you tense, you can prepare, pick a better time or make sure you’ve eaten first.\n\nThe aim isn’t to avoid every trigger. Many can’t be avoided, and some are worth facing. The aim is to see them coming, so they stop catching you off guard.\n\n**How to do it:**\n\n1. Think back over the last week or two.\n2. Write down a moment when you felt hurt, angry or anxious.\n3. Note what set it off: who was there, what was said, the time of day and how your body was doing.\n4. Rate how strong the reaction was, from 1 to 10.\n5. Repeat for a few more moments, then look for what they have in common.\n\nBe curious rather than critical. You’re collecting information, not building a case against yourself.",
+        "strengthNote": "It’s hard to stay steady under pressure you don’t see coming. Knowing your triggers lets you meet them with a plan instead of by surprise.",
+        "frameworkIds": [
+          "cbt"
+        ],
+        "sourceIds": [
+          "beck-2020"
+        ]
+      },
+      "reflect": [
+        "Which person, topic or time of day knocks you off balance most easily? What do you think gives it so much power?",
+        "How do you react differently when you’re hungry or tired?"
+      ],
+      "act": {
+        "title": "Build your trigger map",
+        "why": "Writing triggers down turns a blur of bad moments into a pattern you can prepare for.",
+        "levels": {
+          "easy": "List 3 recent moments when you felt hurt, angry or anxious, and what set each one off.",
+          "medium": "Also group them into people, situations and body states, and rate each one from 1 to 10.",
+          "hard": "Also find the trigger that repeats most, and predict when it will next show up."
+        },
+        "ifThenIdea": "If I feel a sudden jolt of anger or anxiety today, then I’ll note the time, the place and what set it off.",
+        "tool": "journal"
+      },
+      "checkinQuestion": "Did you notice a trigger as it happened today, or only afterwards?"
+    },
+    {
+      "day": 4,
+      "id": "critic-or-coach",
+      "title": "Critic or coach? Your inner voice",
+      "pillars": [
+        "confidence"
+      ],
+      "topics": [
+        "inner critic",
+        "self-talk",
+        "self-compassion",
+        "kindness",
+        "mistakes"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Talk to yourself the way a good coach would: honest, specific and kind.",
+        "body": "You send an email with a mistake in it, and a voice in your head says: “So careless. You always do this.” If you have an inner critic like that, it’s probably harsher than anything you’d say to a friend.\n\nYou might worry that, without that harsh voice, you’d stop trying. The research on self-compassion suggests otherwise.\n\nSelf-compassion means treating yourself the way you’d treat a good friend who’s struggling (Neff, 2003). It has three parts:\n\n- kindness instead of harsh self-judgment\n- remembering that everyone struggles, so you’re not alone\n- noticing pain without drowning in it\n\nSelf-compassion is consistently linked with less anxiety, depression and stress (MacBeth & Gumley, 2012). Most of that evidence is correlational, so it shows a link rather than cause and effect. And it isn’t letting yourself off the hook. In one set of experiments, self-compassion made people more motivated to improve after a failure (Breines & Chen, 2012).\n\nThink of the difference between a critic and a good coach. Both notice when something goes wrong. The critic attacks who you are: “You’re hopeless at presentations.” The coach talks about what happened and what to do next: “That didn’t go the way you wanted. You rushed the middle part. Practise it out loud twice before the next one.”\n\nThe coach is honest, specific and kind. That’s the voice worth practising.\n\n**How to do it:**\n\n1. Catch the critic’s exact words, and write them down.\n2. Ask: “Would I say this to a friend who’d made the same mistake?”\n3. Rewrite it as a good coach would: honest about what happened, specific about what to do next, kind in tone.\n4. Read the new version once, slowly.\n\nThe critic may keep showing up. You don’t have to silence it. You just don’t have to let it have the last word.",
+        "strengthNote": "Strength isn’t beating yourself up until you improve. It’s being honest about your mistakes without attacking who you are.",
+        "frameworkIds": [
+          "self-compassion"
+        ],
+        "sourceIds": [
+          "neff-2003",
+          "macbeth-2012",
+          "breines-2012"
+        ]
+      },
+      "reflect": [
+        "When is your inner critic loudest: after mistakes, before big moments, or when you compare yourself with others?",
+        "How would you talk to a friend who had made the mistake you’re hardest on yourself about?"
+      ],
+      "act": {
+        "title": "Audit your self-talk",
+        "why": "You can’t change a voice you haven’t heard clearly. Writing it down and answering it lets you practise a kinder, more useful one.",
+        "levels": {
+          "easy": "Write down, word for word, one thing your inner critic said today.",
+          "medium": "Also rewrite it the way a good coach would say it: honest, specific and kind.",
+          "hard": "Catch the critic 3 times today, and answer each time in the coach’s voice."
+        },
+        "ifThenIdea": "If I hear myself think “I’m so stupid”, then I’ll ask what a good coach would say instead.",
+        "tool": "journal"
+      },
+      "checkinQuestion": "When you answered your critic in a coach’s voice, what changed, if anything?"
+    },
+    {
+      "day": 5,
+      "id": "make-it-automatic",
+      "title": "Make it automatic: if-then plans",
+      "pillars": [
+        "commitment"
+      ],
+      "topics": [
+        "habits",
+        "if-then",
+        "planning",
+        "follow-through",
+        "streaks",
+        "consistency"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Link a situation to an action in advance, and you’re much more likely to follow through.",
+        "body": "Most of us have started something with real enthusiasm: a morning walk, a journal, a new course. Then a busy week arrives, and the plan quietly disappears. That isn’t a character flaw. Good intentions alone often aren’t enough.\n\nOne simple tool helps close the gap: the if-then plan. Instead of “I’ll practise more”, you decide in advance: “If [situation], then I will [action].” For example: “If I’ve finished my morning tea, then I’ll open today’s lesson.”\n\nPlans like this make people much more likely to follow through than intentions alone (Gollwitzer, 1999; Gollwitzer & Sheeran, 2006). They link a cue to a response in advance, so you don’t have to decide in the moment, when you’re tired or distracted.\n\nRepetition then turns the plan into a habit. In a real-world study of people building new habits, the median time for a habit to feel automatic was about 66 days, with a wide range between people, from 18 to 254 days. Missing a single day didn’t materially affect the process (Lally et al., 2010).\n\nTwo lessons follow. First, if this practice still takes effort on some days, that’s normal: habits form at different speeds for different people. Second, one missed day doesn’t undo your progress. That’s why this app has streak freezes. If you miss a day, a freeze covers it, and you pick up where you left off.\n\n**How to do it:**\n\n1. Pick a cue that already happens every day: a time, a place, or something you always do, such as making tea or locking the door.\n2. Pick one small, specific action.\n3. Write it as “If [cue], then I’ll [action].”\n4. Think of your likeliest obstacle, and make a plan for that too: “If I’m exhausted, then I’ll just read the lesson and pick the Easy level.”\n\nKeep your plans small enough to do on a bad day. A small plan you follow beats a perfect one you don’t.",
+        "strengthNote": "Commitment isn’t relying on willpower every day. It’s deciding in advance, so you keep showing up even when you don’t feel like it.",
+        "researchNote": "If-then plans: Strong, backed by many experiments and a large meta-analysis. The habit timings come from one real-world study with a fairly small group of people, so they’re Moderate.",
+        "frameworkIds": [
+          "if-then-plans",
+          "habit-formation"
+        ],
+        "sourceIds": [
+          "gollwitzer-1999",
+          "gollwitzer-2006",
+          "lally-2010"
+        ]
+      },
+      "reflect": [
+        "Think of a good habit that faded in the past. What got in the way?",
+        "Where in your day is there a natural slot for this practice?"
+      ],
+      "act": {
+        "title": "Plan your daily practice",
+        "why": "Linking the practice to a cue you already have means you don’t have to rely on remembering or on willpower.",
+        "levels": {
+          "easy": "Write one if-then plan for when you’ll do the daily lesson.",
+          "medium": "Also write one for the evening check-in, and set your reminders.",
+          "hard": "Also write one for your likeliest obstacle, for example: “If I’m exhausted, then I’ll just read the lesson and pick the Easy level.”"
+        },
+        "ifThenIdea": "If I’ve finished my morning tea, then I’ll open today’s lesson.",
+        "tool": "plan",
+        "planKind": "if-then"
+      },
+      "checkinQuestion": "Did your if-then plan kick in today? What helped, or what got in the way?"
+    },
+    {
+      "day": 6,
+      "id": "the-4cs-in-your-life",
+      "title": "The 4Cs in your life",
+      "pillars": [
+        "control",
+        "commitment",
+        "challenge",
+        "confidence"
+      ],
+      "topics": [
+        "4c model",
+        "control",
+        "commitment",
+        "challenge",
+        "confidence",
+        "hardiness"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Control, commitment, challenge and confidence are skills you can practise, not fixed traits.",
+        "body": "Think about a time you handled a hard week better than you expected. Maybe you kept your head when plans changed at the last minute. Maybe you kept going when you wanted to quit, treated a problem as something to solve, or spoke up for yourself when it mattered.\n\nEach of those is one of the 4Cs.\n\nThe model grew out of research on “hardiness”, which looked at three qualities: commitment, control and challenge (Kobasa, 1979). Confidence was added later (Clough et al., 2002; Strycharczyk & Clough, 2015). Together, they describe mental toughness as four linked qualities:\n\n- **Control:** staying steady, and feeling you can influence your life.\n- **Commitment:** following through.\n- **Challenge:** seeing difficulty as a chance to grow.\n- **Confidence:** believing in your abilities, and standing your ground.\n\nThe most useful part of the model is this: each C is a set of skills you can practise, not a fixed trait that you either have or don’t. You don’t need to become a different person. You need practice.\n\nIt’s worth being honest about the evidence. The 4C model is widely used in sport, education and work, but most of the research behind it is correlational, and researchers still debate how best to measure it. The check you took at the start is inspired by the model. It isn’t the official questionnaire or a validated test, so treat your scores as a mirror, not a verdict. They move with your mood and your week.\n\n**How to spot the 4Cs today:**\n\n- **Control:** a moment you stayed steady, or wished you had.\n- **Commitment:** something you followed through on, or let slide.\n- **Challenge:** a problem you faced, or one you avoided.\n- **Confidence:** a moment you backed yourself, or held back.\n\nNotice without judging. A moment when you wished you’d done better is as useful as one when you did well. It shows you where to practise.",
+        "strengthNote": "Mental strength isn’t something you either have or don’t. It’s four sets of skills, and you can build each one with small, repeated actions.",
+        "frameworkIds": [
+          "four-c"
+        ],
+        "sourceIds": [
+          "kobasa-1979",
+          "clough-2002",
+          "strycharczyk-2015"
+        ]
+      },
+      "reflect": [
+        "Which of the four Cs comes most naturally to you? Where do you think you learned it?",
+        "If one C grew stronger over the coming weeks, which would make the biggest difference to your life? What would change?"
+      ],
+      "act": {
+        "title": "Spot the 4Cs",
+        "why": "Seeing the 4Cs in ordinary moments turns them from labels into skills you can practise.",
+        "levels": {
+          "easy": "Look at your baseline results, and pick the pillar you most want to grow.",
+          "medium": "Notice one moment today for each C: where you showed it, or where you wished you had.",
+          "hard": "Choose one small action for your lowest C, and do it today."
+        },
+        "ifThenIdea": "If I catch myself avoiding something hard today, then I’ll ask which C would help, and take one small step.",
+        "tool": "results"
+      },
+      "checkinQuestion": "Which C showed up most for you today?"
+    },
+    {
+      "day": 7,
+      "id": "thinking-traps",
+      "title": "Thinking traps",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "thinking traps",
+        "thoughts",
+        "mind-reading",
+        "catastrophising",
+        "cbt",
+        "thought record"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Under stress, the mind takes shortcuts. Naming the trap loosens its grip.",
+        "body": "Your manager messages: “Can we talk tomorrow?” By bedtime, you’ve imagined a warning, losing your job and an awkward conversation with your family. Nothing has actually happened yet.\n\nUnder stress, the mind takes shortcuts. They’re fast, but they often lead somewhere unhelpful. In cognitive behavioural therapy, these shortcuts are often called thinking traps. Here are five common ones:\n\n- **Mind-reading:** assuming you know what others think. “They think I’m useless.”\n- **Catastrophising:** jumping to the worst possible outcome. “This mistake will ruin everything.”\n- **All-or-nothing thinking:** seeing things as total success or total failure. “If it isn’t perfect, it’s a disaster.”\n- **Taking things personally:** assuming other people’s moods or actions are about you. “She didn’t smile, so I must have upset her.”\n- **“Should” statements:** rigid rules for yourself or others. “I should never feel nervous.”\n\nNaming the trap loosens its grip (Beck, 1976; Burns, 1980). When you can say “That’s mind-reading”, the thought becomes something you can look at, rather than something you simply believe.\n\nNaming a trap doesn’t mean the thought is wrong. Sometimes the news really is bad. It means the thought deserves checking before you act on it. The Thought Record in the app walks you through that: the situation, your feelings, the thought, the trap, the evidence for and against, and a more balanced thought.\n\n**How to do it:**\n\n1. Notice a sudden shift in how you feel.\n2. Ask: “What was just going through my mind?”\n3. Write the thought down, word for word.\n4. Ask which trap it fits, if any.\n5. Ask: “What’s the evidence for this, and against it?”\n\nYou’ll probably notice one or two traps that turn up for you again and again. Those are the ones worth knowing well.",
+        "strengthNote": "Not taking things personally starts here. When you can spot a thinking trap, you can choose not to act on it, however convincing it feels.",
+        "frameworkIds": [
+          "cbt"
+        ],
+        "sourceIds": [
+          "beck-1976",
+          "burns-1980"
+        ]
+      },
+      "reflect": [
+        "Which thinking trap do you fall into most often? Write down a recent example.",
+        "What does that trap usually lead you to do?"
+      ],
+      "act": {
+        "title": "Catch thinking traps",
+        "why": "A thought you’ve named is easier to question than one you simply believe.",
+        "levels": {
+          "easy": "Spot one thinking trap in your thinking today.",
+          "medium": "Spot three, and name the type of each.",
+          "hard": "Do a full Thought Record on the strongest one."
+        },
+        "ifThenIdea": "If I catch myself thinking “they think I’m…”, then I’ll ask: “What do I actually know?”",
+        "tool": "thought-record"
+      },
+      "checkinQuestion": "Which thinking trap showed up most for you today?"
+    },
+    {
+      "day": 8,
+      "id": "body-first",
+      "title": "Body first: sleep, movement, breath",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "sleep",
+        "exercise",
+        "movement",
+        "body",
+        "mood",
+        "breath"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Your body sets the volume on your emotions. Look after sleep and movement first.",
+        "body": "You’ve probably noticed that the same small problem feels different depending on how you slept. A late reply from a friend is nothing after a good night. After a short, broken one, it can feel like rejection.\n\nThat isn’t your imagination. Your body sets the volume on your emotions.\n\nSleep comes first. After a night without sleep, the brain’s alarm system reacts more strongly to upsetting images (Yoo et al., 2007). A review of more than 50 years of experiments found that losing sleep reduces positive emotion and raises anxiety (Palmer et al., 2024). Adults are advised to sleep 7 or more hours a night on a regular basis (Watson et al., 2015).\n\nMovement matters too. Regular exercise reliably eases symptoms of depression and anxiety (Singh et al., 2023). Start where you are, within your health limits.\n\nBreath is the third lever. You’ll practise using it on Day 13.\n\nNone of this means you can control everything. New parents, shift workers, carers and people with health conditions often can’t choose how much they sleep. The point is to notice. After a short night, expect to be more reactive, and give yourself more room: “I’m tired, so this may feel bigger than it is.” It’s a reminder to treat a tired reaction as information, not the truth.\n\n**How to do it:**\n\n1. From today, your evening check-in can include last night’s sleep and whether you moved.\n2. Over the next few days, look for links between your sleep, your movement and your mood.\n3. After a short night, put off hard conversations and big decisions where you can.\n4. Pick one small change to start with: a regular bedtime, or a short walk.",
+        "strengthNote": "Steadiness isn’t only in your head. Looking after your body is part of how you stay steady under pressure and recover from hard days.",
+        "researchNote": "Sleep and exercise findings: Strong. The 7-hour guidance is an expert consensus for healthy adults.",
+        "frameworkIds": [
+          "sleep",
+          "exercise"
+        ],
+        "sourceIds": [
+          "yoo-2007",
+          "palmer-2024",
+          "watson-2015",
+          "singh-2023"
+        ]
+      },
+      "reflect": [
+        "When you’re short of sleep, how do you react differently to small problems?",
+        "What usually gets in the way of sleep or movement for you?"
+      ],
+      "act": {
+        "title": "Check your foundations",
+        "why": "Seeing your sleep and movement next to your mood shows you when your body, not the situation, is turning the volume up.",
+        "levels": {
+          "easy": "Log last night’s sleep and today’s movement in your evening check-in.",
+          "medium": "Also take a 10-minute brisk walk, within your health limits. If you have a health condition, keep it gentle or skip it.",
+          "hard": "Do both, keeping the walk within your health limits, and set a bedtime for the next 7 nights that allows 7 or more hours of sleep."
+        },
+        "ifThenIdea": "If my bedtime alarm goes off, then I’ll put my phone away and start winding down."
+      },
+      "checkinQuestion": "How did last night’s sleep seem to affect your mood today?"
+    },
+    {
+      "day": 9,
+      "id": "write-it-out",
+      "title": "Write it out",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "writing",
+        "journal",
+        "expressive writing",
+        "stress",
+        "feelings"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Writing freely about a stress, on a few days, can help you make sense of it.",
+        "body": "Some worries go round and round in your head for days. You replay the argument, rehearse what you should have said, and still feel stuck. Writing it down is one way to get it out of your head and onto the page.\n\nExpressive writing means writing freely about something stressful, just for yourself. You don’t worry about spelling, grammar or style, and no one else reads it.\n\nThe idea comes from a well-known study. Students wrote for 15 minutes on 4 days in a row. Those who wrote about both the facts of an upsetting experience and their feelings about it made fewer visits to the health centre in the months that followed (Pennebaker & Beall, 1986).\n\nMany studies have tested it since. Across them, the average benefit is small, and it varies a lot between people (Frattaroli, 2006). So treat it as an experiment, not a fix. Writing about a stress for 15–20 minutes, on a few days, can modestly improve wellbeing.\n\nIf you try it, include both parts, as those students did: what happened, and how you feel about it.\n\n**How to do it:**\n\n1. Find a private, quiet spot, and set a timer.\n2. Choose something that’s bothering you. It doesn’t have to be the hardest thing in your life; something from this week is fine.\n3. Write about what happened and how you feel about it. Keep going until the timer ends.\n4. Don’t edit or reread as you go.\n5. When you finish, take a moment before moving on: a short walk, a glass of water or a few slow breaths.\n\nIf it starts to feel overwhelming, stop, and switch to something lighter. If it brings up something you can’t handle alone, tap SOS and use Get help. Your journal is private and stays on your device.",
+        "strengthNote": "Feeling things fully includes giving them somewhere to go. Writing lets you face a stress at your own pace, on your own terms.",
+        "researchNote": "Moderate: the average benefit is small, and it varies a lot between people and studies. Treat it as an experiment.",
+        "frameworkIds": [
+          "expressive-writing"
+        ],
+        "sourceIds": [
+          "pennebaker-1986",
+          "frattaroli-2006"
+        ]
+      },
+      "reflect": [
+        "What has been taking up the most space in your head this week?",
+        "What makes it hard for you to talk or write about difficult things?"
+      ],
+      "act": {
+        "title": "Try expressive writing",
+        "why": "Writing about what happened and how you feel can help you make sense of a stress, instead of carrying it around in your head.",
+        "levels": {
+          "easy": "Write for 5 minutes about what’s bothering you this week.",
+          "medium": "Write for 15 minutes about a stress you haven’t talked about.",
+          "hard": "Write for 15 minutes today, and again on each of the next two days."
+        },
+        "ifThenIdea": "If the same worry keeps going round in my head tonight, then I’ll write about it for 5 minutes.",
+        "tool": "journal",
+        "safety": "Stop if it feels overwhelming, and switch to something lighter. If writing brings up something you can’t handle alone, tap SOS and use Get help."
+      },
+      "checkinQuestion": "How did you feel straight after writing, and how do you feel now?"
+    },
+    {
+      "day": 10,
+      "id": "review-your-pattern-profile",
+      "title": "Review: your pattern profile",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "review",
+        "patterns",
+        "triggers",
+        "thinking traps",
+        "memory"
+      ],
+      "kind": "review",
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Recalling what you’ve learned makes it stick better than re-reading it.",
+        "body": "On Day 1, you wrote a letter to your Day-60 self. Since then, you’ve taken reactions apart, mapped your triggers, met your inner critic, made if-then plans, looked at the 4Cs, caught thinking traps, checked your sleep and movement, and tried writing things out.\n\nThat’s a lot. Today is about making it stick.\n\nA finding from learning research helps here: recalling what you’ve learned makes it stick better than re-reading it. In experiments, students who practised recalling a passage remembered more of it days later than students who re-read it (Roediger & Karpicke, 2006).\n\nSo start with your memory, not your notes. Before you open today’s look back, take a minute to answer these from memory:\n\n- What sets me off most often?\n- Which thinking traps do I fall into?\n- What does my inner critic say?\n- How do sleep and tiredness change my reactions?\n\nThen open the look back. The app shows you your own notes from Days 1–9: your reflections, your check-ins, the feelings you named and the challenges you chose. Read them with curiosity, the way a good coach would read a player’s notes.\n\nUse what you find to sketch your pattern profile: a few sentences on how you tend to react under pressure. For example: “My biggest trigger is criticism at work, especially when I’m tired. I tend to mind-read and assume the worst. My critic says I’m not good enough. Writing things down helps me calm down.”\n\nYou’re not looking for faults. Patterns are just information, and a pattern you can name is one you can plan for. Phase 2 gives you tools for exactly that.",
+        "strengthNote": "Steadiness grows from knowing yourself. When you know your patterns, you can meet pressure with a plan instead of being caught off guard.",
+        "frameworkIds": [
+          "retrieval-practice"
+        ],
+        "sourceIds": [
+          "roediger-2006"
+        ]
+      },
+      "reflect": [
+        "Without looking back, what are the three most useful things you’ve learned about yourself so far?",
+        "What are you most proud of from this phase, however small?"
+      ],
+      "act": {
+        "title": "Sketch your pattern profile",
+        "why": "Recalling first, then checking your notes, helps the lessons stick. And a pattern you can name is one you can plan for.",
+        "levels": {
+          "easy": "From memory, write one thing you’ve learned about yourself so far. Then read your look back, and note one insight that stands out.",
+          "medium": "Also name the one pattern you most want to change, and why.",
+          "hard": "Also write an if-then plan for the next time that pattern shows up."
+        },
+        "ifThenIdea": "If I notice myself mind-reading in a meeting, then I’ll ask: “What do I actually know?”",
+        "tool": "review"
+      },
+      "checkinQuestion": "Which pattern do you most want to work on in Phase 2?"
+    }
+  ]
+}

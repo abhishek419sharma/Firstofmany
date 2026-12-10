@@ -44,6 +44,8 @@
     window.addEventListener('hashchange', route);
     document.addEventListener('ms:ready', (e) => console.log('ms:ready', e.detail));
     document.addEventListener('ms:navigate', (e) => console.log('ms:navigate', e.detail.path));
+    // Fires once per completed day, with the day number only. Nothing the person wrote is included.
+    document.addEventListener('ms:day-complete', (e) => console.log('ms:day-complete', e.detail.day));
     route();
   </script>
 </body>

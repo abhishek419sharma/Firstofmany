@@ -1,0 +1,462 @@
+{
+  "phase": 2,
+  "title": "Emotional control",
+  "goal": "Feel it fully, then choose your response. Name it, breathe, pause, rethink, unhook.",
+  "intro": "Welcome to Phase 2: Emotional control. Now that you can see your patterns, you’ll build tools for the moments when feelings run high: naming what you feel, slowing your breath, pausing before you act, rethinking your first story, unhooking from harsh thoughts, making room for discomfort and cooling anger. None of this is about pushing feelings away. The aim is to feel them fully, then choose your response. This phase comes before you face criticism and rejection in Phase 3, because you need a steady base first. On Day 20, you’ll gather your favourite tools into an SOS plan.",
+  "outro": "Phase 2 is complete. You now have tools for hard moments: name it, breathe, pause, rethink, unhook, make room and step back. Your SOS plan keeps them one tap away. Feelings will still come, sometimes strongly. The difference is that you have more choice about what happens next. Next comes Phase 3: Thick skin, where you’ll use these tools as you face criticism and rejection, and practise not taking them personally.",
+  "days": [
+    {
+      "day": 11,
+      "id": "name-it-to-tame-it",
+      "title": "Name it to tame it",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "emotions",
+        "affect labelling",
+        "naming feelings",
+        "anxiety"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Putting a feeling into words turns its volume down.",
+        "body": "When a feeling hits hard, most of us do one of two things: push it away, or act on it straight away. There’s a third option that sounds too simple to work: name it.\n\nIn brain-imaging studies, people looked at photos of faces showing strong emotions. When they picked a word for the emotion (“angry”, “scared”), the amygdala reacted less than when they simply matched the face to another face with the same expression. The amygdala is part of the brain’s alarm system (Lieberman et al., 2007).\n\nIt helps outside the scanner too. People who were afraid of spiders described their feelings out loud while approaching one. A week later, their bodies reacted less to a spider than the bodies of people who had tried to talk themselves out of the fear or to distract themselves (Kircanski et al., 2012).\n\nThis is called affect labelling. A review of the research describes it as a form of “implicit” emotion regulation (Torre & Lieberman, 2018): you aren’t trying to change the feeling, only to describe it.\n\nLabelling doesn’t delete the feeling. It turns the volume down enough for you to choose what to do next.\n\n**How to do it:**\n\n1. Pause.\n2. Say or write “I’m feeling…”, and finish the sentence.\n3. Be as specific as you can: “let down” rather than just “bad”.\n4. Notice the intensity, from 1 to 10.\n\nYou can do it silently in a meeting, out loud with someone you trust, or with the feeling words in your evening check-in. In the next lesson, you’ll work on finding more precise words.",
+        "strengthNote": "Strength isn’t not feeling anxious. It’s knowing you’re anxious and choosing your next step anyway.",
+        "researchNote": "Most of the evidence comes from lab studies, so treat this as a useful habit to test.",
+        "frameworkIds": [
+          "affect-labelling"
+        ],
+        "sourceIds": [
+          "lieberman-2007",
+          "kircanski-2012",
+          "torre-2018"
+        ]
+      },
+      "reflect": [
+        "When did you last say “I’m fine” when you weren’t? What were you actually feeling?",
+        "Which feelings are hardest for you to name, even to yourself? Why do you think that is?"
+      ],
+      "act": {
+        "title": "Label your feelings",
+        "why": "Naming a feeling gives you a moment to choose.",
+        "levels": {
+          "easy": "Once today, when something stirs you, say or write “I’m feeling ___”.",
+          "medium": "Three times today, rating each feeling’s intensity from 1 to 10.",
+          "hard": "Five times, including once out loud in a conversation: “I’m feeling a bit frustrated. Give me a second.”"
+        },
+        "ifThenIdea": "If I notice my jaw or shoulders tighten, then I’ll name what I’m feeling.",
+        "tool": "emotions"
+      },
+      "checkinQuestion": "Did naming a feeling change its intensity at all?"
+    },
+    {
+      "day": 12,
+      "id": "beyond-fine-and-stressed",
+      "title": "Beyond “fine” and “stressed”",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "emotions",
+        "feeling words",
+        "vocabulary",
+        "emotional granularity"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "The more precisely you can name a feeling, the more ways you have to handle it.",
+        "body": "“How are you?” “Fine.” “How’s work?” “Stressful.” It’s easy to get through whole weeks with a handful of feeling words, most of them vague.\n\nBut “stressed” can mean very different things. You might be overwhelmed by too much work, worried about letting someone down, resentful about doing more than your share, or nervous about something new. Each of those points to a different need. Overwhelm might call for help with priorities. Resentment might call for a conversation. Nerves might call for preparation.\n\nThis skill is called emotional granularity. People who can tell their feelings apart precisely, such as irritated versus disappointed versus embarrassed, use more ways of regulating strong emotions (Barrett et al., 2001; Kashdan et al., 2015). A precise word gives you more precise information about what you need.\n\nThere’s an honest caveat. Much of this evidence is correlational or comes from diary studies, so it isn’t yet clear how much practising feeling words helps on its own. But it costs little, and it builds on the last lesson’s skill of naming what you feel.\n\n**How to do it:**\n\n1. When you notice a feeling, ask: “What exactly is this?”\n2. Try two or three words, and pick the one that fits best.\n3. Check the strength: annoyed or furious? Uneasy or terrified? A bit low or heartbroken?\n4. Ask: “What is this feeling telling me I need?”\n\nSome words that are easy to mix up:\n\n- **Disappointed:** something didn’t turn out as you hoped.\n- **Frustrated:** something is blocking you.\n- **Embarrassed:** you feel exposed in front of others.\n- **Hurt:** someone’s words or actions stung.\n\nThe feeling-word list in the app groups words by family and intensity, so you can find the right one quickly.",
+        "strengthNote": "Feeling fully includes knowing what you feel. The clearer your words, the better you can choose a response that fits.",
+        "frameworkIds": [
+          "emotional-granularity"
+        ],
+        "sourceIds": [
+          "barrett-2001",
+          "kashdan-2015"
+        ]
+      },
+      "reflect": [
+        "Think of a recent time you said you were “stressed” or “fine”. What were you really feeling? Try three more precise words.",
+        "Which two feelings do you find hardest to tell apart?"
+      ],
+      "act": {
+        "title": "Grow your emotion vocabulary",
+        "why": "A precise word tells you more about what you need than “bad” or “stressed” ever can.",
+        "levels": {
+          "easy": "Learn 3 new feeling words from the list in the app, and use one today.",
+          "medium": "Replace every “stressed”, “bad” or “fine” today with a more precise word.",
+          "hard": "Pick two feelings you often mix up, such as embarrassment and shame, and note how each one shows up."
+        },
+        "ifThenIdea": "If I’m about to say “I’m stressed”, then I’ll stop and find a more precise word.",
+        "tool": "emotions"
+      },
+      "checkinQuestion": "Which new feeling word fitted something you felt today?"
+    },
+    {
+      "day": 13,
+      "id": "your-breath-is-a-remote-control",
+      "title": "Your breath is a remote control",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "breathing",
+        "calm",
+        "cyclic sighing",
+        "box breathing",
+        "anxiety",
+        "sos"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Slow breathing shifts your body towards calm, and you can do it anywhere.",
+        "body": "Before a difficult call, notice your breathing. It may be quick and high in your chest, or you may be holding it without realising. You can’t simply decide to feel calm. But you can decide how you breathe.\n\nBreathing slowly, at fewer than 10 breaths a minute, shifts the body towards calm (Zaccaro et al., 2018). That’s why your breath works like a remote control: it’s a part of your body you can steer on purpose, wherever you are.\n\nTwo simple patterns:\n\n- **Cyclic sighing**, sometimes called the physiological sigh: two breaths in through the nose, the second one shorter, then one long, slow breath out.\n- **Box breathing:** breathe in for 4, hold for 4, breathe out for 4, hold for 4.\n\nIn a month-long trial, people did one of four 5-minute daily practices: cyclic sighing, box breathing, cyclic hyperventilation or mindfulness meditation. Cyclic sighing lifted positive mood more than mindfulness meditation did (Balban et al., 2023). That’s one trial, so treat it as a promising experiment rather than settled science.\n\n**How to do cyclic sighing:**\n\n1. Breathe in through your nose.\n2. Without breathing out, take a second, shorter breath in on top of the first.\n3. Breathe out slowly through your mouth, for longer than you breathed in.\n4. Repeat at an easy, comfortable pace.\n\nBreathe gently, never forcefully. If you feel dizzy or light-headed, stop and breathe normally.\n\nYou can use either pattern before a hard conversation, after a tense message, or whenever you notice your shoulders creeping up. The Breathe option in SOS guides you through both. Practise while you’re calm, so it’s familiar when you need it.",
+        "strengthNote": "Staying steady under pressure isn’t about never feeling it. It’s having something you can do, right now, when you do.",
+        "researchNote": "Slow breathing: Moderate. Cyclic sighing and box breathing: Emerging, based on one month-long trial (Balban et al., 2023).",
+        "frameworkIds": [
+          "breathing"
+        ],
+        "sourceIds": [
+          "zaccaro-2018",
+          "balban-2023"
+        ]
+      },
+      "reflect": [
+        "Where in your body do you usually feel tension first?",
+        "When in your week would a minute of slow breathing help you most?"
+      ],
+      "act": {
+        "title": "Practise the physiological sigh",
+        "why": "Practising now means the pattern is familiar when a stressful moment comes.",
+        "levels": {
+          "easy": "Do 3 cyclic sighs when you notice tension today.",
+          "medium": "Do 5 minutes of cyclic sighing, on your own or with Breathe in SOS.",
+          "hard": "Do 1 minute of slow breathing just before a stressful moment, such as a call, a meeting or a hard message."
+        },
+        "ifThenIdea": "If I’m about to join a difficult call, then I’ll do 3 cyclic sighs first.",
+        "tool": "sos",
+        "safety": "Breathe gently, never forcefully. If you feel dizzy or light-headed, stop and breathe normally."
+      },
+      "checkinQuestion": "How did your body feel after the breathing, compared with before?"
+    },
+    {
+      "day": 14,
+      "id": "the-pause",
+      "title": "The pause",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "pause",
+        "if-then",
+        "reactions",
+        "impulses",
+        "anger"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "You can’t always stop the first feeling, but you can build a gap before you act.",
+        "body": "A family member makes that comment again. A colleague replies to everyone to point out your mistake. The feeling arrives in a flash, and before you know it, you’ve snapped, sent a sharp reply or walked out.\n\nYou can’t always stop the first feeling. It often arrives before you’ve had time to think. But you can build a gap between the feeling and what you do. That gap is where your choice lives.\n\nThe trouble is that it’s hard to decide anything in the heat of the moment, so decide in advance. In experiments, if-then plans made ahead of time reduced people’s fear and disgust reactions (Schweiger Gallo et al., 2009). The plan links a cue to a response, so you don’t have to work out what to do while the feeling is at its peak.\n\nA pause plan looks like this: “If I feel my face get hot, then I’ll breathe out slowly and wait.”\n\nA good cue is your earliest warning sign. For some people it’s a body signal: a hot face, a tight jaw, a racing heart. For others it’s a thought, such as “How dare they”, or an urge, such as reaching for your phone to reply.\n\nThe pause itself can be small:\n\n- one slow breath out, or a cyclic sigh\n- counting to ten before you speak\n- saying “Let me think about that and get back to you”\n- stepping away for a few minutes\n\nA pause isn’t staying silent forever or swallowing what you feel. You can still respond. You’ll just respond on purpose.\n\n**How to do it:**\n\n1. Pick a situation where you tend to react too fast.\n2. Find your earliest warning sign.\n3. Choose a pause you can do anywhere.\n4. Write it as “If [warning sign], then I’ll [pause].”\n5. Picture yourself using it once or twice before the situation comes up.",
+        "strengthNote": "Feeling angry or hurt isn’t a failure. Strength is the gap you build between the feeling and what you do with it.",
+        "researchNote": "If-then plans in general: Strong. Using them to manage emotions has been tested in fewer studies, so that use is Moderate.",
+        "frameworkIds": [
+          "if-then-plans"
+        ],
+        "sourceIds": [
+          "schweiger-gallo-2009"
+        ]
+      },
+      "reflect": [
+        "Think of a time you reacted in a flash and later wished you hadn’t. What was your earliest warning sign?",
+        "What would a few seconds of pause have changed?"
+      ],
+      "act": {
+        "title": "Build your pause",
+        "why": "A pause you’ve decided in advance is there for you when the feeling is too fast to think through.",
+        "levels": {
+          "easy": "Write a pause plan: “If ___, then I’ll ___.”",
+          "medium": "Also use it once today.",
+          "hard": "Use it in the hardest situation you face regularly."
+        },
+        "ifThenIdea": "If I feel my face get hot, then I’ll breathe out slowly and wait.",
+        "tool": "plan",
+        "planKind": "if-then"
+      },
+      "checkinQuestion": "Did you manage to pause before reacting today? What happened in the gap?"
+    },
+    {
+      "day": 15,
+      "id": "rethink-it",
+      "title": "Rethink it",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "reappraisal",
+        "rethinking",
+        "perspective",
+        "assumptions",
+        "emotion regulation"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Changing how you read a situation changes how you feel about it.",
+        "body": "A colleague walks past your desk without saying hello. Your first story arrives instantly: “She’s ignoring me. What did I do?” You feel hurt all morning. At lunch, you find out she was rushing to a meeting she’d forgotten.\n\nThe situation didn’t change. Your reading of it did, and so did your feelings.\n\nThis is called reappraisal: changing how you read a situation, which changes how you feel about it. “He’s rushed, not rude.” It’s one of the best-supported ways to manage emotion, according to a meta-analysis that pooled the results of many experiments (Webb et al., 2012).\n\nIt matters as a habit, too. People who habitually rethink situations, rather than bottling up their feelings, report better wellbeing and relationships (Gross & John, 2003).\n\nOne important point: rethinking isn’t excusing real wrongs. If someone treated you badly, you don’t have to pretend they didn’t. Rethinking is checking your first story, not rewriting the facts. Sometimes your first story is right. Often it’s only one of several possibilities.\n\n**How to do it:**\n\n1. Write your first story, word for word: “He’s doing this on purpose.”\n2. Ask: “What else could explain this?” Find at least two other explanations.\n3. Ask: “What would I say to a friend who told me this story?”\n4. Ask: “What do I actually know, and what am I guessing?”\n5. Choose the reading that best fits the facts, or hold a few loosely until you know more.\n\nThe aim isn’t to force a positive spin. It’s to find a reading that’s at least as accurate as your first one, and more useful. Even when someone really was rude, “This says more about his day than about me” can help you move on.",
+        "strengthNote": "Not taking things personally often starts with a second look. Your first story is a guess, and you’re allowed to check it.",
+        "researchNote": "Reappraisal: Strong. The Gross & John (2003) finding is correlational: it links the habit with wellbeing, rather than showing cause.",
+        "frameworkIds": [
+          "reappraisal"
+        ],
+        "sourceIds": [
+          "webb-2012",
+          "gross-2003"
+        ]
+      },
+      "reflect": [
+        "Think of a time your first story about someone turned out to be wrong. What did you assume, and what was really going on?",
+        "Whose actions do you tend to read in the worst light? Why might that be?"
+      ],
+      "act": {
+        "title": "Find other explanations",
+        "why": "Looking for other explanations checks your first story before you act on it.",
+        "levels": {
+          "easy": "For one annoyance today, write two other possible explanations.",
+          "medium": "Do the same for a frustration that keeps coming back.",
+          "hard": "Do it for something someone said that hurt you. You’re checking your story, not excusing anything."
+        },
+        "ifThenIdea": "If I catch myself thinking “they did that on purpose”, then I’ll find two other explanations before I respond."
+      },
+      "checkinQuestion": "Did finding another explanation change how you felt? How much?"
+    },
+    {
+      "day": 16,
+      "id": "you-are-not-your-thoughts",
+      "title": "You are not your thoughts",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "defusion",
+        "thoughts",
+        "unhook",
+        "act",
+        "inner critic",
+        "self-talk"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Thoughts are mental events, not facts or orders. You can notice them without obeying them.",
+        "body": "“I’m not good enough.” When a thought like that shows up, it doesn’t feel like a thought. It feels like the truth about you.\n\nAcceptance and commitment therapy, or ACT, offers another way to relate to it. Thoughts are mental events, not facts or orders. ACT calls stepping back from them “defusion” (Hayes et al., 2012). When you’re fused with a thought, you look at the world through it. When you defuse, you look at the thought itself, and decide whether it’s useful.\n\nTwo simple exercises can help.\n\n**“I’m having the thought that…”** This is a standard ACT exercise (Hayes et al., 2012). Put a phrase in front of the harsh thought, one step at a time:\n\n- “I’m not good enough.”\n- “I’m having the thought that I’m not good enough.”\n- “I notice I’m having the thought that I’m not good enough.”\n\nThe words stay the same, but now you’re watching the thought rather than living inside it.\n\n**Word repetition.** Pick one word linked to the harsh thought, such as “failure”, and say it out loud, quickly, for about 30 seconds, until it starts to sound odd. In a small series of single-case studies, which each follow one person closely, this exercise reduced how upsetting and how believable the harsh thought felt, more than thought control or distraction did (Masuda et al., 2004).\n\nDefusion isn’t deciding that the thought is false, or arguing with it. Some harsh thoughts contain something worth acting on. Defusion gives you enough space to choose. The Unhook option in SOS walks you through it, step by step.\n\n**How to do it:**\n\n1. Notice a sticky thought.\n2. Say “I’m having the thought that…” in front of it.\n3. Then try “I notice I’m having the thought that…”.\n4. Choose your next action based on what matters to you, not on what the thought demands.",
+        "strengthNote": "You can’t always stop harsh thoughts from showing up. Strength is hearing them without letting them decide what you do.",
+        "researchNote": "ACT as a whole: Strong, supported by meta-analyses of trials. These specific defusion techniques have been tested in fewer and smaller studies: Moderate.",
+        "frameworkIds": [
+          "act"
+        ],
+        "sourceIds": [
+          "hayes-2012",
+          "masuda-2004"
+        ]
+      },
+      "reflect": [
+        "What harsh thought about yourself shows up most often?",
+        "What do you tend to do when you believe that thought completely?"
+      ],
+      "act": {
+        "title": "Unhook from a sticky thought",
+        "why": "Stepping back from a thought turns it from an order into something you can notice and choose about.",
+        "levels": {
+          "easy": "Put “I’m having the thought that…” in front of one harsh thought today.",
+          "medium": "Somewhere private, say a one-word version of the thought out loud, quickly, for about 30 seconds.",
+          "hard": "Name your three most common stories, such as “the ‘not enough’ story”, and greet each one by name when it shows up."
+        },
+        "ifThenIdea": "If I hear “I’m not good enough” in my head, then I’ll add “I’m having the thought that…” in front of it.",
+        "tool": "sos"
+      },
+      "checkinQuestion": "How believable did your sticky thought feel after you unhooked from it, compared with before?"
+    },
+    {
+      "day": 17,
+      "id": "make-room-for-the-feeling",
+      "title": "Make room for the feeling",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "acceptance",
+        "willingness",
+        "suppression",
+        "white bear",
+        "feelings",
+        "act"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Pushing a feeling away often backfires. Make room for it, and keep doing what matters.",
+        "body": "Try this: for the next ten seconds, don’t think about a white bear. Whatever you do, don’t picture it.\n\nDid the bear keep turning up?\n\nTrying not to think or feel something often backfires. This is known as the “white bear” effect, after an experiment in which people tried not to think of a white bear (Wegner et al., 1987). A meta-analysis found that the rebound is real but modest, and it doesn’t happen every time (Abramowitz et al., 2001).\n\nACT offers another option: willingness (Hayes et al., 2012). Instead of fighting the feeling, you let it be there while you keep doing what matters. You don’t have to like it or want it. You just stop wrestling with it.\n\nPicture yourself driving a bus, with the feeling as a noisy passenger. It can complain as much as it likes. You’re still the one choosing where the bus goes.\n\nWillingness isn’t giving up, or putting up with things that should change. If a situation is harming you, change it if you can. Willingness is for the feelings that come with living a full life: nerves before something new, sadness after a loss, discomfort when you speak up.\n\n**How to do it:**\n\n1. Notice the feeling, and name it: “Here’s anxiety.”\n2. Find where it sits in your body: chest, throat, stomach or shoulders.\n3. Breathe slowly, as if you’re breathing around it and giving it room.\n4. Say to yourself: “I don’t like this, and I can make room for it.”\n5. Turn back to what matters right now, and take the next step.\n\nThe feeling may stay, shrink or change. Any of those is fine. The goal isn’t to make it go away. It’s to stop it from deciding what you do.",
+        "strengthNote": "Strength isn’t waiting until you feel ready. It’s letting the feeling come along while you do what matters.",
+        "researchNote": "Pushing thoughts away: Moderate, as the rebound is real but modest. Willingness comes from ACT, which is Strong as a whole.",
+        "frameworkIds": [
+          "thought-suppression",
+          "act"
+        ],
+        "sourceIds": [
+          "wegner-1987",
+          "abramowitz-2001",
+          "hayes-2012"
+        ]
+      },
+      "reflect": [
+        "Which feeling do you work hardest to avoid? What do you miss out on because of it?",
+        "What would you do this week if that feeling were allowed to come along?"
+      ],
+      "act": {
+        "title": "Sit with a feeling",
+        "why": "Making room for a feeling is a skill, and like any skill, it’s best practised in small doses first.",
+        "levels": {
+          "easy": "Notice where an uncomfortable feeling sits in your body, and breathe around it for 60 seconds.",
+          "medium": "Stay with a difficult feeling for 3 minutes without trying to fix it.",
+          "hard": "Do something that matters while the feeling is still there, and note what happens."
+        },
+        "ifThenIdea": "If I notice I’m pushing a feeling away, then I’ll name it, breathe around it for 60 seconds and carry on with what matters.",
+        "safety": "Choose a feeling that’s uncomfortable but manageable, not your most painful one. If it becomes overwhelming, stop and open SOS."
+      },
+      "checkinQuestion": "What happened to the feeling when you stopped fighting it?"
+    },
+    {
+      "day": 18,
+      "id": "coach-yourself-by-name",
+      "title": "Coach yourself by name",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "self-talk",
+        "self-distancing",
+        "perspective",
+        "nerves",
+        "pressure"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Talk to yourself by name or as “you”, the way you’d coach a friend.",
+        "body": "When a friend is nervous before an interview, you probably know what to say: “You’ve prepared for this. You know your stuff.” When it’s your own interview, the voice in your head says: “I’m going to mess this up.”\n\nYou may notice that you’re calmer and wiser about a friend’s problems than your own. Distanced self-talk borrows that calm. Instead of “I”, you talk to yourself by name, or as “you”.\n\nIn experiments, people who silently coached themselves by name or as “you” (“You’ve prepared for this”), rather than “I”, stayed calmer and performed better under social stress (Kross et al., 2014).\n\nTime can give you distance too. Imagining how you’ll feel about a current problem years from now reduced distress (Bruehlman-Senecal & Ayduk, 2015). From further away, a problem can feel less overwhelming.\n\nBoth work by stepping back. That isn’t pretending the problem doesn’t matter. It’s giving yourself enough room to think about it calmly.\n\nSay you’ve just had a tense exchange with your manager. Instead of “Why do I always get this wrong?”, you might try: “Priya, that was uncomfortable. What do you want to say when you follow up?” It’s the kind of question you’d ask a friend, pointed back at yourself.\n\n**How to do it:**\n\n1. Before a tricky moment, silently talk to yourself by name: “Priya, you’ve handled harder things than this.”\n2. When you’re stuck on a problem, write about it in the third person: “Arjun is worried because…”\n3. Ask: “How will I see this years from now?”\n4. Notice what changes: your feelings, your options, your next step.\n\nIt may feel a little odd at first. Try it anyway, and see what happens.",
+        "strengthNote": "Strength includes being a good coach to yourself. A little distance helps you choose your response instead of being swept along.",
+        "frameworkIds": [
+          "self-distancing"
+        ],
+        "sourceIds": [
+          "kross-2014",
+          "bruehlman-senecal-2015"
+        ]
+      },
+      "reflect": [
+        "What do you say to a friend who is anxious before something important? How is it different from what you say to yourself?",
+        "Think of something that upset you a few years ago. How do you see it now?"
+      ],
+      "act": {
+        "title": "Practise distanced self-talk",
+        "why": "Talking to yourself as you would to a friend gives you a little distance, so you can think more calmly.",
+        "levels": {
+          "easy": "Use your own name in self-talk once today, before a tricky moment.",
+          "medium": "Write about a current problem for 5 minutes in the third person.",
+          "hard": "Do that too, then ask “How will I see this in a few years?” and write the answer."
+        },
+        "ifThenIdea": "If I feel panic rising before a meeting, then I’ll silently say, “[My name], you’ve prepared for this.”",
+        "tool": "journal"
+      },
+      "checkinQuestion": "Did talking to yourself by name or as “you” feel different from “I”? How?"
+    },
+    {
+      "day": 19,
+      "id": "anger-without-damage",
+      "title": "Anger without damage",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "anger",
+        "venting",
+        "cooling down",
+        "self-distancing",
+        "conflict"
+      ],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Venting tends to feed anger. Stepping back and slowing down cool it.",
+        "body": "Someone takes credit for your work in a meeting. A driver cuts in front of you. A relative criticises your choices in front of everyone. Heat rises up your neck, and every part of you wants to let it out.\n\nAnger isn’t the problem. It can be a sign that something matters to you, or that a line has been crossed. The question is what you do with it.\n\nA popular idea says you should let anger out, by shouting or hitting something, so it doesn’t build up. The research suggests otherwise. In a lab study, people were provoked with harsh feedback on an essay they’d written. Those who then hit a punching bag while thinking about the person ended up angrier and more aggressive than people who did nothing at all (Bushman, 2002).\n\nStepping back works better. In experiments, people who took a “fly on the wall” view of an angering situation, in the heat of the moment, felt less angry and behaved less aggressively (Mischkowski et al., 2012).\n\nThis doesn’t mean staying silent. Talking a problem through calmly, to solve it, is different from venting. Once you’ve cooled down, raising what bothered you is often exactly the right thing to do.\n\n**How to do it:**\n\n1. Learn your earliest anger signal: a tight jaw, heat in your face, a rising voice.\n2. When you notice it, step back. Picture the scene from the corner of the room, like a fly on the wall. What would an observer see?\n3. Delay your response. Don’t send the message yet.\n4. When you’re calmer, decide whether it’s worth raising. If it is, try: “When … happened, I felt … Could we …?”",
+        "strengthNote": "Strength isn’t never getting angry. It’s feeling the anger fully, then choosing a response you’ll still respect tomorrow.",
+        "frameworkIds": [
+          "venting",
+          "self-distancing"
+        ],
+        "sourceIds": [
+          "bushman-2002",
+          "mischkowski-2012"
+        ]
+      },
+      "reflect": [
+        "What does your anger usually look like from the outside? What would a fly on the wall see?",
+        "When you’re angry, what is the anger usually trying to protect or point out?"
+      ],
+      "act": {
+        "title": "Cool down before you respond",
+        "why": "Cooling down before you respond means you choose your words, instead of your anger choosing them.",
+        "levels": {
+          "easy": "Notice your earliest anger signal (jaw, heat or voice) once today.",
+          "medium": "Delay one irritated reply by at least 20 minutes.",
+          "hard": "Raise a frustration calmly with someone you feel safe with: “When ___ happened, I felt ___. Could we ___?” Don’t use this with anyone who has been abusive or threatening."
+        },
+        "ifThenIdea": "If I feel my jaw tighten during an argument, then I’ll picture the scene as a fly on the wall before I speak."
+      },
+      "checkinQuestion": "When you felt irritated today, what helped you cool down before responding?"
+    },
+    {
+      "day": 20,
+      "id": "build-your-sos-plan",
+      "title": "Review: build your SOS plan",
+      "pillars": [
+        "control"
+      ],
+      "topics": [
+        "review",
+        "sos",
+        "breathing",
+        "grounding",
+        "unhook",
+        "if-then",
+        "plan"
+      ],
+      "kind": "review",
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "In heated moments your thinking narrows, so decide your moves while you’re calm.",
+        "body": "Think back to the last time a feeling took over: a sharp message you regretted, a wave of panic, a moment you froze. In moments like that, your thinking narrows. It’s hard to remember your tools, let alone choose between them.\n\nSo decide your moves in advance. If-then plans make people much more likely to follow through than intentions alone (Gollwitzer & Sheeran, 2006). Your SOS plan uses the same idea for hard moments.\n\nFirst, a quick review. Today the app shows you a look back at your notes from this phase: your reflections, your check-ins, the feelings you named and the challenges you chose. Before you open it, see how many of this phase’s tools you can remember. Then check your list against this one:\n\n- name the feeling, as precisely as you can\n- breathe slowly\n- pause before you act\n- rethink your first story\n- unhook from a sticky thought\n- make room for the feeling\n- coach yourself by name\n- step back and cool down\n\nThree tools are one tap away, in SOS at the top of every screen:\n\n- **Breathe:** guided cyclic sighing or box breathing.\n- **Ground:** the 5-4-3-2-1 exercise. Notice 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste. It’s a simple way to bring your attention back to the present.\n- **Unhook:** step back from a sticky thought with “I’m having the thought that…”.\n\nYour SOS plan decides in advance which tool you’ll reach for, and when. For example: “If my heart starts racing before a hard conversation, then I’ll open SOS and breathe for one minute.” Practise once while you’re calm, so it’s familiar when you need it.\n\nIf a moment ever feels like more than these tools can handle, SOS also takes you to Get help, with helplines for your country.",
+        "strengthNote": "Staying steady under pressure isn’t luck. It’s a plan you made while calm, ready for when you’re not.",
+        "frameworkIds": [
+          "if-then-plans"
+        ],
+        "sourceIds": [
+          "gollwitzer-2006"
+        ]
+      },
+      "reflect": [
+        "Without looking back, which tool from this phase has helped you most so far? When did you use it?",
+        "When are you most likely to need your SOS plan in the next few weeks?"
+      ],
+      "act": {
+        "title": "Set up your SOS toolkit",
+        "why": "A plan made while you’re calm is ready when your thinking narrows.",
+        "levels": {
+          "easy": "Pick your go-to for each part of SOS: a breathing pattern, a way to ground yourself and a way to unhook.",
+          "medium": "Also add 2 plans: “If ___, then I’ll open SOS and ___.”",
+          "hard": "Also practise the full SOS sequence once while you’re calm, so it’s familiar when you need it."
+        },
+        "ifThenIdea": "If my heart starts racing before a hard conversation, then I’ll open SOS and breathe for one minute.",
+        "tool": "plan",
+        "planKind": "sos"
+      },
+      "checkinQuestion": "Which SOS tool do you think you’ll reach for first, and when?"
+    }
+  ]
+}

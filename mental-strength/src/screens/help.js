@@ -18,7 +18,7 @@ function externalLink(ctx, url, text, cls = '') {
   >`;
 }
 
-function lineCard(ctx, line) {
+export function lineCard(ctx, line) {
   const { t } = ctx;
   const hasContact = line.phone || line.sms;
   return html`<div class="card line">

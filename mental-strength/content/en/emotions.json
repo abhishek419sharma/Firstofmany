@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "note": "Feeling words for check-ins and the feeling-word list. Intensity: 1 mild, 2 moderate, 3 strong. Each word appears once. common lists the words offered first in the evening check-in.",
+  "common": ["calm", "hopeful", "proud", "grateful", "tired", "anxious", "frustrated", "sad", "embarrassed", "overwhelmed", "lonely", "content"],
+  "families": [
+    {
+      "id": "fear",
+      "name": "Fear and worry",
+      "words": [
+        { "word": "uneasy", "intensity": 1 },
+        { "word": "nervous", "intensity": 1 },
+        { "word": "worried", "intensity": 2 },
+        { "word": "anxious", "intensity": 2 },
+        { "word": "insecure", "intensity": 2 },
+        { "word": "scared", "intensity": 3 },
+        { "word": "panicky", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "stress",
+      "name": "Pressure",
+      "words": [
+        { "word": "rushed", "intensity": 1 },
+        { "word": "pressured", "intensity": 1 },
+        { "word": "stressed", "intensity": 2 },
+        { "word": "tense", "intensity": 2 },
+        { "word": "overloaded", "intensity": 2 },
+        { "word": "overwhelmed", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "anger",
+      "name": "Anger",
+      "words": [
+        { "word": "annoyed", "intensity": 1 },
+        { "word": "irritated", "intensity": 1 },
+        { "word": "frustrated", "intensity": 2 },
+        { "word": "resentful", "intensity": 2 },
+        { "word": "defensive", "intensity": 2 },
+        { "word": "angry", "intensity": 3 },
+        { "word": "furious", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "sadness",
+      "name": "Sadness",
+      "words": [
+        { "word": "disappointed", "intensity": 1 },
+        { "word": "low", "intensity": 1 },
+        { "word": "sad", "intensity": 2 },
+        { "word": "hurt", "intensity": 2 },
+        { "word": "lonely", "intensity": 2 },
+        { "word": "rejected", "intensity": 2 },
+        { "word": "heartbroken", "intensity": 3 },
+        { "word": "hopeless", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "shame",
+      "name": "Embarrassment and shame",
+      "words": [
+        { "word": "awkward", "intensity": 1 },
+        { "word": "self-conscious", "intensity": 1 },
+        { "word": "embarrassed", "intensity": 2 },
+        { "word": "guilty", "intensity": 2 },
+        { "word": "inadequate", "intensity": 2 },
+        { "word": "ashamed", "intensity": 3 },
+        { "word": "humiliated", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "envy",
+      "name": "Comparison",
+      "words": [
+        { "word": "left out", "intensity": 1 },
+        { "word": "envious", "intensity": 2 },
+        { "word": "jealous", "intensity": 2 },
+        { "word": "inferior", "intensity": 2 }
+      ]
+    },
+    {
+      "id": "tired",
+      "name": "Tired and flat",
+      "words": [
+        { "word": "bored", "intensity": 1 },
+        { "word": "tired", "intensity": 1 },
+        { "word": "flat", "intensity": 2 },
+        { "word": "drained", "intensity": 2 },
+        { "word": "numb", "intensity": 3 },
+        { "word": "exhausted", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "unsure",
+      "name": "Surprise and confusion",
+      "words": [
+        { "word": "unsure", "intensity": 1 },
+        { "word": "confused", "intensity": 2 },
+        { "word": "surprised", "intensity": 2 },
+        { "word": "shocked", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "calm",
+      "name": "Calm",
+      "words": [
+        { "word": "settled", "intensity": 1 },
+        { "word": "relieved", "intensity": 1 },
+        { "word": "calm", "intensity": 2 },
+        { "word": "content", "intensity": 2 },
+        { "word": "peaceful", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "joy",
+      "name": "Joy",
+      "words": [
+        { "word": "pleased", "intensity": 1 },
+        { "word": "hopeful", "intensity": 1 },
+        { "word": "happy", "intensity": 2 },
+        { "word": "excited", "intensity": 2 },
+        { "word": "amused", "intensity": 2 },
+        { "word": "joyful", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "strength",
+      "name": "Strength",
+      "words": [
+        { "word": "steady", "intensity": 1 },
+        { "word": "capable", "intensity": 1 },
+        { "word": "confident", "intensity": 2 },
+        { "word": "determined", "intensity": 2 },
+        { "word": "brave", "intensity": 2 },
+        { "word": "proud", "intensity": 3 }
+      ]
+    },
+    {
+      "id": "connection",
+      "name": "Connection",
+      "words": [
+        { "word": "accepted", "intensity": 1 },
+        { "word": "appreciated", "intensity": 1 },
+        { "word": "grateful", "intensity": 2 },
+        { "word": "close", "intensity": 2 },
+        { "word": "loved", "intensity": 3 }
+      ]
+    }
+  ]
+}

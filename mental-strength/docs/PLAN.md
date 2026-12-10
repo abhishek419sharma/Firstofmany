@@ -279,11 +279,11 @@ Challenges get harder within each phase and across the journey.
   - Hard: Do it for something someone said that hurt you.
 
 #### Day 16 · You are not your thoughts · Control
-- **Learn:** Thoughts are mental events, not facts or orders. Two techniques made harsh thoughts about yourself less believable and less upsetting in an experiment *(Masuda et al. 2004)*:
+- **Learn:** Thoughts are mental events, not facts or orders. Two "defusion" techniques from ACT help you step back from a harsh thought *(Hayes et al. 2012 · ACT Strong; these techniques Moderate)*:
   - saying "I'm having the thought that I'm not good enough"
-  - repeating a harsh word until it sounds odd
+  - repeating a harsh word until it sounds odd. In small single-case studies, repeating a word for about 30 seconds made harsh thoughts about yourself less believable and less upsetting *(Masuda et al. 2004)*.
 
-  This is "defusion" from ACT *(Hayes et al. 2012 · ACT Strong; this technique Moderate)*.
+  *Corrected in Phase 2: Masuda et al. tested word repetition only; "I'm having the thought that…" is an ACT exercise (Hayes et al. 2012).*
 - **Act: unhook from a sticky thought.**
   - Easy: Put "I'm having the thought that…" in front of one harsh thought.
   - Medium: Say a one-word version of the thought out loud for 30 seconds.
@@ -297,7 +297,7 @@ Challenges get harder within each phase and across the journey.
   - Hard: Do something that matters while the feeling is still there, and note what happens.
 
 #### Day 18 · Coach yourself by name · Control
-- **Learn:** People who silently coached themselves by name or as "you" ("You've prepared for this"), rather than "I", stayed calmer and performed better under social stress *(Kross et al. 2014 · Moderate)*. Asking "How will I feel about this in a year?" also eases distress *(Bruehlman-Senecal & Ayduk 2015)*.
+- **Learn:** People who silently coached themselves by name or as "you" ("You've prepared for this"), rather than "I", stayed calmer and performed better under social stress *(Kross et al. 2014 · Moderate)*. Picturing how you'll feel about it years from now also eases distress *(Bruehlman-Senecal & Ayduk 2015)*. *(Corrected in Phase 2: the studies looked at the distant future in general, not specifically "in a year".)*
 - **Act: practise distanced self-talk.**
   - Easy: Use your own name in self-talk once, before a tricky moment.
   - Medium: Write about a current problem for 5 minutes in the third person.
@@ -430,7 +430,7 @@ Challenges get harder within each phase and across the journey.
   - Hard: Use them while you climb your next rung.
 
 #### Day 33 · Stress can be fuel · Challenge
-- **Learn:** In experiments, seeing a racing heart as your body getting ready, rather than as a sign of danger, improved test performance and stress responses *(Jamieson et al. 2010; Crum, Salovey & Achor 2013 · Moderate)*. The message isn't "stress is good". It's "this energy can help me".
+- **Learn:** In one experiment, people taught to read their nerves as their body getting ready, rather than as a sign of danger, did better on a test *(Jamieson et al. 2010)*. Short videos can shift people towards seeing stress as something that can help, and people who see it that way tend to have more moderate stress-hormone responses *(Crum, Salovey & Achor 2013 · Moderate)*. *(Corrected in Phase 2: the two papers tested different things.)* The message isn't "stress is good". It's "this energy can help me".
 - **Act: reappraise the nerves.**
   - Easy: Before one stressful moment, tell yourself, "This is my body getting ready."
   - Medium: Write about a time when stress helped you rise to something.
@@ -446,7 +446,7 @@ Challenges get harder within each phase and across the journey.
   - Hard: 60–90 seconds, or 25 minutes on the task.
 
 #### Day 35 · Physical challenge, mental training · Challenge
-- **Learn:** Exercise reliably improves symptoms of depression and anxiety *(Singh et al. 2023; Noetel et al. 2024 · Strong)*. Motivational self-talk improves endurance and performance *(Hatzigeorgiadis et al. 2011 · Moderate)*. A hard workout is a safe place to practise staying steady when it's uncomfortable.
+- **Learn:** Large reviews of trials find that exercise eases symptoms of depression and anxiety *(Singh et al. 2023)*, and of depression in particular *(Noetel et al. 2024 · Strong)*. On average, self-talk improves sports performance *(Hatzigeorgiadis et al. 2011 · Moderate)*. *(Corrected in Phase 2: Noetel et al. covers depression only, and the meta-analysis doesn't single out endurance.)* A hard workout is a safe place to practise staying steady when it's uncomfortable.
 - **Act: train the last hard minute** (within your health limits).
   - Easy: A 10-minute brisk walk, using one self-talk phrase in the last minute.
   - Medium: 20 minutes of moderate exercise, pushing a little harder in the last 2 minutes with self-talk.
@@ -536,7 +536,7 @@ Challenges get harder within each phase and across the journey.
 - **Act: switch from "why" to "how".**
   - Easy: When you catch yourself replaying, ask, "What's one thing I can do?"
   - Medium: Give your worries a 15-minute slot today. Outside that slot, note them down for later.
-  - Hard: For your biggest worry, ask "How will I see this in 5 years?" and write the answer *(Bruehlman-Senecal & Ayduk 2015)*.
+  - Hard: For your biggest worry, ask "How will I see this years from now?" and write the answer *(Bruehlman-Senecal & Ayduk 2015)*.
 
 #### Day 47 · Expect the storm · Challenge
 - **Learn:** The Stoics rehearsed possible setbacks in advance so they'd be less shaken by them *(premeditatio malorum · Emerging)*. Research supports a related routine called WOOP, or mental contrasting with implementation intentions *(Oettingen 2014; Duckworth et al. 2011 · Moderate)*:
@@ -873,6 +873,7 @@ interface Day {
     keyIdea: string;                // one line
     body: string;                   // Markdown, ~250–450 words
     strengthNote: string;           // links back to the definition
+    researchNote?: string;          // the day's caveat, shown on the research card (added in Phase 2)
     frameworkIds: string[];
     sourceIds: string[];
   };
@@ -883,7 +884,9 @@ interface Day {
     levels: Record<Level, string>;
     ifThenIdea?: string;
     tool?: "decoder" | "rejections" | "thought-record" | "ladder" | "sos"
-         | "emotions" | "values" | "plan" | "letter";
+         | "emotions" | "values" | "plan" | "letter"
+         | "journal" | "courage" | "retest" | "review" | "results";   // the last five added in Phase 2
+    planKind?: string;              // with tool "plan": if-then, sos, coping, woop, resilience, …
     safety?: string;                // shown before starting (e.g. cold water)
   };
   checkinQuestion?: string;         // the day's extra evening question

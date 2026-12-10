@@ -3,7 +3,7 @@
 // when offline or when the network is slow. Bump VERSION with each release.
 // tests/check-content.js fails if an app file is missing from PRECACHE.
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const CACHE = `mental-strength-${VERSION}`;
 const TIMEOUT_MS = 4000;
 
@@ -22,28 +22,47 @@ const PRECACHE = [
   'src/core/helplines.js',
   'src/core/i18n.js',
   'src/core/ids.js',
+  'src/core/journey.js',
+  'src/core/markdown.js',
   'src/core/onboarding.js',
   'src/core/router.js',
+  'src/core/safety.js',
   'src/core/scoring.js',
+  'src/core/streaks.js',
   'src/core/version.js',
+  'src/screens/crisis.js',
+  'src/screens/day.js',
   'src/screens/help.js',
-  'src/screens/home.js',
+  'src/screens/journal.js',
+  'src/screens/library.js',
   'src/screens/onboarding.js',
   'src/screens/results.js',
+  'src/screens/retest.js',
   'src/screens/settings.js',
+  'src/screens/today.js',
   'src/ui/icons.js',
+  'src/ui/markdown.js',
   'src/ui/parts.js',
   'src/ui/styles.js',
   'content/en/assessment.json',
+  'content/en/emotions.json',
+  'content/en/frameworks.json',
   'content/en/helplines.json',
   'content/en/safety.json',
+  'content/en/sources.json',
   'content/en/ui.json',
-  'icons/icon.svg',
-  'icons/favicon-32.png',
+  'content/en/phases/phase-1.json',
+  'content/en/phases/phase-2.json',
+  'content/en/phases/phase-3.json',
+  'content/en/phases/phase-4.json',
+  'content/en/phases/phase-5.json',
+  'content/en/phases/phase-6.json',
   'icons/apple-touch-icon.png',
+  'icons/favicon-32.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
+  'icons/icon.svg',
 ];
 
 const SCOPE = new URL(self.registration.scope).pathname;

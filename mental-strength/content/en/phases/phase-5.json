@@ -1,0 +1,325 @@
+{
+  "phase": 5,
+  "title": "Resilience",
+  "goal": "Bounce back faster, and learn from setbacks without being defined by them.",
+  "intro": "Everyone has setbacks. This phase is about what happens next: bouncing back faster, and learning from setbacks without being defined by them. It comes now because you’ve built the groundwork. You can see your patterns, steady your emotions, take criticism less personally and choose discomfort on purpose. Over the next ten days you’ll gather evidence of what you’ve already come through, explain setbacks more fairly, debrief failures, stay kind to yourself while still aiming high, stop the replay and plan for storms. On Day 50, you’ll bring it all together in a Resilience Plan card for hard days.",
+  "outro": "Phase 5 is complete. This phase gave you ways back from a fall: comeback evidence, fairer explanations for setbacks, debriefs, kindness that keeps the bar high, “how” questions instead of “why”, plans for storms, and a clear line between what’s yours and what isn’t. Your Resilience Plan card brings them together for the days you need it. Setbacks will still hurt. Now you have a way back. Next comes the final phase: making all of this part of who you are.",
+  "days": [
+    {
+      "day": 41,
+      "id": "resilience-is-ordinary",
+      "title": "Resilience is ordinary",
+      "pillars": ["challenge"],
+      "topics": ["resilience", "setbacks", "recovery", "hardship", "comeback"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Resilience isn’t a rare trait. It’s built from ordinary things: people, skills and meaning.",
+        "body": "Think of someone you’d call resilient. Maybe a grandparent who rebuilt their life after losing a great deal, or a friend who kept going through a long illness. It’s easy to assume they were born with something you don’t have.\n\nThe research tells a more hopeful story. Resilience is built from ordinary resources, such as relationships, skills and a sense of meaning, not from superhuman traits (Masten, 2001). And many people recover well after hardship (Bonanno, 2004). In other words, bouncing back runs on things that can be built, not on something rare that you either have or don’t.\n\nOne honest caveat: researchers debate exactly how common resilience is, and the answer depends on how it’s measured (Infurna & Luthar, 2016). So if you’ve struggled for a long time after something hard, that isn’t a failure of character. Resilience isn’t a test you pass or fail. It’s a set of resources you can grow.\n\nChances are you already have more evidence than you think. You may have come through an exam that went badly, a move to a new city, a breakup, a job loss, a family crisis or an illness. You might not have felt strong at the time. Maybe you just kept going, leaned on someone, worked something out or held on to a reason that mattered. That *is* resilience, even if it didn’t feel heroic from the inside.\n\nThis phase is about bouncing back faster, and it starts with your own track record. When the next setback comes, your mind may say, “I can’t handle this.” Your comeback evidence is your answer.\n\n**How to do it:**\n\n1. Pick a few hard things you’ve already come through. Big or small, they all count.\n2. For each one, ask what helped: a person, something you did, or a belief that kept you going.\n3. Notice whether the same few resources show up more than once.\n4. If a memory feels too heavy today, choose a lighter one. You can stop at any point.\n\nYour past can’t promise anything about the future, but it is real evidence of what you can do.",
+        "strengthNote": "Strength isn’t never being knocked down. It’s recovering, using the people, skills and reasons you already have.",
+        "frameworkIds": ["ordinary-resilience"],
+        "sourceIds": ["masten-2001", "bonanno-2004", "infurna-2016"]
+      },
+      "reflect": [
+        "Which hard time in your life are you quietly proud of getting through? What helped you through it?",
+        "When a setback hits, what does your mind usually say about your ability to cope?"
+      ],
+      "act": {
+        "title": "Gather your comeback evidence",
+        "why": "When a setback hits, it’s easy to forget what you’ve already come through. A written record gives you real evidence to look at when you need it.",
+        "levels": {
+          "easy": "List 3 hard things you’ve already come through.",
+          "medium": "List 3 hard things you’ve come through, and for each one, add what helped: people, actions or beliefs.",
+          "hard": "Write one comeback story in full, as you’d tell it to someone who is struggling now."
+        },
+        "ifThenIdea": "If I catch myself thinking “I can’t handle this”, then I’ll reread my comeback list.",
+        "tool": "journal",
+        "safety": "Choose memories you feel ready to revisit. If writing brings up more than you can handle, stop, switch to something lighter or open SOS. If an old event still overwhelms you, consider talking it through with a professional."
+      },
+      "checkinQuestion": "What did your comeback evidence remind you about yourself?"
+    },
+    {
+      "day": 42,
+      "id": "how-you-explain-setbacks",
+      "title": "How you explain setbacks",
+      "pillars": ["challenge"],
+      "topics": ["setbacks", "explanatory style", "three ps", "thinking traps", "optimism", "thought record"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "How you explain a setback matters. Specific, temporary explanations support recovery.",
+        "body": "You apply for a job and hear nothing back. One voice in your head says, “I’ll never get anywhere. My whole career is a mess. It’s all my fault.” Another says, “This one didn’t work out. It’s a tough market right now, and my cover letter could be sharper.” Same event, two very different explanations.\n\nHow you explain setbacks to yourself matters. Researchers call this your explanatory style. Some ways of explaining setbacks are linked with low mood and giving up (Peterson & Seligman, 1984). A handy memory aid for them is the three Ps:\n\n- **Permanent:** “It’ll always be like this.”\n- **Pervasive:** “This ruins everything.”\n- **Personal:** “It’s all my fault.”\n\nIn the research, these are called stable, global and internal explanations. Explanations that are specific and temporary support recovery instead: “This didn’t go well, this time, in this one area.”\n\nThis line of research is well established but mostly correlational, so it shows a link rather than cause and effect. Still, your explanations are one part of a setback you can work on directly.\n\nRewriting the third P isn’t about dodging responsibility. “It’s all my fault” and “It had nothing to do with me” are usually both too extreme. Aim for a fair share: “I rushed the cover letter, and there were also lots of strong applicants.”\n\n**How to do it:**\n\n1. Write down how you’re explaining a recent setback, in your own words.\n2. Check it for the three Ps. Watch for words like “always”, “never”, “everything” and “all my fault”.\n3. Rewrite it so it’s specific (“this application”), temporary (“right now”) and fair about your share.\n4. Ask, “What’s one thing I can do next?”\n\nFor a bigger setback, use the Thought Record you met on Day 7: weigh the evidence for and against your first explanation, then write a balanced one.\n\nA setback is an event, not a verdict on you.",
+        "strengthNote": "Strength isn’t pretending a setback doesn’t hurt. It’s feeling it, then explaining it fairly, so one bad moment doesn’t become a verdict on you.",
+        "researchNote": "“Permanent, pervasive, personal” is a memory aid. The research terms are stable, global and internal. The findings are mostly correlational.",
+        "frameworkIds": ["explanatory-style", "cbt"],
+        "sourceIds": ["peterson-1984"]
+      },
+      "reflect": [
+        "Think of a recent setback. Which of the three Ps showed up in how you explained it?",
+        "What would a fair-minded friend say actually caused it?"
+      ],
+      "act": {
+        "title": "Rewrite the three Ps",
+        "why": "Catching “always”, “everything” and “all my fault”, and rewriting them, turns a setback into a problem to solve rather than a verdict on you.",
+        "levels": {
+          "easy": "Rewrite one explanation of a setback so it’s specific and temporary.",
+          "medium": "Catch 2 “always”, “never” or “everything” thoughts today and rewrite them.",
+          "hard": "Do a Thought Record on your biggest current setback."
+        },
+        "ifThenIdea": "If I hear myself say “always” or “never” about a setback, then I’ll add “this time” and look for one specific cause.",
+        "tool": "thought-record"
+      },
+      "checkinQuestion": "Did rewriting an explanation change how heavy the setback felt?"
+    },
+    {
+      "day": 43,
+      "id": "failure-as-data",
+      "title": "Failure as data",
+      "pillars": ["challenge"],
+      "topics": ["failure", "debrief", "mistakes", "learning", "setbacks"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "A short, structured debrief turns a failure from a verdict into information you can use.",
+        "body": "When something goes wrong, most of us do one of two things. We replay it with a sinking feeling, or we try hard not to think about it at all. Neither tells us what to do differently next time.\n\nThere’s a third option: the debrief. A meta-analysis of studies with teams and individuals in several fields found that structured debriefs improve future performance (Tannenbaum & Cerasoli, 2013). A debrief turns a failure into information.\n\nIt asks four questions:\n\n- What was supposed to happen?\n- What actually happened?\n- Why was there a difference?\n- What will I do next time?\n\nStarting with plain facts, rather than with how bad you feel, keeps the focus on what you can learn. The “why” question is about causes, not blame: what in the plan, the conditions or your approach led to the gap? And the last question means the debrief ends with an action, not just an insight.\n\nHere’s an example. Say you gave a presentation that fell flat. *Supposed to happen:* the team agrees to your proposal. *Actually happened:* questions you couldn’t answer, and no decision. *Why:* you prepared the slides but not the likely objections. *Next time:* list the hardest questions in advance and practise your answers out loud.\n\nNotice what’s missing: “I’m useless at presentations.” A debrief looks at what happened, not at your worth. The same failure that felt like a verdict becomes a to-do list.\n\n**How to do it:**\n\n1. Pick a mistake or failure, and write the four questions at the top of a page.\n2. Answer each one briefly, in plain facts.\n3. Keep the “why” about causes, not character.\n4. End with one specific thing you’ll do next time, and when.\n\nIf it stings as you write, that’s normal. Name the feeling, then return to the questions. If it starts to feel overwhelming, stop and pick a smaller failure to practise on.",
+        "strengthNote": "Strength isn’t never failing. It’s looking at a failure steadily enough to learn from it, without making it a verdict on who you are.",
+        "frameworkIds": ["debriefs"],
+        "sourceIds": ["tannenbaum-2013"]
+      },
+      "reflect": [
+        "Which failure have you replayed many times but never actually debriefed?",
+        "What usually stops you from looking closely at your mistakes?"
+      ],
+      "act": {
+        "title": "Run a debrief",
+        "why": "Four plain questions move you from replaying a failure to learning from it, and they end with a concrete next step.",
+        "levels": {
+          "easy": "Run a debrief on a small recent mistake.",
+          "medium": "Run a debrief on a bigger failure that still bothers you.",
+          "hard": "Run a debrief, share it with someone you trust who was involved, and ask what they’d add."
+        },
+        "ifThenIdea": "If something goes wrong this week, then I’ll answer the four debrief questions before the end of that day.",
+        "tool": "journal"
+      },
+      "checkinQuestion": "What did your debrief show you that you hadn’t noticed before?"
+    },
+    {
+      "day": 44,
+      "id": "growth-mindset-honestly",
+      "title": "Growth mindset, honestly",
+      "pillars": ["challenge"],
+      "topics": ["growth mindset", "practice", "feedback", "skills", "learning", "yet"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Skills grow with practice, feedback and better strategies. The slogan on its own does little.",
+        "body": "“Just believe you can improve.” You’ve probably seen a version of this on a poster or in your feed. It sounds good. But does believing it make a difference?\n\nThe idea behind it is appealing: abilities aren’t fixed, and they can grow with effort and good strategies (Dweck, 2006). Then researchers tested mindset programmes at scale. Large studies find that growth mindset interventions have small average effects: larger for some groups, such as students who are struggling, and none for others (Sisk et al., 2018; Yeager et al., 2019; Macnamara & Burgoyne, 2023). Researchers still disagree about how much mindset matters, so this lesson is tagged Emerging, with mixed results.\n\nThat doesn’t mean you’re stuck as you are. The useful core is practical: skills improve with practice, feedback and better strategies. Slogans alone do little. Believing you can grow is a fine start, but practice, feedback and strategy do the work.\n\nSo treat “I can’t do this” as a question about method, not about you:\n\n- **Practice:** short, regular sessions on the specific part you find hard.\n- **Feedback:** someone, or something, that shows you what to adjust.\n- **Strategy:** a different approach when the current one stalls.\n\nThe small word “yet” can help, as long as a plan comes with it. “I can’t speak up in meetings yet” is only a slogan. “I can’t speak up in meetings yet, so this week I’ll prepare one point before each meeting and ask a colleague how it came across” is practice.\n\nThe same goes for setbacks. When something doesn’t work, the useful question isn’t “Am I the kind of person who can do this?” It’s “What could I try differently?”\n\n**How to do it:**\n\n1. Pick one skill you’d like to improve.\n2. Name the exact part that’s hard.\n3. Choose one strategy you haven’t tried yet.\n4. Plan short practice sessions, and find one source of feedback.\n\nMindset slogans are optional. Practice isn’t.",
+        "strengthNote": "Strength isn’t believing the right slogan. It’s staying with something hard while it’s uncomfortable, and changing how you practise until you improve.",
+        "frameworkIds": ["growth-mindset"],
+        "sourceIds": ["dweck-2006", "sisk-2018", "yeager-2019", "macnamara-2023"]
+      },
+      "reflect": [
+        "Where do you tell yourself “I’m just not good at this”? What would practising it actually involve?",
+        "Think of something you’re good at now. What practice and feedback got you there?"
+      ],
+      "act": {
+        "title": "Practise, don’t preach",
+        "why": "Skills grow through practice, feedback and better strategies, not slogans. Today you put one of them to work.",
+        "levels": {
+          "easy": "Add “yet” to one “I can’t”, then name a strategy you haven’t tried.",
+          "medium": "Plan 3 short practice sessions for one skill this week.",
+          "hard": "Ask someone more skilled for one specific tip, and use it today."
+        },
+        "ifThenIdea": "If I hear myself say “I can’t do this”, then I’ll add “yet” and name one strategy I haven’t tried."
+      },
+      "checkinQuestion": "Which strategy, tip or practice did you try, and what did you learn from it?"
+    },
+    {
+      "day": 45,
+      "id": "kind-after-failure-still-ambitious",
+      "title": "Kind after failure, and still ambitious",
+      "pillars": ["confidence"],
+      "topics": ["self-compassion", "failure", "motivation", "inner critic", "kindness", "self-talk"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Being kind to yourself after failure doesn’t lower the bar. It makes trying again feel safer.",
+        "body": "You fail an exam you studied hard for, or a pitch you cared about falls apart. Your inner voice turns harsh: “Pathetic. You always do this.” Part of you believes that being hard on yourself is what keeps you going. If you were kind to yourself, wouldn’t you just give up?\n\nResearch suggests the opposite. In a set of experiments, self-compassion made people more motivated to improve after a failure (Breines & Chen, 2012). In one, people failed a hard vocabulary test. Those who were then prompted to be self-compassionate studied longer for a retest than people who were given a self-esteem boost.\n\nWhy might kindness help more than a pep talk? A self-esteem boost tries to convince you that you’re great. Self-compassion doesn’t need you to be great. It says, “This is hard, everyone fails sometimes, and you can learn from it.” When failing doesn’t threaten your whole sense of worth, it feels safer to look at what went wrong and try again.\n\nSelf-compassion isn’t letting yourself off the hook. It means treating yourself the way you’d treat a good friend who is struggling: honest about what happened, and on your side. You practised this on Day 27. Today you pair it with action.\n\nNotice the difference:\n\n- **Harsh:** “You’re useless. Everyone else managed.”\n- **Falsely upbeat:** “It doesn’t matter. You’re brilliant anyway.”\n- **Compassionate:** “That hurt, and it makes sense you’re disappointed. Lots of people find this hard. What’s one thing you could do differently next time?”\n\nThe third version is honest about the failure, kind about you, and ends with a next step.\n\n**How to do it:**\n\n1. Name the failure plainly, without insults.\n2. Write two kind sentences to yourself, the way a good friend would.\n3. Add one next step you can actually take.\n4. Take it, even while you still feel disappointed.\n\nKindness is the starting line, not the finish line.",
+        "strengthNote": "Strength isn’t punishing yourself into trying harder. It’s staying on your own side after a fall, so you can get up and aim high again.",
+        "frameworkIds": ["self-compassion"],
+        "sourceIds": ["breines-2012"]
+      },
+      "reflect": [
+        "What does your inner critic say after you fail? Would you say that to a friend?",
+        "What do you fear would happen if you were kinder to yourself after a failure?"
+      ],
+      "act": {
+        "title": "Offer yourself compassion, then take a next step",
+        "why": "Kindness makes it safer to look at what went wrong. Pairing it with a next step keeps the bar where it was.",
+        "levels": {
+          "easy": "Write 2 kind sentences about a recent failure, and one next step.",
+          "medium": "Write them, then take that next step today.",
+          "hard": "Try again at the thing you failed at, or at a smaller version of it."
+        },
+        "ifThenIdea": "If I start calling myself names after a mistake, then I’ll ask, “What would I say to a friend?” and write one next step.",
+        "tool": "journal"
+      },
+      "checkinQuestion": "How did being kind to yourself affect your willingness to try again?"
+    },
+    {
+      "day": 46,
+      "id": "stop-the-replay",
+      "title": "Stop the replay",
+      "pillars": ["control"],
+      "topics": ["rumination", "worry", "replay", "overthinking", "perspective", "distance"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Replaying “why me?” keeps distress going. Asking “how” and “what next?” moves you forward.",
+        "body": "It’s late, and you’re still going over it. What they said, what you should have said, why this keeps happening to you. An hour passes. Nothing has changed, except that you feel worse.\n\nThis is rumination: replaying a problem again and again, often around one question. “Why did this happen to me?” Replaying like this keeps distress going, and it is linked with depression (Nolen-Hoeksema et al., 2008). It can feel like problem-solving, but it doesn’t give you anything to do.\n\nThe answer isn’t to stop thinking. It’s to change the kind of thinking. Switching to concrete “how” questions is more helpful (Watkins, 2008):\n\n- What exactly happened?\n- How did it unfold, step by step?\n- What’s my next step?\n\n“Why me?” has no answer you can act on. “What’s my next step?” does.\n\nDistance helps too. In experiments, imagining how you’ll feel about a current problem far in the future, years from now, reduced distress (Bruehlman-Senecal & Ayduk, 2015). From that distance, a problem can look more like one chapter than the whole story.\n\nSome going over things is natural after a hard day. The aim isn’t to never think about it. It’s to notice when thinking has turned into circling, and to steer it somewhere useful.\n\n**How to do it:**\n\n1. Notice the replay, and name it: “I’m replaying again.”\n2. Swap “why” for “how”: “What exactly happened, and what’s one thing I can do?”\n3. If a worry keeps coming back, give it a set time later in the day, and jot it down until then.\n4. For your biggest worry, ask how you’ll see it years from now.\n\nIf the replay won’t switch off for weeks, or comes with low mood on most days, talk to a doctor or counsellor. That’s a strong next step too.",
+        "strengthNote": "Strength isn’t never dwelling on things. It’s noticing when you’re stuck in a replay and steering your thinking towards a next step.",
+        "researchNote": "Both ideas are tagged Moderate. The distancing experiments were mostly with students and looked at short-term outcomes.",
+        "frameworkIds": ["rumination", "self-distancing"],
+        "sourceIds": ["nolen-hoeksema-2008", "watkins-2008", "bruehlman-senecal-2015"]
+      },
+      "reflect": [
+        "What do you replay most often, and what question does the replay keep asking?",
+        "Think of a time you stopped going over something. What helped?"
+      ],
+      "act": {
+        "title": "Switch from “why” to “how”",
+        "why": "“Why me?” keeps you circling. Concrete “how” questions and a little distance turn the replay into a next step.",
+        "levels": {
+          "easy": "When you catch yourself replaying, ask, “What’s one thing I can do?”",
+          "medium": "Give your worries a 15-minute slot today. Outside that slot, note them down for later.",
+          "hard": "For your biggest worry, ask, “How will I see this in 5 years?” and write the answer."
+        },
+        "ifThenIdea": "If I notice I’m replaying something, then I’ll ask, “What’s one thing I can do?” and either do it or write it down."
+      },
+      "checkinQuestion": "When you switched from “why” to “how”, what changed?"
+    },
+    {
+      "day": 47,
+      "id": "expect-the-storm",
+      "title": "Expect the storm",
+      "pillars": ["challenge"],
+      "topics": ["goals", "obstacles", "woop", "planning", "stoicism", "if-then"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Picture the obstacle before it arrives and plan your response, so it doesn’t knock you off course.",
+        "body": "You start the week determined: exercise three mornings, no phone after ten, report finished by Thursday. By Tuesday, you’ve hit snooze twice and the whole plan feels broken. What was missing? Maybe not motivation, but a plan for the moment things went wrong.\n\nThe Stoics rehearsed possible setbacks in advance, so they’d be less shaken when they came. This practice is often called *premeditatio malorum*. One version: each morning, remind yourself that today you may meet people who are meddling, ungrateful, rude or unkind, so it won’t catch you off guard (Marcus Aurelius, Meditations 2.1, paraphrased). That isn’t pessimism. It’s getting ready.\n\nModern research supports a related routine called WOOP, which stands for Wish, Outcome, Obstacle, Plan (Oettingen, 2014; Duckworth et al., 2011). Researchers call it mental contrasting with implementation intentions. You picture the goal and the best outcome, then the main obstacle inside you, then make an if-then plan for it. It combines optimism with realism.\n\nSay you want to speak up more at work. *Wish:* share one idea in Monday’s team meeting. *Outcome:* your idea gets heard, and you feel proud you said it. *Obstacle:* the moment your heart starts racing and you decide to wait. *Plan:* “If my heart races, then I’ll take one slow breath and say my first sentence anyway.”\n\nNotice that the obstacle is something inside you, such as a feeling, a habit or an excuse. That’s the part your plan can reach.\n\nA word of care: rehearsing setbacks is meant to be brief, and to end in a plan. If it tips into worry, stop picturing the problem and go straight to the Plan step.\n\n**How to do it:**\n\n1. **Wish:** choose a goal that’s challenging but doable.\n2. **Outcome:** picture the best result, as vividly as you can.\n3. **Obstacle:** name the main thing inside you that could get in the way.\n4. **Plan:** write “If [obstacle], then I’ll [response].”\n\nStorms still come. The difference is that you’ve already decided what to do.",
+        "strengthNote": "Strength isn’t hoping nothing goes wrong. It’s expecting that something might, and having your response ready, so you stay steady when it does.",
+        "researchNote": "Stoic rehearsal of setbacks: Emerging, a philosophy with few direct trials. WOOP: Moderate, supported by a number of experiments in different settings.",
+        "frameworkIds": ["woop", "stoicism", "if-then-plans"],
+        "sourceIds": ["oettingen-2014", "duckworth-2011", "marcus-aurelius"]
+      },
+      "reflect": [
+        "Which goal have you started more than once? What usually gets in the way?",
+        "What kind of moment tends to catch you off guard, and how would you like to meet it next time?"
+      ],
+      "act": {
+        "title": "WOOP a goal (Wish, Outcome, Obstacle, Plan)",
+        "why": "Picturing the obstacle before it arrives, and deciding your response, turns a setback into a cue for your plan rather than a reason to quit.",
+        "levels": {
+          "easy": "WOOP one small goal for tomorrow.",
+          "medium": "WOOP a goal that matters to you this month.",
+          "hard": "WOOP the top 3 risks in a challenge coming up, with an if-then plan for each."
+        },
+        "ifThenIdea": "If I wake up dreading the day, then I’ll take one minute to picture the likely obstacle and my plan for it.",
+        "tool": "plan",
+        "planKind": "woop"
+      },
+      "checkinQuestion": "Which obstacle did you name, and how ready do you feel for it now?"
+    },
+    {
+      "day": 48,
+      "id": "control-what-you-can",
+      "title": "Control what you can",
+      "pillars": ["control"],
+      "topics": ["control", "stoicism", "dichotomy of control", "worry", "letting go", "circle of control"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Sort a problem into what’s yours, what isn’t and what’s partly yours. Then put your energy where it counts.",
+        "body": "Your train is delayed for hours. Or a project you worked on for months is shelved by someone above you. Or a relative is upset with you, again. Your mind argues with all of it at once: the railway, the boss, the relative, the unfairness. By evening you’re exhausted, and nothing has moved.\n\nThe handbook of the Stoic teacher Epictetus opens with a simple split. Some things are up to us and some are not. Our judgments and choices are up to us. Our body, possessions, reputation and position are not (Epictetus, Enchiridion 1, paraphrased).\n\nThat list can be surprising. Even your body and your reputation aren’t fully up to you: you can look after your health and act well, but you can’t decide never to fall ill, or what others will say. What stays yours is how you judge a situation and what you choose to do next.\n\nMost real problems need a third column, so this lesson uses three:\n\n- **Mine:** my effort, my words, my next action.\n- **Not mine:** the past, the weather, other people’s choices and opinions.\n- **Partly mine:** things I can influence but not decide, such as how a meeting goes or how a conversation ends.\n\nSorting a setback this way puts your energy where it can make a difference. For “partly mine”, look for the piece you can influence: you can’t decide the outcome of the meeting, but you can prepare well and speak clearly.\n\nA sense of control is central to both hardiness and mental toughness (Kobasa, 1979; Clough et al., 2002). That doesn’t mean controlling everything. It means knowing where your influence lies, and using it.\n\n**How to do it:**\n\n1. Write the problem at the top of a page.\n2. Sort every part of it into mine, not mine or partly mine.\n3. Choose one action from “mine”, and do it.\n4. When a “not mine” worry returns, notice it, unhook from it and bring your attention back to your action.\n\nLetting go of what isn’t yours isn’t giving up. It’s choosing where to spend your strength.",
+        "strengthNote": "Strength isn’t controlling everything. It’s staying steady by putting your energy into what’s yours, and letting the rest be what it is.",
+        "researchNote": "The Stoic split between what is and isn’t up to us is a philosophy, tagged Emerging. The link between a sense of control and hardiness or mental toughness is Moderate, and mostly correlational.",
+        "frameworkIds": ["stoicism", "four-c"],
+        "sourceIds": ["epictetus", "kobasa-1979", "clough-2002"]
+      },
+      "reflect": [
+        "Which problem are you spending energy on right now that is mostly “not mine”?",
+        "What part of it is yours, even if it’s small?"
+      ],
+      "act": {
+        "title": "Draw your circle of control",
+        "why": "Separating what you can act on from what you can’t stops your energy draining into things you can’t change, and points it at a next step.",
+        "levels": {
+          "easy": "Sort one current problem into “mine”, “not mine” and “partly mine”.",
+          "medium": "Sort one problem, then take one action from “mine” today.",
+          "hard": "Each time a “not mine” worry comes back today, unhook from it as you did on Day 16 (“I’m having the thought that…”) and refocus on what’s yours."
+        },
+        "ifThenIdea": "If I catch myself stewing over something I can’t change, then I’ll ask, “What’s mine here?” and do that."
+      },
+      "checkinQuestion": "How much of your energy today went to things that were yours to change?"
+    },
+    {
+      "day": 49,
+      "id": "recovery-is-part-of-strength",
+      "title": "Recovery is part of strength",
+      "pillars": ["commitment"],
+      "topics": ["recovery", "rest", "sleep", "support", "asking for help", "relationships"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Strong people rest and ask for help. Recovery isn’t a break from strength. It’s part of it.",
+        "body": "Some people wear exhaustion like a badge. They run on little sleep, never ask for help and see needing people as weakness. It can look tough from the outside. Research on support and sleep points the other way.\n\nStart with people. Support from others can soften the impact of stress (Cohen & Wills, 1985). That support might be practical help, advice, or simply someone who listens. Strong social ties are also linked with a longer life (Holt-Lunstad et al., 2010). That second finding comes from a meta-analysis of observational studies, so it shows a link, not proof that relationships cause a longer life. Still, it’s a good reason to treat your relationships as part of your health.\n\nThen there’s rest. Adults are advised to sleep 7 or more hours a night on a regular basis (Watson et al., 2015). You looked at sleep on Day 8. Here’s the point for resilience: recovery isn’t a break from strength. It’s part of how strength lasts.\n\nAsking for help can feel like the opposite of mental strength. It isn’t. Knowing when you need support, and asking for it clearly, means acting on what you need even when it feels uncomfortable. It’s also a skill you can practise, starting small.\n\nA few ways to ask well:\n\n- **Be specific:** “Could you look over this email before I send it?” gives someone a clear way to help.\n- **Make it easy to say no:** “No worries if you can’t.”\n- **Offer something back:** when you can, let support flow both ways.\n\n**How to do it:**\n\n1. Tonight, set a bedtime that allows 7 or more hours of sleep, and protect it.\n2. Think of one person who leaves you feeling steadier, and contact them just to connect.\n3. Pick one thing you usually carry alone, and ask someone for help with it.\n\nIf sleep is a struggle on most nights, or you’ve been running on empty for weeks, talk to a doctor.\n\nRest and support aren’t rewards for being strong. They’re how you stay strong.",
+        "strengthNote": "Strength isn’t carrying everything alone. It’s resting, leaning on people and asking for help, so you can recover and stay steady for the long run.",
+        "researchNote": "Social ties and a longer life: Strong, from a meta-analysis of observational studies, so it shows a link, not cause. Support softening stress: Moderate. The 7-hour guidance is an expert consensus for healthy adults.",
+        "frameworkIds": ["social-support", "sleep"],
+        "sourceIds": ["cohen-1985", "holt-lunstad-2010", "watson-2015"]
+      },
+      "reflect": [
+        "What do you believe about people who ask for help? Where did that belief come from?",
+        "Who leaves you feeling steadier after you’ve spent time with them?"
+      ],
+      "act": {
+        "title": "Recharge and reach out",
+        "why": "Rest and connection help you recover from stress. Asking for help is also practice in acting on what you need when it feels uncomfortable.",
+        "levels": {
+          "easy": "Protect a sleep window of 7 or more hours tonight.",
+          "medium": "Contact one person you trust, just to connect.",
+          "hard": "Ask for help with something you’d normally carry alone."
+        },
+        "ifThenIdea": "If I notice I’m running on empty, then I’ll message one person I trust before the day ends."
+      },
+      "checkinQuestion": "How did it feel to rest, reach out or ask for help on purpose?"
+    },
+    {
+      "day": 50,
+      "id": "review-your-resilience-plan",
+      "title": "Review: your resilience plan",
+      "pillars": ["control", "commitment", "challenge", "confidence"],
+      "topics": ["review", "resilience plan", "warning signs", "planning", "support", "professional help"],
+      "kind": "review",
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "A plan made in a calm moment is easier to use in a hard one. Today you build yours.",
+        "body": "Hard days don’t always announce themselves. A bad night, a harsh message and a missed deadline pile up, and by the time you notice, you’re in the middle of it. That’s when it’s hardest to think clearly about what helps.\n\nSo you decide now, while you’re calm. A plan made in a calm moment is easier to use in a hard one. If-then plans link a cue to a response in advance, so you don’t have to decide in the moment, and they make people much more likely to follow through than intentions alone (Gollwitzer, 1999; Gollwitzer & Sheeran, 2006).\n\nToday is also a review day. The app shows you a look back at your own notes from this phase: your reflections, check-ins, the feelings you named and the challenges you chose. Before you open it, try to recall which tools helped you most, then check your notes. Recalling what you’ve learned makes it stick better than re-reading it (Roediger & Karpicke, 2006).\n\nThis phase gave you a lot to choose from: comeback evidence, fairer explanations for setbacks, debriefs, practice plans, kinder self-talk, “how” questions, WOOP plans, your circle of control and ways to recover. Your Resilience Plan card brings the most useful parts together. It covers:\n\n- **Early warning signs:** how you can tell you’re starting to struggle, such as poor sleep, snapping at people or pulling away.\n- **What helps:** the actions and tools that work for you.\n- **Who to contact:** people you trust, and how to reach them.\n- **Your if-then plans:** “If I notice [sign], then I’ll [action].”\n- **Professional help:** where to get it, such as a doctor, a counsellor or a helpline.\n\nKeep it short and specific. A plan you’ll actually read on a bad day is worth more than a perfect one you won’t.\n\n**How to do it:**\n\n1. Recall what helped most, then check your look back.\n2. Write your warning signs and two things that help.\n3. Add two people to contact and two if-then plans.\n4. Add where you’d go for professional help.\n\nYou’re making this for the version of you who will need it most.",
+        "strengthNote": "Strength isn’t never struggling. It’s spotting the early signs, knowing your next steps and asking for help when you need it, so you can find your way back.",
+        "researchNote": "If-then plans are Strong for following through. Fewer studies have tested them for managing emotions, so that use is less established.",
+        "frameworkIds": ["if-then-plans", "retrieval-practice"],
+        "sourceIds": ["gollwitzer-1999", "gollwitzer-2006", "roediger-2006"]
+      },
+      "reflect": [
+        "Looking back over this phase, which idea or tool helped you most, and when did you use it?",
+        "What are your earliest signs that you’re starting to struggle?"
+      ],
+      "act": {
+        "title": "Build your Resilience Plan card",
+        "why": "On a hard day, it’s hard to think clearly. Deciding your warning signs, helpers and next steps now means you won’t have to work them out then.",
+        "levels": {
+          "easy": "Write your warning signs, and 2 things that help.",
+          "medium": "Add 2 people to contact and 2 if-then plans.",
+          "hard": "Complete the card, including where to get professional help, and share it with someone you trust."
+        },
+        "ifThenIdea": "If I notice two of my warning signs in one day, then I’ll open my Resilience Plan card.",
+        "tool": "plan",
+        "planKind": "resilience"
+      },
+      "checkinQuestion": "Which part of your Resilience Plan do you think you’ll use first?"
+    }
+  ]
+}

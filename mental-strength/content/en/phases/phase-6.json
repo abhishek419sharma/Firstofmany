@@ -1,0 +1,328 @@
+{
+  "phase": 6,
+  "title": "Unshakeable identity",
+  "goal": "A sense of self that doesn’t depend on approval. Know your values, trust yourself and act consistently.",
+  "intro": "This is the final phase. Its goal is a sense of self that doesn’t depend on approval: you know your values, you trust yourself, and you act consistently. It comes last so that it can draw on everything you’ve practised, and by now you have 50 days of your own evidence to build on. You’ll name your values, act on them while uncomfortable, keep promises to yourself, read your courage log and decide whose opinions really count. Then you’ll design a routine and a personal code to take beyond Day 60. On Day 60, you’ll retake the 4C check and open the letter you wrote on Day 1.",
+  "outro": "You’ve completed the 60-day journey. Mental strength was never about feeling nothing. It’s feeling emotions fully without being run by them, not taking criticism or rejection personally, staying steady and recovering from setbacks, and acting on your values when it’s uncomfortable. Hard days will still come. Now you have tools, plans and your own record of what you can do. Your tools, journal and Library stay here whenever you need them, and you can restart the journey at a harder level when you’re ready.",
+  "days": [
+    {
+      "day": 51,
+      "id": "values-your-compass",
+      "title": "Values: your compass",
+      "pillars": ["commitment"],
+      "topics": ["values", "act", "direction", "meaning", "commitment", "goals"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Values are directions you choose, not goals you tick off. They show you which way to go when it’s hard.",
+        "body": "Goals have finish lines. You pass the exam, get the job, move into the new flat. Then what? Values work differently. In acceptance and commitment therapy (ACT), values are directions you choose, such as being honest, being a caring friend or always learning (Hayes et al., 2012). They aren’t goals you tick off. You never finish being kind. You just keep heading that way.\n\nThink of values as a compass. A compass doesn’t tell you where the road ends. It tells you which way you’re facing, so when you’re lost or under pressure, you can still choose a direction. “Call my sister on Sunday” is a goal. “Being a caring sibling” is the value behind it.\n\nActing on your values even when it’s uncomfortable is at the heart of ACT, and ACT as a whole is supported by many randomised trials (A-Tjak et al., 2015). Values give discomfort a purpose. You speak up in the meeting because you value honesty, not because you enjoy the nerves. You make the awkward call because the friendship matters.\n\nThis is what holds the whole journey together. Taking criticism, facing rejection and choosing discomfort aren’t ends in themselves. They’re ways of living by what you care about.\n\nA few tips for choosing:\n\n- **Yours, not borrowed:** pick what matters to you, not what you think should matter or what would impress others.\n- **Actions, not feelings:** “being brave” is something you can act on; “feeling confident” isn’t something you can choose.\n- **A handful, not a list:** a few values you can remember beat a long list you can’t.\n\n**How to do it:**\n\n1. Use the values card sort in the app to pick your top 3.\n2. For each, write one sentence on why it matters to you.\n3. Rate how fully you lived each one this week, from 1 to 10.\n4. Choose one small action for the value you rated lowest.\n\nYou don’t need perfect values. You need a direction for your next step.",
+        "strengthNote": "Strength isn’t having no doubts. It’s knowing what you stand for, so you can act on it when it’s uncomfortable.",
+        "researchNote": "Meta-analyses of randomised trials support ACT as a whole. Individual exercises have been tested in fewer and smaller studies.",
+        "frameworkIds": ["act"],
+        "sourceIds": ["hayes-2012", "a-tjak-2015"]
+      },
+      "reflect": [
+        "Think of a moment you were proud of how you acted. Which value were you living by?",
+        "Where is your life drifting furthest from what you care about right now?"
+      ],
+      "act": {
+        "title": "Find your top values",
+        "why": "Knowing your values gives you a direction to choose when feelings pull you elsewhere. Rating them shows where a small action would matter most.",
+        "levels": {
+          "easy": "Pick your top 3 values.",
+          "medium": "Rate how fully you lived each of your top values this week, from 1 to 10.",
+          "hard": "Do one small action today for your lowest-rated value."
+        },
+        "ifThenIdea": "If I’m stuck on a decision today, then I’ll ask which choice moves me towards my top value.",
+        "tool": "values"
+      },
+      "checkinQuestion": "When did one of your values guide a choice today?"
+    },
+    {
+      "day": 52,
+      "id": "willing-to-feel-it",
+      "title": "Willing to feel it",
+      "pillars": ["commitment"],
+      "topics": ["willingness", "courage", "committed action", "discomfort", "values", "fear"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "You don’t have to feel confident to act with courage. Take the discomfort with you and do what matters.",
+        "body": "Many of us wait to feel ready. Ready to have the conversation, apply for the role, share the work, or say sorry first. But what if the feeling of readiness never comes? Then the action waits too, sometimes for years.\n\nACT turns this around. You don’t have to feel confident to act with courage. ACT’s “committed action” means doing what matters and taking the discomfort along with you (Hayes et al., 2012). The nerves, the doubt and the racing heart can all come too. They just don’t get to steer.\n\nThis builds on Day 17, when you practised making room for a feeling instead of fighting it. That’s willingness. Willingness isn’t liking the discomfort or wanting it. It’s being willing to have it, because what’s on the other side matters to you. Today you add the action.\n\nHere’s the difference in practice. Say you value honesty, and you owe a friend an apology. Waiting for confidence sounds like, “I’ll call when I feel less awkward.” Committed action sounds like, “I feel awkward, and I’m calling now, because our friendship matters.” The feeling is the same. The choice is different.\n\nStart smaller than you think you need to. A valued action can be a five-minute task: one email, one message, one first step. What counts is doing it while the discomfort is still there.\n\n**How to do it:**\n\n1. Pick an action that serves one of the values you chose yesterday.\n2. Notice what you feel as you think about doing it, and name it: “I’m feeling anxious.”\n3. Make room for the feeling. Breathe, and let it be there.\n4. Do the action, or its first small step, with the feeling along for the ride.\n5. Afterwards, note what happened and what it says about what you can do.\n\nCourage doesn’t mean the fear has gone. It means the fear isn’t in charge.",
+        "strengthNote": "Strength isn’t waiting until you feel fearless. It’s feeling the fear fully and acting on your values anyway.",
+        "frameworkIds": ["act"],
+        "sourceIds": ["hayes-2012"]
+      },
+      "reflect": [
+        "What have you been waiting to feel ready for? What would you do if you didn’t need to feel ready first?",
+        "Which feeling most often stops you from acting on your values?"
+      ],
+      "act": {
+        "title": "Do one uncomfortable, valued action",
+        "why": "Acting while the discomfort is still there shows you that feelings don’t have to decide what you do.",
+        "levels": {
+          "easy": "Do a 5-minute valued action you’ve been putting off.",
+          "medium": "Do a valued action that involves another person.",
+          "hard": "Do the valued action you’ve avoided the longest, or its first real step."
+        },
+        "ifThenIdea": "If I notice myself waiting to feel ready, then I’ll name the feeling and take the first small step anyway.",
+        "safety": "Choose something safe, legal and kind. Not with anyone who has been abusive or threatening; get support for that instead, from someone you trust or a professional."
+      },
+      "checkinQuestion": "What did you feel before the action, and what happened when you did it anyway?"
+    },
+    {
+      "day": 53,
+      "id": "self-trust-keep-promises",
+      "title": "Self-trust: keep promises to yourself",
+      "pillars": ["commitment"],
+      "topics": ["self-trust", "promises", "self-belief", "mastery", "habits", "follow-through"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Every small promise you keep to yourself is evidence that you can rely on yourself.",
+        "body": "You promise yourself you’ll start the course on Monday, go to bed earlier, finally reply to that email. Monday comes and goes. Each broken promise is small, but together they can add up to a quiet belief: “I can’t really count on myself.”\n\nThe reverse works too. Self-belief grows most from mastery experiences, which means doing things and seeing that you can (Bandura, 1977). Encouragement and watching others succeed help as well, but less than your own experience. Every small promise you keep is evidence that you can rely on yourself.\n\nSelf-trust works like trust between people. You trust a friend who does what they say, even in small things. You can become that person for yourself. That’s why the size of the promise matters less than keeping it. A tiny promise kept is worth more than a big one broken.\n\nA few rules make promises easier to keep:\n\n- **Tiny and specific:** “Walk round the block after lunch”, not “get fit”.\n- **Linked to a cue:** use an if-then plan, as on Day 5. “If I finish lunch, then I’ll walk round the block.”\n- **Honest:** if you can’t keep a promise, renegotiate it with yourself rather than quietly dropping it. “Not today, because I’m ill. Tomorrow morning instead.”\n\nIf you break one, don’t write yourself off. Notice what got in the way, make the next promise smaller, and keep that one.\n\n**How to do it:**\n\n1. Make one promise you’re almost sure you can keep today.\n2. Write it down, with when and where.\n3. Keep it.\n4. In your check-in, notice the small feeling of “I said I would, and I did.”\n\nSelf-trust isn’t built in one big moment. It’s built one kept promise at a time.",
+        "strengthNote": "Strength includes being able to rely on yourself under pressure. That trust is built one kept promise at a time.",
+        "frameworkIds": ["self-efficacy", "if-then-plans"],
+        "sourceIds": ["bandura-1977"]
+      },
+      "reflect": [
+        "Which promises to yourself do you break most often? What usually gets in the way?",
+        "Who do you trust because they keep their word? What would it take to be that person for yourself?"
+      ],
+      "act": {
+        "title": "Make a promise and keep it",
+        "why": "Each kept promise is a small mastery experience. Over time, they add up to evidence that you can rely on yourself.",
+        "levels": {
+          "easy": "Make and keep one tiny promise today.",
+          "medium": "Make and keep three promises today.",
+          "hard": "Make a 7-day promise with an if-then plan, and track it in the app."
+        },
+        "ifThenIdea": "If I’m tempted to skip my promise, then I’ll do the smallest possible version of it instead.",
+        "tool": "plan",
+        "planKind": "promise"
+      },
+      "checkinQuestion": "Which promise did you keep today, and how did it feel to keep it?"
+    },
+    {
+      "day": 54,
+      "id": "your-courage-log",
+      "title": "Your courage log",
+      "pillars": ["confidence"],
+      "topics": ["courage log", "confidence", "self-belief", "evidence", "progress", "mastery"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Realistic confidence comes from evidence. Your courage log is your own record of handling hard things.",
+        "body": "When you face something hard, it can feel as if you’ve never coped with anything. In that moment, the times you struggled can feel louder than the times you managed. That’s not a fair summary of your record.\n\nSince Day 1, you’ve been building a different record. The app’s courage log gathers it in one place: the challenges you completed and the level you chose for each, your rejection asks, the criticisms you decoded, and the ladder rungs you climbed.\n\nReviewing your own record of handling hard things builds realistic confidence (Bandura, 1977). Belief in yourself grows most from mastery experiences: doing hard things and seeing that you can. Your log is a list of exactly those.\n\nNotice the word *realistic*. This isn’t hype, or telling yourself you’re amazing. It’s evidence. On a day when your mind says, “I can’t handle this”, you can answer, “Here’s what I’ve already handled.”\n\nRead your log slowly. Some entries will look small now, such as your first rejection ask or an Easy challenge you nearly skipped. Try to remember how big they felt at the time. The gap between then and now is growth you can see.\n\nIf your log looks thinner than you hoped, that’s fine. It only holds what you logged. Add other brave moments from these weeks to your journal too: a hard conversation, a boundary you held, a day you kept going when you wanted to stop.\n\n**How to do it:**\n\n1. Open your courage log and read it from the start.\n2. Star the entries that mean the most to you.\n3. For each one, write what it says about who you’re becoming.\n4. Pick the next-hardest challenge you now believe you can do.\n\nYou don’t have to guess whether you can do hard things. You have the record.",
+        "strengthNote": "Strength isn’t feeling sure of yourself all the time. It’s trusting the evidence of what you’ve already faced, especially when doubt shows up.",
+        "frameworkIds": ["self-efficacy"],
+        "sourceIds": ["bandura-1977"]
+      },
+      "reflect": [
+        "Which entry in your courage log surprised you most, and why?",
+        "What would you tell the you of Day 1 about what you’ve done since?"
+      ],
+      "act": {
+        "title": "Read your courage log",
+        "why": "Seeing your own record of hard things handled gives you confidence based on evidence, not hope.",
+        "levels": {
+          "easy": "Read it and star the 3 entries that mean the most.",
+          "medium": "Star the 3 entries that mean the most, and for each, write what it says about who you’re becoming.",
+          "hard": "Choose the next-hardest challenge you now believe you can do."
+        },
+        "ifThenIdea": "If I start doubting I can handle something, then I’ll open my courage log and read three entries.",
+        "tool": "courage"
+      },
+      "checkinQuestion": "What does your courage log say about who you’re becoming?"
+    },
+    {
+      "day": 55,
+      "id": "run-your-own-race",
+      "title": "Run your own race",
+      "pillars": ["confidence"],
+      "topics": ["comparison", "social media", "self-esteem", "confidence", "progress", "envy"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Comparing yourself with others is natural. Comparing yourself with your past self is fairer.",
+        "body": "You open your phone for a minute. A school friend has been promoted, a cousin is on holiday abroad, a colleague has just run a marathon. You close the app feeling slower, poorer and somehow less, though nothing in your own life changed in that minute.\n\nThis isn’t a character flaw. We judge ourselves by comparing ourselves with others (Festinger, 1954). The trouble is who we compare with. Feeds make it easy to compare upwards, with people who seem richer, fitter, happier or further ahead. Frequent upward comparison on social media is linked with lower self-esteem (Vogel et al., 2014). The social media findings come from a few studies, partly correlational, so they can’t show that the feed causes the drop. But you may recognise the pattern.\n\nThere’s another catch. You’re comparing your inside with their outside. You know your doubts, your bad days and your bank balance. You see their highlights.\n\nA fairer measure is your past self. Are you steadier than you were? Braver about criticism? Quicker to recover from a setback? You have real data on that now: your baseline check, your early check-ins and your journal.\n\nComparing with others won’t stop completely, and it doesn’t need to. Sometimes it shows you what’s possible. The skill is noticing it, labelling it, and bringing your attention back to your own race.\n\n**How to do it:**\n\n1. Notice when you’re comparing, and label it: “Comparing again.”\n2. Ask, “Is this a fair comparison, or their highlights against my whole life?”\n3. Switch the comparison: “How am I doing compared with me, a few weeks ago?”\n4. If one app or feed sets it off most, take a break from it.\n\nYour progress only has to be measured from your own starting line.",
+        "strengthNote": "Strength isn’t being ahead of everyone. It’s measuring yourself by your own values and progress, so other people’s highlights don’t decide your worth.",
+        "frameworkIds": ["social-comparison"],
+        "sourceIds": ["festinger-1954", "vogel-2014"]
+      },
+      "reflect": [
+        "Who do you compare yourself with most, and how do you feel afterwards?",
+        "In what ways are you different now from when you started this journey?"
+      ],
+      "act": {
+        "title": "Change the comparison",
+        "why": "Noticing comparisons gives you a choice about them, and comparing with your past self gives you a fair measure of progress.",
+        "levels": {
+          "easy": "Notice 3 comparisons today and label each one: “comparing again”.",
+          "medium": "Compare yourself with the you who started this journey, about 50 days ago, using your own data.",
+          "hard": "Take a 3-day break from the app or feed that triggers the most comparison. If you need it for work, mute the accounts that set it off instead."
+        },
+        "ifThenIdea": "If I catch myself scrolling and feeling worse, then I’ll say “comparing again” and close the app."
+      },
+      "checkinQuestion": "When you compared yourself with your past self, what did you notice?"
+    },
+    {
+      "day": 56,
+      "id": "whose-opinion-counts",
+      "title": "Whose opinion counts?",
+      "pillars": ["confidence"],
+      "topics": ["opinions", "approval", "criticism", "self-worth", "feedback", "stoicism"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Decide in advance whose feedback you’ll weigh, and on what. Then you can listen without being ruled.",
+        "body": "A relative questions your career choice. A stranger mocks your post. A colleague you respect suggests a change to your work. If every opinion lands with the same weight, you live as if you’re always on trial.\n\nWhen your self-worth depends on approval, every opinion feels like a threat (Crocker & Wolfe, 2001). People whose self-worth depends on others’ approval swing more with every comment. That’s exhausting, and it can make useful feedback harder to hear.\n\nThe answer isn’t to stop caring what anyone thinks. That would cut you off from people who know you well and see things you can’t. Instead, decide in advance whose feedback you’ll weigh, and on what. Then you can take in useful input without being ruled by everyone’s views.\n\nThis draws on the Stoic split you met on Day 48: your reputation isn’t up to you, but your judgments and choices are (Epictetus, Enchiridion 1, paraphrased). You can’t control what people think of you. You can choose whose views you act on.\n\nYour list might look like this:\n\n- **Work:** my manager and two colleagues whose work I respect, on the quality of my work.\n- **Relationships:** the people closest to me, on how I treat them.\n- **Life choices:** people who know me well and want good things for me. They get a voice; the final decision is mine.\n\nEveryone else can still be heard. Their opinion just doesn’t get a vote.\n\nDon’t fill the list only with people who always agree with you. The point is trusted honesty, not comfort.\n\n**How to do it:**\n\n1. For each area of life, write whose opinion you’ll weigh, and on what.\n2. Next time a comment stings, ask, “Is this person on my list, for this topic?”\n3. If yes, take it seriously and decode it. If no, notice the sting, and let the opinion pass.\n\nYou’re not shutting the world out. You’re choosing who gets a say.",
+        "strengthNote": "Strength isn’t not caring what anyone thinks. It’s choosing whose views to weigh, so criticism and approval can inform you without deciding your worth.",
+        "researchNote": "Conditional self-worth: Moderate, mostly correlational research. The Stoic split between what is and isn’t up to us: Emerging, a philosophy rather than a tested treatment.",
+        "frameworkIds": ["shame-guilt", "stoicism"],
+        "sourceIds": ["crocker-2001", "epictetus"]
+      },
+      "reflect": [
+        "Whose opinion do you give the most weight to, even on topics they don’t know much about?",
+        "Whose honest feedback do you trust, even when it’s hard to hear?"
+      ],
+      "act": {
+        "title": "Write your “opinions that count” list",
+        "why": "Deciding in advance whose feedback you’ll weigh lets you hear criticism and praise without handing your worth to everyone.",
+        "levels": {
+          "easy": "List whose opinion you’ll weigh for work, for relationships and for your life choices.",
+          "medium": "Do one thing you’ve held back from because of “what will people think”.",
+          "hard": "Share an honest opinion, respectfully, in a group where some people may disagree."
+        },
+        "ifThenIdea": "If a comment stings, then I’ll check whether the person is on my list for this topic before deciding what to do with it.",
+        "tool": "plan",
+        "planKind": "opinions"
+      },
+      "checkinQuestion": "Whose opinion did you choose to weigh today, and whose did you let pass?"
+    },
+    {
+      "day": 57,
+      "id": "consistency-over-intensity",
+      "title": "Consistency over intensity",
+      "pillars": ["commitment"],
+      "topics": ["habits", "consistency", "routine", "streaks", "after day 60", "if-then"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "What you do on most days matters more than what you do once. Missing a day doesn’t undo a habit.",
+        "body": "It’s tempting to plan life after Day 60 as a big transformation: up at dawn, an hour of exercise, journalling, meditation, no phone. It sounds inspiring. It’s also hard to keep up on an ordinary, tiring Tuesday.\n\nHabits form through repetition in the same situation (Lally et al., 2010). In that real-world study, new habits took a median of about 66 days to feel automatic, with wide differences between people. And missing a single day didn’t derail them. That’s why this app has streak freezes, and why a missed day here and there won’t undo what you’ve built.\n\nSo what you do on most days matters more than what you do once. A short practice you keep up beats an impressive one you drop.\n\nA routine that lasts is:\n\n- **Small:** easy enough to do on a bad day.\n- **Anchored:** tied to something you already do, with an if-then plan. “If I finish breakfast, then I’ll do my 2-minute check-in.”\n- **Reviewed:** looked at once a week, so it changes as your life does.\n\nA balanced routine might include one practice each for body, mind and courage. For example: a walk or a protected bedtime for body; naming feelings or a Thought Record for mind; one small ask, ladder rung or honest conversation each week for courage.\n\nPlan for the days you miss, too. Decide now what you’ll do: start again the next day, without drama or self-blame. Coming back is the part that keeps a habit alive.\n\n**How to do it:**\n\n1. Pick the practice from these 60 days that helped you most.\n2. Make it small enough to do on your worst day.\n3. Anchor it to a daily cue with an if-then plan.\n4. Decide how you’ll restart after a missed day.\n\nStrong habits aren’t built on perfect weeks. They’re built on coming back.",
+        "strengthNote": "Strength isn’t intensity on your best days. It’s showing up on ordinary days, and coming back without self-blame when you miss one.",
+        "researchNote": "Based on one well-known real-world study with a fairly small group of participants, so treat the 66-day figure as a rough guide, not a rule.",
+        "frameworkIds": ["habit-formation"],
+        "sourceIds": ["lally-2010"]
+      },
+      "reflect": [
+        "Which practice from these 60 days do you most want to keep, and why?",
+        "What usually derails your routines, and how could you plan for it?"
+      ],
+      "act": {
+        "title": "Design your routine for after Day 60",
+        "why": "Small practices repeated in the same situation become habits. Planning them now gives them a place in your life after the journey ends.",
+        "levels": {
+          "easy": "Choose one daily practice, with an if-then plan.",
+          "medium": "Choose three practices: one each for body, mind and courage.",
+          "hard": "Choose your practices, and add a weekly review in which you re-read your check-ins and plan one challenge."
+        },
+        "ifThenIdea": "If I miss my practice one day, then I’ll do the smallest version of it the next day.",
+        "tool": "plan",
+        "planKind": "routine"
+      },
+      "checkinQuestion": "Which practice are you most confident you’ll keep after Day 60?"
+    },
+    {
+      "day": 58,
+      "id": "your-personal-code",
+      "title": "Your personal code",
+      "pillars": ["commitment"],
+      "topics": ["personal code", "values", "if-then", "rules", "decisions", "pressure"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Clear personal rules, tied to your values, decide for you before the heat of the moment arrives.",
+        "body": "Someone criticises you in front of others. Your heart pounds, and every option seems to be either snapping back or shrinking. It’s a hard moment to work out who you want to be.\n\nThat’s why it helps to decide in advance. A personal code is a short set of rules, tied to your values, so your future self doesn’t have to decide in the heat of the moment. It brings together two tools you already know.\n\nThe first is values: the directions you choose to live by (Hayes et al., 2012). The second is the if-then plan, which links a cue to a response in advance (Gollwitzer, 1999). If-then plans make people much more likely to follow through than intentions alone (Gollwitzer & Sheeran, 2006). A code puts the two together: when this happens, here’s how I act, because this is what I stand for.\n\nSome examples:\n\n- “When I’m criticised, I listen first and decide later.”\n- “When I’m rejected, I remember it’s one answer, not a verdict on me.”\n- “When I fail, I debrief before I judge myself.”\n- “When I’m angry, I wait before I reply.”\n- “When I’m afraid and it matters, I take the first step anyway.”\n\nGood code lines are short enough to remember under pressure, specific about the situation, and clearly yours. Borrow ideas, but put them in your own words.\n\n**How to do it:**\n\n1. List the moments that knock you off balance most, such as criticism, rejection, setbacks, anger and fear.\n2. For each, write one line: “When [situation], I [action].”\n3. Check each line against your values. Does it sound like the person you want to be?\n4. Read your code in the morning, and again before situations you know will test you.\n\nA code isn’t a cage. Revise it whenever you learn something new about yourself.",
+        "strengthNote": "Strength isn’t deciding perfectly under pressure. It’s deciding in advance, while you’re calm, how you’ll act on your values when it’s hard.",
+        "researchNote": "ACT and if-then plans are each well supported. Combining values and if-then plans into a personal code is this app’s approach rather than a tested method, and if-then plans for managing emotions are less established.",
+        "frameworkIds": ["act", "if-then-plans"],
+        "sourceIds": ["hayes-2012", "gollwitzer-1999", "gollwitzer-2006"]
+      },
+      "reflect": [
+        "Which situation most often leads you to act in a way you later regret?",
+        "How would the person you want to be handle it? Write it as one line."
+      ],
+      "act": {
+        "title": "Write your code",
+        "why": "Deciding how you’ll act before the moment arrives means your values, not the heat of the moment, choose your response.",
+        "levels": {
+          "easy": "Write 3 lines.",
+          "medium": "Write 5 lines, covering criticism, rejection, setbacks, anger and fear.",
+          "hard": "Live by your code deliberately for a full day, and review it tonight."
+        },
+        "ifThenIdea": "If I feel my reaction rising, then I’ll recall the line of my code for that moment before I respond.",
+        "tool": "plan",
+        "planKind": "code"
+      },
+      "checkinQuestion": "Which line of your code did you use today, or wish you had?"
+    },
+    {
+      "day": 59,
+      "id": "teach-it-to-own-it",
+      "title": "Teach it to own it",
+      "pillars": ["confidence"],
+      "topics": ["teaching", "sharing", "learning", "tools", "friends", "helping others"],
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Explaining a skill to someone else deepens your own understanding of it.",
+        "body": "Think of a time you tried to explain something you thought you understood, like a recipe, a route or a work process. Halfway through, you found the gaps. By the end, you understood it better than before.\n\nThat’s learning by teaching. Explaining something to others deepens your own understanding of it (Fiorella & Mayer, 2013). It has been shown in experiments with students learning new material, and it’s a good reason to share what you’ve learned here.\n\nToday you pass one tool on. It tests how well you really know the tool, and it might help someone you care about.\n\nPick one that helped you, such as:\n\n- **The pause** (Day 14): a planned gap between feeling and acting.\n- **Unhooking** (Day 16): “I’m having the thought that…”\n- **The Criticism Decoder** (Day 22): is any of it true, what’s useful, what’s theirs and what’s mine, and what will I do?\n- **The debrief** (Day 43): four questions that turn a failure into information.\n\nKeep it simple. Explain what the tool is, when you use it, and one time it helped you. A real example from your own life makes it concrete.\n\nA few ground rules:\n\n- **Ask first.** “Can I share something that’s helped me?” gives them a choice.\n- **Share, don’t preach.** Offer it as something that worked for you, not something they should do.\n- **You’re a friend, not a therapist.** If someone is really struggling, listen, and help them find professional support.\n\n**How to do it:**\n\n1. Choose the tool that has helped you most.\n2. Ask someone if they’d like to hear about it.\n3. Explain it in your own words, with one real example.\n4. Notice which parts were hard to explain. Those are worth revisiting.\n\nPassing a tool on is one more way of making it yours.",
+        "strengthNote": "Strength isn’t having all the answers. It’s knowing your tools well enough to share them, without needing anyone’s approval for what helped you.",
+        "frameworkIds": ["learning-by-teaching"],
+        "sourceIds": ["fiorella-2013"]
+      },
+      "reflect": [
+        "Which tool from this journey has helped you most? How would you explain it in two sentences?",
+        "Who in your life might find it useful, and why?"
+      ],
+      "act": {
+        "title": "Share one tool",
+        "why": "Explaining a tool shows you how well you understand it, and it may help someone else too.",
+        "levels": {
+          "easy": "Explain one tool, such as the pause or the decoder, to a friend.",
+          "medium": "Help someone decode a criticism or prepare for a hard conversation.",
+          "hard": "Invite someone to do a rejection challenge with you."
+        },
+        "ifThenIdea": "If a friend mentions something that’s bothering them, then I’ll ask whether they’d like to hear about a tool that helped me.",
+        "safety": "A shared rejection challenge keeps the usual ground rules: respectful asks only. Accept “no” gracefully, and don’t pressure, deceive or burden anyone. If someone you’re helping seems to be in crisis, help them reach professional support. The SOS button shows who to call."
+      },
+      "checkinQuestion": "What did explaining a tool show you about how well you understand it?"
+    },
+    {
+      "day": 60,
+      "id": "unshakeable-not-unfeeling",
+      "title": "Unshakeable, not unfeeling",
+      "pillars": ["control", "commitment", "challenge", "confidence"],
+      "topics": ["retest", "letter", "progress", "mental strength", "next steps", "review"],
+      "kind": "retest",
+      "learn": {
+        "minutes": 3,
+        "keyIdea": "Mental strength was never about feeling nothing. It’s feeling fully and acting on your values anyway.",
+        "body": "On Day 1, you started with a definition. Mental strength isn’t pushing feelings down, pretending not to care or never getting upset. It means:\n\n- feeling your emotions fully, without being controlled by them\n- not taking criticism, rejection or other people’s opinions personally\n- staying steady under pressure, and recovering quickly from setbacks\n- acting on your values, even when it’s uncomfortable\n\nSince then, you’ve met tools for naming feelings, pausing, rethinking, unhooking, decoding criticism, collecting “no”s, climbing a ladder, debriefing failure and writing your own code. None of them was about feeling less. Each one was about what you do next.\n\nToday has three parts.\n\n**Your retest.** The app runs the 4C check again and compares it with your baseline and your Day 30 result. Read it as a mirror, not a verdict. Scores move with your mood and your week, so small shifts of a few points can be day-to-day noise. Look at the overall direction, alongside what you actually did.\n\n**Your letter.** The letter you wrote on Day 1 opens today. Read what you hoped for, and notice what has changed and what hasn’t yet. Both are useful.\n\n**Your next 60 days.** Looking back over the whole journey helps consolidate what you’ve learned. Recalling it makes it stick better than re-reading it (Roediger & Karpicke, 2006). So before you plan, ask yourself: what have I learned, which tools will I keep, and where do I want to grow next?\n\nAfter today, nothing disappears. Your tools, journal and Library stay available. When you’re ready, you can restart the journey at a harder level, or focus on your lowest C.\n\nUnshakeable doesn’t mean nothing touches you. It means that when something does, you feel it fully and still choose who you are.",
+        "strengthNote": "Strength is feeling fully, not taking things personally, staying steady and acting on your values, even when it’s hard. That was true on Day 1, and it’s yours to keep.",
+        "researchNote": "The 4C check is inspired by the mental toughness model; it isn’t a validated test. Scores move with your mood and your week, so read small changes lightly.",
+        "frameworkIds": ["retrieval-practice", "four-c"],
+        "sourceIds": ["roediger-2006"]
+      },
+      "reflect": [
+        "Looking back to Day 1, what does mental strength mean to you now?",
+        "What would you like to say to the person who wrote your Day-1 letter?"
+      ],
+      "act": {
+        "title": "Retest, open your Day-1 letter and plan your next 60 days",
+        "why": "Comparing where you started with where you are now, and recalling what you’ve learned, helps the journey stick and shows you where to grow next.",
+        "levels": {
+          "easy": "Retake the check and read your comparison.",
+          "medium": "Open your Day-1 letter and write a reply.",
+          "hard": "Choose your next challenge: repeat the journey at a harder level, or focus on your lowest C."
+        },
+        "ifThenIdea": "If I notice old patterns coming back after Day 60, then I’ll reread my personal code and pick one tool to practise that week.",
+        "tool": "retest"
+      },
+      "checkinQuestion": "What’s the one thing from these 60 days you most want to remember?"
+    }
+  ]
+}

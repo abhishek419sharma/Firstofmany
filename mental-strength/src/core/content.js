@@ -2,11 +2,15 @@
 // the other files are needed for the app to run.
 import { usableHelplines } from './helplines.js';
 
-export const CONTENT_FILES = ['ui', 'assessment', 'helplines', 'safety'];
+export const PHASE_COUNT = 6;
+const PHASE_FILES = Array.from({ length: PHASE_COUNT }, (_, i) => `phases/phase-${i + 1}`);
+export const CONTENT_FILES = ['ui', 'assessment', 'helplines', 'safety', 'frameworks', 'sources', 'emotions', ...PHASE_FILES];
 
 export function defaultContentUrl() {
   return new URL('../../content/en/', import.meta.url).href;
 }
+
+const isPhase = (n) => (d) => d && d.phase === n && Array.isArray(d.days) && d.days.length > 0;
 
 const VALIDATORS = {
   ui: (d) => d && typeof d === 'object' && d.app && d.help,
@@ -14,6 +18,10 @@ const VALIDATORS = {
     d && Array.isArray(d.items) && d.items.length > 0 && Array.isArray(d.scale) && Array.isArray(d.pillarOrder) && d.wellbeing,
   helplines: (d) => d && Array.isArray(d.regions),
   safety: (d) => d && d.supportRules && d.messages,
+  frameworks: (d) => d && Array.isArray(d.frameworks),
+  sources: (d) => d && Array.isArray(d.sources),
+  emotions: (d) => d && Array.isArray(d.families),
+  ...Object.fromEntries(PHASE_FILES.map((name, i) => [name, isPhase(i + 1)])),
 };
 
 async function fetchJson(url, fetchImpl) {
@@ -22,7 +30,10 @@ async function fetchJson(url, fetchImpl) {
   return res.json();
 }
 
-/** Returns { content, missing }: missing lists files that failed to load (other than helplines). */
+/**
+ * Returns { content, missing }: missing lists files that failed to load (other than helplines).
+ * content.phases is the six phases in order.
+ */
 export async function loadContent({ baseUrl, fetchImpl = globalThis.fetch?.bind(globalThis) } = {}) {
   const base = baseUrl || defaultContentUrl();
   const results = await Promise.all(
@@ -36,8 +47,17 @@ export async function loadContent({ baseUrl, fetchImpl = globalThis.fetch?.bind(
       }
     }),
   );
-  const content = Object.fromEntries(results);
+  const byName = Object.fromEntries(results);
   const missing = results.filter(([name, data]) => data == null && name !== 'helplines').map(([name]) => name);
-  content.helplines = usableHelplines(content.helplines);
+  const content = {
+    ui: byName.ui,
+    assessment: byName.assessment,
+    helplines: usableHelplines(byName.helplines),
+    safety: byName.safety,
+    frameworks: byName.frameworks,
+    sources: byName.sources,
+    emotions: byName.emotions,
+    phases: PHASE_FILES.map((name) => byName[name]),
+  };
   return { content, missing };
 }

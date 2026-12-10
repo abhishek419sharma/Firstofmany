@@ -1,6 +1,50 @@
-import { html } from '../../vendor/lit.js';
+import { html, live } from '../../vendor/lit.js';
 import { regionSelect, disclaimerNote } from '../ui/parts.js';
 import { VERSION } from '../core/version.js';
+import { formatDate } from '../core/dates.js';
+import { LEVELS } from '../controller.js';
+
+const DAY_MS = 86400000;
+
+/** The level the Act screen starts on. You can still choose another level each day. */
+function levelForm(ctx) {
+  const { t, c } = ctx;
+  const current = c.state.profile?.defaultLevel || 'medium';
+  return html`<fieldset>
+    <legend class="label">${t('settings.levelLabel')}</legend>
+    <div class="chips">
+      ${LEVELS.map(
+        (lv) => html`<label class="chip">
+          <input type="radio" name="default-level" value=${lv} .checked=${live(current === lv)} @change=${() => c.setDefaultLevel(lv)} /><span
+            >${t(`levels.${lv}`)}</span
+          >
+        </label>`,
+      )}
+    </div>
+    <p class="hint">${t('settings.levelHint')}</p>
+  </fieldset>`;
+}
+
+/**
+ * Lets you try the journey without waiting a day between lessons. It only moves this app's
+ * clock, on this device, and can be put back at any time.
+ */
+function testTools(ctx) {
+  const { t, c } = ctx;
+  const days = Math.round(c.state.clockOffset / DAY_MS);
+  return html`<details class="card test-tools section" ?open=${days > 0}>
+    <summary class="label">${t('settings.testTitle')}</summary>
+    <p>${t('settings.testBody')}</p>
+    <p class="small" role="status">
+      ${days ? t('settings.testAhead', { n: days, date: formatDate(c.today(), ctx.locale) }) : t('settings.testReal')}
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-secondary" @click=${() => c.simulateNextDay()}>${t('settings.testNext')}</button>
+      ${days ? html`<button class="btn btn-quiet" @click=${() => c.resetClock()}>${t('settings.testReset')}</button>` : ''}
+    </div>
+    <p class="hint">${t('settings.testNote')}</p>
+  </details>`;
+}
 
 function rhythmForm(ctx) {
   const { t, c } = ctx;
@@ -108,6 +152,11 @@ export function settingsScreen(ctx) {
       ${rhythmForm(ctx)}
     </section>
 
+    <section class="section" aria-labelledby="set-level">
+      <h2 id="set-level">${t('settings.levelTitle')}</h2>
+      ${levelForm(ctx)}
+    </section>
+
     <section class="section" aria-labelledby="set-contact">
       <h2 id="set-contact">${t('settings.contactTitle')}</h2>
       ${contactForm(ctx)}
@@ -124,6 +173,7 @@ export function settingsScreen(ctx) {
       ${deleteSection(ctx)}
     </section>
 
+    ${testTools(ctx)}
     <p class="small muted section">${t('settings.version', { version: VERSION })}</p>
     ${disclaimerNote(ctx)}
   `;

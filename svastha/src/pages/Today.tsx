@@ -223,7 +223,7 @@ function ConstitutionCard() {
   const focus = useFocus();
   const results = useProfile((s) => s.results);
   const base = results.prakriti ?? results.quick;
-  const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha') };
+  const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha'), three: t('type.three') };
   if (!base) {
     return (
       <section className="card" aria-labelledby="const-h">

@@ -135,6 +135,15 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | remedy | उपाय |
 | warmth, hot | गर्माहट, गर्म |
 | crackers; cheese; fudge | सूखे बिस्कुट; पनीर; बर्फ़ी |
+| type (of constitution); Vata type; dual type; three-dosha type | प्रकृति; वात प्रकृति; दो-दोष प्रकृति; त्रिदोष प्रकृति (in a name: त्रिदोष) |
+| assessment; questionnaire; result | आकलन; प्रश्नावली; परिणाम |
+| score, points; share (of a dosha); portrait (of a type) | अंक; हिस्सा; चित्रण |
+| build, frame | कद-काठी |
+| a quiz prompt that ends in "…" | a full question (आम तौर पर आपकी नींद कैसी होती है?), and each option a whole answer |
+| the four states of agni | संतुलित (समाग्नि), अनियमित (विषमाग्नि), तीक्ष्ण (तीक्ष्णाग्नि), मंद (मंदाग्नि); अग्नि is feminine |
+| ama; undigested residue; waste (of the body) | आम; बिना पचा अवशेष; मल (अपशिष्ट where मल would read as stool) |
+| fennel; dry ginger; long pepper | सौंफ़; सोंठ; पिप्पली |
+| stamina | दम-ख़म |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

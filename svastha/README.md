@@ -1,6 +1,6 @@
 # Svastha — Learn Ayurveda, Step by Step
 
-**Status: complete in English. All 7 levels, 19 modules and 83 lessons (1.1–19.4) are built, with every cheat sheet and practice tool, the final exam and the certificate, and the whole course has been through a final quality pass. Hindi is under way: a हिंदी / English switch, the whole interface, the course outline, the everyday pages and Modules 1–3 are in Hindi; the other modules follow, two or three at a time.**
+**Status: complete in English. All 7 levels, 19 modules and 83 lessons (1.1–19.4) are built, with every cheat sheet and practice tool, the final exam and the certificate, and the whole course has been through a final quality pass. Hindi is under way: a हिंदी / English switch, the whole interface, the course outline, the everyday pages and Modules 1–5 are in Hindi; the other modules follow, two or three at a time.**
 
 Svastha is an interactive, illustrated course that takes a complete beginner to confident everyday practice of Ayurveda: 7 levels, 19 modules and 83 lessons of 8–12 minutes, each with a custom diagram, a hands-on interactive, a "For you" box personalised to the learner's dosha, a small action for today, an honest "Tradition vs Evidence" panel and a 5-question quiz that explains every answer. It ends with a personal daily routine, seasonal guide and 7-day food plan.
 
@@ -45,7 +45,7 @@ The final quality pass checks the whole course at 375 px wide, in light and in d
 
 ## In Hindi
 
-A switch in the top bar (हिंदी / English), and a Language setting on the Me page, change the whole app to Hindi and back; the choice is remembered. So far the interface, the course outline (every level, module and lesson title and summary), the About, Disclaimer and Sources pages, every safety note, the badges, the practice list, the seasons, the Me page, the practice tools' names and Modules 1–3 (lessons 1.1–3.4, with their cheat sheets, diagrams, interactives, quizzes and glossary terms, and the quick dosha quiz) are in Hindi. A module not translated yet says so and shows in English, marked as English for screen readers, and the course map lists what is in Hindi so far. Sanskrit terms show in Devanagari; Hindi body text is set in Noto Sans Devanagari. Hindi files load only for readers who switch to Hindi. The style guide and word list every translation follows are in `docs/06-hindi-style.md`; how it works is in `docs/04-architecture.md` § 14. A fluent Hindi reader should review the translations, the safety notes first.
+A switch in the top bar (हिंदी / English), and a Language setting on the Me page, change the whole app to Hindi and back; the choice is remembered. So far the interface, the course outline (every level, module and lesson title and summary), the About, Disclaimer and Sources pages, every safety note, the badges, the practice list, the seasons, the Me page, the practice tools' names and Modules 1–5 (lessons 1.1–5.4, with their cheat sheets, diagrams, interactives, quizzes and glossary terms, the quick dosha quiz and the full Prakriti and Vikriti assessment) are in Hindi. A module not translated yet says so and shows in English, marked as English for screen readers, and the course map lists what is in Hindi so far. Sanskrit terms show in Devanagari; Hindi body text is set in Noto Sans Devanagari. Hindi files load only for readers who switch to Hindi. The style guide and word list every translation follows are in `docs/06-hindi-style.md`; how it works is in `docs/04-architecture.md` § 14. A fluent Hindi reader should review the translations, the safety notes first.
 
 ## The plan
 
@@ -91,7 +91,8 @@ Re-planned during Phase 3 to two modules per phase, so that every module ships c
 | 11 | Modules 18–19: cleansing and rejuvenation; the capstone (Plan Generator, habit tracker, final exam, certificate), then a full QA pass: mobile, accessibility, performance, broken links and content accuracy ✔ |
 | H1 · Hindi | Language switch and setting, the Hindi interface, course outline, everyday pages and safety notes, Module 1 in Hindi, Devanagari type ✔ |
 | H2 · Hindi | Module 2, *Five Elements & Twenty Qualities*, and Module 3, *The Three Doshas*, in Hindi ✔ |
-| H3 onward | Two or three modules per phase, in order, until the whole course is in Hindi |
+| H3 · Hindi | Module 4, *Your Constitution* (with the 60-question assessment), and Module 5, *Agni & Ama*, in Hindi ✔ |
+| H4 onward | Two or three modules per phase, in order, until the whole course is in Hindi |
 
 After each phase: a report of what's done, what's next and anything uncertain. Since Phase 6, work carries straight on into the next phase.
 

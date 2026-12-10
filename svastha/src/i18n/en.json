@@ -44,7 +44,8 @@
     "V": "Vata",
     "P": "Pitta",
     "K": "Kapha",
-    "VPK": "Three-dosha (Vata-Pitta-Kapha)"
+    "VPK": "Three-dosha (Vata-Pitta-Kapha)",
+    "three": "Three-dosha"
   },
   "tags": {
     "classical": "Classical",

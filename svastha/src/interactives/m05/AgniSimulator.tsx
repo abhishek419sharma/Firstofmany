@@ -10,11 +10,12 @@ import { AGNI_HABITS, AGNI_INPUTS, AGNI_PRESETS, AGNI_RULE_TEXT, AGNI_SIM_TEXT, 
 import { AMA_LIMIT, DEFAULT_INPUTS, simulateAgni, TENDENCIES, TENDENCY_DOSHA, TENDENCY_LIMIT, type AgniInputs, type Effect } from '@/engine/agni';
 import { typeName } from '@/engine/scoring';
 import { AGNI_FLAME, Flame } from '@/art/flame';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { useProfile } from '@/store/profile';
 import { Icon } from '@/ui/Icon';
 import { Tags } from '@/ui/kit';
 import { useDoshaNames } from '../m04/ResultView';
+import { withStop } from '@/i18n/hindi';
 
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? '');
 const TENDENCY_MAX = 6;
@@ -49,7 +50,7 @@ function Bar({ label, value, max, limit, tone, limitText }: { label: string; val
         <span>{label}</span>
         <span className="agni-bar-value">{value.toFixed(1)}</span>
       </div>
-      <div className="agni-bar-track" role="img" aria-label={`${label}: ${value.toFixed(1)}. ${limitText}`}>
+      <div className="agni-bar-track" role="img" aria-label={`${withStop(`${label}: ${value.toFixed(1)}`)} ${limitText}`}>
         {pct > 0 && <div className="agni-bar-fill" style={{ width: `${pct.toFixed(1)}%`, background: tone }} />}
         <div className="agni-bar-limit" style={{ left: `${((limit / max) * 100).toFixed(1)}%` }} />
       </div>
@@ -61,6 +62,7 @@ export default function AgniSimulator() {
   const { t } = useTranslation();
   const l = useL();
   const names = useDoshaNames();
+  const { sa, lang, className: saClass } = useSanskrit();
   const results = useProfile((s) => s.results);
   const base = results.prakriti ?? results.quick;
   const [inputs, setInputs] = useState<AgniInputs>(DEFAULT_INPUTS);
@@ -126,7 +128,7 @@ export default function AgniSimulator() {
           <div className="agni-state">
             <p className="agni-state-name" aria-live="polite">
               <strong>{shown}</strong>{' '}
-              <i className="iast" lang="sa-Latn">{info.sa.iast}</i>
+              <i className={saClass} lang={lang}>{sa(info.sa, shown)}</i>
             </p>
             {info.dosha && <p className="agni-dosha">{l(info.dosha)}</p>}
             <p className="agni-feel">{l(info.feel)}</p>

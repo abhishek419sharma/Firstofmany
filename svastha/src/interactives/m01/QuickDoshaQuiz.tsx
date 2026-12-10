@@ -18,7 +18,7 @@ import { localeTag } from '@/i18n/hindi';
 
 export function QuickResult({ result, onRetake }: { result: AssessmentResult; onRetake?: () => void }) {
   const { t } = useTranslation();
-  const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha') };
+  const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha'), three: t('type.three') };
   return (
     <div className={`quick-result ${doshaClass(result.order[0])}`}>
       <p className="label">{t('quickQuiz.result')}</p>

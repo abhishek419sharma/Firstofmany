@@ -103,8 +103,12 @@ export function assess(
 }
 
 /** "Pitta-Kapha", "Vata", "Tridoshic (Vata-Pitta-Kapha)". */
-export function typeName(type: ConstitutionType, order: Dosha[], names: Record<Dosha, string> = { vata: 'Vata', pitta: 'Pitta', kapha: 'Kapha' }): string {
-  if (type === 'VPK') return `Three-dosha (${order.map((d) => names[d]).join('-')})`;
+export function typeName(
+  type: ConstitutionType,
+  order: Dosha[],
+  names: Record<Dosha, string> & { three?: string } = { vata: 'Vata', pitta: 'Pitta', kapha: 'Kapha' },
+): string {
+  if (type === 'VPK') return `${names.three ?? 'Three-dosha'} (${order.map((d) => names[d]).join('-')})`;
   const n = type.length;
   return order.slice(0, n).map((d) => names[d]).join('-');
 }

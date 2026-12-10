@@ -25,7 +25,7 @@ export function ForYouBox({ lesson }: { lesson: Lesson }) {
   const { t } = useTranslation();
   const focus = useFocus();
   const picked = pickForYou(lesson.forYou, focus);
-  const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha') };
+  const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha'), three: t('type.three') };
   // Every dosha's guidance stays one tap away: you also cook for, live with and look after other types.
   const rest = (['vata', 'pitta', 'kapha'] as const).filter((d) => !picked.texts.some((x) => x.dosha === d));
   return (

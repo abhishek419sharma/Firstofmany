@@ -81,7 +81,7 @@ function ConstitutionSection() {
   const navigate = useNavigate();
   const results = useProfile((s) => s.results);
   const history = useProfile((s) => s.history);
-  const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha') };
+  const names = { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha'), three: t('type.three') };
   return (
     <Section id="constitution" title={t('me.constitution')}>
       {results.prakriti || results.vikriti ? (

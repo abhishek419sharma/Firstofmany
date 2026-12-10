@@ -23,6 +23,8 @@ const DICTS: Record<string, () => Promise<{ default: Dict }>> = {
   m1: () => import('./hi/m01.json'),
   m2: () => import('./hi/m02.json'),
   m3: () => import('./hi/m03.json'),
+  m4: () => import('./hi/m04.json'),
+  m5: () => import('./hi/m05.json'),
 };
 
 /** Modules whose lessons, cheat sheet, diagrams and interactives are in Hindi. */

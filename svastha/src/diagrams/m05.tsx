@@ -2,7 +2,7 @@
  * Module 5 diagrams: the thirteen fires from a meal to the tissues, the four states of agni as four flames, how
  * ama forms, and kitchen spices for each kind of fire. Every label comes from content (visuals/m05.ts).
  */
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { AGNI_CASCADE, AGNI_STATES, AMA_FORMS, FOUR_FLAMES, SPICE_AGNI, type SpiceRow } from '@/content/visuals/m05';
 import { TENDENCIES, type AgniState } from '@/engine/agni';
 import { AGNI_FLAME, Flame } from '@/art/flame';
@@ -69,6 +69,7 @@ export function AgniCascade({ alt }: DiagramProps) {
 
 export function FourFlames({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const states: AgniState[] = ['sama', ...TENDENCIES];
   return (
     <svg viewBox="0 0 360 384" role="img" aria-label={alt} style={{ maxWidth: 460, margin: '0 auto' }}>
@@ -93,7 +94,7 @@ export function FourFlames({ alt }: DiagramProps) {
             )}
             {s === 'manda' && <path d={`M${cx - 10} ${base - 30}c-6-6 6-10 0-16M${cx + 8} ${base - 28}c-6-6 6-10 0-16`} fill="none" stroke="var(--ink-subtle)" strokeWidth="1.2" strokeLinecap="round" />}
             <text x={cx} y={base + 22} textAnchor="middle" style={{ ...label, fontSize: 15.5 }}>{l(info.name)}</text>
-            <text x={cx} y={base + 39} textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontSize: 13.5 }}>{info.sa.iast}</text>
+            <text x={cx} y={base + 39} textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 13.5 }}>{sa(info.sa, l(info.name))}</text>
             {info.dosha && <text x={cx} y={base + 55} textAnchor="middle" style={{ ...note, fontSize: 13 }}>{l(info.dosha)}</text>}
             {meal.map((line, j) => (
               <text key={j} x={cx} y={base + (info.dosha ? 73 : 58) + j * 15.5} textAnchor="middle" style={{ ...label, fontWeight: 400, fontSize: 13 }}>{line}</text>

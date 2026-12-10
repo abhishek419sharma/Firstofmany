@@ -6,7 +6,7 @@
 import { useState, type KeyboardEvent } from 'react';
 import { FIRE_GROUPS, FIRES, FIRES_TEXT, type Fire } from '@/content/visuals/m05';
 import { Flame } from '@/art/flame';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { withStop } from '@/i18n/hindi';
 
 const CX = 180, CY = 156;
@@ -26,6 +26,7 @@ function place(f: Fire): { x: number; y: number } {
 
 export default function ThirteenFires() {
   const l = useL();
+  const { hi, sa } = useSanskrit();
   const [selected, setSelected] = useState<string>('jatharagni');
   const [falter, setFalter] = useState(false);
   const fire = FIRES.find((f) => f.id === selected)!;
@@ -68,7 +69,7 @@ export default function ThirteenFires() {
               role="button"
               tabIndex={0}
               aria-pressed={on}
-              aria-label={`${l(f.name)}, ${f.sa.iast}`}
+              aria-label={`${l(f.name)}, ${sa(f.sa)}`}
               onClick={() => setSelected(f.id)}
               onKeyDown={key(f.id)}
             >
@@ -85,7 +86,14 @@ export default function ThirteenFires() {
       <section className="fire-panel" aria-live="polite">
         <p className="label">{l(group.name)}</p>
         <h3 className="fire-title">
-          {l(fire.name)} <i className="iast" lang="sa-Latn">{fire.sa.iast}</i> <span className="deva" lang="sa">{fire.sa.deva}</span>
+          {l(fire.name)}{' '}
+          {hi ? (
+            <span className="deva" lang="sa">{sa(fire.sa, l(fire.name))}</span>
+          ) : (
+            <>
+              <i className="iast" lang="sa-Latn">{fire.sa.iast}</i> <span className="deva" lang="sa">{fire.sa.deva}</span>
+            </>
+          )}
         </h3>
         <dl className="fire-facts">
           <dt>{l(FIRES_TEXT.where)}</dt>

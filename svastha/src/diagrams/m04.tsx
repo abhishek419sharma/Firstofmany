@@ -13,6 +13,7 @@ import { toPoint, TRI_HEIGHT } from '@/engine/ternary';
 import { useProfile } from '@/store/profile';
 import { TriangleChart, TriangleKey, type Marker } from '@/ui/TriangleChart';
 import type { DiagramProps } from './registry';
+import { withStop } from '@/i18n/hindi';
 import { head, label, note, wrap } from './kit';
 
 const DOSHAS: Dosha[] = ['vata', 'pitta', 'kapha'];
@@ -196,11 +197,11 @@ export function YourTriangle({ alt }: DiagramProps) {
     ? [...(base ? [{ percent: base.percent, kind: 'dot' as const }] : []), ...(now ? [{ percent: now.percent, kind: 'ring' as const }] : [])]
     : [{ percent: YOUR_TRIANGLE.example.nature, kind: 'dot' }, { percent: YOUR_TRIANGLE.example.now, kind: 'ring' }];
   const describe = (p: DoshaVector) => `${names.vata} ${p.vata}%, ${names.pitta} ${p.pitta}%, ${names.kapha} ${p.kapha}%`;
-  const detail = markers.map((m) => `${l(m.kind === 'dot' ? NATURE_DIAGRAM.nature : NATURE_DIAGRAM.now)}: ${describe(m.percent)}`).join('. ');
+  const detail = markers.map((m) => `${l(m.kind === 'dot' ? NATURE_DIAGRAM.nature : NATURE_DIAGRAM.now)}: ${describe(m.percent)}`).map(withStop).join(' ');
   return (
     <div>
       <p className="label center" style={{ margin: '0 0 4px' }}>{l(mine ? YOUR_TRIANGLE.yours : YOUR_TRIANGLE.sample)}</p>
-      <TriangleChart title={`${alt} ${l(mine ? YOUR_TRIANGLE.yours : YOUR_TRIANGLE.sample)}. ${detail}.`} names={names} markers={markers} selected={base?.type ?? null} />
+      <TriangleChart title={`${alt} ${withStop(l(mine ? YOUR_TRIANGLE.yours : YOUR_TRIANGLE.sample))} ${detail}`} names={names} markers={markers} selected={base?.type ?? null} />
       <TriangleKey items={markers.map((m) => ({ kind: m.kind, text: l(m.kind === 'dot' ? NATURE_DIAGRAM.nature : NATURE_DIAGRAM.now) }))} />
     </div>
   );

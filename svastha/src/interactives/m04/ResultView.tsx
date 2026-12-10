@@ -12,11 +12,11 @@ import { useL } from '@/app/hooks';
 import { DoshaBars, doshaClass } from '@/ui/kit';
 import { TriangleChart, TriangleKey, type Marker } from '@/ui/TriangleChart';
 import { fill, vikritiExcess } from './profile';
-import { localeTag } from '@/i18n/hindi';
+import { localeTag, withStop } from '@/i18n/hindi';
 
-export function useDoshaNames(): Record<Dosha, string> {
+export function useDoshaNames(): Record<Dosha, string> & { three: string } {
   const { t } = useTranslation();
-  return { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha') };
+  return { vata: t('dosha.vata'), pitta: t('dosha.pitta'), kapha: t('dosha.kapha'), three: t('type.three') };
 }
 
 export const takenOn = (r: AssessmentResult) => formatDate(r.takenAt.slice(0, 10), localeTag(), { day: 'numeric', month: 'long', year: 'numeric' });
@@ -65,7 +65,7 @@ export function ResultTriangle({ results, title }: { results: Results; title: st
   if (now) markers.push({ percent: now.percent, kind: 'ring' });
   const selected = base?.type ?? now?.type ?? null;
   const describe = (r: AssessmentResult) => `${names.vata} ${r.percent.vata}%, ${names.pitta} ${r.percent.pitta}%, ${names.kapha} ${r.percent.kapha}%`;
-  const label = [title, base && `${l(ASSESSMENT_TEXT.keyNature)}: ${describe(base)}`, now && `${l(ASSESSMENT_TEXT.keyNow)}: ${describe(now)}`].filter(Boolean).join('. ');
+  const label = [title, base && `${l(ASSESSMENT_TEXT.keyNature)}: ${describe(base)}`, now && `${l(ASSESSMENT_TEXT.keyNow)}: ${describe(now)}`].filter((s): s is string => !!s).map(withStop).join(' ');
   return (
     <figure className="tri-figure">
       <TriangleChart title={label} names={names} markers={markers} selected={selected} />

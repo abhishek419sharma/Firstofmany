@@ -11,7 +11,7 @@ import {
   SEQUENCES, STYLE_ORDER, STYLES_DIAGRAM, SURYA_CYCLE, SURYA_STEPS,
   type BreathId, type Fit, type FlowId, type SequenceStep, type Side, type SuryaBreath, type SuryaPose,
 } from '@/content/visuals/m16';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { POSES, PoseFigure, WARRIOR_BY_DOSHA, type Pose, type PoseId } from '@/art/poses';
 import type { DiagramProps } from './registry';
 import { INK, head, iast, label, note, wrap } from './kit';
@@ -276,6 +276,8 @@ export function SequenceStrips({ alt }: DiagramProps) {
 // ── 16.4 Breath ratios ───────────────────────────────────────────────
 export function BreathRatios({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
+  const saOf = (id: BreathId) => sa(BREATHS[id], l(BREATHS[id].name));
   const X0 = 140;
   const PX = 15;
   const paced = BREATH_ORDER.filter((id) => BREATHS[id].pattern.kind === 'paced');
@@ -283,7 +285,7 @@ export function BreathRatios({ alt }: DiagramProps) {
   let y = 10;
   const place = (id: BreathId) => {
     const name = wrap(l(BREATHS[id].name), 18);
-    const h = Math.max(34, name.length * 14 + (BREATHS[id].iast ? 14 : 0) + 8);
+    const h = Math.max(34, name.length * 14 + (saOf(id) ? 14 : 0) + 8);
     const top = y;
     y += h;
     return { id, name, top, h };
@@ -298,8 +300,8 @@ export function BreathRatios({ alt }: DiagramProps) {
       {name.map((ln, k) => (
         <text key={k} x="10" y={top + 15 + k * 14} style={{ ...label, fontSize: 12 }}>{ln}</text>
       ))}
-      {BREATHS[id].iast && (
-        <text x="10" y={top + 15 + name.length * 14} lang="sa-Latn" style={{ ...iast, fontSize: 11.5 }}>{BREATHS[id].iast}</text>
+      {saOf(id) && (
+        <text x="10" y={top + 15 + name.length * 14} lang={lang} style={{ ...iast, fontSize: 11.5 }}>{saOf(id)}</text>
       )}
     </>
   );
@@ -387,16 +389,18 @@ export function FitMark({ fit, x, y, tone = INK }: { fit: Fit; x: number; y: num
 
 export function MeditationStyles({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const { t } = useTranslation();
   const COLX: Record<Dosha, number> = { vata: 216, pitta: 268, kapha: 320 };
   let y = 36;
   const rows = STYLE_ORDER.map((id) => {
     const s = MEDITATION_STYLES[id];
     const name = wrap(l(s.name), 22);
-    const h = Math.max(40, name.length * 15 + (s.iast ? 14 : 0) + 12);
+    const skt = sa(s, l(s.name));
+    const h = Math.max(40, name.length * 15 + (skt ? 14 : 0) + 12);
     const top = y;
     y += h;
-    return { id, s, name, top, h };
+    return { id, s, name, skt, top, h };
   });
   const legendY = y + 24;
   const notes = wrap(l(STYLES_DIAGRAM.note), 56);
@@ -406,16 +410,16 @@ export function MeditationStyles({ alt }: DiagramProps) {
       {DOSHAS.map((d) => (
         <text key={d} x={COLX[d]} y="24" textAnchor="middle" style={{ ...label, fontSize: 12.5, fill: `var(--${d}-text)` }}>{t(`dosha.${d}`)}</text>
       ))}
-      {rows.map(({ id, s, name, top, h }) => {
+      {rows.map(({ id, s, name, skt, top, h }) => {
         const mid = top + h / 2;
-        const textTop = mid - ((name.length - 1) * 15 + (s.iast ? 14 : 0)) / 2 + 4;
+        const textTop = mid - ((name.length - 1) * 15 + (skt ? 14 : 0)) / 2 + 4;
         return (
           <g key={id}>
             <path d={`M6 ${top}H354`} stroke="var(--line)" strokeWidth="1" />
             {name.map((ln, k) => (
               <text key={k} x="10" y={textTop + k * 15} style={{ ...label, fontSize: 12.5 }}>{ln}</text>
             ))}
-            {s.iast && <text x="10" y={textTop + name.length * 15} lang="sa-Latn" style={{ ...iast, fontSize: 12 }}>{s.iast}</text>}
+            {skt && <text x="10" y={textTop + name.length * 15} lang={lang} style={{ ...iast, fontSize: 12 }}>{skt}</text>}
             {DOSHAS.map((d) => <FitMark key={d} fit={s.fit[d]} x={COLX[d]} y={mid} tone={`var(--${d})`} />)}
           </g>
         );

@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { POSE_NAMES, SURYA_PACE_ORDER, SURYA_PACES, SURYA_STEPS, SURYA_TEXT, type SuryaPaceId } from '@/content/visuals/m16';
 import { BREATH_TONE, LEADS, suryaPose } from '@/diagrams/m16';
+import { SaName, useHasSaName } from '@/ui/SaName';
 import { useFocus, useL, useReducedMotion } from '@/app/hooks';
 import { POSE_BOX, POSES, PoseFigure, usePoseGlide } from '@/art/poses';
 import { Icon } from '@/ui/Icon';
@@ -19,6 +20,7 @@ const COUNT = PER_HALF * 2;
 
 export default function SuryaNamaskar() {
   const l = useL();
+  const hasSa = useHasSaName();
   const still = useReducedMotion();
   const { order, focus } = useFocus();
   const mine = order[0] ?? focus ?? null;
@@ -133,9 +135,9 @@ export default function SuryaNamaskar() {
             {fill(l(SURYA_TEXT.position), { n: (index % PER_HALF) + 1 })} · {fill(l(SURYA_TEXT.half), { n: half + 1, lead })}
           </p>
           <h3 aria-live={playing ? undefined : 'polite'}>{l(name.name)}</h3>
-          {name.iast && (
+          {hasSa(name, l(name.name)) && (
             <p className="pose-sa">
-              <span className="iast" lang="sa-Latn">{name.iast}</span> <span lang="sa-Deva">{name.deva}</span>
+              <SaName iast={name.iast} deva={name.deva} beside={l(name.name)} />
             </p>
           )}
           <p className="pose-breath" style={{ color: BREATH_TONE[step.breath] }}>

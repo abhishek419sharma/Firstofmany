@@ -11,6 +11,7 @@ import {
   FLOW_NAMES, PLAYER_TEXT, POSE_NAMES, SEQUENCES, SIDE_TEXT, SURYA_STEPS, SURYA_TEXT, type FlowId, type PoseName, type SequenceStep,
 } from '@/content/visuals/m16';
 import { BREATH_TONE, mirrorFor, mmss, sideKind, stepPose } from '@/diagrams/m16';
+import { SaName, useHasSaName } from '@/ui/SaName';
 import { useFocus, useL, useReducedMotion } from '@/app/hooks';
 import { POSE_BOX, PoseFigure, usePoseGlide } from '@/art/poses';
 import { Icon } from '@/ui/Icon';
@@ -26,6 +27,7 @@ const left = (s: number) => mmss(Math.ceil(Math.max(0, s)));
 export default function PosePlayer() {
   const { t } = useTranslation();
   const l = useL();
+  const hasSa = useHasSaName();
   const still = useReducedMotion();
   const { order, focus } = useFocus();
   const mine = order[0] ?? focus ?? null;
@@ -113,9 +115,9 @@ export default function PosePlayer() {
         <div className="pose-now">
           <p className="label">{fill(l(PLAYER_TEXT.step), { n: index + 1, total: plan.length })}</p>
           <h3 aria-live="polite">{l(name.name)}{step.side && <span className="pose-side">, {sideText(step)}</span>}</h3>
-          {name.iast && (
+          {hasSa(name, l(name.name)) && (
             <p className="pose-sa">
-              <span className="iast" lang="sa-Latn">{name.iast}</span> <span lang="sa-Deva">{name.deva}</span>
+              <SaName iast={name.iast} deva={name.deva} beside={l(name.name)} />
             </p>
           )}
           <p className="muted">

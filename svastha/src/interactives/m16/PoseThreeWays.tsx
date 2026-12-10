@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Dosha } from '@/content/schema';
 import { POSE_NAMES, THREE_WAYS_TEXT, WARRIOR_WAYS } from '@/content/visuals/m16';
+import { SaName, useHasSaName } from '@/ui/SaName';
 import { useFocus, useL, useReducedMotion } from '@/app/hooks';
 import { POSE_BOX, PoseFigure, usePoseGlide, WARRIOR_BY_DOSHA } from '@/art/poses';
 import { doshaClass, Segmented } from '@/ui/kit';
@@ -18,6 +19,7 @@ const CUES = ['stance', 'breath', 'hold', 'focus', 'watch'] as const;
 export default function PoseThreeWays() {
   const { t } = useTranslation();
   const l = useL();
+  const hasSa = useHasSaName();
   const still = useReducedMotion();
   const { order, focus } = useFocus();
   const mine = order[0] ?? focus ?? null;
@@ -48,7 +50,7 @@ export default function PoseThreeWays() {
         </div>
         <div className="pose-now">
           <p className="label">
-            {l(name.name)} · <span className="iast" lang="sa-Latn">{name.iast}</span>
+            {l(name.name)}{hasSa(name, l(name.name)) && <> · <SaName iast={name.iast} beside={l(name.name)} /></>}
           </p>
           <h3 aria-live="polite">{l(way.aim)}</h3>
           <dl className="ptw-cues">

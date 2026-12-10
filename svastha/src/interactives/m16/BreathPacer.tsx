@@ -11,6 +11,7 @@ import {
   BREATH_BY_DOSHA, BREATH_ORDER, BREATHS, KAPALABHATI_CHECKS, PACER_LENGTHS, PACER_TEXT, type BreathId, type BreathPattern, type Side,
 } from '@/content/visuals/m16';
 import { mmss } from '@/diagrams/m16';
+import { SaName, useHasSaName } from '@/ui/SaName';
 import { useFocus, useL, useReducedMotion } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { Safety, Segmented } from '@/ui/kit';
@@ -63,6 +64,7 @@ function fullness(m: Moment) {
 export default function BreathPacer() {
   const { t } = useTranslation();
   const l = useL();
+  const hasSa = useHasSaName();
   const still = useReducedMotion();
   const legendId = useId();
   const { order, focus } = useFocus();
@@ -161,7 +163,7 @@ export default function BreathPacer() {
       <div className="bp-about">
         <h3>
           {l(practice.name)}
-          {practice.iast && <> · <span className="iast" lang="sa-Latn">{practice.iast}</span> <span lang="sa-Deva">{practice.deva}</span></>}
+          {hasSa(practice, l(practice.name)) && <> · <SaName iast={practice.iast} deva={practice.deva} beside={l(practice.name)} /></>}
         </h3>
         <p>{l(practice.what)}</p>
         <ol>{practice.how.map((h, i) => <li key={i}>{l(h)}</li>)}</ol>

@@ -11,7 +11,7 @@ import {
   BUILDER_TEXT, CARD_TEXT, HERB_COLOURS, HERB_SETS, PLANT_EXAMPLES, PLANT_STAGES, PLANT_TEXT, RATIO_DIAGRAM, SPICE_CHART,
   TRIPHALA_DIAGRAM,
 } from '@/content/visuals/m17';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { HerbArt } from '@/art/herbs';
 import type { DiagramProps } from './registry';
 import { INK, head, iast, label, note, wrap } from './kit';
@@ -40,6 +40,7 @@ function Lines({ lines, x, y, dy, style, anchor = 'start', lang }: { lines: stri
 // ── 17.1 From plant to effect ─────────────────────────────────────────
 export function PlantToEffect({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const COLS = [226, 312];
   const TOP = 100;
   const ROW = 56;
@@ -67,7 +68,7 @@ export function PlantToEffect({ alt }: DiagramProps) {
             <circle cx="20" cy={y + 18} r="10" fill="var(--surface)" stroke="var(--sandal-strong)" strokeWidth="1.4" />
             <text x="20" y={y + 22} textAnchor="middle" style={{ ...label, fontSize: 11 }}>{k + 1}</text>
             <text x="38" y={y + 17} style={{ ...label, fontSize: 12.5 }}>{l(st.name)}</text>
-            <text x="38" y={y + 32} lang="sa-Latn" style={{ ...iast, fontSize: 11.5 }}>{st.iast}</text>
+            <text x="38" y={y + 32} lang={lang} style={{ ...iast, fontSize: 11.5 }}>{sa(st.iast, l(st.name))}</text>
             <text x="38" y={y + 46} style={{ ...note, fontSize: 10.5 }}>{l(st.when)}</text>
             {PLANT_EXAMPLES.map((ex, j) => {
               const lines = wrap(l(ex.steps[st.id]), 14);
@@ -175,6 +176,7 @@ const FRUITS: HerbId[] = ['haritaki', 'bibhitaki', 'amalaki'];
 
 export function TriphalaFruits({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const roles = FRUITS.map((id) => wrap(l(TRIPHALA_DIAGRAM.roles[id]), 19));
   const deepest = Math.max(...roles.map((r) => r.length));
   const bowlY = 190 + deepest * 13;
@@ -192,7 +194,7 @@ export function TriphalaFruits({ alt }: DiagramProps) {
             <circle cx={cx} cy="74" r="44" fill="var(--surface)" stroke="var(--line)" />
             <HerbArt id={id} x={cx - 38} y={36} s={1.2} />
             <text x={cx} y="138" textAnchor="middle" style={{ ...label, fontSize: 12 }}>{l(h.names.en)}</text>
-            {h.names.sa && <text x={cx} y="153" textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontSize: 11.5 }}>{h.names.sa.iast}</text>}
+            {h.names.sa && <text x={cx} y="153" textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 11.5 }}>{sa(h.names.sa, l(h.names.en))}</text>}
             <Lines lines={roles[k]!} x={cx} y={172} dy={13} anchor="middle" style={{ ...body, fontSize: 10.5 }} />
             <path d={`M${cx} ${bowlY - 14}L${180 + (cx - 180) * 0.35} ${bowlY + 4}`} stroke="var(--sandal-strong)" strokeWidth="1.4" markerEnd="none" />
             {k < 2 && <text x={cx + 60} y="80" textAnchor="middle" style={{ ...label, fontSize: 18, fill: 'var(--sandal-text)' }}>+</text>}
@@ -211,6 +213,7 @@ export function TriphalaFruits({ alt }: DiagramProps) {
 // ── 17.5 What goes into each formula ──────────────────────────────────
 export function FormulaRatios({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const X0 = 10;
   const W = 340;
   let y = 34;
@@ -233,7 +236,7 @@ export function FormulaRatios({ alt }: DiagramProps) {
             <path d={`M6 ${top - 4}H354`} stroke="var(--line)" strokeWidth="1" />
             <text x={X0} y={top + 14} style={{ ...label, fontSize: 12.5 }}>
               {l(f.name)}
-              {f.sa && <tspan lang="sa-Latn" style={{ ...iast, fontSize: 11.5 }} dx="6">{f.sa.iast}</tspan>}
+              {f.sa && sa(f.sa, l(f.name)) && <tspan lang={lang} style={{ ...iast, fontSize: 11.5 }} dx="6">{sa(f.sa, l(f.name))}</tspan>}
             </text>
             {!f.fixed && <text x={X0 + W} y={top + 14} textAnchor="end" style={{ ...label, fontSize: 12, fill: 'var(--sandal-text)' }}>{f.items.map((it) => it.parts).join(' : ')}</text>}
             {f.items.map((it) => {

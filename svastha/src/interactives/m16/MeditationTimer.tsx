@@ -11,6 +11,7 @@ import {
   FIT_TEXT, MEDITATION_HABIT, MEDITATION_STYLES, STYLE_ORDER, TIMER_BELLS, TIMER_LENGTHS, TIMER_TEXT, type MeditationStyleId,
 } from '@/content/visuals/m16';
 import { mmss } from '@/diagrams/m16';
+import { SaName, useHasSaName } from '@/ui/SaName';
 import { useFocus, useL, useReducedMotion, useTimeZone } from '@/app/hooks';
 import { POSE_BOX, POSES, PoseFigure, usePoseGlide, type Pose } from '@/art/poses';
 import { addDays, todayISO } from '@/engine/dates';
@@ -56,6 +57,7 @@ const POSTURE: Record<'seated' | 'gazing' | 'lying', Pose> = { seated: POSES.suk
 export default function MeditationTimer() {
   const { t, i18n } = useTranslation();
   const l = useL();
+  const hasSa = useHasSaName();
   const still = useReducedMotion();
   const tz = useTimeZone();
   const { order, focus } = useFocus();
@@ -207,7 +209,7 @@ export default function MeditationTimer() {
           <div className="bp-about">
             <h3>
               {l(s.name)}
-              {s.iast && <> · <span className="iast" lang="sa-Latn">{s.iast}</span> <span lang="sa-Deva">{s.deva}</span></>}
+              {hasSa(s, l(s.name)) && <> · <SaName iast={s.iast} deva={s.deva} beside={l(s.name)} /></>}
             </h3>
             <p className="muted">{l(s.from)}</p>
             <p>{l(s.how)}</p>

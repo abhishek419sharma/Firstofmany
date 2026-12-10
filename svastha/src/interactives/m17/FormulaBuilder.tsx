@@ -13,7 +13,8 @@ import { TASTE_BY_ID } from '@/content/visuals/m08';
 import { EXPLORER_TEXT } from '@/content/visuals/m09';
 import { BUILDER_TEXT, CARD_TEXT } from '@/content/visuals/m17';
 import { blendPotency, blendSteps, blendTastes, percentages, ratioText, sameRatio, toStep } from '@/engine/herbs';
-import { useFocus, useL } from '@/app/hooks';
+import { useFocus, useL, useSanskrit } from '@/app/hooks';
+import { SaName } from '@/ui/SaName';
 import { EvidenceDots, Segmented, Tags } from '@/ui/kit';
 import { Icon } from '@/ui/Icon';
 import { DOSHAS, EffectList, fill } from './shared';
@@ -42,14 +43,15 @@ function SourceLine({ refs }: { refs: string[] }) {
 function RecipeCard({ f, mine }: { f: Formula; mine: Dosha | null }) {
   const { t } = useTranslation();
   const l = useL();
+  const { hi } = useSanskrit();
   const uid = useId();
   return (
     <section className="ix-panel recipe-card" aria-labelledby={uid}>
       <p className="label">{l(BUILDER_TEXT.recipe)} · {l(BUILDER_TEXT.origin[f.origin])}</p>
       <h3 className="ix-panel-title" id={uid}>
         {l(f.name)}
-        {f.sa && <> <span className="iast" lang="sa-Latn">{f.sa.iast}</span> <span lang="sa-Deva">{f.sa.deva}</span></>}
-        {f.local && <> · <span lang="hi-Latn">{f.local}</span></>}
+        {f.sa && <> <SaName iast={f.sa.iast} deva={f.sa.deva} beside={l(f.name)} /></>}
+        {f.local && !hi && <> · <span lang="hi-Latn">{f.local}</span></>}
       </h3>
       <p className="muted">{fill(l(BUILDER_TEXT.meaning), { meaning: l(f.meaning) })}</p>
       {f.more && <p>{l(f.more)}</p>}

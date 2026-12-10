@@ -35,7 +35,7 @@ export function useL() {
 }
 
 /** Devanagari spellings compared loosely: a nasal before a consonant equals the anusvara (इन्द्रिय = इंद्रिय). */
-const fold = (s: string) => s.normalize('NFC').replace(/्(?=[\s-]|$)/g, '').replace(/[\s-]/g, '').replace(/[ङञणनम]्(?=[क-ह])/g, 'ं');
+const fold = (s: string) => s.normalize('NFC').replace(/\u093C/g, '').replace(/्(?=[\s-]|$)/g, '').replace(/[\s-]/g, '').replace(/[ङञणनम]्(?=[क-ह])/g, 'ं');
 
 /**
  * Sanskrit for display next to course text: in Hindi in Devanagari (the content's own Devanagari when it has
@@ -47,9 +47,11 @@ export function useSanskrit() {
   const { i18n } = useTranslation();
   const hi = i18n.language === 'hi';
   return useMemo(() => {
-    const sa = (x: string | { deva: string; iast: string }, beside?: string) => {
-      if (!hi) return typeof x === 'string' ? x : x.iast;
-      const deva = typeof x === 'string' ? iastToDeva(x) : x.deva;
+    const sa = (x: string | { deva?: string; iast?: string }, beside?: string) => {
+      const latin = typeof x === 'string' ? x : x.iast;
+      if (!latin) return '';
+      if (!hi) return latin;
+      const deva = typeof x === 'string' ? iastToDeva(x) : (x.deva ?? iastToDeva(latin));
       return beside !== undefined && fold(deva) === fold(beside) ? '' : deva;
     };
     return { hi, sa, lang: hi ? 'sa' : 'sa-Latn', className: hi ? 'deva' : 'iast' };

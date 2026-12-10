@@ -10,7 +10,7 @@ import { QUALITY_BY_ID } from '@/content/visuals/m02';
 import { TASTE_BY_ID } from '@/content/visuals/m08';
 import { EXPLORER_TEXT } from '@/content/visuals/m09';
 import { BUILDER_TEXT, CARD_TEXT } from '@/content/visuals/m17';
-import { useL, useList } from '@/app/hooks';
+import { useL, useList, useSanskrit } from '@/app/hooks';
 import { useProfile } from '@/store/profile';
 import { fill, signed } from '../m08/shared';
 
@@ -36,9 +36,16 @@ export function usePotency() {
 /** The herb's other names: Sanskrit (with its script), Hindi, and the botanical name in italics. */
 export function HerbNames({ herb }: { herb: Herb }) {
   const l = useL();
+  const { hi, sa } = useSanskrit();
   const n = herb.names;
+  // In Hindi the card's title is already the Hindi name, so only the Sanskrit shows here, and only if it differs.
+  const skt = n.sa ? sa(n.sa, n.hi.deva) : '';
   return (
     <p className="herb-names">
+      {hi ? (
+        skt && <><span lang="sa">{skt}</span><br /></>
+      ) : (
+        <>
       {n.sa && (
         <>
           <span className="iast" lang="sa-Latn">{n.sa.iast}</span> <span lang="sa-Deva">{n.sa.deva}</span>
@@ -47,6 +54,8 @@ export function HerbNames({ herb }: { herb: Herb }) {
       )}
       <span lang="hi">{n.hi.deva}</span> <span lang="hi-Latn">{n.hi.latn}</span>
       <br />
+        </>
+      )}
       <i lang="la">{n.latin}</i> <span className="muted">({n.family})</span>
       {n.latinOld && n.latinOld.length > 0 && <span className="muted"> · {fill(l(CARD_TEXT.latinOld), { names: n.latinOld.join(', ') })}</span>}
     </p>

@@ -82,7 +82,7 @@ export default function RasayanaWheel() {
         <div className="wheel-meter">
           <OjasJar level={level} />
           <p className={`ojas-band${ticks ? ` ojas-${ojasBand(level)}` : ''}`} role="status" aria-live="polite">
-            {ticks === 0 ? l(WHEEL_TEXT.empty) : <>{withStop(fill(l(WHEEL_TEXT.meter), { level: l(OJAS_TEXT.levels[ojasBand(level)]) }))} {ticks === 1 ? l(WHEEL_TEXT.tick) : fill(l(WHEEL_TEXT.ticks), { n: ticks })}.</>}
+            {ticks === 0 ? l(WHEEL_TEXT.empty) : <>{withStop(fill(l(WHEEL_TEXT.meter), { level: l(OJAS_TEXT.levels[ojasBand(level)]) }))} {withStop(ticks === 1 ? l(WHEEL_TEXT.tick) : fill(l(WHEEL_TEXT.ticks), { n: ticks }))}</>}
           </p>
         </div>
       </div>

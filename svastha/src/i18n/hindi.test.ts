@@ -26,8 +26,11 @@ import * as V12 from '@/content/visuals/m12';
 import * as V13 from '@/content/visuals/m13';
 import * as V14 from '@/content/visuals/m14';
 import * as V15 from '@/content/visuals/m15';
+import * as V16 from '@/content/visuals/m16';
+import * as V17 from '@/content/visuals/m17';
 import { ELEMENTS, GUNA_PAIRS } from '@/content/visuals/m02';
 import * as FOODS from '@/content/foods';
+import * as HERB_DATA from '@/content/herbs';
 import { PRACTICE_TEXT, ROUTINE_SUMMARY, WIND_DOWN_CARDS } from '@/content/visuals/m11';
 import * as QUICK from '@/content/assessment/quick';
 import * as PRAKRITI from '@/content/assessment/prakriti';
@@ -108,6 +111,8 @@ const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m13: async () => [await loadModule('m13'), V13],
   m14: async () => [await loadModule('m14'), V14],
   m15: async () => [await loadModule('m15'), V15],
+  m16: async () => [await loadModule('m16'), V16],
+  m17: async () => [await loadModule('m17'), V17],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
   // The six tastes' names show in many modules' activities (8, 9, 12, 17), so they are core.
@@ -115,6 +120,8 @@ const SOURCES: Record<string, () => Promise<string[]>> = {
   glossary: async () => texts(GLOSSARY.filter((t) => HINDI_MODULES.has(moduleOf(t.introducedIn) ?? ''))),
   sources: async () => texts(REFERENCES.map((r) => r.why)),
   foods: async () => texts([FOODS]),
+  // A herb's English name shows as its everyday Hindi name (names.hi).
+  herbs: async () => texts([HERB_DATA], HERB_DATA.HERBS.map((h) => h.names.en)),
   ...Object.fromEntries([...HINDI_MODULES].map((id) => [id, async () => texts(await MODULE_SOURCES[id]!())])),
 };
 const fileName = (id: string) => (/^m\d$/.test(id) ? `m0${id.slice(1)}` : /^m\d+$/.test(id) ? `m${id.slice(1)}` : id);

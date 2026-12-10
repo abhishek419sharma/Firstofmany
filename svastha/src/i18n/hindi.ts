@@ -36,7 +36,10 @@ const DICTS: Record<string, () => Promise<{ default: Dict }>> = {
   m13: () => import('./hi/m13.json'),
   m14: () => import('./hi/m14.json'),
   m15: () => import('./hi/m15.json'),
+  m16: () => import('./hi/m16.json'),
+  m17: () => import('./hi/m17.json'),
   foods: () => import('./hi/foods.json'),
+  herbs: () => import('./hi/herbs.json'),
 };
 
 /** Modules whose lessons, cheat sheet, diagrams and interactives are in Hindi. */
@@ -87,7 +90,7 @@ function load(id: string): Promise<void> {
 }
 
 /**
- * Asks for the Hindi of one part of the course: 'core', 'glossary', 'foods' or a module id. Loads it now if Hindi is on,
+ * Asks for the Hindi of one part of the course: 'core', 'glossary', 'foods', 'herbs' or a module id. Loads it now if Hindi is on,
  * otherwise when the reader switches. Never rejects: if the file cannot load, the text stays in English.
  */
 export function needHindi(id: string): Promise<void> {

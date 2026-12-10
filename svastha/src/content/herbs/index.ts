@@ -1,7 +1,11 @@
 /** The herb and spice database of Module 17 (docs/03-data-schemas.md § 8). Loaded with the Module 17 interactives only. */
+import { needHindi } from '@/i18n/hindi';
 import { FORMULAS, VEHICLES } from './formulas';
 import { HERBS, onlyReassures } from './herbs';
 import type { Formula, FormulaId, Herb, HerbId, Vehicle, VehicleId } from './types';
+
+// Whatever shows the herb database brings its Hindi (herb names, notes, cautions) when Hindi is on.
+void needHindi('herbs');
 
 export * from './types';
 export { FORMULAS, HERBS, VEHICLES, onlyReassures };

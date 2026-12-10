@@ -191,6 +191,13 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | seed syllable, seed sound (bija) | बीज मंत्र; the syllables themselves in Devanagari: लं, वं, रं, यं, हं, ॐ |
 | crimson; deep red; vermilion; indigo; violet | सुर्ख़ लाल; गहरा लाल; सिंदूरी; जामुनी; बैंगनी |
 | left, right (sides, not “correct”) | बायाँ, दायाँ (written into the content: “Right” elsewhere is सही) |
+| pose names | the Sanskrit-based name: ताड़ासन, बालासन, भुजंगासन, वीरभद्रासन 2, पर्वतासन; Sun Salutation सूर्य नमस्कार, a round / half-round चक्र / आधा चक्र |
+| breathe in, breathe out (steps); breath practices (feminine) | साँस भरें, साँस छोड़ें; अनुलोम-विलोम, भ्रामरी, शीतली, उज्जायी, कपालभाति |
+| nostril (in steps filled in by code) | नासिका (it does not change form after से) |
+| herb names | the everyday Hindi name (हल्दी, सोंठ, आँवला, हरड़, मुलेठी, गिलोय), with the Sanskrit (हरीतकी, यष्टिमधु, गुडूची) where the text means it as Sanskrit; fennel सौंफ़ |
+| blood; blood thinners; mucus | ख़ून; ख़ून पतला करने वाली दवाएँ; बलगम |
+| formula; vehicle; side effect; red flag | नुस्खा; अनुपान; दुष्प्रभाव; ख़तरे का संकेत |
+| spice box (the activity) | मसाला डब्बा: छूकर जानें; the lesson and the box itself: मसालदानी |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

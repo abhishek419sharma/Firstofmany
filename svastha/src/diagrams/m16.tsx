@@ -283,17 +283,19 @@ export function BreathRatios({ alt }: DiagramProps) {
   const paced = BREATH_ORDER.filter((id) => BREATHS[id].pattern.kind === 'paced');
   const strokes = BREATH_ORDER.filter((id) => BREATHS[id].pattern.kind === 'strokes');
   let y = 10;
-  const place = (id: BreathId) => {
+  const place = (id: BreathId, min = 34) => {
     const name = wrap(l(BREATHS[id].name), 18);
-    const h = Math.max(34, name.length * 14 + (saOf(id) ? 14 : 0) + 8);
+    const h = Math.max(min, name.length * 14 + (saOf(id) ? 14 : 0) + 8);
     const top = y;
     y += h;
     return { id, name, top, h };
   };
-  const rows = paced.map(place);
+  const rows = paced.map((id) => place(id));
   const axisY = y + 4;
   y = axisY + 30;
-  const strokeRows = strokes.map(place);
+  // A strokes row also holds its caption under the bars, so it is as tall as that caption needs.
+  const strokeLines = wrap(l(BREATH_RATIOS.strokes), 34);
+  const strokeRows = strokes.map((id) => place(id, 6 + 34 + (strokeLines.length - 1) * 14 + 10));
   const notes = wrap(l(BREATH_RATIOS.note), 56);
   const Name = ({ id, name, top }: { id: BreathId; name: string[]; top: number }) => (
     <>
@@ -360,7 +362,7 @@ export function BreathRatios({ alt }: DiagramProps) {
             ))}
             <rect x={restX} y={by} width="60" height="18" rx="5" fill="var(--sandal-tint)" stroke="var(--sandal-strong)" strokeWidth="1.2" />
             <text x={restX + 30} y={by + 13} textAnchor="middle" style={{ ...label, fontSize: 11, fill: 'var(--sandal-text)' }}>{l(BREATH_RATIOS.rest)}</text>
-            {wrap(l(BREATH_RATIOS.strokes), 34).map((ln, k) => (
+            {strokeLines.map((ln, k) => (
               <text key={k} x={X0} y={by + 34 + k * 14} style={{ ...note, fontSize: 11.5 }}>{ln}</text>
             ))}
             <path d={`M6 ${top + h}H354`} stroke="var(--line)" strokeWidth="1" />

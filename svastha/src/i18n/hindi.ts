@@ -30,6 +30,8 @@ const DICTS: Record<string, () => Promise<{ default: Dict }>> = {
   m7: () => import('./hi/m07.json'),
   m8: () => import('./hi/m08.json'),
   m9: () => import('./hi/m09.json'),
+  m10: () => import('./hi/m10.json'),
+  m11: () => import('./hi/m11.json'),
   foods: () => import('./hi/foods.json'),
 };
 

@@ -167,6 +167,16 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | family pot; My Foods (the sheet) | परिवार का पतीला; मेरी भोजन-सूची |
 | millets; beans | मोटे अनाज; फलियाँ, दलहन |
 | food names | the Hindi name in the food database (`src/content/foods`) |
+| dosha clock; a period of it; Kapha morning | दोष-घड़ी; कालखंड; सुबह कफ का कालखंड |
+| second wind | दूसरी ऊर्जा-लहर (explained once where it appears) |
+| circadian science; body clock | जैविक घड़ी का विज्ञान; शरीर की घड़ी |
+| blood sugar, blood glucose; blood pressure | ब्लड शुगर; ब्लड प्रेशर |
+| Charaka's eight factors (names) | स्वभाव, तैयारी, संयोग, मात्रा, स्थान, समय, भोजन के नियम, खाने वाला; rules of eating → भोजन के नियम |
+| a strike (against a meal); clash (of foods) | गड़बड़ (in the wheel), चूक (in prose); टकराव |
+| incompatible foods; lightening therapy; fasting; mindful eating; mouthful | विरुद्ध आहार; लंघन; उपवास; सजग भोजन; कौर |
+| tongue scraping; oil pulling; nasal drops; self-massage | जीभ साफ़ करना; तेल का कुल्ला; नाक में बूँदें; तेल मालिश / अभ्यंग |
+| brahma muhurta (in running text) | ब्रह्म मुहूर्त (the glossary heading keeps the classical ब्राह्म मुहूर्त) |
+| wind-down; practice (in the routine) | शांत होने का समय; नित्यकर्म |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

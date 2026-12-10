@@ -217,7 +217,7 @@ export function MorningStrip({ alt }: DiagramProps) {
 export function EveningLamps({ alt }: DiagramProps) {
   const l = useL();
   const stops = EVENING_LAMPS.stops;
-  const TOP = 46, STEP = 48, LX = 150;
+  const TOP = 52, STEP = 48, LX = 150; // room above for a Devanagari label
   const last = TOP + (stops.length - 1) * STEP;
   return (
     <svg viewBox={`0 0 360 ${last + 50}`} role="img" aria-label={alt} style={{ maxWidth: 460, margin: '0 auto' }}>

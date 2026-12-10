@@ -30,7 +30,15 @@ export function regionFill(type: ConstitutionType, strong = false): string {
   return b ? `color-mix(in srgb, ${tint(a)} 50%, ${tint(b)})` : tint(a);
 }
 
-const LETTERS: Record<ConstitutionType, string> = { V: 'V', P: 'P', K: 'K', VP: 'VP', PK: 'PK', VK: 'VK', VPK: 'VPK' };
+/**
+ * A region's short label, built from the dosha names: the first letter of each in English (V, VP, VPK), the
+ * first syllable of each in Hindi (वा, वा-पि, वा-पि-क).
+ */
+function regionLetters(type: ConstitutionType, names: Record<Dosha, string>): string {
+  const first = (s: string) => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)][0]?.segment ?? '';
+  const parts = typeDoshas(type).map((d) => first(names[d]));
+  return parts.join(parts.some((x) => /[^A-Za-z]/.test(x)) ? '-' : '');
+}
 
 /** Lines of equal share, every 20 points, to read a point's percentages from. */
 function Grid() {
@@ -106,7 +114,7 @@ export function TriangleChart({
             const p = at(REGION_LABEL_AT[r.type]);
             return (
               <text key={r.type} x={p.x} y={p.y + 4} textAnchor="middle" pointerEvents="none" style={{ font: '700 12px var(--f-body)', letterSpacing: '.06em', fill: 'var(--ink-muted)' }}>
-                {LETTERS[r.type]}
+                {regionLetters(r.type, names)}
               </text>
             );
           })}

@@ -4,6 +4,8 @@ import type { BrowserContext, Page } from '@playwright/test';
 export function watchErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('console', (m) => {
+    // Playwright's own note when the config blocks the offline worker (see playwright.config.ts), not the app's.
+    if (m.text() === 'Service Worker registration blocked by Playwright') return;
     if (m.type() === 'error' || m.type() === 'warning') errors.push(`${page.url()} console.${m.type()}: ${m.text()}`);
   });
   page.on('pageerror', (e) => errors.push(`${page.url()} uncaught: ${e.message}`));

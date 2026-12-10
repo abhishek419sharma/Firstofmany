@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Daily Plate</title>
-  <meta name="claude:search" content="A one-day Indian meal plan that repeats every day: morning seed water and haldi tea, breakfast, a lunch thali, fruit, isabgol, a light dinner and a bedtime tea, each shown as a realistic plate. You tick off each item and glass of water, see protein, fibre, calorie and oil totals, and copy a grocery list. Like a printed diet chart or meal-prep planner on a deep green header.">
+  <meta name="claude:search" content="A one-day Indian meal plan that repeats every day: morning seed water and haldi tea, breakfast, a lunch thali, fruit, isabgol, a light dinner and a bedtime tea, each shown as a realistic plate. You tick off each item and glass of water, see calories, protein, carbs, fat and fibre for every dish and meal, a full vitamin and mineral table against daily needs, and copy a grocery list. Like a printed diet chart, nutrition label or meal-prep planner on a deep green header.">
   <meta name="claude:viewport-fit-sides" content="cover">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
       --band: #113b29; --on-band: #ffffff; --on-band-2: #cce4d4; --plate-bg: #1d4a36;
       --accent: #1e7a44; --on-accent: #ffffff; --accent-soft: #e1f1e5;
       --turmeric: #d39200; --turmeric-ink: #7a5200; --turmeric-bg: #fff1c7;
-      --tomato: #c63d28; --water: #2a86c8;
+      --tomato: #c63d28; --water: #2a86c8; --bran: #8b6a3e;
       --font-display: "Baloo 2", system-ui, sans-serif;
       --font-body: "Mukta", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
@@ -38,7 +38,7 @@
         --band: #0a2619; --on-band: #ffffff; --on-band-2: #b9d6c3; --plate-bg: #123323;
         --accent: #5cc98a; --on-accent: #0b1a11; --accent-soft: #173322;
         --turmeric: #f0b429; --turmeric-ink: #ffd56b; --turmeric-bg: #3a2c08;
-        --tomato: #ff7a5c; --water: #62b2ea;
+        --tomato: #ff7a5c; --water: #62b2ea; --bran: #c9a26b;
       }
     }
     :root[data-theme="dark"] {
@@ -46,7 +46,7 @@
       --band: #0a2619; --on-band: #ffffff; --on-band-2: #b9d6c3; --plate-bg: #123323;
       --accent: #5cc98a; --on-accent: #0b1a11; --accent-soft: #173322;
       --turmeric: #f0b429; --turmeric-ink: #ffd56b; --turmeric-bg: #3a2c08;
-      --tomato: #ff7a5c; --water: #62b2ea;
+      --tomato: #ff7a5c; --water: #62b2ea; --bran: #c9a26b;
     }
     * { box-sizing: border-box; min-width: 0; }
     [hidden] { display: none !important; }
@@ -69,7 +69,7 @@
     .hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .hero-links a, .install { color: var(--on-band); text-decoration: none; border: 1px solid rgba(255, 255, 255, .3); background: transparent; border-radius: 99px; padding: 5px 14px; font-weight: 600; font-size: 14px; line-height: 1.6; cursor: pointer; }
     .hero-links a:hover, .install:hover { background: rgba(255, 255, 255, .1); }
-    .hero-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 6px clamp(18px, 2.4vw, 30px); margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); }
+    .hero-stats { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; gap: 6px clamp(18px, 2.4vw, 30px); margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); }
     .hero-stats span { display: flex; flex-direction: column; color: var(--on-band-2); font-size: 14px; line-height: 1.2; }
     .hero-stats b { font: 700 clamp(26px, 2.8vw, 32px)/1 var(--font-display); color: var(--on-band); white-space: nowrap; }
     .trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(12px, 2.6vw, 32px); align-items: center; }
@@ -126,10 +126,10 @@
     .card > .items { grid-area: items; padding: 14px clamp(16px, 2vw, 24px) 0; align-content: start; }
     .long .card > .items { padding-top: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
     .card > .how { grid-area: how; padding: 10px clamp(16px, 2vw, 24px) 18px; }
-    .meal-figs { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 4px clamp(16px, 2vw, 28px); margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+    .meal-figs { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 1.7vw, 24px); margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
     .long .meal-figs { margin-top: auto; }
     .meal-figs span { display: flex; flex-direction: column; color: var(--muted); font-size: 13px; line-height: 1.2; }
-    .meal-figs b { font: 700 24px/1.05 var(--font-display); color: var(--ink); white-space: nowrap; }
+    .meal-figs b { font: 700 22px/1.05 var(--font-display); color: var(--ink); white-space: nowrap; }
     .meal-head { display: flex; align-items: baseline; gap: 10px; }
     .meal-head h3 { margin: 0; flex: 1; font-size: 28px; font-weight: 800; line-height: 1.1; }
     .meal-done { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -154,6 +154,7 @@
     .meal-nut { margin: 0; color: var(--muted); font-size: 14px; }
     .how summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; width: max-content; }
     .how-dish h4 { margin: .7em 0 .15em; font-size: 16px; font-weight: 700; }
+    .dish-nut { margin: 0 0 .3em; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
     .how-dish ol { margin: 0; padding-left: 1.25em; }
     .how-dish li { margin: .2em 0; }
 
@@ -174,9 +175,39 @@
     caption { text-align: left; font: 700 20px/1.2 var(--font-display); padding-bottom: 6px; }
     th, td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
     th:first-child, td:first-child { text-align: left; white-space: normal; padding-left: 0; }
-    th:nth-child(2), td:nth-child(2) { text-align: left; color: var(--muted); }
+    th:last-child, td:last-child { padding-right: 0; }
     thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
     tfoot td { font-weight: 700; border-bottom: 0; }
+    .mini-h { margin: 0 0 10px; font: 700 20px/1.2 var(--font-display); }
+    .split { display: flex; height: 24px; border-radius: 99px; overflow: hidden; }
+    .split span { display: block; height: 100%; }
+    .split span + span { box-shadow: inset 2px 0 0 var(--soft); }
+    .sp-protein { background: var(--accent); }
+    .sp-carbs { background: var(--turmeric); }
+    .sp-fat { background: var(--water); }
+    .sp-fibre { background: var(--bran); }
+    .split-key { list-style: none; margin: 10px 0 30px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 14px; }
+    .split-key li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .split-key i { width: 12px; height: 12px; border-radius: 3px; }
+    .split-key b { color: var(--ink); font-size: 16px; }
+    .all-nut { margin-top: clamp(30px, 4vw, 48px); }
+    .all-nut .sec { font-size: clamp(26px, 3vw, 32px); }
+    .nut-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 56px; align-items: start; }
+    .nut th[scope="row"] { font-weight: 600; vertical-align: top; }
+    .nut td { vertical-align: top; }
+    .nut small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.3; margin-top: 2px; }
+    .nut thead th:last-child { text-align: left; }
+    .nut td:last-child { width: 38%; text-align: left; }
+    .nb { display: flex; align-items: center; gap: 10px; padding-top: 6px; }
+    .nb-track { position: relative; flex: 1; height: 8px; border-radius: 99px; background: var(--line); }
+    .nb-track .bar-mark { top: -4px; bottom: -4px; }
+    .nb-pct { min-width: 3.3em; text-align: right; }
+    .nb-pct.warn { color: var(--turmeric-ink); }
+    .nb-pct.over { color: var(--tomato); }
+    .nb-text { display: block; padding-top: 2px; color: var(--muted); font-size: 14px; white-space: normal; }
+    .num-notes { margin: 26px 0 0; padding: 0 0 0 1.1em; columns: 2 320px; column-gap: 56px; color: var(--muted); font-size: 15px; }
+    .num-notes li { margin: 0 0 .6em; break-inside: avoid; }
+    .num-notes b { color: var(--ink); font-weight: 600; }
 
     /* groceries */
     .shop-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 28px; margin-bottom: 18px; }
@@ -215,7 +246,7 @@
       .when .ap { display: inline; }
     }
     @media (max-width: 860px) {
-      .day-grid, .num-grid { grid-template-columns: minmax(0, 1fr); }
+      .day-grid, .num-grid, .nut-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 760px) {
       .card, .long .card, .small .card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fig" "top" "items" "how"; grid-template-rows: auto; }
@@ -223,8 +254,8 @@
       .small .plate img { aspect-ratio: 3 / 2; }
       .long .meal-top { padding-bottom: 0; }
       .long .card > .items { padding-top: 14px; }
-      .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .meal-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .hero-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .meal-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 520px) {
       .water { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -236,6 +267,9 @@
       .bar-val { font-size: 18px; }
       table { font-size: 13px; }
       th, td { padding: 7px 4px; }
+      .nut td:last-child { width: 34%; }
+      .nb { gap: 6px; }
+      .nb-text { font-size: 13px; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
@@ -286,14 +320,25 @@
   </section>
 
   <section class="band numbers" id="numbers" aria-labelledby="numbers-h">
-    <div class="wrap num-grid">
-      <div>
-        <h2 class="sec" id="numbers-h">The day in numbers</h2>
-        <p class="sec-sub">Worked out from every ingredient in the plan. The dark line on each bar is the goal or the limit.</p>
-        <div id="bars"></div>
+    <div class="wrap">
+      <div class="num-grid">
+        <div>
+          <h2 class="sec" id="numbers-h">The day in numbers</h2>
+          <p class="sec-sub">Worked out from every ingredient in the plan. The dark line on each bar is the goal or the limit.</p>
+          <div id="bars"></div>
+        </div>
+        <div>
+          <div id="split"></div>
+          <div class="scroll">
+            <table id="per-meal"><caption>Meal by meal</caption></table>
+          </div>
+        </div>
       </div>
-      <div class="scroll">
-        <table id="per-meal"><caption>Meal by meal</caption></table>
+      <div class="all-nut">
+        <h3 class="sec" id="all-h">Every nutrient</h3>
+        <p class="sec-sub">The whole day against what an adult man needs. Green is met, yellow is short of the goal, red is over a limit.</p>
+        <div class="nut-grid" id="nutrients"></div>
+        <ul class="num-notes" id="num-notes"></ul>
       </div>
     </div>
   </section>
@@ -342,6 +387,7 @@
   </div>
 </footer>
 
+<script src="foods.js"></script>
 <script src="plan.js"></script>
 <script src="spots.js"></script>
 <script src="app.js"></script>

@@ -115,6 +115,8 @@ function rhythmForm(ctx) {
  * page that holds the app keeps anything private there.
  */
 function appAddress(ctx) {
+  // The Android app's internal address means nothing outside it.
+  if (globalThis.MSAndroid) return '';
   try {
     const u = new URL(globalThis.location.href);
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';

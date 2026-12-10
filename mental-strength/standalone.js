@@ -12,7 +12,8 @@ window.addEventListener('appinstalled', () => {
   if (app) app.installEvent = null;
 });
 
-if ('serviceWorker' in navigator) {
+// The Android app has its files built in, so it needs no service worker.
+if ('serviceWorker' in navigator && !window.MSAndroid) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('./sw.js')

@@ -7,6 +7,12 @@
  * @param {{ name: string, type: string, text: string }} file
  */
 export function download(host, { name, type, text }) {
+  // Inside the Android app, Android saves the file, wherever the person chooses.
+  const android = globalThis.MSAndroid;
+  if (android?.saveFile) {
+    android.saveFile(name, type, text);
+    return;
+  }
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement('a');
   a.href = url;

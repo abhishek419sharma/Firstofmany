@@ -39,6 +39,7 @@ It must be served over `http(s)`: opening `index.html` straight from disk (`file
 
 - **On GitHub Pages:** once this folder is on the branch Pages publishes, the app is at `https://<user>.github.io/Firstofmany/mental-strength/`, next to the Meal Planner.
 - **On your computer:** from the repository root run `python3 -m http.server 8080` (or `node mental-strength/tests/e2e/serve.cjs 8080`), then open <http://localhost:8080/mental-strength/>.
+- **Android app (APK):** [android/](android/) wraps the same files in a small Android app that works offline with no website. See [android/README.md](android/README.md) to build it.
 - **Install on a phone:** on Android (Chrome), use the app's *Install* button or the browser menu's *Install app*. On iPhone, tap Share, then *Add to Home Screen*. This matters on iPhone, because Safari can clear data from websites that haven't been opened for a while; apps on the Home Screen keep theirs.
 
 ## Privacy
@@ -125,6 +126,7 @@ src/screens/                onboarding, results, today, day, retest, journal, li
 src/ui/                     styles, icons, charts, shared pieces
 content/en/                 the JSON content
 vendor/lit.js               Lit 3.3.3, bundled (BSD-3-Clause, see vendor/LICENSE-lit.txt)
+android/                    the Android app (a WebView around these same files)
 tests/                      unit tests, content check, end-to-end tests
 docs/PLAN.md                the approved plan
 docs/CONTENT-GUIDE.md       how to write and edit lessons

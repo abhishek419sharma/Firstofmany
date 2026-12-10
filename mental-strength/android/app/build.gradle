@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The web app (everything next to this android/ folder) is copied into the APK, so it works offline
+// and needs no website. index.html loses install-prompt: there's nothing to install inside an app.
+def webRoot = file('../..')
+def webOut = layout.buildDirectory.dir('generated/web')
+def copyWeb = tasks.register('copyWeb', Sync) {
+    into webOut.map { it.dir('www') }
+    from(webRoot) {
+        include 'index.html', 'standalone.js', 'ms.js', 'manifest.webmanifest'
+        include 'src/**', 'vendor/**', 'content/**', 'icons/**'
+        filesMatching('index.html') { details ->
+            details.filter { line -> line.replace(' install-prompt', '') }
+        }
+    }
+}
+
+// Signing: a release key, if android/keystore.properties points to one; otherwise the debug key.
+def keyProps = new Properties()
+def keyFile = rootProject.file('keystore.properties')
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+
+android {
+    namespace 'app.mentalstrength'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.mentalstrength'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '0.5.0'
+    }
+
+    signingConfigs {
+        if (keyProps['storeFile']) {
+            release {
+                storeFile rootProject.file(keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keyProps['storeFile'] ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.assets.srcDirs += webOut
+    }
+}
+
+tasks.named('preBuild') { dependsOn copyWeb }

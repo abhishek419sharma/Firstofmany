@@ -6,6 +6,7 @@
 import { useState } from 'react';
 import { FOOD_BY_ID, type Food, type Virya } from '@/content/foods';
 import { SORT_FOODS, SORT_TEXT, TASTE_BY_ID } from '@/content/visuals/m08';
+import { useTranslation } from 'react-i18next';
 import { useL } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { fill } from './shared';
@@ -14,6 +15,7 @@ type Answer = { id: string; said: Virya };
 
 export default function ThermometerSort() {
   const l = useL();
+  const hi = useTranslation().i18n.language === 'hi';
   const [answers, setAnswers] = useState<Answer[]>([]);
   /** True while the feedback for the latest answer is showing. */
   const [reveal, setReveal] = useState(false);
@@ -50,7 +52,8 @@ export default function ThermometerSort() {
           <p className="label">{fill(l(SORT_TEXT.progress), { n: idx + 1, total })}</p>
           <h3 className="ix-panel-title">
             {l(food(item.id).name)}
-            {food(item.id).name.lat && <span className="sort-local" lang="hi-Latn"> · {food(item.id).name.lat}</span>}
+            {/* The local name in Latin letters helps English readers; Hindi readers already see it. */}
+            {!hi && food(item.id).name.lat && <span className="sort-local" lang="hi-Latn"> · {food(item.id).name.lat}</span>}
           </h3>
           <p className="sort-tastes">{fill(l(SORT_TEXT.tastes), { tastes: food(item.id).tastes.map((t) => l(TASTE_BY_ID[t].name).toLocaleLowerCase()).join(', ') })}</p>
           {!reveal ? (

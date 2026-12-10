@@ -98,7 +98,8 @@ const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m9: async () => [await loadModule('m9'), V9, GUNA_PAIRS.flatMap((p) => [p.left.name, p.right.name])],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
-  core: async () => texts([PAGES, SAFETY, BADGES, PRACTICE, CLOCK, SEASONS, ME_PAGE], [...outline, ...CITATION_WORDS]),
+  // The six tastes' names show in many modules' activities (8, 9, 12, 17), so they are core.
+  core: async () => texts([PAGES, SAFETY, BADGES, PRACTICE, CLOCK, SEASONS, ME_PAGE, V8.TASTE_CARDS.map((t) => t.name)], [...outline, ...CITATION_WORDS]),
   glossary: async () => texts(GLOSSARY.filter((t) => HINDI_MODULES.has(moduleOf(t.introducedIn) ?? ''))),
   sources: async () => texts(REFERENCES.map((r) => r.why)),
   foods: async () => texts([FOODS]),

@@ -4,7 +4,7 @@
  */
 import type { DietPref, Dosha, LText } from '../schema';
 import { checkPairings, type PairingContext } from '@/engine/food';
-import { needHindi } from '@/i18n/hindi';
+import { currentLang, needHindi, tr } from '@/i18n/hindi';
 import { DISHES, DISH_BY_ID } from './dishes';
 import { FOODS, FOOD_BY_ID } from './foods';
 import { CUISINES, FAMILY_POTS, MEALS, MENUS } from './menus';
@@ -44,9 +44,12 @@ export function resolve(id: ItemId): Item | null {
   return food ? { kind: 'food', id, food } : null;
 }
 
+/** A dish's or food's name in the reader's language: its own Hindi name, else the Hindi dictionary's, else English. */
 export function itemName(id: ItemId): string {
   const it = resolve(id);
-  return it ? (it.kind === 'dish' ? it.dish.name.en : it.food.name.en) : id;
+  if (!it) return id;
+  const name = it.kind === 'dish' ? it.dish.name : it.food.name;
+  return currentLang() === 'hi' ? (name.hi ?? tr(name.en)) : name.en;
 }
 
 /** The energetics of an item, dish or food alike. */

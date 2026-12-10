@@ -39,7 +39,7 @@ function arc(cx: number, cy: number, r: number, a: number, b: number) {
 // ── 8.1 The six tastes on a wheel of elements ─────────────────────────
 export function TasteWheelElements({ alt }: DiagramProps) {
   const l = useL();
-  const { sa, lang } = useSanskrit();
+  const { hi, sa, lang } = useSanskrit();
   const CX = 180, CY = 200, R = 128, R0 = 40;
   const wedge = (i: number) => {
     const a = -120 + i * 60, b = a + 60;
@@ -59,8 +59,9 @@ export function TasteWheelElements({ alt }: DiagramProps) {
         return (
           <g key={t.id}>
             <path d={wedge(i)} fill={tone.fill} stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
-            <text x={px} y={py - 14} textAnchor="middle" style={{ ...label, fontSize: 14, fill: tone.text }}>{l(t.name)}</text>
-            <text x={px} y={py + 1} textAnchor="middle" style={{ ...iast, fontSize: 12 }} lang={lang}>{sa(t.sa, l(t.name))}</text>
+            {/* Devanagari stands taller, so the two names sit a little further apart in Hindi. */}
+            <text x={px} y={py - (hi ? 16 : 14)} textAnchor="middle" style={{ ...label, fontSize: 14, fill: tone.text }}>{l(t.name)}</text>
+            <text x={px} y={py + (hi ? 3 : 1)} textAnchor="middle" style={{ ...iast, fontSize: 12 }} lang={lang}>{sa(t.sa, l(t.name))}</text>
             <Yantra id={t.elements[0]} cx={px - 14} cy={py + 20} r={9} sw={1.2} />
             <text x={px} y={py + 24} textAnchor="middle" style={{ ...label, fontSize: 11, fill: 'var(--ink-muted)' }}>+</text>
             <Yantra id={t.elements[1]} cx={px + 14} cy={py + 20} r={9} sw={1.2} />

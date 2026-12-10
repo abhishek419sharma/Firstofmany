@@ -1,13 +1,15 @@
-// Service worker for the Daily Meal Planner.
+// Service worker for Daily Plate.
 // Online: always fetch fresh files, so updates show up straight away.
-// Offline: serve the last copy of each file, so the planner still opens.
+// Offline: serve the last copy of each file, so the app still opens.
 // Bump VERSION when you publish a change; it clears the old cache.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `meal-planner-${VERSION}`;
 const SHELL = [
-  "./", "index.html", "app.js", "recipes.js", "superfoods.js", "visuals.js", "manifest.webmanifest",
-  "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
-  "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
+  "./", "index.html", "plan.js", "spots.js", "app.js", "manifest.webmanifest",
+  "img/morning.webp", "img/breakfast.webp", "img/lunch-chicken.webp", "img/lunch-fish.webp",
+  "img/fruit.webp", "img/isabgol.webp", "img/dinner.webp", "img/night.webp",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
+  "icons/apple-touch-icon.png", "icons/favicon-32.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -39,6 +41,6 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((hit) =>
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) =>
         hit || (req.mode === "navigate" ? caches.match("index.html") : Response.error()))));
 });

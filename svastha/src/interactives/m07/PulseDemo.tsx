@@ -11,7 +11,7 @@ import type { Dosha } from '@/content/schema';
 import { PULSE_TEXT, PULSES } from '@/content/visuals/m07';
 import { FINGER_X, Wrist } from '@/art/wrist';
 import { useNotify } from '@/app/notify';
-import { useL, useLoopTime, useReducedMotion } from '@/app/hooks';
+import { useL, useSanskrit, useLoopTime, useReducedMotion } from '@/app/hooks';
 import { Segmented } from '@/ui/kit';
 
 const DOSHAS: Dosha[] = ['vata', 'pitta', 'kapha'];
@@ -139,6 +139,7 @@ function OwnPulse() {
 export default function PulseDemo() {
   const { t } = useTranslation();
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const reduced = useReducedMotion();
   const [dosha, setDosha] = useState<Dosha>('vata');
   const [paused, setPaused] = useState(false);
@@ -178,7 +179,7 @@ export default function PulseDemo() {
           <dd>{l(p.finger)}</dd>
           <dt>{l(PULSE_TEXT.like)}</dt>
           <dd>
-            {l(p.animal)} <i className="iast" lang="sa-Latn">{p.animalSa.iast}</i>
+            {l(p.animal)} <i className={saClass} lang={lang}>{sa(p.animalSa, l(p.animal))}</i>
           </dd>
         </dl>
         <p className="flow-what">{l(p.gait)}</p>

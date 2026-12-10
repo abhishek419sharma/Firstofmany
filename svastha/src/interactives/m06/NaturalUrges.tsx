@@ -5,7 +5,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { URGES, URGES_TEXT } from '@/content/visuals/m06';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { announce } from '@/app/notify';
 import { Icon } from '@/ui/Icon';
 import { urgeChoices } from './urges';
@@ -15,6 +15,7 @@ const BY_ID = Object.fromEntries(URGES.map((u) => [u.id, u]));
 
 export default function NaturalUrges() {
   const l = useL();
+  const { hi, sa, lang, className: saClass } = useSanskrit();
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [review, setReview] = useState(false);
@@ -68,7 +69,7 @@ export default function NaturalUrges() {
           {URGES.map((u) => (
             <li key={u.id}>
               <Icon name={answers[u.id] === u.id ? 'check' : 'cross'} className={`icon-sm ${answers[u.id] === u.id ? 'match-ok' : 'match-no'}`} label={l(answers[u.id] === u.id ? URGES_TEXT.right : URGES_TEXT.wrong)} />
-              <span><strong>{l(u.name)}</strong> <i className="iast" lang="sa-Latn">{u.sa.iast}</i>: {l(u.held)}</span>
+              <span><strong>{l(u.name)}</strong> <i className={saClass} lang={lang}>{sa(u.sa, l(u.name))}</i>: {l(u.held)}</span>
             </li>
           ))}
         </ol>
@@ -89,7 +90,7 @@ export default function NaturalUrges() {
       <div className="urge-card">
         <p className="label">{fill(l(URGES_TEXT.progress), idx + 1)}</p>
         <h3 className="urge-name">
-          {l(urge.name)} <i className="iast" lang="sa-Latn">{urge.sa.iast}</i> <span className="deva" lang="sa">{urge.sa.deva}</span>
+          {l(urge.name)} {hi ? <span className="deva" lang="sa">{sa(urge.sa, l(urge.name))}</span> : <><i className="iast" lang="sa-Latn">{urge.sa.iast}</i> <span className="deva" lang="sa">{urge.sa.deva}</span></>}
         </h3>
         <p className="hint">{l(URGES_TEXT.ask)}</p>
         <ul className="urge-choices">

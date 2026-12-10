@@ -5,7 +5,7 @@
  */
 import { useState } from 'react';
 import { CHANNELS, FLOW_CHANNELS, FLOW_TEXT, FLOWS, type FlowId } from '@/content/visuals/m06';
-import { useL, useLoopTime, useReducedMotion } from '@/app/hooks';
+import { useL, useSanskrit, useLoopTime, useReducedMotion } from '@/app/hooks';
 import { Segmented } from '@/ui/kit';
 import { withStop } from '@/i18n/hindi';
 
@@ -90,6 +90,7 @@ function Pipe({ state }: { state: FlowId }) {
 
 export default function ChannelFlow() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const reduced = useReducedMotion();
   const [channelId, setChannelId] = useState(FLOW_CHANNELS[0]!.id);
   const [state, setState] = useState<FlowId>('healthy');
@@ -122,9 +123,9 @@ export default function ChannelFlow() {
         </div>
       )}
       <section className="fire-panel" aria-live="polite">
-        <p className="label">{l(channel.name)} · <i lang="sa-Latn">{channel.sa.iast}</i></p>
+        <p className="label">{l(channel.name)} · <i className={saClass} lang={lang}>{sa(channel.sa, l(channel.name))}</i></p>
         <h3 className="fire-title">
-          {l(flow.name)} {flow.sa && <i className="iast" lang="sa-Latn">{flow.sa.iast}</i>}
+          {l(flow.name)} {flow.sa && <i className={saClass} lang={lang}>{sa(flow.sa, l(flow.name))}</i>}
         </h3>
         <p className="flow-what">{l(flow.what)}</p>
         <dl className="fire-facts">

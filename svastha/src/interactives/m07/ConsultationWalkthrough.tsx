@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import { EXAMS, WALK_TEXT } from '@/content/visuals/m07';
 import { ExamIcon } from '@/art/exams';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 
 const TOTAL = EXAMS.length + 1;
@@ -27,6 +27,7 @@ function VisitIcon() {
 
 export default function ConsultationWalkthrough() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const [i, setI] = useState(0);
   const exam = EXAMS[i];
   const name = (k: number) => (k < EXAMS.length ? l(EXAMS[k]!.name) : l(WALK_TEXT.visitName));
@@ -59,7 +60,7 @@ export default function ConsultationWalkthrough() {
             <h3 className="walk-title">
               {exam ? (
                 <>
-                  {l(exam.name)} <i className="iast" lang="sa-Latn">{exam.sa.iast}</i>
+                  {l(exam.name)} <i className={saClass} lang={lang}>{sa(exam.sa, l(exam.name))}</i>
                 </>
               ) : (
                 l(WALK_TEXT.visitTitle)

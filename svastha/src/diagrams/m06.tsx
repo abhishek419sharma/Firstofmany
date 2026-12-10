@@ -4,7 +4,7 @@
  * Every label comes from content (visuals/m06.ts).
  */
 import { useTranslation } from 'react-i18next';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import {
   CHANNEL_GROUPS, CHANNEL_MAP, CHANNELS, OJAS_HONEY, TISSUE_CASCADE, TISSUES, WASTE_CHART,
   type ChannelGroup, type TissueId, type WasteCol,
@@ -58,6 +58,7 @@ function Lines({ lines, x, y, size, style, anchor = 'start', gap }: { lines: str
 // ── 6.1 The seven tissues in sequence ─────────────────────────────────
 export function TissueCascade({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const rowY = (i: number) => 92 + i * 48;
   const last = rowY(TISSUES.length - 1);
   const by = wrap(l(TISSUE_CASCADE.byproducts).toUpperCase(), 11);
@@ -83,7 +84,7 @@ export function TissueCascade({ alt }: DiagramProps) {
             <Bowl x={34} y={y - 6} fill={TISSUE_WASH[t.id]} />
             {i < TISSUES.length - 1 && <Down x={34} y1={y + 13} y2={y + 30} />}
             <text x="60" y={y - 2} style={{ ...label, fontSize: 13.5 }}>{l(t.short)}</text>
-            <text x="60" y={y + 13} lang="sa-Latn" style={{ ...iast, fontSize: 12.5 }}>{t.sa.iast}</text>
+            <text x="60" y={y + 13} lang={lang} style={{ ...iast, fontSize: 12.5 }}>{sa(t.sa, l(t.short))}</text>
             {byLines
               ? <Lines lines={byLines} x={156} y={y + 1} size={12} style={{ ...label, fontWeight: 400 }} />
               : <text x="156" y={y + 5} style={{ ...note, fontSize: 12 }}>{none}</text>}
@@ -110,6 +111,7 @@ const COL_BAR: Record<WasteCol, string> = { balanced: 'var(--neem)', vata: 'var(
 
 export function WasteChart({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const cols: WasteCol[] = ['balanced', 'vata', 'pitta', 'kapha'];
   const colX = (j: number) => 80 + j * 70;
   const rowTop = (i: number) => 40 + i * 70;
@@ -128,7 +130,7 @@ export function WasteChart({ alt }: DiagramProps) {
           <g key={w.id}>
             {i % 2 === 0 && <rect x="0" y={top} width="360" height="70" fill="var(--paper-sunk)" opacity=".7" />}
             <text x="6" y={top + 31} style={{ ...label, fontSize: 14 }}>{l(w.name)}</text>
-            <text x="6" y={top + 47} lang="sa-Latn" style={{ ...iast, fontSize: 12.5 }}>{w.sa.iast}</text>
+            <text x="6" y={top + 47} lang={lang} style={{ ...iast, fontSize: 12.5 }}>{sa(w.sa, l(w.name))}</text>
             {cols.map((c, j) => (
               <Lines key={c} lines={wrap(l(WASTE_CHART.cells[w.id][c]), 12)} x={colX(j) + 35} y={top + 38} size={12} anchor="middle" style={{ ...label, fontWeight: 400 }} />
             ))}
@@ -162,6 +164,7 @@ function Arrow({ x, y1, y2, g }: { x: number; y1: number; y2: number; g: Channel
 
 export function ChannelMap({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const groupHead = (g: ChannelGroup) => `${l(CHANNEL_GROUPS[g].name)} · ${l(CHANNEL_GROUPS[g].count)}`.toUpperCase();
   const three = [70, 180, 290];
   const intake = CHANNELS.filter((c) => c.group === 'intake');
@@ -175,7 +178,7 @@ export function ChannelMap({ alt }: DiagramProps) {
         <g key={c.id}>
           <Arrow x={three[i]!} y1={28} y2={62} g="intake" />
           <text x={three[i]} y="80" textAnchor="middle" style={{ ...label, fontSize: 13.5 }}>{l(c.name)}</text>
-          <text x={three[i]} y="95" textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontSize: 12 }}>{c.sa.iast}</text>
+          <text x={three[i]} y="95" textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 12 }}>{sa(c.sa, l(c.name))}</text>
         </g>
       ))}
 
@@ -200,14 +203,14 @@ export function ChannelMap({ alt }: DiagramProps) {
         <g key={c.id}>
           <Arrow x={three[i]!} y1={262} y2={296} g="waste" />
           <text x={three[i]} y="314" textAnchor="middle" style={{ ...label, fontSize: 13.5 }}>{l(c.name)}</text>
-          <text x={three[i]} y="329" textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontSize: 12 }}>{c.sa.iast}</text>
+          <text x={three[i]} y="329" textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 12 }}>{sa(c.sa, l(c.name))}</text>
         </g>
       ))}
 
       <path d="M60 344H300" stroke="var(--line-strong)" strokeWidth="1" />
       <text x="180" y="364" textAnchor="middle" style={{ ...label, fontSize: 15, fill: 'var(--turmeric-text)' }}>{l(CHANNEL_MAP.total)}</text>
       <text x="180" y="382" textAnchor="middle" style={{ ...note, fontSize: 12.5 }}>
-        {l(CHANNEL_MAP.mind)}, <tspan lang="sa-Latn" style={iast}>{CHANNEL_MAP.mindSa.iast}</tspan>
+        {l(CHANNEL_MAP.mind)}, <tspan lang={lang} style={iast}>{sa(CHANNEL_MAP.mindSa)}</tspan>
       </text>
     </svg>
   );
@@ -246,6 +249,7 @@ function Bee({ x, y, rot = 0 }: { x: number; y: number; rot?: number }) {
 
 export function OjasHoney({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const { t } = useTranslation();
   const flowers = TISSUES.map((_, i) => 40 + i * 46.67);
   const comb = { x: 180, y: 62, r: 12 };
@@ -290,7 +294,7 @@ export function OjasHoney({ alt }: DiagramProps) {
         return (
           <g key={c.sa.iast}>
             <circle cx={p.x} cy={p.y} r="8" fill={`var(--${c.dosha}-tint)`} stroke={`var(--${c.dosha})`} strokeWidth="2" />
-            <text x={x} y={y0} textAnchor={anchor} lang="sa-Latn" style={{ ...iast, fontSize: 14, fill: INK }}>{c.sa.iast}</text>
+            <text x={x} y={y0} textAnchor={anchor} lang={lang} style={{ ...iast, fontSize: 14, fill: INK }}>{sa(c.sa, l(c.name))}</text>
             <text x={x} y={y0 + 16} textAnchor={anchor} style={{ ...label, fontSize: 13 }}>{l(c.name)}</text>
             <text x={x} y={y0 + 31} textAnchor={anchor} style={{ ...note, fontSize: 12, fill: `var(--${c.dosha}-text)` }}>{l(OJAS_HONEY.subtle)} {t(`dosha.${c.dosha}`)}</text>
           </g>

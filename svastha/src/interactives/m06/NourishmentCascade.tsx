@@ -7,7 +7,7 @@
 import { useState, type KeyboardEvent } from 'react';
 import { ANALOGIES, CASCADE_TEXT, TISSUES, type AnalogyId, type TissueId } from '@/content/visuals/m06';
 import { TISSUE_WASH } from '@/diagrams/m06';
-import { useL, useLoopTime, useReducedMotion } from '@/app/hooks';
+import { useL, useSanskrit, useLoopTime, useReducedMotion } from '@/app/hooks';
 import { Segmented } from '@/ui/kit';
 
 const PERIOD = 9;
@@ -47,6 +47,7 @@ function flight(i: number, f: number) {
 
 export default function NourishmentCascade() {
   const l = useL();
+  const { hi, sa, lang, className: saClass } = useSanskrit();
   const reduced = useReducedMotion();
   const [picture, setPicture] = useState<AnalogyId>('curd');
   const [selected, setSelected] = useState<TissueId>('rasa');
@@ -149,7 +150,7 @@ export default function NourishmentCascade() {
               role="button"
               tabIndex={0}
               aria-pressed={on}
-              aria-label={`${l(tx.name)}, ${tx.sa.iast}`}
+              aria-label={[l(tx.name), sa(tx.sa, l(tx.name))].filter(Boolean).join(', ')}
               onClick={() => setSelected(tx.id)}
               onKeyDown={key(tx.id)}
             >
@@ -181,11 +182,11 @@ export default function NourishmentCascade() {
 
       <section className="fire-panel" aria-live="polite">
         <h3 className="fire-title">
-          {l(tissue.name)} <i className="iast" lang="sa-Latn">{tissue.sa.iast}</i> <span className="deva" lang="sa">{tissue.sa.deva}</span>
+          {l(tissue.name)} {hi ? <span className="deva" lang="sa">{sa(tissue.sa, l(tissue.name))}</span> : <><i className="iast" lang="sa-Latn">{tissue.sa.iast}</i> <span className="deva" lang="sa">{tissue.sa.deva}</span></>}
         </h3>
         <dl className="fire-facts">
           <dt>{l(CASCADE_TEXT.work)}</dt>
-          <dd>{l(tissue.work)} <i className="iast" lang="sa-Latn">({tissue.workSa.iast})</i></dd>
+          <dd>{l(tissue.work)} <i className={saClass} lang={lang}>({sa(tissue.workSa)})</i></dd>
           <dt>{l(CASCADE_TEXT.byproducts)}</dt>
           <dd>{tissue.byproducts ? l(tissue.byproducts) : l(CASCADE_TEXT.noByproducts)}</dd>
           <dt>{l(CASCADE_TEXT.waste)}</dt>
@@ -195,7 +196,7 @@ export default function NourishmentCascade() {
 
       <section className="cascade-picture" aria-live="polite">
         <h3 className="cascade-picture-name">
-          {l(analogy.name)} <i className="iast" lang="sa-Latn">{analogy.sa.iast}</i>
+          {l(analogy.name)} <i className={saClass} lang={lang}>{sa(analogy.sa, l(analogy.name))}</i>
         </h3>
         <p><strong>{l(CASCADE_TEXT.picture)}:</strong> {l(analogy.picture)}</p>
         <p><strong>{l(CASCADE_TEXT.idea)}:</strong> {l(analogy.idea)}</p>

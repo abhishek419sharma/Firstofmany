@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import type { Dosha } from '@/content/schema';
 import { SCRUBBER_TEXT, STAGE_STORIES, STAGES, type StageZone } from '@/content/visuals/m07';
 import { BodyFigure, SEAT_POINTS } from '@/art/body';
-import { useL, useLoopTime, useReducedMotion } from '@/app/hooks';
+import { useL, useSanskrit, useLoopTime, useReducedMotion } from '@/app/hooks';
 import { Segmented } from '@/ui/kit';
 
 type P = { x: number; y: number };
@@ -92,6 +92,7 @@ function Marks({ dosha, n, t }: { dosha: Dosha; n: number; t: number }) {
 export default function SixStageScrubber() {
   const { t } = useTranslation();
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const reduced = useReducedMotion();
   const [dosha, setDosha] = useState<Dosha>('vata');
   const [n, setN] = useState(1);
@@ -165,7 +166,7 @@ export default function SixStageScrubber() {
       <section className={`fire-panel scrub-panel scrub-${stage.zone}`}>
         <p className={`zone-badge zone-${stage.zone}`}>{l(SCRUBBER_TEXT.zone[stage.zone])}</p>
         <h3 className="fire-title">
-          {stageOf(n)} <i className="iast" lang="sa-Latn">{stage.sa.iast}</i>
+          {stageOf(n)} <i className={saClass} lang={lang}>{sa(stage.sa, stageOf(n))}</i>
         </h3>
         <p className="flow-what">{l(stage.what)}</p>
         <dl className="fire-facts">

@@ -5,7 +5,7 @@
  */
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import type { Dosha } from '@/content/schema';
 import { EXAMS, PULSES, PULSE_TEXT, STAGES, TIMELINE, TONGUE_TEXT, TONGUE_ZONES, WEATHER } from '@/content/visuals/m07';
 import { ExamIcon } from '@/art/exams';
@@ -77,6 +77,7 @@ function StageGlyph({ i, x, y, clip }: { i: number; x: number; y: number; clip: 
 
 export function SixStageTimeline({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const clip = useId().replace(/:/g, '');
   const ROW = 50;
   const bands = [
@@ -104,7 +105,7 @@ export function SixStageTimeline({ alt }: DiagramProps) {
             <text x="30" y={y + 4.5} textAnchor="middle" style={{ ...label, fontSize: 13 }}>{i + 1}</text>
             <text x="54" y={y - 3} style={{ ...label, fontSize: 14.5 }}>
               {l(s.name)}
-              <tspan dx="6" style={{ ...iast, fontSize: 12.5 }} lang="sa-Latn">{s.sa.iast}</tspan>
+              <tspan dx="6" style={{ ...iast, fontSize: 12.5 }} lang={lang}>{sa(s.sa, l(s.name))}</tspan>
             </text>
             <text x="54" y={y + 14} style={{ ...body, fontSize: 12.5 }}>{l(s.short)}</text>
             <StageGlyph i={i} x={322} y={y} clip={clip} />
@@ -185,6 +186,7 @@ export function DoshaWeather({ alt }: DiagramProps) {
 // ── 7.3 The eightfold examination ─────────────────────────────────────
 export function EightExams({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   return (
     <svg viewBox="0 0 360 480" role="img" aria-label={alt} style={{ maxWidth: 460, margin: '0 auto' }}>
       {EXAMS.map((e, i) => {
@@ -197,7 +199,7 @@ export function EightExams({ alt }: DiagramProps) {
             <text x={px + 16} y={py + 20} textAnchor="middle" style={{ ...label, fontSize: 11.5 }}>{i + 1}</text>
             <ExamIcon id={e.id} x={px + 86} y={py + 44} />
             <text x={px + 86} y={py + 88} textAnchor="middle" style={{ ...label, fontSize: 13.5 }}>{l(e.name)}</text>
-            <text x={px + 86} y={py + 103} textAnchor="middle" style={{ ...iast, fontSize: 12.5 }} lang="sa-Latn">{e.sa.iast}</text>
+            <text x={px + 86} y={py + 103} textAnchor="middle" style={{ ...iast, fontSize: 12.5 }} lang={lang}>{sa(e.sa, l(e.name))}</text>
           </g>
         );
       })}
@@ -209,6 +211,7 @@ export function EightExams({ alt }: DiagramProps) {
 export function PulseWrist({ alt }: DiagramProps) {
   const { t } = useTranslation();
   const l = useL();
+  const { sa, lang } = useSanskrit();
   return (
     <svg viewBox="0 0 360 252" role="img" aria-label={alt} style={{ maxWidth: 460, margin: '0 auto' }}>
       <g transform="translate(0 30)"><Wrist /></g>
@@ -222,7 +225,7 @@ export function PulseWrist({ alt }: DiagramProps) {
             </text>
             <text x={x} y="198" textAnchor="middle" style={{ ...label, fontSize: 14, fill: `var(--${d}-text)` }}>{t(`dosha.${d}`)}</text>
             <text x={x} y="214" textAnchor="middle" style={{ ...note, fontSize: 12.5, fill: INK }}>{l(PULSES[d].animal)}</text>
-            <text x={x} y="229" textAnchor="middle" style={{ ...iast, fontSize: 12 }} lang="sa-Latn">{PULSES[d].animalSa.iast}</text>
+            <text x={x} y="229" textAnchor="middle" style={{ ...iast, fontSize: 12 }} lang={lang}>{sa(PULSES[d].animalSa, l(PULSES[d].animal))}</text>
           </g>
         );
       })}

@@ -160,7 +160,7 @@ export const DISHES: Dish[] = [
   D('sweet-lassi', 'drink', 'Sweet lassi', 'मीठी लस्सी', 'meethi lassi', { m: 'l s', i: 'yogurt sugar cardamom', t: 'sweet sour', v: 'C', e: [-1, 0, 1], note: 'Sweet and thinned, it cools after a hot day; Kapha types skip it.' }),
   D('masala-chai', 'drink', 'Masala chai', 'मसाला चाय', 'masala chai', { m: 'b s', i: 'black-tea milk dry-ginger cardamom sugar', t: 'sweet astringent pungent', v: 'H', e: [0, 1, 0] }),
   D('ginger-tea', 'drink', 'Fresh ginger tea', 'अदरक का पानी', 'adrak ka pani', { m: 'b s', i: 'fresh-ginger', t: 'pungent', v: 'H', e: [-1, 1, -1] }),
-  D('ccf-tea', 'drink', 'Cumin, coriander and fennel tea', 'जीरा-धनिया-सौंफ पानी', 'jeera dhaniya saunf pani', {
+  D('ccf-tea', 'drink', 'Cumin, coriander and fennel tea', 'जीरा-धनिया-सौंफ़ पानी', 'jeera dhaniya saunf pani', {
     m: 'b l d s', i: 'cumin coriander-seed fennel', t: 'pungent bitter sweet', v: 'C', e: [-1, -1, -1],
     note: 'A modern Ayurvedic favourite for every dosha: a teaspoon of the three seeds simmered in water and sipped through the day.',
   }),

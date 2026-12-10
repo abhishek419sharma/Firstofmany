@@ -4,11 +4,15 @@
  */
 import type { DietPref, Dosha, LText } from '../schema';
 import { checkPairings, type PairingContext } from '@/engine/food';
+import { needHindi } from '@/i18n/hindi';
 import { DISHES, DISH_BY_ID } from './dishes';
 import { FOODS, FOOD_BY_ID } from './foods';
 import { CUISINES, FAMILY_POTS, MEALS, MENUS } from './menus';
 import { FOOD_GROUPS, PAIRINGS, PAIRING_BY_ID } from './pairings';
 import type { Cuisine, Dish, Food, FoodCategory, ItemId, Meal, Plate } from './types';
+
+// Whatever shows the food database brings its Hindi (the notes and dish names) when Hindi is on.
+void needHindi('foods');
 
 export * from './types';
 export { DIET_EXCLUDES, dietsFor, suits } from './diets';

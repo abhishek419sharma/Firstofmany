@@ -386,7 +386,8 @@ and the course text at once; the choice is saved with the other settings (`local
   the Hindi (`src/i18n/hindi.ts`): `hi/core.json` for what any page can show (the course outline, pages, safety
   notes, badges, the practice list, seasons, citation names, and the routine and results the Me page shows from
   later modules), `hi/glossary.json` for the terms of translated modules, `hi/sources.json` for the notes on the
-  Sources page, and one file per translated module (`hi/m01.json` …) for its lessons, cheat sheet and the text of
+  Sources page, `hi/foods.json` for the notes and dish names of the food database (asked for by
+  `src/content/foods` whenever it loads), and one file per translated module (`hi/m01.json` …) for its lessons, cheat sheet and the text of
   its diagrams and interactives. `useL()` looks a text up there; a text with no Hindi shows in English.
 - **Nothing Hindi loads for English readers.** Each file is its own chunk, fetched when a reader switches to Hindi
   or, in Hindi, when a page first needs it: a module's file comes with the module, its diagrams or its

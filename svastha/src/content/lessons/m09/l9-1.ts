@@ -150,7 +150,7 @@ export const lesson: Lesson = {
       options: [
         { text: { en: 'Warm' }, correct: true, why: { en: 'Yes. Warmth counters Vata’s cold.' } },
         { text: { en: 'Moist and a little oily' }, correct: true, why: { en: 'Yes. Moisture and oil counter Vata’s dryness.' } },
-        { text: { en: 'Regular' }, correct: true, why: { en: 'Yes. Regular meals steady a dosha that is always moving.' } },
+        { text: { en: 'Eaten at regular times' }, correct: true, why: { en: 'Yes. Regular meals steady a dosha that is always moving.' } },
         { text: { en: 'Light and dry' }, correct: false, why: { en: 'No. Light and dry are Vata’s own qualities, so they raise it.' } },
         { text: { en: 'Raw and cold' }, correct: false, why: { en: 'No. Raw, cold food adds to Vata’s cold and roughness.' } },
       ],

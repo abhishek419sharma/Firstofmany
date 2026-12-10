@@ -157,6 +157,16 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | practitioner; examination; pulse; the three fingers | वैद्य (आयुर्वेदिक चिकित्सक in safety text); परीक्षा, जाँच; नाड़ी; तर्जनी, मध्यमा, अनामिका |
 | self-care; professional care | स्व-देखभाल; पेशेवर देखभाल |
 | “Choose all that apply” | सभी सही विकल्प चुनें |
+| the six tastes | मीठा, खट्टा, नमकीन, तीखा, कड़वा, कसैला; the Sanskrit names (मधुर, अम्ल, लवण, कटु, तिक्त, कषाय) only where the Sanskrit is meant |
+| taste (rasa); flavour | रस; स्वाद |
+| potency (virya); heating, cooling | वीर्य; गर्म, ठंडा (a food's nature: तासीर) |
+| post-digestive effect (vipaka); special action (prabhava); effect in general | विपाक (पाचन के बाद का प्रभाव); प्रभाव (विशेष प्रभाव); असर |
+| energetics | गुण-धर्म |
+| favour; in moderation; go easy on; avoid | ज़्यादा लें; संयम से; कम लें; से बचें |
+| dish; plate, thali; bowl; a food item | व्यंजन; थाली; कटोरी; खाद्य पदार्थ |
+| family pot; My Foods (the sheet) | परिवार का पतीला; मेरी भोजन-सूची |
+| millets; beans | मोटे अनाज; फलियाँ, दलहन |
+| food names | the Hindi name in the food database (`src/content/foods`) |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

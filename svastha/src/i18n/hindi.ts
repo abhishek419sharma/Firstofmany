@@ -3,8 +3,9 @@
  *   · ui.json: the interface strings, the same keys as en.json.
  *   · core.json, glossary.json, m01.json …: course text, as dictionaries from the English text to its Hindi.
  *     core holds what every page can show (the course outline, pages, safety notes, badges, the practice list,
- *     seasons); glossary the terms of the translated modules; sources the notes on the Sources page; one file
- *     per translated module its lessons, cheat sheet and the text of its diagrams and interactives.
+ *     seasons); glossary the terms of the translated modules; sources the notes on the Sources page; foods the
+ *     notes and dish names of the food database; one file per translated module its lessons, cheat sheet and the
+ *     text of its diagrams and interactives.
  * Content files keep only English, so a text with no Hindi yet simply shows in English. A part of the course is
  * fetched the first time a page asks for it (needHindi), so a reader downloads only what they open.
  * docs/06-hindi-style.md has the style and word list; src/i18n/hindi.test.ts checks every file.
@@ -27,6 +28,9 @@ const DICTS: Record<string, () => Promise<{ default: Dict }>> = {
   m5: () => import('./hi/m05.json'),
   m6: () => import('./hi/m06.json'),
   m7: () => import('./hi/m07.json'),
+  m8: () => import('./hi/m08.json'),
+  m9: () => import('./hi/m09.json'),
+  foods: () => import('./hi/foods.json'),
 };
 
 /** Modules whose lessons, cheat sheet, diagrams and interactives are in Hindi. */
@@ -77,7 +81,7 @@ function load(id: string): Promise<void> {
 }
 
 /**
- * Asks for the Hindi of one part of the course: 'core', 'glossary' or a module id. Loads it now if Hindi is on,
+ * Asks for the Hindi of one part of the course: 'core', 'glossary', 'foods' or a module id. Loads it now if Hindi is on,
  * otherwise when the reader switches. Never rejects: if the file cannot load, the text stays in English.
  */
 export function needHindi(id: string): Promise<void> {

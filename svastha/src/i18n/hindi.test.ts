@@ -18,6 +18,10 @@ import { ASSESSMENT_TEXT, PROFILE_TEXT, TYPE_PORTRAITS } from '@/content/visuals
 import * as V5 from '@/content/visuals/m05';
 import * as V6 from '@/content/visuals/m06';
 import * as V7 from '@/content/visuals/m07';
+import * as V8 from '@/content/visuals/m08';
+import * as V9 from '@/content/visuals/m09';
+import { ELEMENTS, GUNA_PAIRS } from '@/content/visuals/m02';
+import * as FOODS from '@/content/foods';
 import { PRACTICE_TEXT, ROUTINE_SUMMARY, WIND_DOWN_CARDS } from '@/content/visuals/m11';
 import * as QUICK from '@/content/assessment/quick';
 import * as PRAKRITI from '@/content/assessment/prakriti';
@@ -42,7 +46,7 @@ const file = (name: string) => new URL(`./hi/${name}.json`, import.meta.url);
 const read = (name: string): Dict => JSON.parse(readFileSync(file(name), 'utf8'));
 const write = (name: string, d: unknown) => writeFileSync(file(name), JSON.stringify(d, null, 2) + '\n');
 
-/** Every English text in some content, in order: LText objects (unless they carry their own Hindi), and the plain strings named. */
+/** Every English text in some content, in order: LText objects and names (unless they carry their own Hindi), and the plain strings named. */
 function texts(roots: unknown[], plain: string[] = []): string[] {
   const out: string[] = [];
   const seen = new Set<unknown>();
@@ -50,7 +54,8 @@ function texts(roots: unknown[], plain: string[] = []): string[] {
     if (!v || typeof v !== 'object' || seen.has(v)) return;
     seen.add(v);
     const o = v as Record<string, unknown>;
-    if (typeof o.en === 'string' && Object.keys(o).every((k) => k === 'en' || k === 'hi')) {
+    // A food or dish name may also carry its Latin and Sanskrit names.
+    if (typeof o.en === 'string' && Object.keys(o).every((k) => ['en', 'hi', 'lat', 'sa'].includes(k))) {
       if (!o.hi) out.push(o.en);
       return;
     }
@@ -88,11 +93,15 @@ const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m5: async () => [await loadModule('m5'), V5],
   m6: async () => [await loadModule('m6'), V6],
   m7: async () => [await loadModule('m7'), V7],
+  // Module 8 names the elements and Module 9 the qualities, from Module 2.
+  m8: async () => [await loadModule('m8'), V8, ELEMENTS.map((e) => e.name)],
+  m9: async () => [await loadModule('m9'), V9, GUNA_PAIRS.flatMap((p) => [p.left.name, p.right.name])],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
   core: async () => texts([PAGES, SAFETY, BADGES, PRACTICE, CLOCK, SEASONS, ME_PAGE], [...outline, ...CITATION_WORDS]),
   glossary: async () => texts(GLOSSARY.filter((t) => HINDI_MODULES.has(moduleOf(t.introducedIn) ?? ''))),
   sources: async () => texts(REFERENCES.map((r) => r.why)),
+  foods: async () => texts([FOODS]),
   ...Object.fromEntries([...HINDI_MODULES].map((id) => [id, async () => texts(await MODULE_SOURCES[id]!())])),
 };
 const fileName = (id: string) => (/^m\d$/.test(id) ? `m0${id.slice(1)}` : /^m\d+$/.test(id) ? `m${id.slice(1)}` : id);

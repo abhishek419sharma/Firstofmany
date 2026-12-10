@@ -92,7 +92,7 @@ Every lesson carries a research card showing the idea, its key sources and an ev
 ### 2.3 Supporting research I propose to add (approve or remove)
 Each finding fills a gap in the curriculum and is tagged honestly.
 - **Reappraisal vs. bottling up** (Gross 1998; Gross & John 2003; Webb, Miles & Sheeran 2012). Evidence: **Strong**. This is the research behind your definition of mental strength. Days 1, 15.
-- **Thought suppression backfires** (Wegner et al. 1987; Abramowitz et al. 2001). Evidence: **Moderate**. Day 17.
+- **Trying not to think about something tends to bring it back** (Wegner et al. 1987; Abramowitz et al. 2001). Evidence: **Moderate**. Day 17.
 - **Self-distancing** (Kross et al. 2014; Mischkowski, Kross & Bushman 2012; Bruehlman-Senecal & Ayduk 2015). Evidence: **Moderate**. Days 18, 19, 46.
 - **Venting increases anger** (Bushman 2002). Evidence: **Moderate**. Day 19.
 - **Shame vs. guilt; self-worth that depends on approval** (Tangney, Stuewig & Mashek 2007; Crocker & Wolfe 2001). Evidence: **Moderate**. Days 21, 56.
@@ -290,7 +290,7 @@ Challenges get harder within each phase and across the journey.
   - Hard: Name your three most common stories (for example, "the 'not enough' story"), and greet each by name when it shows up.
 
 #### Day 17 · Make room for the feeling · Control
-- **Learn:** Trying not to think or feel something often backfires; this is known as the "white bear" effect *(Wegner et al. 1987; Abramowitz et al. 2001 · Moderate)*. ACT teaches willingness instead: let the feeling be there while you keep doing what matters *(Hayes et al. 2012 · Strong)*.
+- **Learn:** Trying not to think about something tends to bring it back; this is known as the "white bear" effect *(Wegner et al. 1987; Abramowitz et al. 2001 · Moderate)*. *(Corrected in Phase 2: these studies looked at thoughts, not feelings, and the rebound is modest.)* ACT teaches willingness instead: let the feeling be there while you keep doing what matters *(Hayes et al. 2012 · Strong)*.
 - **Act: sit with a feeling.**
   - Easy: Notice where an uncomfortable feeling sits in your body, and breathe around it for 60 seconds.
   - Medium: Stay with a difficult feeling for 3 minutes without trying to fix it.
@@ -323,7 +323,7 @@ Challenges get harder within each phase and across the journey.
 *Goal: take in criticism, rejection and judgment without taking them personally. Your worth is not up for review.*
 
 #### Day 21 · About what you did, not who you are · Confidence
-- **Learn:** "I did a bad thing" is guilt, and it tends to lead to repair. "I am bad" is shame, and it tends to lead to hiding, defensiveness and anger *(Tangney, Stuewig & Mashek 2007 · Moderate)*. People whose self-worth depends on others' approval swing more with every comment *(Crocker & Wolfe 2001 · Moderate)*.
+- **Learn:** "I did a bad thing" is guilt, and it tends to lead to repair. "I am bad" is shame, and it tends to lead to hiding, defensiveness and anger *(Tangney, Stuewig & Mashek 2007 · Moderate)*. When your self-worth depends on others' approval, your self-esteem tends to rise and fall with what they say *(Crocker & Wolfe 2001 · Moderate)*.
 - **Act: separate the deed from the self.**
   - Easy: Rewrite one past criticism so it's only about behaviour.
   - Medium: Add what it does *not* say about you as a person.
@@ -413,8 +413,8 @@ Challenges get harder within each phase and across the journey.
 *Goal: widen your comfort zone step by step, choosing discomfort on purpose and safely.*
 
 #### Day 31 · Your discomfort ladder · Challenge
-- **Learn:** Facing feared situations in small steps, from easy to hard, is one of the best-supported tools for anxiety *(graded exposure: Craske et al. 2014 · Strong)*. Stress inoculation applies the same idea to everyday stress: small, manageable doses build capacity *(Meichenbaum 1985; Saunders et al. 1996 · Moderate)*.
-- **Act: build your ladder** (rate each rung 0–10 for how uncomfortable you expect it to be).
+- **Learn:** Facing what you fear, repeatedly and on purpose, is one of the best-supported tools for anxiety *(exposure: Craske et al. 2014 · Strong)*. A common way to start is graded exposure: small steps, from easier to harder. *(Corrected in Phase 2: Craske et al. support exposure in general and suggest varying the order, so they're no longer cited for easy-to-hard.)* Stress inoculation applies the same idea to everyday stress: small, manageable doses build capacity *(Meichenbaum 1985; Saunders et al. 1996 · Moderate)*.
+- **Act: build your ladder** (rate each rung 0–10 for how uncomfortable you expect it to be; before each climb, note what you fear will happen, and afterwards what actually happened).
   - Easy: 5 rungs.
   - Medium: 10 rungs across two areas, for example social and work.
   - Hard: Climb rung 1 today.
@@ -453,7 +453,7 @@ Challenges get harder within each phase and across the journey.
   - Hard: Intervals (for example, 6 × 1 minute hard), coaching yourself through the last one.
 
 #### Day 36 · Urges and boredom: let them pass · Challenge
-- **Learn:** Many people find doing nothing surprisingly hard. In one set of studies, many people gave themselves mild electric shocks rather than sit quietly with their thoughts for 15 minutes *(Wilson et al. 2014 · Moderate)*. Urges rise, peak and fall if you don't act on them. In one small trial, smokers who were taught to "surf" their urges went on to smoke somewhat fewer cigarettes, even though their urges were no weaker *(Bowen & Marlatt 2009 · Emerging)*.
+- **Learn:** Many people find doing nothing surprisingly hard. In one set of studies, many people gave themselves mild electric shocks rather than sit quietly with their thoughts for 15 minutes *(Wilson et al. 2014 · Moderate)*. Urges often rise, peak and fade if you don't act on them. In one small trial, smokers who were taught to "surf" their urges went on to smoke somewhat fewer cigarettes, even though their urges were no weaker *(Bowen & Marlatt 2009 · Emerging)*.
 - **Act: surf the urge.**
   - Easy: When an urge hits, wait 10 minutes before acting on it.
   - Medium: Go phone-free for one hour.
@@ -471,7 +471,7 @@ Challenges get harder within each phase and across the journey.
 - **Act: practise saying no.**
   - Easy: Decline one small request without over-explaining.
   - Medium: Decline something you'd normally accept out of guilt.
-  - Hard: State a boundary in an important relationship.
+  - Hard: State a boundary in an important relationship, with someone you feel safe with.
 
 #### Day 39 · Survive awkward · Challenge
 - **Learn:** In therapy for social anxiety, people make small social mistakes on purpose. They learn that the social cost is far smaller than they predicted *(Hofmann 2007; Fang et al. 2013 · Moderate)*.
@@ -481,9 +481,9 @@ Challenges get harder within each phase and across the journey.
   - Hard: Be first to speak up in a group: tell a short story, give a toast, or ask a question at a talk.
 
 #### Day 40 · Review: climb higher · Challenge
-- **Learn:** Exposure works best when you notice the gap between what you expected and what actually happened *(inhibitory learning: Craske et al. 2014 · Strong)*.
+- **Learn:** A key part of how exposure works is noticing the gap between what your fear predicted would happen and what actually happened *(inhibitory learning: Craske et al. 2014 · Strong)*. *(Corrected in Phase 2: the gap that matters is about the feared outcome, not how uncomfortable it felt.)*
 - **Act: compare your predictions with reality.**
-  - Easy: Review your ladder: for each rung you climbed, compare the discomfort you expected with what you felt.
+  - Easy: Review your ladder: for each rung you climbed, compare what you feared with what happened.
   - Medium: Climb the next rung.
   - Hard: Climb the highest rung you feel ready for.
 
@@ -493,14 +493,14 @@ Challenges get harder within each phase and across the journey.
 *Goal: bounce back faster, and learn from setbacks without being defined by them.*
 
 #### Day 41 · Resilience is ordinary · Challenge
-- **Learn:** Resilience is built from ordinary resources such as relationships, skills and meaning, not from superhuman traits *(Masten 2001)*. Many people recover well after hardship *(Bonanno 2004)*. *Moderate:* researchers debate exactly how common resilience is *(Infurna & Luthar 2016)*.
+- **Learn:** Resilience is built from ordinary resources such as relationships, skills and meaning, not from superhuman traits *(Masten 2001)*. After loss or other very hard events, many people stay fairly steady, with only brief upset *(Bonanno 2004)*. *(Corrected in Phase 2: Bonanno describes resilience as distinct from recovery.)* *Moderate:* researchers debate exactly how common resilience is *(Infurna & Luthar 2016)*.
 - **Act: gather your comeback evidence.**
   - Easy: List 3 hard things you've already come through.
   - Medium: For each, add what helped: people, actions or beliefs.
   - Hard: Write one comeback story in full, as you'd tell it to someone who is struggling now.
 
 #### Day 42 · How you explain setbacks · Challenge
-- **Learn:** Some ways of explaining setbacks are linked with low mood and giving up: seeing them as permanent ("always"), pervasive ("ruins everything") or personal ("all my fault"). Specific, temporary explanations support recovery *(explanatory style: Peterson & Seligman 1984 · Moderate)*.
+- **Learn:** Some ways of explaining setbacks are linked with low mood and giving up: seeing them as permanent ("always"), pervasive ("ruins everything") or personal ("all my fault"). Specific, temporary explanations are linked with better mood *(explanatory style: Peterson & Seligman 1984 · Moderate)*. *(Corrected in Phase 2: the research is correlational.)*
 - **Act: rewrite the three Ps.**
   - Easy: Rewrite one explanation of a setback so it's specific and temporary.
   - Medium: Catch 2 "always", "never" or "everything" thoughts today and rewrite them.
@@ -599,7 +599,7 @@ Challenges get harder within each phase and across the journey.
   - Hard: Make a 7-day promise with an if-then plan, and track it in the app.
 
 #### Day 54 · Your courage log · Confidence
-- **Learn:** Reviewing your own record of handling hard things builds realistic confidence *(Bandura 1977 · Strong)*. The app gathers your completed challenges, rejection attempts and decoded criticism into one log.
+- **Learn:** Belief in yourself grows most from mastery experiences: doing hard things and seeing that you can *(Bandura 1977 · Strong)*. Rereading your own record is a simple way to bring that evidence to mind. *(Corrected in Phase 2: Bandura didn't test reviewing a record.)* The app gathers your completed challenges, rejection attempts and decoded criticism into one log.
 - **Act: read your courage log.**
   - Easy: Read it and star the 3 entries that mean the most.
   - Medium: For each of those, write what it says about who you're becoming.
@@ -613,7 +613,7 @@ Challenges get harder within each phase and across the journey.
   - Hard: Take a 3-day break from the app or feed that triggers the most comparison.
 
 #### Day 56 · Whose opinion counts? · Confidence
-- **Learn:** When your self-worth depends on approval, every opinion feels like a threat *(Crocker & Wolfe 2001 · Moderate)*. Decide in advance whose feedback you'll weigh, and on what. Then you can take in useful input without being ruled by everyone's views *(Stoic dichotomy of control · Emerging)*.
+- **Learn:** When your self-worth depends on approval, your self-esteem tends to rise and fall with what others say *(Crocker & Wolfe 2001 · Moderate)*. Decide in advance whose feedback you'll weigh, and on what. Then you can take in useful input without being ruled by everyone's views *(Stoic dichotomy of control · Emerging)*.
 - **Act: write your "opinions that count" list.**
   - Easy: List whose opinion you'll weigh for work, for relationships and for your life choices.
   - Medium: Do one thing you've held back from because of "what will people think".
@@ -661,7 +661,7 @@ This shows the depth and tone of every lesson.
 >
 > It helps outside the scanner too. People who were afraid of spiders described their feelings out loud while approaching one. A week later, their bodies reacted less to a spider than the bodies of people who had tried to talk themselves out of the fear or to distract themselves (Kircanski et al., 2012).
 >
-> Labelling doesn't delete the feeling. It turns the volume down enough for you to choose what to do next.
+> Labelling doesn't delete the feeling. It can turn the volume down enough for you to choose what to do next.
 >
 > **How to do it:**
 > 1. Pause.
@@ -765,7 +765,7 @@ Each screen has one main action (shown after the arrow).
     7. Re-rate the feelings
 
     → *Save*
-26. **Discomfort Ladder:** your rungs, with expected and actual discomfort. → *Climb next rung*
+26. **Discomfort Ladder:** your rungs, each with expected discomfort. Climbing one asks what you fear will happen, then what actually happened and how uncomfortable it was. → *Climb next rung*
 27. **My plans:** cards made during the journey, such as your SOS plan, pattern profile, resilience plan, values and personal code. → *Edit*
 
 **SOS (one tap from anywhere)**
@@ -940,7 +940,7 @@ A day in the content files (shortened):
   "topics": ["emotions", "affect labelling", "anxiety"],
   "learn": {
     "minutes": 3,
-    "keyIdea": "Putting a feeling into words turns its volume down.",
+    "keyIdea": "Putting a feeling into words can turn its volume down.",
     "body": "When a feeling hits hard, most of us …",
     "strengthNote": "Strength isn't not feeling anxious. It's knowing you're anxious and choosing your next step anyway.",
     "frameworkIds": ["affect-labelling"],
@@ -1050,7 +1050,7 @@ interface Plan {                            // cards made during the journey
   id: string; day?: number; createdAt: string; updatedAt: string;
   kind: "if-then" | "sos" | "pattern-profile" | "ladder" | "coping" | "woop"
       | "resilience" | "values" | "opinions" | "code" | "routine";
-  data: object;   // e.g. ladder: { rungs: { text, expected, doneOn?, actual? }[] }
+  data: object;   // e.g. ladder: { rungs: { text, expected, climbs: { on, fear, outcome, actual }[] }[] }
 }
 
 interface StreakDay { date: string; status: "done" | "frozen" | "missed" }

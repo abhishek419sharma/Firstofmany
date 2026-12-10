@@ -179,6 +179,46 @@ async function seedCompleted(page, count) {
   await page.reload();
 }
 
+/**
+ * Marks the first days complete, one a day ending yesterday, each with a check-in, then reloads.
+ * `days` gives each day's level and check-in answers. `extra` adds records to other stores.
+ */
+async function seedDays(page, days, extra = {}) {
+  const list = days.map((d, i) => ({ ...d, id: DAYS[i].id, day: DAYS[i].day }));
+  await page.evaluate(
+    ({ list, extra }) =>
+      new Promise((resolve, reject) => {
+        const pad = (n) => String(n).padStart(2, '0');
+        const local = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        const r = indexedDB.open('mental-strength');
+        r.onsuccess = () => {
+          const db = r.result;
+          const tx = db.transaction(['dayProgress', 'checkIns', ...Object.keys(extra)], 'readwrite');
+          list.forEach((d, i) => {
+            const date = new Date(Date.now() - (list.length - i) * 86400000);
+            const iso = date.toISOString();
+            const ci = { id: `ci${i}`, date: local(date), day: d.day, dayId: d.id, didIt: d.didIt, mood: d.mood, confidence: d.confidence,
+              feelings: [], createdAt: iso, updatedAt: iso };
+            tx.objectStore('checkIns').put(ci);
+            tx.objectStore('dayProgress').put({
+              dayId: d.id, day: d.day, unlockedOn: local(date), learnedAt: iso, reflectedAt: iso, committedAt: iso,
+              level: d.level, checkInId: ci.id, completedAt: iso, completedOn: local(date), updatedAt: iso,
+            });
+          });
+          for (const [store, records] of Object.entries(extra)) for (const rec of records) tx.objectStore(store).put(rec);
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+        r.onerror = () => reject(r.error);
+      }),
+    { list, extra },
+  );
+  await page.reload();
+}
+
 const focusedId = (page) => app(page).evaluate((el) => el.shadowRoot.activeElement?.id || '');
 
 function readStore(page, store) {
@@ -920,6 +960,202 @@ const tests = {
     await context.close();
   },
 
+  async 'progress: journey, mood and confidence charts, table, challenges and areas'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'skip' });
+    const days = [
+      { level: 'easy', didIt: 'yes', mood: 4, confidence: 5 },
+      { level: 'medium', didIt: 'partly', mood: 6, confidence: 5 },
+      { level: 'hard', didIt: 'yes', mood: 8, confidence: 8 },
+    ];
+    await seedDays(page, days);
+    await hashIs(page, '#/today');
+    const tabs = page.locator('nav.tabbar a');
+    await tabs.first().waitFor();
+    assert.deepEqual(await tabs.allInnerTexts(), ['Today', 'Journal', 'Tools', 'Progress', 'Library']);
+    await page.getByRole('link', { name: 'Progress', exact: true }).click();
+    await hashIs(page, '#/progress');
+    assert.equal((await h1(page).textContent()).trim(), 'Progress');
+    assert.equal(await page.locator('nav.tabbar a[aria-current="page"]').innerText(), 'Progress');
+    await page.getByText('of 60 days done').waitFor();
+    assert.equal(await page.locator('.hero-value').innerText(), '3');
+    await page.getByText('You’ll take it again on Day 30.', { exact: false }).waitFor();
+
+    // Mood 4, 6, 8 and confidence 5, 5, 8: both 7-day averages end at 6.
+    const readouts = page.locator('.trend-readout');
+    const read = async () => (await readouts.allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim());
+    assert.deepEqual(await read(), ['7-day average 6', '7-day average 6']);
+    // Only a few weeks of check-ins, so no range buttons yet.
+    assert.equal(await page.getByRole('button', { name: 'Everything' }).count(), 0);
+    // The keyboard moves through the days, and both charts follow.
+    const moodSlider = page.getByRole('slider', { name: 'Mood by day, from 1 to 10' });
+    await moodSlider.focus();
+    await page.keyboard.press('ArrowLeft');
+    let [m, k] = await read();
+    assert.match(m, /: 6 · average 5$/);
+    assert.match(k, /: 5 · average 5$/);
+    assert.match(await moodSlider.getAttribute('aria-valuetext'), /: mood 6, 7-day average 5$/);
+    await page.keyboard.press('End');
+    [m] = await read();
+    assert.match(m, /: no check-in$/, 'today has no check-in yet');
+    await page.keyboard.press('Home');
+    [m, k] = await read();
+    assert.match(m, /: 4 · average 4$/);
+    assert.match(k, /: 5 · average 5$/);
+    await shot(page, '100-progress-chart');
+    await page.keyboard.press('Escape');
+    assert.deepEqual(await read(), ['7-day average 6', '7-day average 6']);
+    // Pointing at a day works too.
+    const plot = page.locator('.trend-plot').nth(1);
+    await plot.scrollIntoViewIfNeeded();
+    const box = await plot.boundingBox();
+    await page.mouse.move(box.x + box.width - 12, box.y + box.height / 2);
+    [, k] = await read();
+    assert.match(k, /: no check-in$/);
+    await page.mouse.move(box.x + box.width * 0.67, box.y + box.height / 2);
+    [m, k] = await read();
+    assert.match(m, /: 8 · average 6$/);
+    assert.match(k, /: 8 · average 6$/);
+
+    // The same numbers as a table, newest first.
+    const toggle = page.getByRole('button', { name: 'Show as a table' });
+    await toggle.click();
+    assert.equal(await page.getByRole('button', { name: 'Hide the table' }).getAttribute('aria-expanded'), 'true');
+    const rows = page.locator('#trend-table tbody tr');
+    assert.equal(await rows.count(), 3);
+    assert.deepEqual(await rows.first().locator('td').allInnerTexts(), ['8', '6', '8', '6']);
+    assert.deepEqual(await rows.last().locator('td').allInnerTexts(), ['4', '4', '5', '5']);
+    await page.getByRole('columnheader', { name: 'Confidence' }).waitFor();
+    await page.getByRole('button', { name: 'Hide the table' }).click();
+    assert.equal(await rows.count(), 0);
+
+    // Challenges by level, with the partly-done one counted.
+    const challenges = page.locator('section[aria-labelledby="progress-challenges"]');
+    const stats = (await challenges.locator('.stat-row .stat').allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim());
+    assert.deepEqual(stats, ['1 Easy', '1 Medium', '1 Hard']);
+    await challenges.getByText('3 challenges done so far.', { exact: false }).waitFor();
+    await challenges.getByText('That includes 1 you partly did: honest attempts count.').waitFor();
+    // Practice by area: days done out of the journey's days for each area.
+    for (const [id, p] of Object.entries(assessment.pillars)) {
+      const done = DAYS.slice(0, 3).filter((d) => d.pillars.includes(id)).length;
+      const total = DAYS.filter((d) => d.pillars.includes(id)).length;
+      const row = challenges.locator('.meter', { has: page.locator('.name', { hasText: p.name }) });
+      assert.equal(await row.locator('.figure').innerText(), `${done} of ${total} days`);
+    }
+    await page.getByText('3 entries').waitFor();
+    await shot(page, '101-progress');
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'courage log: filters, stars and notes, and the Day 54 link'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'skip' });
+    const now = new Date().toISOString();
+    const ask = { id: 'ak1', createdAt: now, updatedAt: now, date: now.slice(0, 10), ask: 'Ask my manager for a day off',
+      area: 'work', boldness: 2, fearBefore: 6, outcome: 'no', feltAfter: 3 };
+    await seedDays(page, [
+      { level: 'easy', didIt: 'yes', mood: 6, confidence: 6 },
+      { level: 'medium', didIt: 'no', mood: 5, confidence: 5 },
+    ], { asks: [ask] });
+    await page.goto(`${base}${APP}#/progress`);
+    await page.getByRole('link', { name: 'Open your courage log' }).click();
+    await hashIs(page, '#/progress/courage');
+    assert.equal((await h1(page).textContent()).trim(), 'Your courage log');
+    // "Not today" isn't in the log: one challenge and one ask.
+    const filters = page.getByRole('group', { name: 'Show' }).getByRole('button');
+    assert.deepEqual(await filters.allInnerTexts(), ['All (2)', 'Challenges (1)', 'Asks (1)']);
+    const items = page.locator('.courage-item');
+    assert.equal(await items.count(), 2);
+    assert.match(await items.filter({ hasText: ask.ask }).locator('.meta').innerText(), /Ask · No$/);
+    await page.getByRole('button', { name: 'Asks (1)' }).click();
+    assert.equal(await page.getByRole('button', { name: 'Asks (1)' }).getAttribute('aria-pressed'), 'true');
+    assert.equal(await items.count(), 1);
+    await page.getByRole('button', { name: 'All (2)' }).click();
+
+    // Star the ask: a Starred filter appears, and a note can be added.
+    const star = page.getByRole('button', { name: `Star: ${ask.ask}` });
+    assert.equal(await star.getAttribute('aria-pressed'), 'false');
+    await star.click();
+    assert.equal(await star.getAttribute('aria-pressed'), 'true');
+    await page.getByRole('button', { name: 'Starred (1)' }).click();
+    assert.equal(await items.count(), 1);
+    await page.getByRole('link', { name: 'Add a note' }).click();
+    await hashIs(page, '#/progress/courage/ask.ak1');
+    assert.equal((await h1(page).textContent()).trim(), 'What does this say about who you’re becoming?');
+    await page.getByLabel('Your note').fill('I can ask, even when the answer might be no.');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await hashIs(page, '#/progress/courage');
+    await page.getByText('I can ask, even when the answer might be no.').waitFor();
+    await shot(page, '102-courage-log');
+    // Kept after a reload; taking the star off keeps the note.
+    await page.reload();
+    await hashIs(page, '#/progress/courage');
+    await page.getByText('I can ask, even when the answer might be no.').waitFor();
+    await page.getByRole('button', { name: `Star: ${ask.ask}` }).click();
+    assert.equal(await page.getByRole('button', { name: /^Starred/ }).count(), 0);
+    await page.getByText('I can ask, even when the answer might be no.').waitFor();
+    const [card] = (await readStore(page, 'plans')).filter((p) => p.kind === 'courage');
+    assert.deepEqual(card.data.stars, {});
+    assert.equal(card.data.notes['ask.ak1'].text, 'I can ask, even when the answer might be no.');
+    // The card isn't listed with the plan cards.
+    await page.goto(`${base}${APP}#/tools/plans`);
+    await h1(page).waitFor();
+    assert.equal(await page.getByText('I can ask, even when').count(), 0);
+
+    // Day 54's challenge opens the log.
+    await page.getByRole('link', { name: 'Settings' }).click();
+    await page.locator('details.test-tools summary').click();
+    await page.getByLabel('Fill in days up to Day…').fill('55');
+    await page.getByRole('button', { name: 'Fill in days' }).click();
+    await page.getByText('Done. Day 55 is open.').waitFor();
+    await page.goto(`${base}${APP}#/day/54/act`);
+    await page.getByRole('link', { name: 'Open your courage log' }).click();
+    await hashIs(page, '#/progress/courage');
+    assert.ok((await page.locator('.courage-month').count()) >= 2, 'grouped by month');
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'support: “I’ve been struggling” shows a card on Today until it’s removed'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    // Finding support works before onboarding too.
+    await page.goto(`${base}${APP}#/support`);
+    await hashIs(page, '#/support');
+    assert.equal((await h1(page).textContent()).trim(), 'Finding support');
+    await page.locator('a[href="tel:14416"]').first().waitFor();
+    await onboard(page, { wellbeing: 'skip' });
+    await page.getByText('Support is there if you need it').waitFor({ state: 'detached' });
+    await page.getByRole('link', { name: 'Progress', exact: true }).click();
+    await hashIs(page, '#/progress');
+    await page.getByRole('button', { name: 'I’ve been struggling' }).click();
+    await hashIs(page, '#/support');
+    await page.getByText('Thank you for being honest about how you’ve been feeling.').waitFor();
+    await page.getByRole('heading', { name: 'A counsellor or psychologist' }).waitFor();
+    await page.locator('a[href="tel:14416"]').first().waitFor();
+    await page.getByRole('link', { name: 'Get help now' }).waitFor();
+    await shot(page, '103-support');
+    const [profile] = await readStore(page, 'profile');
+    assert.match(profile.strugglingOn, /^\d{4}-\d{2}-\d{2}$/);
+    // Today shows a support card that leads back here.
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await hashIs(page, '#/progress');
+    await page.getByRole('link', { name: 'Today', exact: true }).click();
+    await hashIs(page, '#/today');
+    await page.getByText('You said you’ve been struggling.', { exact: false }).waitFor();
+    await page.getByRole('link', { name: 'See where to get support' }).click();
+    await hashIs(page, '#/support');
+    await page.getByRole('button', { name: 'Remove the card now' }).click();
+    await page.getByRole('status').getByText('Removed.', { exact: false }).waitFor();
+    assert.equal((await readStore(page, 'profile'))[0].strugglingOn, undefined);
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await hashIs(page, '#/today');
+    await h1(page).waitFor();
+    assert.equal(await page.getByText('You said you’ve been struggling.', { exact: false }).count(), 0);
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
   async 'help: tap-to-call links for India, the UK and elsewhere'(browser) {
     const { context, page, errors } = await newPage(browser);
     await page.goto(base + APP);
@@ -1093,6 +1329,15 @@ const tests = {
     await page.goto(`${base}${APP}#/tools`);
     await hashIs(page, '#/tools');
     await shot(page, '25-dark-tools');
+    await seedDays(page, [
+      { level: 'easy', didIt: 'yes', mood: 4, confidence: 5 },
+      { level: 'medium', didIt: 'partly', mood: 6, confidence: 5 },
+      { level: 'hard', didIt: 'yes', mood: 8, confidence: 8 },
+    ]);
+    await page.goto(`${base}${APP}#/progress`);
+    await hashIs(page, '#/progress');
+    await page.locator('.trend').first().waitFor();
+    await shot(page, '26-dark-progress');
     await context.close();
   },
 };

@@ -3,7 +3,7 @@
 // when offline or when the network is slow. Bump VERSION with each release.
 // tests/check-content.js fails if an app file is missing from PRECACHE.
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const CACHE = `mental-strength-${VERSION}`;
 const TIMEOUT_MS = 4000;
 
@@ -25,6 +25,7 @@ const PRECACHE = [
   'src/core/journey.js',
   'src/core/markdown.js',
   'src/core/onboarding.js',
+  'src/core/progress.js',
   'src/core/router.js',
   'src/core/safety.js',
   'src/core/scoring.js',
@@ -40,15 +41,18 @@ const PRECACHE = [
   'src/screens/library.js',
   'src/screens/onboarding.js',
   'src/screens/plans.js',
+  'src/screens/progress.js',
   'src/screens/rejections.js',
   'src/screens/results.js',
   'src/screens/retest.js',
   'src/screens/settings.js',
   'src/screens/sos.js',
   'src/screens/steps.js',
+  'src/screens/support.js',
   'src/screens/thought.js',
   'src/screens/today.js',
   'src/screens/tools.js',
+  'src/ui/charts.js',
   'src/ui/icons.js',
   'src/ui/markdown.js',
   'src/ui/parts.js',

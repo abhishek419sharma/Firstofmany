@@ -224,6 +224,9 @@ function toolLinks(ctx, day) {
     case 'emotions':
       add('/library/feelings', t('act.tools.emotions'));
       break;
+    case 'courage':
+      add('/progress/courage', t('act.tools.courage'));
+      break;
     case 'sos':
       add(act.exercise ? `/sos/${act.exercise}` : '/sos', t(`act.tools.sos.${act.exercise || 'menu'}`));
       break;

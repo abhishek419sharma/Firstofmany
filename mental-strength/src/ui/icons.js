@@ -32,6 +32,10 @@ export const icons = {
   ground: () => icon(svg`<path d="M12 3v10M8.5 6.5L12 3l3.5 3.5M5 17c2-1.5 4.5-1.5 7 0s5 1.5 7 0M5 21c2-1.5 4.5-1.5 7 0s5 1.5 7 0"/>`),
   unhook: () => icon(svg`<circle cx="12" cy="11" r="7.5"/><path d="M8.5 11h7M9 7.5c1.8 1.2 4.2 1.2 6 0"/>`),
   trash: () => icon(svg`<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>`),
+  progress: () => icon(svg`<path d="M4 4v16h16"/><path d="M7.5 15l3.5-4 3 2.5 5-6.5"/>`),
+  star: () => icon(svg`<path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.6l-5.01 2.65.96-5.6L3.9 9.7l5.6-.8z"/>`),
+  starFilled: () =>
+    icon(svg`<path fill="currentColor" d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.6l-5.01 2.65.96-5.6L3.9 9.7l5.6-.8z"/>`),
   // The app mark: three balanced stones.
   mark: () =>
     html`<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">

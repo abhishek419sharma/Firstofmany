@@ -83,6 +83,7 @@ export const TABS = [
   { id: 'today', path: '/today', icon: 'today' },
   { id: 'journal', path: '/journal', icon: 'journal' },
   { id: 'tools', path: '/tools', icon: 'tools' },
+  { id: 'progress', path: '/progress', icon: 'progress' },
   { id: 'library', path: '/library', icon: 'library' },
 ];
 
@@ -224,4 +225,36 @@ export function percentSelect(ctx, { id, name, label, value, onChange, hint }) {
 export function answer(label, value) {
   if (value == null || value === '' || (Array.isArray(value) && !value.length)) return '';
   return html`<div class="answer"><h2>${label}</h2><p class="entry-body">${value}</p></div>`;
+}
+
+const signed = (d) => (d > 0 ? `+${d}` : d < 0 ? `−${Math.abs(d)}` : '0');
+
+/**
+ * Before and after, one row per area. The hollow dot is the start, the filled dot is now;
+ * the figures are written out, so the drawing is decorative.
+ */
+export function compareList(ctx, rows) {
+  const { t } = ctx;
+  return html`<ul class="compare">
+    ${rows.map(({ name, before, now }) => {
+      const d = now - before;
+      const lo = Math.min(before, now);
+      const change = d === 0 ? t('retest.noChange') : t(d > 0 ? 'retest.up' : 'retest.down', { n: Math.abs(d) });
+      return html`<li>
+        <div class="row">
+          <span class="name">${name}</span>
+          <span class="num"
+            >${before}<span aria-hidden="true"> → </span><span class="sr-only"> ${t('retest.to')} </span>${now}
+            <span class="change"><span aria-hidden="true">(${signed(d)})</span><span class="sr-only">, ${change}</span></span></span
+          >
+        </div>
+        <div class="dumbbell" aria-hidden="true">
+          <span class="track"></span>
+          <span class="span" style=${styleMap({ left: `${lo}%`, width: `${Math.abs(d)}%` })}></span>
+          <span class="dot" style=${styleMap({ left: `${before}%` })}></span>
+          <span class="dot now" style=${styleMap({ left: `${now}%` })}></span>
+        </div>
+      </li>`;
+    })}
+  </ul>`;
 }

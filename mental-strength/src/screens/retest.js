@@ -2,6 +2,7 @@ import { html, styleMap } from '../../vendor/lit.js';
 import { answerOptions, ADVANCE_MS } from './onboarding.js';
 import { wellbeingItems } from '../core/scoring.js';
 import { formatDate } from '../core/dates.js';
+import { compareList } from '../ui/parts.js';
 
 const KIND_DAY = { day30: 30, day60: 60 };
 
@@ -181,38 +182,6 @@ export function retestWellbeingItemScreen(ctx, n) {
   `;
 }
 
-const signed = (d) => (d > 0 ? `+${d}` : d < 0 ? `−${Math.abs(d)}` : '0');
-
-/**
- * Before and after, one row per area. The hollow dot is the start, the filled dot is now;
- * the figures are written out, so the drawing is decorative.
- */
-function compareList(ctx, rows) {
-  const { t } = ctx;
-  return html`<ul class="compare">
-    ${rows.map(({ name, before, now }) => {
-      const d = now - before;
-      const lo = Math.min(before, now);
-      const change = d === 0 ? t('retest.noChange') : t(d > 0 ? 'retest.up' : 'retest.down', { n: Math.abs(d) });
-      return html`<li>
-        <div class="row">
-          <span class="name">${name}</span>
-          <span class="num"
-            >${before}<span aria-hidden="true"> → </span><span class="sr-only"> ${t('retest.to')} </span>${now}
-            <span class="change"><span aria-hidden="true">(${signed(d)})</span><span class="sr-only">, ${change}</span></span></span
-          >
-        </div>
-        <div class="dumbbell" aria-hidden="true">
-          <span class="track"></span>
-          <span class="span" style=${styleMap({ left: `${lo}%`, width: `${Math.abs(d)}%` })}></span>
-          <span class="dot" style=${styleMap({ left: `${before}%` })}></span>
-          <span class="dot now" style=${styleMap({ left: `${now}%` })}></span>
-        </div>
-      </li>`;
-    })}
-  </ul>`;
-}
-
 export function retestResultsScreen(ctx) {
   const { t, c } = ctx;
   const a = c.assessment;
@@ -279,7 +248,7 @@ export function retestResultsScreen(ctx) {
           <h2>${t('today.supportTitle')}</h2>
           <p>${t('today.supportScreening')}</p>
           <p><strong>${c.content.safety.messages.supportQuote}</strong></p>
-          <a class="btn btn-secondary" href=${ctx.href('/help')} @click=${ctx.link('/help')}>${t('today.supportLink')}</a>
+          <a class="btn btn-secondary" href=${ctx.href('/support')} @click=${ctx.link('/support')}>${t('today.supportLink')}</a>
         </div>`
       : ''}
     <div class="actions">

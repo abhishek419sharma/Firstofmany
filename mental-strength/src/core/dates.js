@@ -49,14 +49,28 @@ export function isTimeString(s) {
 }
 
 /** "10 December 2026" in the user's locale. Accepts a date string or an ISO timestamp. */
-export function formatDate(value, locale) {
+function formatWith(value, locale, options) {
   const d = isDateString(value) ? parseLocalDate(value) : new Date(value);
   if (Number.isNaN(d.getTime())) return '';
   try {
-    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    return new Intl.DateTimeFormat(locale, options).format(d);
   } catch {
     return localDate(d);
   }
+}
+
+export function formatDate(value, locale) {
+  return formatWith(value, locale, { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/** "10 Dec" in the user's locale, for chart labels and lists grouped by month. */
+export function formatShortDate(value, locale) {
+  return formatWith(value, locale, { day: 'numeric', month: 'short' });
+}
+
+/** "December 2026" in the user's locale, for month headings. */
+export function formatMonth(value, locale) {
+  return formatWith(value, locale, { month: 'long', year: 'numeric' });
 }
 
 /** "8:00 am" or "08:00", following the user's locale. */

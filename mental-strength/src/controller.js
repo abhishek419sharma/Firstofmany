@@ -22,6 +22,16 @@ import {
   planHasContent,
   planTexts,
 } from './core/tools.js';
+import {
+  challengeTotals,
+  pillarPractice,
+  trendWindow,
+  trendSeries,
+  averageRuns,
+  latestAverage,
+  courageEntries,
+  courageKey,
+} from './core/progress.js';
 
 export const DEFAULT_RHYTHM = { morning: '08:00', evening: '21:00' };
 export const LEVELS = ['easy', 'medium', 'hard'];
@@ -462,7 +472,29 @@ export class Controller extends EventTarget {
       today: this.today(),
       rules: this.state.content.safety?.supportRules,
       screeningFlagged: this.latestFlagged(),
+      struggling: this.struggling(),
     });
+  }
+
+  /** True for a while after the person taps "I've been struggling" (strugglingDays in safety.json). */
+  struggling() {
+    const on = this.state.profile?.strugglingOn;
+    if (!on) return false;
+    const days = this.state.content.safety?.supportRules?.strugglingDays ?? 14;
+    return on <= this.today() && on >= addDays(this.today(), -(days - 1));
+  }
+
+  async markStruggling() {
+    await this.saveProfile({ strugglingOn: this.today() });
+  }
+
+  async clearStruggling() {
+    if (!this.state.profile?.strugglingOn) return;
+    const { strugglingOn: _gone, ...rest } = this.state.profile;
+    const profile = { ...rest, updatedAt: nowIso() };
+    this.state.profile = profile;
+    this.emit();
+    await this.db.put('profile', profile);
   }
 
   async _putProgress(day, patch) {
@@ -822,8 +854,9 @@ export class Controller extends EventTarget {
     return { record, level };
   }
 
-  deleteDecode(id) {
-    return this._deleteRecord('decodes', 'decodes', id);
+  async deleteDecode(id) {
+    await this._deleteRecord('decodes', 'decodes', id);
+    await this._dropCourage([courageKey('decode', id)]);
   }
 
   // ---------- Thought Record ----------
@@ -904,8 +937,9 @@ export class Controller extends EventTarget {
     return { record, level };
   }
 
-  deleteAsk(id) {
-    return this._deleteRecord('asks', 'asks', id);
+  async deleteAsk(id) {
+    await this._deleteRecord('asks', 'asks', id);
+    await this._dropCourage([courageKey('ask', id)]);
   }
 
   // ---------- plan cards ----------
@@ -1021,7 +1055,9 @@ export class Controller extends EventTarget {
   }
 
   async deleteRung(id) {
+    const climbs = this.rung(id)?.climbs || [];
     await this._putLadder((this.ladder()?.data.rungs || []).filter((r) => r.id !== id));
+    await this._dropCourage(climbs.map((cl) => courageKey('climb', cl.id)));
   }
 
   /** Before a climb: what you fear will happen. */
@@ -1087,6 +1123,105 @@ export class Controller extends EventTarget {
   /** Checks words typed into an SOS exercise, which are never stored. */
   checkSosText(texts) {
     return this._check(texts, null, 'sos');
+  }
+
+  // ---------- progress ----------
+
+  challengeTotals() {
+    return challengeTotals({ days: this._days, progress: this.state.progress, checkIns: this.state.checkIns });
+  }
+
+  pillarPractice() {
+    return pillarPractice({
+      days: this._days,
+      progress: this.state.progress,
+      checkIns: this.state.checkIns,
+      pillarOrder: this.assessment?.pillarOrder || [],
+    });
+  }
+
+  /** Mood or confidence by day, for the trend charts. Null before the first check-in. */
+  trend(key, range = 'month') {
+    const win = trendWindow(this.state.checkIns, { today: this.today(), range });
+    if (!win) return null;
+    const points = trendSeries(this.state.checkIns, key, win);
+    return { ...win, points, runs: averageRuns(points), latest: latestAverage(points) };
+  }
+
+  /** Every challenge done, ask made, criticism decoded and ladder rung climbed, newest first. */
+  courageLog() {
+    return courageEntries({
+      days: this._days,
+      progress: this.state.progress,
+      checkIns: this.state.checkIns,
+      asks: this.state.asks,
+      decodes: this.state.decodes,
+      ladder: this.ladder(),
+    });
+  }
+
+  /**
+   * Stars and notes on courage-log entries, by entry key, kept on a card that isn't listed with
+   * the plans. Notes are kept apart from stars, so taking a star off never loses what you wrote.
+   */
+  _courage() {
+    const data = this.plansOfKind('courage')[0]?.data || {};
+    return { stars: data.stars || {}, notes: data.notes || {} };
+  }
+
+  /** Starred entries: key → { at }. */
+  courageStars() {
+    return this._courage().stars;
+  }
+
+  /** Notes on entries: key → { text, at }. */
+  courageNotes() {
+    return this._courage().notes;
+  }
+
+  async _putCourage({ stars, notes }) {
+    const prev = this.plansOfKind('courage')[0];
+    const now = nowIso();
+    return this._putRecord('plans', 'plans', {
+      id: prev?.id || newId('cg'),
+      kind: 'courage',
+      createdAt: prev?.createdAt || now,
+      updatedAt: now,
+      data: { stars, notes },
+    });
+  }
+
+  async setCourageStar(key, on) {
+    const { stars, notes } = this._courage();
+    const next = { ...stars };
+    if (on) next[key] = next[key] || { at: nowIso() };
+    else delete next[key];
+    await this._putCourage({ stars: next, notes });
+  }
+
+  /** What an entry says about who you're becoming. An empty note removes it. Returns { level }. */
+  async saveCourageNote(key, note) {
+    const { stars, notes } = this._courage();
+    const text = cleanBlock(note, MAX_NOTE);
+    const next = { ...notes };
+    if (text) next[key] = { text, at: nowIso() };
+    else delete next[key];
+    await this._putCourage({ stars, notes: next });
+    const level = text ? await this._check([text], null, 'courage') : null;
+    return { level };
+  }
+
+  /** Removes stars and notes for entries whose record was deleted, so no writing is left behind. */
+  async _dropCourage(keys) {
+    const { stars, notes } = this._courage();
+    if (!keys.some((k) => k in stars || k in notes)) return;
+    const s = { ...stars };
+    const n = { ...notes };
+    for (const k of keys) {
+      delete s[k];
+      delete n[k];
+    }
+    await this._putCourage({ stars: s, notes: n });
   }
 
   // ---------- test switch ----------

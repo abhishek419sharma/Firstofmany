@@ -5,7 +5,7 @@ import { disclaimerNote } from '../ui/parts.js';
 /** The Tools tab: every tool from the journey, ready to use any time. */
 export function toolsScreen(ctx) {
   const { t, c } = ctx;
-  const plans = c.state.plans.filter((p) => p.kind !== 'ladder').length;
+  const plans = c.state.plans.filter((p) => p.kind !== 'ladder' && c.planKind(p.kind)).length;
   const rungs = c.ladder()?.data.rungs.length || 0;
   const items = [
     { path: '/tools/decoder', id: 'decoder', n: c.state.decodes.length, draft: !!c.toolDraft('decoder') },

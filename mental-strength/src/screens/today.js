@@ -97,10 +97,17 @@ export function supportCard(ctx) {
   if (!s.show) return '';
   return html`<div class="card">
     <h2>${t('today.supportTitle')}</h2>
-    <p>${t(s.reasons.includes('screening') && s.reasons.length === 1 ? 'today.supportScreening' : 'today.supportBody')}</p>
+    <p>${t(supportMessage(s.reasons))}</p>
     <p><strong>${c.content.safety.messages.supportQuote}</strong></p>
-    <a class="btn btn-secondary" href=${ctx.href('/help')} @click=${ctx.link('/help')}>${t('today.supportLink')}</a>
+    <a class="btn btn-secondary" href=${ctx.href('/support')} @click=${ctx.link('/support')}>${t('today.supportLink')}</a>
   </div>`;
+}
+
+/** The card's wording follows why it's showing: check-ins come first, then the wellbeing answers, then what you said. */
+function supportMessage(reasons) {
+  if (reasons.includes('low-mood') || reasons.includes('repeated-crisis')) return 'today.supportBody';
+  if (reasons.includes('screening')) return 'today.supportScreening';
+  return 'today.supportStruggling';
 }
 
 /** Install help: Android/desktop Chrome gives us a prompt event; on iPhone we explain the Share menu. */

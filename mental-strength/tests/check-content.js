@@ -115,7 +115,7 @@ if (h) {
 // ---------- safety.json ----------
 const s = await json('content/en/safety.json');
 if (s) {
-  for (const k of ['lowMood', 'lowMoodDays', 'windowDays', 'crisisRepeats', 'crisisWindowDays']) {
+  for (const k of ['lowMood', 'lowMoodDays', 'windowDays', 'crisisRepeats', 'crisisWindowDays', 'strugglingDays']) {
     if (!Number.isFinite(s.supportRules?.[k])) fail(`safety: supportRules.${k} must be a number`);
   }
   for (const k of ['supportQuote', 'crisisTitle', 'crisisBody', 'distressTitle', 'distressBody', 'lowMoodBody']) {
@@ -339,7 +339,11 @@ if (ui) {
     'library.status': ['done', 'current', 'locked'],
     'library.seg': ['lessons', 'research', 'feelings'],
     'library.group': ['foundation', 'supporting'],
-    tabs: ['today', 'journal', 'tools', 'library'],
+    tabs: ['today', 'journal', 'tools', 'progress', 'library'],
+    'progress.ranges': ['month', 'all'],
+    'courage.filters': ['all', 'starred', 'challenge', 'ask', 'decode', 'climb'],
+    'courage.kinds': ['challenge', 'ask', 'decode', 'climb'],
+    support: ['doctorTitle', 'doctorBody', 'therapyTitle', 'therapyBody', 'workTitle', 'workBody'],
     'act.tools.sos': ['menu', 'breathe', 'ground', 'unhook'],
     'tools.items': ['decoder', 'rejections', 'thought', 'ladder', 'plans'],
     'tools.errors': ['feedback', 'sting', 'situation', 'feelings', 'thought'],

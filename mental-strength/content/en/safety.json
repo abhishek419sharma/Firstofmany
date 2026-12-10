@@ -6,7 +6,8 @@
     "lowMoodDays": 5,
     "windowDays": 7,
     "crisisRepeats": 2,
-    "crisisWindowDays": 14
+    "crisisWindowDays": 14,
+    "strugglingDays": 14
   },
   "messages": {
     "supportQuote": "Talking to a professional isn’t a failure of strength. It’s using a stronger tool.",

@@ -800,6 +800,13 @@ Each screen has one main action (shown after the arrow).
 34. **Courage log:** every challenge, ask and decoded criticism in one list.
 35. **Professional support card** (shown only when patterns suggest it): a gentle message, and options for getting help. → *See options*
 
+*Built in Phase 4, with these changes:*
+- The tab bar now has all five tabs.
+- Progress shows the journey (days done, current and longest run, freezes), the 4C scores (the first check alone until Day 30, then a before-and-after comparison, with a link when a check is due), mood and confidence, challenges by level, *practice by area* (for each 4C area, the days you did the challenge out of the journey's days that train it; review days count for all four), Rejection Challenge totals once there's an ask, the courage log, and *I've been struggling*.
+- Mood and confidence are two small charts on one 1–10 scale: a dot for each day's check-in and a line for the 7-day average (the mean of the check-ins in the 7 days up to that day). The line breaks across gaps of more than 7 days. Pointer, touch and arrow keys read any day, both charts follow the same day, and there's a table view. A *Last 4 weeks / Everything* switch appears once check-ins span more than 4 weeks.
+- The courage log also includes ladder climbs, and only challenges done fully or partly. Entries are grouped by month and can be filtered. Any entry can be starred, and starred entries can carry a note on what they say about who you're becoming (Day 54 opens the log).
+- *See options* opens a new screen, *Finding support*: a doctor, a counsellor or psychologist, or support through work or study, then the helplines, the trusted contact and *Get help now*. It works before setup is finished. *I've been struggling* opens it and keeps the support card on Today for 2 weeks (`strugglingDays` in `safety.json`), and the person can remove the card sooner.
+
 **Library**
 
 36. **Library:** all 60 lessons plus the research, searchable by topic, with filters for phase, pillar and evidence.
@@ -934,7 +941,8 @@ interface SafetyConfig {            // safety.json
   patterns: { id: string; level: "crisis" | "distress"; lang: string; regex: string }[];  // added in Phase 2
   messages: Record<string, string>;
   supportRules: { lowMood: number; lowMoodDays: number; windowDays: number;
-                  crisisRepeats: number; crisisWindowDays: number };
+                  crisisRepeats: number; crisisWindowDays: number;
+                  strugglingDays: number };   // strugglingDays added in Phase 4
   // The PHQ-2/GAD-2 cut-off (flagAt) lives with the questions in assessment.json.
 }
 ```
@@ -990,6 +998,7 @@ interface Profile {                 // one record
   disclaimerAcceptedAt: string;
   contentVersion: string;
   trustedContact?: { name: string; phone: string };
+  strugglingOn?: string;            // the day "I've been struggling" was tapped (added in Phase 4)
   lock?: { salt: string; check: Sealed; autoLockMinutes: number };
 }
 
@@ -1060,9 +1069,12 @@ interface Plan {                            // cards made during the journey
   id: string; day?: number; createdAt: string; updatedAt: string;
   kind: "if-then" | "sos" | "pattern-profile" | "ladder" | "coping" | "woop"
       | "resilience" | "values" | "opinions" | "code" | "routine"
-      | "conversation" | "promise";          // the last two added in Phase 3 (Days 37 and 53)
+      | "conversation" | "promise"           // added in Phase 3 (Days 37 and 53)
+      | "courage";                           // added in Phase 4; one record, not listed with the plan cards
   data: object;   // e.g. ladder: { rungs: { text, expected, pending?, climbs: { fear, outcome, actual, doneOn }[] }[] }
                   // promise: { promise, when, plans, days: string[] }   (the dates kept, for the 7-day tracker)
+                  // courage: { stars: { [entryKey]: { at } }, notes: { [entryKey]: { text: Text, at } } }
+                  //   entryKey: "day.<dayId>" | "ask.<id>" | "decode.<id>" | "climb.<climbId>"
 }
 
 interface StreakDay { date: string; status: "done" | "frozen" | "missed" }
@@ -1076,7 +1088,8 @@ interface SosSession {                      // never stores what you typed in Un
 interface SafetyEvent {                     // never stores what you wrote
   id: string; at: string;
   source: "journal" | "check-in" | "decoder" | "thought-record" | "ask" | "mood"
-        | "plan" | "ladder" | "sos";      // the last three added in Phase 3
+        | "plan" | "ladder" | "sos"       // added in Phase 3
+        | "courage";                      // added in Phase 4
   level: "crisis" | "distress";
   response?: "called" | "viewed-help" | "opened-sos" | "continued";
 }
@@ -1142,7 +1155,7 @@ The IndexedDB database `mental-strength` has these stores:
   - a PHQ-2 or GAD-2 score of 3 or more (the standard screening cut-off)
   - mood of 3 or lower on 5 of the last 7 check-ins
   - the crisis message shown twice within 14 days
-  - you tapping *"I've been struggling"*
+  - you tapping *"I've been struggling"* (the card then stays for 2 weeks, or until you remove it)
 
   The card says: *"Talking to a professional isn't a failure of strength. It's using a stronger tool."* The thresholds live in `safety.json`.
 - **Safe challenges:**

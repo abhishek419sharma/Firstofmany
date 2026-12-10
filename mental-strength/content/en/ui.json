@@ -136,6 +136,7 @@
     "today": "Today",
     "journal": "Journal",
     "tools": "Tools",
+    "progress": "Progress",
     "library": "Library"
   },
   "today": {
@@ -178,7 +179,8 @@
     "editCheckIn": "Change today’s check-in",
     "finishedTitle": "You’ve finished the 60 days",
     "finishedLead": "The lessons, your journal and the Library stay here whenever you want them.",
-    "letterLink": "Read your letter from Day 1"
+    "letterLink": "Read your letter from Day 1",
+    "supportStruggling": "You said you’ve been struggling. Talking to a doctor or a mental health professional could help, alongside this app."
   },
   "journey": {
     "title": "Your journey",
@@ -279,7 +281,8 @@
       "rejections": "Open the Rejection Challenge",
       "ladder": "Open your discomfort ladder",
       "planNew": "Fill in: {name}",
-      "planEdit": "Update: {name}"
+      "planEdit": "Update: {name}",
+      "courage": "Open your courage log"
     }
   },
   "letter": {
@@ -803,6 +806,128 @@
     "livedSummary": "living it {n} out of 10",
     "updated": "Last changed on {date}",
     "edit": "Edit"
+  },
+  "progress": {
+    "title": "Progress",
+    "lead": "A record of what you’ve practised. It’s a mirror, not a test.",
+    "journeyTitle": "Your journey",
+    "daysOf": "of {total} days done",
+    "journeyProgress": "Journey progress",
+    "best": {
+      "one": "day in your longest run",
+      "other": "days in your longest run"
+    },
+    "scoresTitle": "Your 4C scores",
+    "scoresBaseline": "From your first check, on {date}. You’ll take it again on Day 30.",
+    "scoresFrom": "From your first check, on {date}.",
+    "scoresDue": "Your Day {n} check is ready: the same statements, to see what’s changed.",
+    "scoresMeaning": "What the scores mean",
+    "scoresCompare": "See the full comparison",
+    "moodTitle": "Mood and confidence",
+    "moodEmpty": "Your mood and confidence appear here after your first evening check-in.",
+    "rangeLabel": "Show",
+    "ranges": {
+      "month": "Last 4 weeks",
+      "all": "Everything"
+    },
+    "keyDaily": "Each day",
+    "keyAverage": "7-day average",
+    "mood": "Mood",
+    "confidence": "Confidence",
+    "readoutLatest": "7-day average {avg}",
+    "readoutDay": "{date}: {value} · average {avg}",
+    "readoutNone": "{date}: no check-in",
+    "chartLabel": "{name} by day, from 1 to 10",
+    "valueText": "{date}: {name} {value}, 7-day average {avg}",
+    "valueTextNone": "{date}: no check-in",
+    "chartHint": "Moods go up and down from day to day. The line shows the overall direction.",
+    "showTable": "Show as a table",
+    "hideTable": "Hide the table",
+    "tableCaption": "Mood and confidence by day",
+    "colDate": "Date",
+    "colAverage": "{name}, 7-day average",
+    "challengesTitle": "Challenges",
+    "challengesNone": "Challenges you do, fully or partly, are counted here.",
+    "challengesDone": {
+      "one": "1 challenge done so far.",
+      "other": "{n} challenges done so far."
+    },
+    "challengesPartly": {
+      "one": "That includes 1 you partly did: honest attempts count.",
+      "other": "That includes {n} you partly did: honest attempts count."
+    },
+    "pillarsTitle": "Practice by area",
+    "pillarsLead": "Days you did the challenge, out of the days on the journey that train each area.",
+    "pillarFigure": "{done} of {total} days",
+    "asksTitle": "Rejection Challenge",
+    "asksLink": "Open the Rejection Challenge",
+    "courageTitle": "Your courage log",
+    "courageLead": "Every hard thing you’ve faced on purpose, in one place.",
+    "courageCount": {
+      "one": "1 entry",
+      "other": "{n} entries"
+    },
+    "courageLink": "Open your courage log",
+    "struggleTitle": "Finding things hard?",
+    "struggleLead": "If things have felt heavy for a while, you don’t have to work it out alone.",
+    "struggleButton": "I’ve been struggling"
+  },
+  "courage": {
+    "title": "Your courage log",
+    "lead": "Every hard thing you’ve faced on purpose. When you doubt yourself, this is the evidence.",
+    "filterLabel": "Show",
+    "filters": {
+      "all": "All",
+      "starred": "Starred",
+      "challenge": "Challenges",
+      "ask": "Asks",
+      "decode": "Criticism",
+      "climb": "Ladder"
+    },
+    "filterCount": "{name} ({n})",
+    "empty": "Your courage log fills up as you do challenges, make asks, work through criticism and climb your ladder.",
+    "emptyFilter": "Nothing here yet.",
+    "starHint": "Star the entries that mean the most to you.",
+    "kinds": {
+      "challenge": "Day {day} challenge · {level}",
+      "ask": "Ask · {outcome}",
+      "decode": "Criticism worked through",
+      "climb": "Ladder climb"
+    },
+    "partly": "partly done",
+    "sting": "sting {before} → {after}",
+    "expected": "expected {expected}, actually {actual}",
+    "star": "Star: {title}",
+    "noteTitle": "What it says about who you’re becoming",
+    "addNote": "Add a note",
+    "editNote": "Edit note",
+    "noteEyebrow": "Courage log",
+    "noteHeading": "What does this say about who you’re becoming?",
+    "noteLabel": "Your note",
+    "noteHint": "A sentence or two is enough.",
+    "noteHintEdit": "A sentence or two is enough. To remove the note, clear the box and save.",
+    "save": "Save"
+  },
+  "support": {
+    "title": "Finding support",
+    "thanks": "Thank you for being honest about how you’ve been feeling.",
+    "lead": "If things have felt hard for a while, these are good places to start. You can keep using this app alongside any of them.",
+    "doctorTitle": "Your doctor",
+    "doctorBody": "A GP or family doctor can talk things through with you and help you find the right support.",
+    "therapyTitle": "A counsellor or psychologist",
+    "therapyBody": "Talking with a trained professional can help you understand what’s going on and what might help.",
+    "workTitle": "Through work or study",
+    "workBody": "Many workplaces, colleges and universities offer free, confidential counselling. Your manager, HR team or student services can tell you how to reach it.",
+    "linesTitle": "Helplines",
+    "linesLead": "Helplines for {country}:",
+    "trustedTitle": "Someone you trust",
+    "urgentTitle": "In danger right now?",
+    "urgentBody": "If you might act on thoughts of harming yourself, or someone is in danger, get help now.",
+    "urgentButton": "Get help now",
+    "betterTitle": "Feeling better?",
+    "betterBody": "After you tap “I’ve been struggling”, a support card stays on your Today screen for 2 weeks.",
+    "betterButton": "Remove the card now",
+    "betterDone": "Removed. It comes back if your check-ins suggest things are hard again."
   },
   "library": {
     "title": "Library",

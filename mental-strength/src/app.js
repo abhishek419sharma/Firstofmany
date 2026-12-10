@@ -55,6 +55,8 @@ import { thoughtListScreen, thoughtStepScreen, thoughtRecordScreen } from './scr
 import { rejectionsScreen, askFormScreen, askScreen } from './screens/rejections.js';
 import { ladderScreen, rungScreen, rungFormScreen, climbScreen } from './screens/ladder.js';
 import { plansScreen, planKindsScreen, planFormScreen, planScreen } from './screens/plans.js';
+import { progressScreen, courageScreen, courageNoteScreen } from './screens/progress.js';
+import { supportScreen } from './screens/support.js';
 
 // Screens that belong to a day of the journey (/day/:n/...).
 const DAY_ROUTES = new Set(['day', 'dayIntro', 'learn', 'reflect', 'act', 'letter', 'checkIn', 'dayDone', 'lookBack']);
@@ -86,9 +88,11 @@ const TAB_OF = {
   rung: 'tools',
   plans: 'tools',
   planEntry: 'tools',
+  progress: 'progress',
+  courage: 'progress',
 };
 // Top-level screens show the app name instead of a Back button.
-const TOP_LEVEL = new Set(['today', 'journal', 'tools', 'library', 'research', 'feelings', 'away', 'dayDone']);
+const TOP_LEVEL = new Set(['today', 'journal', 'tools', 'progress', 'library', 'research', 'feelings', 'away', 'dayDone']);
 
 /**
  * <mental-strength-app base-path="#/mind" region="IN">
@@ -169,7 +173,8 @@ export class MentalStrengthApp extends LitElement {
 
   _guard(route) {
     const c = this._controller;
-    if (route.name === 'help' || route.name === 'notFound' || SOS_ROUTES.has(route.name)) return null;
+    // Help, in every form, never waits for setup.
+    if (route.name === 'help' || route.name === 'support' || route.name === 'notFound' || SOS_ROUTES.has(route.name)) return null;
     const a = c.assessment;
     if (!c.onboarded) {
       const resume = resumePath(a, c.state.draft);
@@ -259,6 +264,7 @@ export class MentalStrengthApp extends LitElement {
       const p = c.planById(params.id);
       return p && p.kind !== 'ladder' && c.planKind(p.kind) ? null : '/tools/plans';
     }
+    if (name === 'courageNote') return c.courageLog().some((e) => e.key === params.key) ? null : '/progress/courage';
     return null;
   }
 
@@ -548,6 +554,14 @@ export class MentalStrengthApp extends LitElement {
         return groundScreen(ctx);
       case 'sosUnhook':
         return unhookScreen(ctx);
+      case 'progress':
+        return progressScreen(ctx);
+      case 'courage':
+        return courageScreen(ctx);
+      case 'courageNote':
+        return courageNoteScreen(ctx, params.key);
+      case 'support':
+        return supportScreen(ctx);
       case 'results':
         return resultsScreen(ctx, { onboarding: false });
       case 'help':
@@ -673,6 +687,9 @@ export class MentalStrengthApp extends LitElement {
       sosBreathe: '/sos',
       sosGround: '/sos',
       sosUnhook: '/sos',
+      courage: '/progress',
+      courageNote: '/progress/courage',
+      support: this.homePath(),
     };
     return tools[name] || this.homePath();
   }

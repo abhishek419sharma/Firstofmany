@@ -16,6 +16,8 @@ const light = `
   --_on-sos: var(--ms-on-sos, #ffffff);
   --_meter: var(--ms-meter, #008874);
   --_meter-track: var(--ms-meter-track, #d2ede6);
+  --_chart-line: var(--ms-chart-line, #007563);
+  --_chart-dot: var(--ms-chart-dot, #8a948f);
   --_warn-bg: var(--ms-warn-bg, #fff4e0);
   --_warn-text: var(--ms-warn-text, #5c3d00);
   color-scheme: light;
@@ -34,6 +36,8 @@ const dark = `
   --_on-sos: var(--ms-on-sos, #1b1410);
   --_meter: var(--ms-meter, #23a28c);
   --_meter-track: var(--ms-meter-track, #1c3c35);
+  --_chart-line: var(--ms-chart-line, #2fb39b);
+  --_chart-dot: var(--ms-chart-dot, #707b76);
   --_warn-bg: var(--ms-warn-bg, #3a2c10);
   --_warn-text: var(--ms-warn-text, #f5dcae);
   color-scheme: dark;
@@ -681,6 +685,7 @@ export const styles = css`
   }
   .stat {
     display: grid;
+    align-content: start;
     gap: 2px;
   }
   .stat-value {
@@ -1600,6 +1605,266 @@ export const styles = css`
     outline-color: var(--_sos);
   }
 
+  /* ---------- progress ---------- */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 6px 0 12px;
+  }
+  .hero-value {
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .hero-label {
+    color: var(--_muted);
+  }
+  .stat-row.three {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 16px;
+  }
+  p.stat {
+    margin: 0;
+  }
+  .seg.wrap {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .seg.wrap + .small {
+    margin-top: 12px;
+  }
+  /* Trend charts (colours checked for contrast and colour-blind separation in both themes):
+     grey dots for each day, the 7-day average as a line in the accent. */
+  .trends {
+    display: grid;
+    gap: 20px;
+  }
+  .trend-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    color: var(--_muted);
+    font-size: 15px;
+  }
+  .trend-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .key-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--_chart-dot);
+  }
+  .key-line {
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--_chart-line);
+  }
+  .trend {
+    margin: 0;
+  }
+  .trend-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .trend-head h3 {
+    margin: 0;
+    font-size: 17px;
+  }
+  .trend-readout {
+    margin: 0;
+    font-size: 15px;
+    color: var(--_muted);
+  }
+  .trend-readout strong {
+    font-weight: 700;
+    color: var(--_text);
+  }
+  .trend-body {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .trend-y {
+    position: relative;
+    margin: 8px 0;
+    color: var(--_muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .trend-y span {
+    position: absolute;
+    right: 0;
+    line-height: 1;
+    transform: translateY(-50%);
+  }
+  .trend-plot {
+    position: relative;
+    height: 128px;
+    border-radius: 6px;
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+  .trend-area {
+    position: absolute;
+    inset: 8px 6px;
+  }
+  .trend-grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--_line);
+  }
+  .trend-cross {
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    width: 1px;
+    margin-left: -0.5px;
+    background: var(--_muted);
+  }
+  .trend-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .trend-line path {
+    fill: none;
+    stroke: var(--_chart-line);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .trend-dot,
+  .trend-end {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--_surface);
+  }
+  .trend-dot {
+    background: var(--_chart-dot);
+  }
+  .trend-dot.on {
+    background: var(--_text);
+  }
+  .trend-end {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    background: var(--_chart-line);
+  }
+  .trend-x {
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 0 0 28px;
+    color: var(--_muted);
+    font-size: 12px;
+  }
+  table.trend-table tbody th,
+  table.trend-table td {
+    white-space: nowrap;
+  }
+  table.trend-table thead th {
+    vertical-align: bottom;
+    font-size: 14px;
+  }
+  table.trend-table thead th[scope='colgroup'] {
+    text-align: center;
+    font-size: 15px;
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  table.trend-table tbody td:nth-child(3) {
+    padding-right: 14px;
+  }
+  .courage-month {
+    margin: 24px 0 0;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--_muted);
+  }
+  /* The courage log */
+  .courage-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--_line);
+  }
+  .courage-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--_line);
+  }
+  .courage-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .courage-main a {
+    flex: 1;
+    display: grid;
+    gap: 2px;
+    min-height: 44px;
+    padding: 4px 0;
+    color: var(--_text);
+    text-decoration: none;
+  }
+  .courage-main .meta {
+    color: var(--_muted);
+    font-size: 14px;
+  }
+  .courage-main .title {
+    font-weight: 600;
+  }
+  .star-btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--_muted);
+    cursor: pointer;
+  }
+  .star-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+  .star-btn[aria-pressed='true'] {
+    color: var(--_accent);
+  }
+  .courage-note {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--_accent-soft);
+  }
+  .courage-note p {
+    margin: 0;
+  }
+  .courage-note .link-row {
+    margin-top: 6px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * {
       transition: none !important;
@@ -1626,6 +1891,7 @@ export const styles = css`
     }
     .tab[aria-current='page'],
     .seg a[aria-current='page'],
+    .seg button[aria-pressed='true'],
     .scale-opt input:checked + span,
     .chip input:checked + span,
     .chip-btn[aria-pressed='true'],
@@ -1639,6 +1905,32 @@ export const styles = css`
     .dumbbell .dot.now {
       forced-color-adjust: none;
       background: CanvasText;
+    }
+    .trend-line path {
+      stroke: CanvasText;
+    }
+    .trend-dot,
+    .trend-end,
+    .trend-grid,
+    .trend-cross,
+    .key-dot,
+    .key-line {
+      forced-color-adjust: none;
+    }
+    .trend-dot,
+    .key-dot,
+    .trend-grid,
+    .trend-cross {
+      background: GrayText;
+      box-shadow: none;
+    }
+    .trend-end,
+    .trend-dot.on,
+    .key-line {
+      background: CanvasText;
+    }
+    .star-btn[aria-pressed='true'] {
+      color: Highlight;
     }
   }
   @media (min-width: 600px) {

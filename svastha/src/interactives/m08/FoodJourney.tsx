@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { FOOD_BY_ID, type Food } from '@/content/foods';
 import { JOURNEY_FOODS, JOURNEY_STAGES, JOURNEY_TEXT, PRABHAVA_PAIR, TASTE_BY_ID } from '@/content/visuals/m08';
 import { vipakaByTaste, viryaByTaste } from '@/engine/food';
-import { useL, useReducedMotion } from '@/app/hooks';
+import { useL, useReducedMotion, useSanskrit } from '@/app/hooks';
 import { TASTE_TONE, TasteGlyph } from '@/art/tastes';
 import { Icon } from '@/ui/Icon';
 import { fill } from './shared';
@@ -17,6 +17,7 @@ const NODE_X = [48, 160, 272];
 
 export default function FoodJourney() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const reduce = useReducedMotion();
   const [foodId, setFoodId] = useState(JOURNEY_FOODS[0]!.id);
   const [stage, setStage] = useState(0);
@@ -73,7 +74,7 @@ export default function FoodJourney() {
       <section className="ix-panel journey-panel" aria-live="polite">
         <p className="label">{fill(l(JOURNEY_TEXT.stage), { n: stage + 1, total: JOURNEY_STAGES.length, stage: l(s.name) })}</p>
         <h3 className="ix-panel-title">
-          {values[stage]} <i className="iast" lang="sa-Latn">{s.sa.iast}</i>
+          {values[stage]} <i className={saClass} lang={lang}>{sa(s.sa)}</i>
         </h3>
         <p className="journey-when">{withStop(l(s.when))} {l(s.text)}</p>
         {stage === 0 && (
@@ -132,7 +133,7 @@ export default function FoodJourney() {
                 <td />
                 {PRABHAVA_PAIR.plants.map((p) => (
                   <th key={p.id} scope="col">
-                    {l(p.name)} <i className="iast" lang="sa-Latn">{p.sa.iast}</i>
+                    {l(p.name)} <i className={saClass} lang={lang}>{sa(p.sa, l(p.name))}</i>
                   </th>
                 ))}
               </tr>

@@ -5,7 +5,7 @@
  */
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import type { Dosha } from '@/content/schema';
 import type { Taste } from '@/content/foods/types';
 import { ELEMENT_BY_ID, type ElementId } from '@/content/visuals/m02';
@@ -39,6 +39,7 @@ function arc(cx: number, cy: number, r: number, a: number, b: number) {
 // ── 8.1 The six tastes on a wheel of elements ─────────────────────────
 export function TasteWheelElements({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const CX = 180, CY = 200, R = 128, R0 = 40;
   const wedge = (i: number) => {
     const a = -120 + i * 60, b = a + 60;
@@ -59,7 +60,7 @@ export function TasteWheelElements({ alt }: DiagramProps) {
           <g key={t.id}>
             <path d={wedge(i)} fill={tone.fill} stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
             <text x={px} y={py - 14} textAnchor="middle" style={{ ...label, fontSize: 14, fill: tone.text }}>{l(t.name)}</text>
-            <text x={px} y={py + 1} textAnchor="middle" style={{ ...iast, fontSize: 12 }} lang="sa-Latn">{t.sa.iast}</text>
+            <text x={px} y={py + 1} textAnchor="middle" style={{ ...iast, fontSize: 12 }} lang={lang}>{sa(t.sa, l(t.name))}</text>
             <Yantra id={t.elements[0]} cx={px - 14} cy={py + 20} r={9} sw={1.2} />
             <text x={px} y={py + 24} textAnchor="middle" style={{ ...label, fontSize: 11, fill: 'var(--ink-muted)' }}>+</text>
             <Yantra id={t.elements[1]} cx={px + 14} cy={py + 20} r={9} sw={1.2} />
@@ -68,7 +69,7 @@ export function TasteWheelElements({ alt }: DiagramProps) {
       })}
       <circle cx={CX} cy={CY} r={R0} fill="var(--surface)" stroke={INK} strokeWidth="1.3" />
       <text x={CX} y={CY - 2} textAnchor="middle" style={{ ...label, fontSize: 11.5 }}>{l(WHEEL_DIAGRAM.hub)}</text>
-      <text x={CX} y={CY + 13} textAnchor="middle" style={{ ...iast, fontSize: 11 }} lang="sa-Latn">{WHEEL_DIAGRAM.hubSa.iast}</text>
+      <text x={CX} y={CY + 13} textAnchor="middle" style={{ ...iast, fontSize: 11 }} lang={lang}>{sa(WHEEL_DIAGRAM.hubSa, l(WHEEL_DIAGRAM.hub))}</text>
       {/* Warming: sour, salty, pungent. Lightening and drying: pungent, bitter, astringent. */}
       <path d={arc(CX, CY, R + 9, -57, 117)} fill="none" stroke="var(--pitta)" strokeWidth="4" strokeLinecap="round" />
       <path d={arc(CX, CY, R + 18, 63, 237)} fill="none" stroke="var(--ink-muted)" strokeWidth="2.4" strokeDasharray="5 4" strokeLinecap="round" />
@@ -96,6 +97,7 @@ function Arrow({ x, y, up, colour }: { x: number; y: number; up: boolean; colour
 }
 
 export function TasteDoshaMatrix({ alt }: DiagramProps) {
+  const { sa, lang } = useSanskrit();
   const { t } = useTranslation();
   const l = useL();
   const COL = [196, 258, 320];
@@ -116,7 +118,7 @@ export function TasteDoshaMatrix({ alt }: DiagramProps) {
             {i > 0 && <path d={`M8 ${y - 22}H352`} stroke="var(--line)" strokeWidth="1" />}
             <TasteGlyph taste={card.id} cx={22} cy={y} r={10} />
             <text x="42" y={y - 2} style={{ ...label, fontSize: 14, fill: tone.text }}>{l(card.name)}</text>
-            <text x="42" y={y + 14} style={{ ...iast, fontSize: 12 }} lang="sa-Latn">{card.sa.iast}</text>
+            <text x="42" y={y + 14} style={{ ...iast, fontSize: 12 }} lang={lang}>{sa(card.sa, l(card.name))}</text>
             {DOSHAS.map((d, j) => {
               const up = TASTE_EFFECT[card.id][d] > 0;
               return (
@@ -243,6 +245,7 @@ function StageIcon({ i, cx, cy }: { i: number; cx: number; cy: number }) {
 
 export function DigestionTimeline({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const PX = [5, 130, 255];
   const prabhava = wrap(l(DIGESTION_DIAGRAM.prabhava), 44);
   /** The cards grow to fit the longest "when" line; everything below moves down with them. */
@@ -259,7 +262,7 @@ export function DigestionTimeline({ alt }: DiagramProps) {
             <rect x={x} y="6" width="100" height={cardH} rx="12" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.1" />
             <StageIcon i={i} cx={x + 50} cy={56} />
             <text x={x + 50} y="112" textAnchor="middle" style={{ ...label, fontSize: 14 }}>{l(s.name)}</text>
-            <text x={x + 50} y="128" textAnchor="middle" style={{ ...iast, fontSize: 12.5 }} lang="sa-Latn">{s.sa.iast}</text>
+            <text x={x + 50} y="128" textAnchor="middle" style={{ ...iast, fontSize: 12.5 }} lang={lang}>{sa(s.sa, l(s.name))}</text>
             <text x={x + 50} y="146" textAnchor="middle" style={{ ...note, fontSize: 11.5, fill: INK }}>
               {when.map((ln, k) => <tspan key={k} x={x + 50} dy={k ? 13 : 0}>{ln}</tspan>)}
             </text>
@@ -286,7 +289,7 @@ export function DigestionTimeline({ alt }: DiagramProps) {
       <text x="42" y="309" style={{ ...label, fontWeight: 500, fontSize: 12.5 }}>
         {prabhava.map((ln, k) => <tspan key={k} x="42" dy={k ? 15 : 0}>{ln}</tspan>)}
       </text>
-      <text x="42" y={326 + (prabhava.length - 1) * 15} style={{ ...iast, fontSize: 12 }} lang="sa-Latn">{DIGESTION_DIAGRAM.prabhavaSa.iast}</text>
+      <text x="42" y={326 + (prabhava.length - 1) * 15} style={{ ...iast, fontSize: 12 }} lang={lang}>{sa(DIGESTION_DIAGRAM.prabhavaSa)}</text>
       </g>
     </svg>
   );

@@ -11,7 +11,7 @@ import { QUALITY_BY_ID } from '@/content/visuals/m02';
 import { TASTE_BY_ID } from '@/content/visuals/m08';
 import { EXPLORER_TEXT, VERDICT_LABEL, type ExplorerView } from '@/content/visuals/m09';
 import { verdict } from '@/engine/food';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { useFoodTarget } from '@/app/food-target';
 import { useProfile } from '@/store/profile';
 import { Segmented, Tags } from '@/ui/kit';
@@ -23,6 +23,7 @@ const VERDICTS: Verdict[] = ['favour', 'moderate', 'reduce'];
 export default function FoodExplorer({ view = 'mine' }: { view?: ExplorerView }) {
   const { t, i18n } = useTranslation();
   const l = useL();
+  const { hi, sa, lang, className: saClass } = useSanskrit();
   /** Lists in the facts start with a capital, like the single-word facts beside them: "Sweet and sour", "Cooling". */
   const facts = (xs: string[]) => {
     const s = list(xs.map((x) => x.toLocaleLowerCase(i18n.language)));
@@ -116,8 +117,9 @@ export default function FoodExplorer({ view = 'mine' }: { view?: ExplorerView })
             <h3 className="ix-panel-title" id={`${uid}-title`} ref={panel} tabIndex={-1}>
               {name(food)}{' '}
               <span className="muted food-alt">
-                <span lang="hi">{food.name.hi}</span>
-                {food.name.sa && <> · <i lang="sa-Latn">{food.name.sa.iast}</i></>}
+                {/* The other language's name, then the Sanskrit (in Hindi, only when it differs from the Hindi name). */}
+                {hi ? <span lang="en">{food.name.en}</span> : <span lang="hi">{food.name.hi}</span>}
+                {food.name.sa && sa(food.name.sa, food.name.hi) && <> · <i className={saClass} lang={lang}>{sa(food.name.sa, food.name.hi)}</i></>}
               </span>
             </h3>
             <p>

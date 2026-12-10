@@ -4,7 +4,7 @@
  * the arrows, the taste buttons, or by tapping a segment; the wheel takes the short way round.
  */
 import { useState } from 'react';
-import { useL, useReducedMotion } from '@/app/hooks';
+import { useL, useReducedMotion, useSanskrit } from '@/app/hooks';
 import { ELEMENT_BY_ID } from '@/content/visuals/m02';
 import { TASTE_CARDS, WHEEL_TEXT } from '@/content/visuals/m08';
 import { Yantra } from '@/art/symbols';
@@ -24,6 +24,7 @@ function wedge(i: number) {
 
 export default function TasteWheel() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   /** The wheel's total turn in degrees, kept running so it always takes the short way round. */
@@ -88,7 +89,7 @@ export default function TasteWheel() {
           </div>
           <section className={`ix-panel wheel-panel t-${card.id}`} aria-live="polite">
             <h3 className="ix-panel-title" style={{ color: tone.text }}>
-              {l(card.name)} <i className="iast" lang="sa-Latn">{card.sa.iast}</i>
+              {l(card.name)} <i className={saClass} lang={lang}>{sa(card.sa, l(card.name))}</i>
             </h3>
             <dl className="wheel-facts">
               <dt>{l(WHEEL_TEXT.elements)}</dt>

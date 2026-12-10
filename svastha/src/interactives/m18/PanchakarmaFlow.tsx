@@ -44,7 +44,7 @@ export default function PanchakarmaFlow() {
 
       <section className={`ix-panel flow-card flow-phase-${step.phase}`} aria-labelledby={headId}>
         <p className="label flow-phase">
-          {l(phase.name)}<SaPart x={phase} beside={l(phase.name)} />
+          {l(phase.name)}<SaPart x={phase} beside={l(phase.name)} englishDeva={false} />
         </p>
         <h3 className="ix-panel-title" id={headId} ref={heading} tabIndex={-1}>
           {l(step.name)}

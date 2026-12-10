@@ -153,7 +153,7 @@ export default function ConceptMap() {
           <p className="label">{fill(l(MAP_TEXT.step), { i: i + 1, n: MAP_NODES.length })} · {levelName(node.level)}</p>
           <h2 className="map-name" aria-live="polite">
             {l(node.name)}
-            <SaPart x={node} beside={l(node.name)} sep=" " />
+            <SaPart x={node} beside={l(node.name)} sep=" " englishDeva={false} />
           </h2>
           <p>{l(node.what)}</p>
           {complete(node) && <p className="map-done"><Icon name="check" /> {l(MAP_TEXT.complete)}</p>}

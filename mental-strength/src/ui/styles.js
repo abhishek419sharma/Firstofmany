@@ -1526,16 +1526,33 @@ export const styles = css`
     width: 24px;
     height: 24px;
   }
-  /* The breathing circle grows as you breathe in and shrinks as you breathe out. */
+  /* The breathing circle grows as you breathe in and shrinks as you breathe out. The cue sits
+     above it, so longer cues never spill over the edge of a small circle. Sizes follow the
+     width the app is given (container units), with the screen width as a fallback. */
+  .breathe {
+    container-type: inline-size;
+  }
+  .breath-cue {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 2.6em; /* two lines, so the circle stays put when the cue changes */
+    max-width: 16em;
+    margin: 16px auto 0;
+    font-family: var(--_font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+  }
   .breathe-stage {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: min(80vw, 340px);
-    margin: 20px 0 12px;
+    display: grid;
+    place-items: center;
+    height: min(86vw, 360px);
+    height: min(95cqi, 360px);
+    margin: 8px 0 12px;
   }
   .breath-circle {
     position: absolute;
@@ -1543,6 +1560,8 @@ export const styles = css`
     margin: auto;
     width: min(76vw, 320px);
     height: min(76vw, 320px);
+    width: min(84cqi, 320px);
+    height: min(84cqi, 320px);
     border-radius: 50%;
     background: var(--_accent-soft);
     box-shadow: inset 0 0 0 2px var(--_accent);
@@ -1552,16 +1571,6 @@ export const styles = css`
   .breath-circle.still {
     transform: none;
     transition: none;
-  }
-  .breath-cue {
-    position: relative;
-    max-width: 12em;
-    margin: 0;
-    font-family: var(--_font-display);
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.3;
-    text-align: center;
   }
   .breath-count {
     position: relative;

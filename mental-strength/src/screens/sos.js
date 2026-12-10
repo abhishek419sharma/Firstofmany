@@ -186,10 +186,12 @@ function breatheRunning(ctx, pattern) {
   }
   return html`
     <h1 tabindex="-1" class="sr-only">${t('sos.breathe')}</h1>
-    <div class="breathe-stage">
-      <div class="breath-circle ${reducedMotion() ? 'still' : ''}" style=${styleMap(style)} aria-hidden="true"></div>
+    <div class="breathe">
       <p class="breath-cue" aria-live="polite">${step.cue}</p>
-      <p class="breath-count num" aria-hidden="true">${stepLeft}</p>
+      <div class="breathe-stage">
+        <div class="breath-circle ${reducedMotion() ? 'still' : ''}" style=${styleMap(style)} aria-hidden="true"></div>
+        <p class="breath-count num" aria-hidden="true">${stepLeft}</p>
+      </div>
     </div>
     <p class="small muted center">${t('sos.breathOf', { n: now.cycle, total: run.cycles })} · ${t('sos.secondsLeft', { n: Math.ceil(now.left) })}</p>
     <div class="actions">

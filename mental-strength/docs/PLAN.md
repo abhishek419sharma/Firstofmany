@@ -820,6 +820,14 @@ Each screen has one main action (shown after the arrow).
 41. **About:** this is not therapy, how the content is sourced, and what the evidence tags mean.
 42. **Lock screen** (only if the app lock is on). → *Unlock*
 
+*Built in Phase 5, with these changes:*
+- **Settings** is a list of parts, each showing its current setting: *Reminders*, *Your journey* (default challenge level, and going again after Day 60), *Country and trusted contact*, *Display*, *App lock*, *Your data* and *About*. *Testing tools* appear only when the page asks for them (the standalone page does until release; embedded copies don't).
+- **Reminders:** a web app can't send a notification at a set time without a server, so the phone's calendar does the reminding. *Add to my calendar* saves a calendar file with the morning and evening reminders, each repeating daily with an alert, for the days left in the journey plus a week (at least 2 weeks). Each reminder keeps the same id, which some calendar apps use to update it rather than add a copy; after changing the times, the app still suggests deleting the old reminders first. Google Calendar on Android often can't open calendar files, so there's a link to add each reminder on Google Calendar's website; the links carry the reminder's name, times and the app's address, never anything the person wrote. In the app, Today shows a gentle line after the evening time if the day isn't finished. The daily rhythm step in setup points to *Settings → Reminders*. An evening time after midnight gets no in-app line.
+- **Privacy & data** is called *Your data*. Export is *Save a backup* (one JSON file with everything) and *Save a readable copy* (the journal, check-ins and tool entries as a Markdown text file). Import is *Restore from a backup*: it shows when the file was saved and what it holds, then replaces everything after a confirmation. It's also on the welcome screen, for a new phone. Settings shows when the last backup was saved.
+- **App lock:** everything the app stores is sealed, not only free text. Each record is encrypted whole with AES-GCM; only its key (an id, day id or date) stays readable. The data key is sealed with the passphrase (PBKDF2, SHA-256, 600,000 iterations), so changing the passphrase rewrites one record. Readable while locked: the lock record (with the auto-lock time and the country, so the lock screen's helplines are right) and the display settings. The passphrase must be 8 characters or more. The app locks as soon as you leave it, or after 1, 5 or 15 minutes away (5 by default). While locked, SOS opens *Get help now*, without the trusted contact, which is sealed. *Forgot your passphrase?* explains that it can't be recovered, and offers *Delete everything and start again*.
+- **Display** has colours (match the device, light or dark), text size (standard, large or larger) and reduced motion. The person's choice wins over the device and the host's `theme`.
+- **After Day 60** (new): the tools, journal and Library stay. Today offers a monthly check once a month has passed since the last check, compared with where you started, and *Go again, one level harder*. Going again starts round 2 at Day 1 with the default level one step harder (Easy to Medium, Medium to Hard; Hard stays Hard), a fresh streak, and the Day 30 and Day 60 checks compared with the start of the round. The first time through stays in the journal, the courage log and Progress.
+
 ---
 
 ## 5. Data model
@@ -1099,7 +1107,13 @@ The IndexedDB database `mental-strength` has these stores:
 - `profile`, `assessments`, `dayProgress`, `checkIns`, `journal`
 - `thoughtRecords`, `decodes`, `asks`, `plans`
 - `streak`, `sos`, `safety`
-- `meta`, which holds the schema version and the date of the last export, plus (from Phase 3) unfinished Decoder and Thought Record drafts, unsaved journal writing and SOS preferences
+- `meta`, which holds the schema version and the date of the last export, plus (from Phase 3) unfinished Decoder and Thought Record drafts, unsaved journal writing and SOS preferences, and (from Phase 5) the app lock, display settings and the date of the last backup
+
+*Added in Phase 5:*
+- **Rounds.** `profile` gains `round` (1 until the person goes again), `roundStartedOn`, `roundStartId` (the check the round is compared with) and `calendarId` (so calendar reminders keep the same id). Progress records from round 2 on are keyed `<dayId>@<round>` and carry `round`; the first round's keep their plain day id, so nothing written before Phase 5 changes. Check-ins, reflections, the letter, plan cards and checks made in round 2 or later carry `round` too.
+- **Monthly checks** are assessments with `kind: "extra"`.
+- **Backups** are one JSON file: `{ format: "mental-strength-backup", version: 1, appVersion, exportedAt, data }`, where `data` holds every store. The app lock and the testing clock belong to the device, so they're left out, and a restore keeps the device's own.
+- **App lock.** With the lock on, each record is stored as `{ <key>: …, sealed: { v, iv, data } }`.
 
 ### 5.3 Rules and calculations
 - **Day complete:** the evening check-in is saved, even if the answer is "Not today".
@@ -1128,6 +1142,7 @@ The IndexedDB database `mental-strength` has these stores:
 - **Export:** a full JSON backup that you can import on a new phone, plus a readable Markdown copy of your journal and tool entries.
 - **Delete:** delete any single entry, or *Delete everything* (the database, settings and cached copies) after a confirmation step.
 - **Inside a bigger app:** the host app can provide its own storage, for example to sync. Encryption still happens on the device.
+- *Built in Phase 5:* the lock seals every record, not only free text, and the backup and lock work as described in sections 4 and 5.2. [EMBEDDING.md](EMBEDDING.md) explains what a host sees.
 
 ---
 
@@ -1223,6 +1238,8 @@ mental-strength/
 
 ## 8. Build plan (after approval)
 After each phase I'll summarise what's done and give you a checklist of what to test on your phone.
+
+*All five phases are built. The embedding guide is [EMBEDDING.md](EMBEDDING.md) and the guide to editing lessons is [CONTENT-GUIDE.md](CONTENT-GUIDE.md).*
 
 1. **Onboarding and assessment**
    - Build: the module skeleton (component, routes, storage, PWA, offline); welcome screen; disclaimer; country and helplines; baseline check and optional wellbeing questions; results; daily rhythm; the SOS button and the *Get help now* screen. Safety is in place from the first build.

@@ -3,7 +3,7 @@
 // when offline or when the network is slow. Bump VERSION with each release.
 // tests/check-content.js fails if an app file is missing from PRECACHE.
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const CACHE = `mental-strength-${VERSION}`;
 const TIMEOUT_MS = 4000;
 
@@ -16,6 +16,8 @@ const PRECACHE = [
   'vendor/lit.js',
   'src/app.js',
   'src/controller.js',
+  'src/core/backup.js',
+  'src/core/calendar.js',
   'src/core/content.js',
   'src/core/dates.js',
   'src/core/db.js',
@@ -23,6 +25,7 @@ const PRECACHE = [
   'src/core/i18n.js',
   'src/core/ids.js',
   'src/core/journey.js',
+  'src/core/lock.js',
   'src/core/markdown.js',
   'src/core/onboarding.js',
   'src/core/progress.js',
@@ -32,13 +35,16 @@ const PRECACHE = [
   'src/core/streaks.js',
   'src/core/tools.js',
   'src/core/version.js',
+  'src/screens/again.js',
   'src/screens/crisis.js',
+  'src/screens/data.js',
   'src/screens/day.js',
   'src/screens/decoder.js',
   'src/screens/help.js',
   'src/screens/journal.js',
   'src/screens/ladder.js',
   'src/screens/library.js',
+  'src/screens/lock.js',
   'src/screens/onboarding.js',
   'src/screens/plans.js',
   'src/screens/progress.js',
@@ -53,6 +59,7 @@ const PRECACHE = [
   'src/screens/today.js',
   'src/screens/tools.js',
   'src/ui/charts.js',
+  'src/ui/download.js',
   'src/ui/icons.js',
   'src/ui/markdown.js',
   'src/ui/parts.js',

@@ -13,6 +13,7 @@ export const ROUTES = [
   ['/start/note', 'note'],
   ['/start/results', 'startResults'],
   ['/start/rhythm', 'rhythm'],
+  ['/start/restore', 'startRestore'],
   ['/today', 'today'],
   ['/journey', 'journey'],
   ['/welcome-back', 'away'],
@@ -75,6 +76,14 @@ export const ROUTES = [
   ['/results', 'results'],
   ['/help', 'help'],
   ['/settings', 'settings'],
+  ['/settings/reminders', 'settingsReminders'],
+  ['/settings/journey', 'settingsJourney'],
+  ['/settings/help', 'settingsHelp'],
+  ['/settings/display', 'settingsDisplay'],
+  ['/settings/lock', 'settingsLock'],
+  ['/settings/data', 'settingsData'],
+  ['/settings/about', 'settingsAbout'],
+  ['/journey/again', 'again'],
 ];
 
 /** "#", "#/mind", "mind" and "/mind/" all become a hash prefix without a trailing slash. */

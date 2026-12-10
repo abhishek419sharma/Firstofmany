@@ -46,7 +46,17 @@ import { journalScreen, journalEntryScreen, journalWriteScreen, isSealed } from 
 import { libraryScreen, libraryDayScreen, researchListScreen, researchScreen, feelingsScreen } from './screens/library.js';
 import { crisisOverlay } from './screens/crisis.js';
 import { helpScreen } from './screens/help.js';
-import { settingsScreen } from './screens/settings.js';
+import {
+  settingsScreen,
+  remindersScreen,
+  journeySettingsScreen,
+  helpSettingsScreen,
+  displayScreen,
+  aboutScreen,
+} from './screens/settings.js';
+import { dataScreen, restoreStartScreen } from './screens/data.js';
+import { lockScreen, lockSettingsScreen } from './screens/lock.js';
+import { againScreen } from './screens/again.js';
 import { toolsScreen } from './screens/tools.js';
 import { sosScreen, breatheScreen, groundScreen, unhookScreen } from './screens/sos.js';
 import { WIZARDS, stepAllowed, resumeStep, previousStep as previousToolStep, stepProgress } from './screens/steps.js';
@@ -93,15 +103,27 @@ const TAB_OF = {
 };
 // Top-level screens show the app name instead of a Back button.
 const TOP_LEVEL = new Set(['today', 'journal', 'tools', 'progress', 'library', 'research', 'feelings', 'away', 'dayDone']);
+// The screens inside Settings.
+const SETTINGS_SCREENS = {
+  settingsReminders: remindersScreen,
+  settingsJourney: journeySettingsScreen,
+  settingsHelp: helpSettingsScreen,
+  settingsDisplay: displayScreen,
+  settingsLock: lockSettingsScreen,
+  settingsData: dataScreen,
+  settingsAbout: aboutScreen,
+};
 
 /**
  * <mental-strength-app base-path="#/mind" region="IN">
  *
  * Attributes: base-path (hash prefix, default "#"), region (suggested country code),
  * routing ("hash" or "memory"), content-url (folder with the JSON content), theme ("light"/"dark"),
- * install-prompt (show install help; set by the standalone page), manage-title (update document.title).
- * Property: storage (an adapter object; see src/core/db.js).
+ * install-prompt (show install help; set by the standalone page), manage-title (update document.title),
+ * testing-tools (show the tools that move the app's clock; for trying the journey, not for release).
+ * Property: storage (an adapter object; see src/core/db.js). Method: lockNow() (when the app lock is on).
  * Events (bubble, composed, never carry user text): ms:ready, ms:navigate, ms:day-complete.
+ * See docs/EMBEDDING.md.
  */
 export class MentalStrengthApp extends LitElement {
   static properties = {
@@ -112,6 +134,7 @@ export class MentalStrengthApp extends LitElement {
     theme: { type: String, reflect: true },
     installPrompt: { type: Boolean, attribute: 'install-prompt' },
     manageTitle: { type: Boolean, attribute: 'manage-title' },
+    testingTools: { type: Boolean, attribute: 'testing-tools' },
   };
 
   static styles = styles;
@@ -126,6 +149,10 @@ export class MentalStrengthApp extends LitElement {
     this._routeChanged = false;
     this._installEvent = null;
     this._ready = false;
+    this.testingTools = false;
+    this._status = null;
+    this._hiddenAt = null;
+    this._onVisibility = () => this._visibilityChanged();
   }
 
   // ---------- lifecycle ----------
@@ -133,7 +160,12 @@ export class MentalStrengthApp extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     if (!this._controller) {
-      this._controller = new Controller({ storage: this.storage, contentUrl: this.contentUrl, region: this.region });
+      this._controller = new Controller({
+        storage: this.storage,
+        contentUrl: this.contentUrl,
+        region: this.region,
+        testingTools: !!this.testingTools,
+      });
       this._controller.addEventListener('change', () => this.requestUpdate());
       // Hosts can react to progress (e.g. their own streaks) without seeing anything the person wrote.
       this._controller.addEventListener('day-complete', (e) => this._emit('ms:day-complete', e.detail));
@@ -141,12 +173,43 @@ export class MentalStrengthApp extends LitElement {
     }
     this._router = new Router({ mode: this.routing, base: this.basePath, onChange: (p) => this._onRoute(p) });
     this._router.start();
+    globalThis.document?.addEventListener('visibilitychange', this._onVisibility);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this._router?.stop();
     this._cleanup();
+    globalThis.document?.removeEventListener('visibilitychange', this._onVisibility);
+  }
+
+  // ---------- app lock ----------
+
+  /** Locks the app now, if the app lock is on: unsaved writing is saved first. */
+  async lockNow() {
+    const c = this._controller;
+    if (!c?.state.lock || c.state.status !== 'ready') return;
+    this._cleanup();
+    this._ui = {};
+    await c.lock();
+  }
+
+  /** Locks after the chosen time away from the app (or straight away, if that's the choice). */
+  _visibilityChanged() {
+    const c = this._controller;
+    if (!c?.state.lock || c.state.status !== 'ready') {
+      this._hiddenAt = null;
+      return;
+    }
+    const minutes = c.state.lock.autoLockMinutes;
+    if (document.visibilityState === 'hidden') {
+      this._hiddenAt = Date.now();
+      if (!minutes) this.lockNow();
+      return;
+    }
+    const away = this._hiddenAt == null ? 0 : Date.now() - this._hiddenAt;
+    this._hiddenAt = null;
+    if (away >= minutes * 60000) this.lockNow();
   }
 
   /** Load (or reload, after an error) storage and content, then apply routing rules. */
@@ -161,7 +224,13 @@ export class MentalStrengthApp extends LitElement {
     if (!this._ready) {
       this._ready = true;
       const c = this._controller;
-      this._emit('ms:ready', { version: VERSION, ok: c.state.status === 'ready', onboarded: c.onboarded });
+      const locked = c.state.status === 'locked';
+      this._emit('ms:ready', {
+        version: VERSION,
+        ok: c.state.status === 'ready' || locked,
+        locked,
+        onboarded: locked ? null : c.onboarded,
+      });
     }
   }
 
@@ -176,6 +245,8 @@ export class MentalStrengthApp extends LitElement {
     // Help, in every form, never waits for setup.
     if (route.name === 'help' || route.name === 'support' || route.name === 'notFound' || SOS_ROUTES.has(route.name)) return null;
     const a = c.assessment;
+    // A backup can be restored before setting anything up (on a new phone, say). Once restored, Today opens.
+    if (route.name === 'startRestore' && !c.onboarded) return null;
     if (!c.onboarded) {
       const resume = resumePath(a, c.state.draft);
       if (!route.path.startsWith('/start')) return resume;
@@ -217,9 +288,10 @@ export class MentalStrengthApp extends LitElement {
       return c.content.frameworks.frameworks.some((f) => f.id === params.id) ? null : '/library/research';
     }
     if (name === 'retestResults') {
-      if (c.assessmentOfKind('day30') || c.assessmentOfKind('day60')) return null;
+      if (c.latestCheck()) return null;
       return retestKind(c) ? '/retest' : '/today';
     }
+    if (name === 'again') return c.canGoAgain() ? null : '/settings/journey';
     if (name === 'retest' || RETEST_STEPS.has(name)) {
       const kind = retestKind(c);
       if (!kind) return '/today';
@@ -392,6 +464,8 @@ export class MentalStrengthApp extends LitElement {
       return this._frame(ctx, html`<p class="muted" role="status">${ctx.t('app.loading')}</p>`);
     }
     if (c.state.status === 'error') return this._frame(ctx, this._errorScreen(ctx));
+    // Locked: everything personal stays sealed until the passphrase is entered.
+    if (c.state.status === 'locked') return this._frame(ctx, lockScreen(ctx));
     // State can change without a route change (e.g. after deleting everything): re-check access.
     const redirect = this._guard(this._route);
     if (redirect && redirect !== this._route.path) {
@@ -443,6 +517,7 @@ export class MentalStrengthApp extends LitElement {
     const { name, params } = this._route;
     const n = Number(params.n);
     if (DAY_ROUTES.has(name)) return this._dayScreen(ctx, name, ctx.c.dayByNumber(n));
+    if (SETTINGS_SCREENS[name]) return SETTINGS_SCREENS[name](ctx);
     switch (name) {
       case 'welcome':
         return welcomeScreen(ctx);
@@ -462,6 +537,8 @@ export class MentalStrengthApp extends LitElement {
         return resultsScreen(ctx, { onboarding: true });
       case 'rhythm':
         return rhythmScreen(ctx);
+      case 'startRestore':
+        return restoreStartScreen(ctx);
       case 'today':
         return todayScreen(ctx);
       case 'journey':
@@ -568,6 +645,8 @@ export class MentalStrengthApp extends LitElement {
         return helpScreen(ctx);
       case 'settings':
         return settingsScreen(ctx);
+      case 'again':
+        return againScreen(ctx);
       case 'notFound':
         return html`<h1 tabindex="-1">${ctx.t('app.notFound')}</h1>
           <div class="actions">
@@ -603,21 +682,26 @@ export class MentalStrengthApp extends LitElement {
       const prev = previousToolStep(wizard, step);
       left = this._backButton(ctx, () => (prev ? ctx.nav(prev, { replace: true }) : ctx.back(this._backFallback(route))));
     } else if (onboarding) {
-      const prev = previousStep(route.path, c.assessment, c.state.draft);
+      const prev = route.name === 'startRestore' ? '/start' : previousStep(route.path, c.assessment, c.state.draft);
       left = prev ? this._backButton(ctx, () => ctx.nav(prev, { replace: true })) : this._brand(ctx, false);
     } else if (retesting) {
       const prev = retestPrevious(route.path, c.assessment, c.state.retest) || '/retest';
       left = this._backButton(ctx, () => ctx.nav(prev, { replace: true }));
+    } else if (c.state.status === 'locked' && route.name === 'help') {
+      // Back to the lock screen (it shows on every other screen while locked).
+      left = this._backButton(ctx, () => ctx.back('/today'));
     } else if (!ready || TOP_LEVEL.has(route.name) || route.name === 'root') {
       left = this._brand(ctx, ready && c.onboarded);
     } else {
       const fallback = this._backFallback(route);
       left = this._backButton(ctx, () => ctx.back(fallback));
     }
-    const showGear = ready && c.onboarded && route.name !== 'settings';
+    const showGear = ready && c.onboarded && !route.name.startsWith('settings');
     let progress = null;
     let progressLabel = t('app.progress');
-    if (onboarding && route.name !== 'welcome') progress = progressOf(route.path, c.assessment, c.state.draft);
+    if (onboarding && route.name !== 'welcome' && route.name !== 'startRestore') {
+      progress = progressOf(route.path, c.assessment, c.state.draft);
+    }
     else if (retesting) progress = retestProgress(route.path, c.assessment, c.state.retest);
     else if (wizard) {
       progress = stepProgress(wizard, step);
@@ -690,7 +774,9 @@ export class MentalStrengthApp extends LitElement {
       courage: '/progress',
       courageNote: '/progress/courage',
       support: this.homePath(),
+      again: '/today',
     };
+    if (SETTINGS_SCREENS[name]) return '/settings';
     return tools[name] || this.homePath();
   }
 
@@ -714,6 +800,25 @@ export class MentalStrengthApp extends LitElement {
         ${tab ? tabBar(ctx, tab, icons) : ''}
       </div>
       ${alert ? crisisOverlay(ctx) : ''}`;
+  }
+
+  willUpdate() {
+    const c = this._controller;
+    if (!c) return;
+    // Display settings, as attributes the styles follow. "system" leaves it to the device (or the host's theme).
+    const d = c.state.display;
+    const set = (name, value) => (value ? this.setAttribute(name, value) : this.removeAttribute(name));
+    set('data-theme', d.theme === 'system' ? null : d.theme);
+    set('data-text', d.text === 'standard' ? null : d.text);
+    set('data-motion', d.motion === 'system' ? null : d.motion);
+    // Locking or unlocking is like moving to a new screen: fresh screen state, focus on the heading.
+    const status = c.state.status;
+    if (this._status && status !== this._status && (status === 'locked' || this._status === 'locked')) {
+      this._cleanup();
+      this._ui = {};
+      this._routeChanged = this.hasUpdated;
+    }
+    this._status = status;
   }
 
   updated() {

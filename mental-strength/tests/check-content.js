@@ -384,10 +384,15 @@ const manifest = await json('manifest.webmanifest');
 for (const icon of manifest?.icons || []) if (!shell.includes(icon.src)) fail(`manifest: icon ${icon.src} doesn't exist`);
 
 // ---------- privacy: no third-party requests from app code ----------
+// The only other sites named are links the person chooses to open: helplines, and the Google
+// Calendar link that fills in a reminder (it carries only the reminder's name and time).
 for (const f of ['index.html', 'standalone.js', 'ms.js', ...(await walk('src'))]) {
   const text = await read(f);
   for (const m of text.matchAll(/https?:\/\/[^\s'"`)<]+/g)) {
-    const ok = f === 'src/core/helplines.js' || m[0].startsWith('https://findahelpline.com');
+    const ok =
+      f === 'src/core/helplines.js' ||
+      m[0].startsWith('https://findahelpline.com') ||
+      (f === 'src/core/calendar.js' && m[0].startsWith('https://calendar.google.com/calendar/render?'));
     if (!ok) fail(`privacy: ${f} mentions ${m[0]}; app code must not load anything from other sites`);
   }
 }

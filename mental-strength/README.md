@@ -2,9 +2,9 @@
 
 A calm, research-based 60-day practice for becoming steadier under pressure: feeling emotions fully without being run by them, not taking criticism or rejection personally, recovering from setbacks, and acting on your values when it's uncomfortable.
 
-It runs as an installable web app, and the same code drops into a bigger app as a Web Component. Everything a person enters stays on their device. The full plan is in [docs/PLAN.md](docs/PLAN.md).
+It runs as an installable web app, and the same code drops into a bigger app as a Web Component (see [docs/EMBEDDING.md](docs/EMBEDDING.md)). Everything a person enters stays on their device. The full plan is in [docs/PLAN.md](docs/PLAN.md).
 
-**Status: Phase 4 of 5.** Built so far:
+**Status: all 5 phases built.** What each phase added:
 - **Phase 1:** first-run flow, the 20-statement baseline check, optional wellbeing questions, results, daily rhythm, the SOS button and the *Get help now* screen, settings, offline support and install.
 - **Phase 2:** the 60-day journey (6 phases, one lesson a day: Learn, Reflect, Act at Easy, Medium or Hard, and an evening check-in), streaks with freezes and a welcome back after missed days, the journey map, the Day 1 letter that opens on Day 60, the Day 30 and Day 60 checks with a before-and-after comparison, a basic journal, the Library (all lessons, 42 research entries, words for feelings), and the on-device check for worrying words or a very low mood.
 - **Phase 3:** the **Tools** tab and the **SOS** exercises.
@@ -22,8 +22,14 @@ It runs as an installable web app, and the same code drops into a bigger app as 
   - **Challenges** done by level (fully or partly; partly counts), and **practice by area**: for each 4C area, the days you did the challenge out of the journey's days that train it. Rejection Challenge totals appear once you've logged an ask.
   - **Courage log:** every challenge done, ask made, criticism worked through and ladder rung climbed, newest first and grouped by month, with filters. Star the entries that matter most and add a note on what each says about who you're becoming (Day 54 opens it). Taking a star off keeps the note. Deleting an ask, a decoded criticism or a ladder rung deletes its star and note too.
   - **Finding support:** what a doctor, a counsellor or psychologist, or support through work or study can offer, with the helplines for the chosen country. *I've been struggling*, at the bottom of Progress, opens it and puts a support card on Today for 2 weeks; it can be removed sooner. Today's support card and the Day 30 and Day 60 results link here too. It works before setup is finished.
-
-Reminders, export and import, the remaining settings and the embedding guide come in Phase 5.
+- **Phase 5:** reminders, backups, the app lock, display settings, what comes after Day 60, and the embedding guide.
+  - **Settings** is a list of seven parts, each showing its current setting: *Reminders*, *Your journey*, *Country and trusted contact*, *Display*, *App lock*, *Your data* and *About*.
+  - **Reminders:** *Add to my calendar* saves a calendar file with two daily reminders (morning lesson, evening check-in), each with an alert, for the rest of the journey plus a week. It opens in Apple Calendar, Outlook and most other calendar apps. If the times change, the app suggests deleting the old reminders and adding the file again. Google Calendar users get a link for each reminder instead. Today also shows a gentle line after the evening time if the day isn't finished.
+  - **Your data:** *Save a backup* downloads everything as one file, and *Save a readable copy* downloads the journal, check-ins and tool entries as a text file. *Restore from a backup* shows what a backup holds before replacing anything, and also works from the welcome screen on a new phone. Settings shows when the last backup was saved. *Delete all my data* is here too.
+  - **App lock:** a passphrase (8 characters or more) encrypts everything the app stores on the device. The app locks as soon as you leave it, or after 1, 5 or 15 minutes away. While locked, the SOS button still opens *Get help now*. A forgotten passphrase can't be recovered: the app says so before it's turned on, and the only way back in is to delete everything (and restore a backup).
+  - **Display:** colours (match the device, light or dark), text size (standard, large or larger) and reduced motion. The choices also apply to the lock screen.
+  - **After Day 60:** the tools, journal and Library stay. A monthly check is offered once a month has passed since the last check, with the results compared with where you started. *Go again, one level harder* starts round 2: Day 1 again, each challenge one level harder by default, and the Day 30 and Day 60 checks compared with the start of the round. Everything from the first time through stays in the journal, the courage log and Progress.
+  - **Embedding:** [docs/EMBEDDING.md](docs/EMBEDDING.md) covers the options, routes, events, storage, theming, privacy and offline use. The testing tools are off unless the page asks for them.
 
 > Mental Strength is an educational tool, not therapy, medical advice or a crisis service.
 
@@ -39,8 +45,10 @@ It must be served over `http(s)`: opening `index.html` straight from disk (`file
 
 - No account, server, analytics, ads or third-party requests. Fonts are the device's own and the one library (Lit) is in `vendor/`.
 - Data lives in the browser's IndexedDB database `mental-strength`, on this device only.
-- *Settings → Delete all my data* removes the database and the app's cached files.
-- The only outside addresses in the app are the helplines' own websites, opened only when tapped.
+- **Backups** and the readable copy are made on the device and saved as files. Nothing is uploaded. Anyone who opens a backup file can read it, and the app says so.
+- **App lock (optional):** everything the app stores is encrypted with AES-GCM, using a key sealed with the passphrase (PBKDF2, SHA-256, 600,000 iterations). Only each record's id (or date), the display settings, the auto-lock time and the country for the lock screen's helplines stay readable. The passphrase is never stored.
+- *Settings → Your data → Delete all my data* removes the database and the app's cached files.
+- The only outside addresses in the app are the helplines' own websites and the Google Calendar reminder links, opened only when tapped. The Google Calendar links share the reminder's name, times and the app's address, never anything the person wrote.
 
 ## Safety
 
@@ -68,24 +76,7 @@ const app = mount(document.querySelector('#mind'), { basePath: '#/mind', region:
 app.unmount(); // data stays on the device
 ```
 
-| Option (attribute) | Default | What it does |
-| --- | --- | --- |
-| `basePath` (`base-path`) | `#` | Hash prefix the module owns, e.g. `#/mind` gives `#/mind/today`. Other hashes are left to the host. |
-| `routing` (`routing`) | `hash` | `memory` keeps routes inside the module, for hosts that control the URL. |
-| `region` (`region`) | detected | Suggested country for helplines (`IN`, `US`, `CA`, `GB`, `IE`, `AU`, `NZ`, `OTHER`). The person confirms or changes it. |
-| `contentUrl` (`content-url`) | `content/en/` next to `ms.js` | Where the JSON content files are. |
-| `theme` (`theme`) | follows the device | `light` or `dark`. |
-| `storage` (property only) | IndexedDB | An object with async `get(store, key)`, `getAll(store)`, `put(store, value)`, `delete(store, key)`, `clear(store)` and optionally `destroy()`. Set it before the element is added to the page. |
-
-**Events** (they bubble out of the component and never include anything the person wrote):
-
-- `ms:ready`, with `{ version, ok, onboarded }`
-- `ms:navigate`, with `{ path }`
-- `ms:day-complete`, with `{ day, dayId }`, once per completed day
-
-**Theming:** the component uses Shadow DOM, so styles don't leak in or out. Set any of these CSS variables on the element or a parent: `--ms-bg`, `--ms-surface`, `--ms-text`, `--ms-muted`, `--ms-line`, `--ms-accent`, `--ms-accent-strong`, `--ms-accent-soft`, `--ms-on-accent`, `--ms-sos`, `--ms-on-sos`, `--ms-meter`, `--ms-meter-track`, `--ms-chart-line`, `--ms-chart-dot`, `--ms-font`, `--ms-font-display`, `--ms-radius`. If you set colours, set dark-mode values too (for example under your own `prefers-color-scheme: dark` rule), and keep text contrast at 4.5:1 or more. `--ms-chart-line` (the 7-day average) and `--ms-chart-dot` (each day) need 3:1 against `--ms-surface`, and should stay easy to tell apart, including for colour-blind readers.
-
-See [examples/embed.html](examples/embed.html) for a working host page.
+[docs/EMBEDDING.md](docs/EMBEDDING.md) covers every option, the routes, the events (`ms:ready`, `ms:navigate`, `ms:day-complete`, none of which carry anything the person wrote), `lockNow()`, supplying your own storage, theming with `--ms-*` CSS variables and dark mode, privacy and safety for hosts, and offline use. [examples/embed.html](examples/embed.html) is a working host page.
 
 ## Edit the content
 
@@ -109,10 +100,12 @@ After editing, run `npm run check` (or `node tests/check-content.js`) from this 
 
 From this folder (`mental-strength/`), with Node 20 or later:
 
-- `npm test`: logic tests (scores, routing, journey, streaks, the on-device check, storage, onboarding, tools and plan cards, progress figures, the courage log and the support card) and the content check.
-- `npm run e2e`: the first-run flow and a full Day 1 in a phone-sized Chromium, plus missed days, the support message, the Day 30 check, the Library, the journal, every tool and SOS exercise, plan cards, the Progress tab (charts by pointer and keyboard, the table, challenge counts), the courage log, *Finding support*, tap-to-call links, delete everything, offline use and embedding. Needs Playwright (`npm install --no-save playwright && npx playwright install chromium`). Set `MS_SHOTS=some/folder` to save screenshots.
+- `npm test`: logic tests (scores, routing, journey, streaks, the on-device check, storage, onboarding, tools and plan cards, progress figures, the courage log, the support card, calendar reminders, backups, the app lock, monthly checks and going again) and the content check.
+- `npm run e2e`: the first-run flow and a full Day 1 in a phone-sized Chromium, plus missed days, the support message, the Day 30 check, the Library, the journal, every tool and SOS exercise, plan cards, the Progress tab (charts by pointer and keyboard, the table, challenge counts), the courage log, *Finding support*, tap-to-call links, reminders and the calendar file, backup and restore, the app lock, display settings, the monthly check and going again, delete everything, offline use and embedding. Needs Playwright (`npm install --no-save playwright && npx playwright install chromium`). Set `MS_SHOTS=some/folder` to save screenshots.
 
 **Trying the journey without waiting a day:** open *Settings → Testing tools* and tap *Move to the next day*. It moves the app's clock forward on this device only; days you skip over count as missed. *Fill in days* marks every day before the one you choose as done, with sample check-ins, and opens that day, so you can try later parts of the journey straight away. *Back to the real date* undoes the clock change, and *Delete all my data* starts fresh.
+
+The testing tools show only because `index.html` has the `testing-tools` attribute. **Remove it before a release:** delete `testing-tools` from the `<mental-strength-app>` tag in `index.html`. Embedded copies never show them unless the host asks.
 
 ## Layout
 
@@ -123,16 +116,19 @@ manifest.webmanifest, sw.js, icons/
 src/app.js                  the component: routing rules, top bar, screens
 src/controller.js           state and actions (no UI, tested in Node)
 src/core/                   storage, routing, scoring, onboarding, journey, streaks, safety check,
-                            tools and plan cards, progress figures, markdown, helplines, content, dates
+                            tools and plan cards, progress figures, markdown, helplines, content, dates,
+                            calendar reminders, backups, the app lock
 src/screens/                onboarding, results, today, day, retest, journal, library, crisis, help,
                             settings, sos, tools, decoder, thought, rejections, ladder, plans, steps,
-                            progress (with the courage log), support
+                            progress (with the courage log), support, data (backup and restore),
+                            lock, again (going again after Day 60)
 src/ui/                     styles, icons, charts, shared pieces
 content/en/                 the JSON content
 vendor/lit.js               Lit 3.3.3, bundled (BSD-3-Clause, see vendor/LICENSE-lit.txt)
 tests/                      unit tests, content check, end-to-end tests
 docs/PLAN.md                the approved plan
 docs/CONTENT-GUIDE.md       how to write and edit lessons
+docs/EMBEDDING.md           how to put the module in another app
 ```
 
 When you publish a change, bump `VERSION` in `src/core/version.js`, `sw.js` and `package.json` together (the content check makes sure they match), so installed copies refresh their offline files.

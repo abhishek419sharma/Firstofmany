@@ -1,12 +1,12 @@
 // App state and actions, kept apart from the UI so the logic can be tested in Node.
 // The component listens for 'change' and re-renders.
-import { openStorage, memoryAdapter } from './core/db.js';
+import { openStorage, memoryAdapter, STORES } from './core/db.js';
 import { loadContent } from './core/content.js';
 import { createT } from './core/i18n.js';
 import { detectRegion, isRegion, regionInfo, FALLBACK_HELPLINES, isPhoneNumber } from './core/helplines.js';
 import { scoreAssessment, scoreWellbeing } from './core/scoring.js';
 import { allAnswered, wellbeingComplete } from './core/onboarding.js';
-import { localDate, nowIso, currentTimeZone, isTimeString, addDays, setClockOffset } from './core/dates.js';
+import { localDate, nowIso, currentTimeZone, isTimeString, addDays, daysBetween, setClockOffset } from './core/dates.js';
 import { newId } from './core/ids.js';
 import { VERSION, SCHEMA_VERSION } from './core/version.js';
 import { flattenDays, journeyState, isComplete } from './core/journey.js';
@@ -32,6 +32,21 @@ import {
   courageEntries,
   courageKey,
 } from './core/progress.js';
+import { makeBackup, readBackup, readableCopy, DEVICE_META } from './core/backup.js';
+import { reminderCount } from './core/calendar.js';
+import {
+  createLock,
+  openLock,
+  changeLock,
+  sealingAdapter,
+  lockedAdapter,
+  isSealed,
+  unsealRecord,
+  lockAvailable,
+  PLAIN_META,
+  AUTO_LOCK_CHOICES,
+  MIN_PASSPHRASE,
+} from './core/lock.js';
 
 export const DEFAULT_RHYTHM = { morning: '08:00', evening: '21:00' };
 export const LEVELS = ['easy', 'medium', 'hard'];
@@ -44,6 +59,28 @@ const MAX_NOTE = 2000;
 const MAX_JOURNAL = 20000;
 const DAY_MS = 86400000;
 
+export const DISPLAY_DEFAULTS = { theme: 'system', text: 'standard', motion: 'system' };
+const DISPLAY_CHOICES = { theme: ['system', 'light', 'dark'], text: ['standard', 'large', 'larger'], motion: ['system', 'reduce'] };
+
+/** Display settings, with anything unknown put back to the default. */
+function cleanDisplay(prefs = {}) {
+  const out = { ...DISPLAY_DEFAULTS };
+  for (const [k, choices] of Object.entries(DISPLAY_CHOICES)) if (choices.includes(prefs?.[k])) out[k] = prefs[k];
+  return out;
+}
+
+/** What the app needs to know about the lock (never the key material). */
+const lockSummary = (lock) => ({ autoLockMinutes: lock.autoLockMinutes ?? 5, createdAt: lock.createdAt || null });
+
+/** Going again starts the challenges one level harder (Hard stays Hard). */
+export const HARDER = { easy: 'medium', medium: 'hard', hard: 'hard' };
+/** Days since the last check after which the monthly check is suggested. */
+export const MONTHLY_DAYS = 30;
+// Day progress for later rounds is stored as "<day id>@<round>"; the first round keeps the plain id.
+const progressKey = (dayId, round) => (round > 1 ? `${dayId}@${round}` : dayId);
+const baseDayId = (key) => String(key).split('@')[0];
+const roundOf = (record) => record?.round || 1;
+
 const byTakenAt = (a, b) => String(a.takenAt).localeCompare(String(b.takenAt));
 // Leaves out empty answers, so records only hold what was written or chosen.
 const dropEmpty = (obj) =>
@@ -53,15 +90,17 @@ const cleanText = (s, max = MAX_TEXT) => String(s ?? '').trim().slice(0, max);
 export class Controller extends EventTarget {
   /**
    * @param {{ storage?: object, contentUrl?: string, region?: string, fetchImpl?: Function, idb?: IDBFactory,
-   *           languages?: string[], timeZone?: string }} opts
+   *           languages?: string[], timeZone?: string, testingTools?: boolean, lockIterations?: number }} opts
    */
   constructor(opts = {}) {
     super();
     this.opts = opts;
-    this.db = null;
+    this.raw = null; // the storage itself
+    this.db = null; // what the app reads and writes through: the storage, or a sealing layer over it when locked
+    this._key = null; // the app lock's data key, only while unlocked
     this.t = createT(null);
     this.state = {
-      status: 'loading', // 'ready' | 'error'
+      status: 'loading', // 'ready' | 'error' | 'locked'
       content: { helplines: FALLBACK_HELPLINES },
       missing: [],
       storageKind: null,
@@ -69,7 +108,8 @@ export class Controller extends EventTarget {
       draft: null,
       assessments: [],
       region: null,
-      progress: {}, // day id → DayProgress
+      progress: {}, // day id → DayProgress, for this round
+      pastProgress: {}, // round → day id → DayProgress, for earlier rounds
       checkIns: [],
       journal: [],
       safetyEvents: [],
@@ -85,6 +125,9 @@ export class Controller extends EventTarget {
       journalDrafts: {}, // where you were writing → { body, prompt, kind, updatedAt }
       sosPrefs: {}, // { pattern, duration, vibrate }
       alert: null, // { level, source, eventId } while the support message is showing
+      lock: null, // { autoLockMinutes, createdAt } when the app lock is on
+      display: { ...DISPLAY_DEFAULTS },
+      lastBackup: null, // when a backup was last saved
     };
     this._days = [];
     this._patterns = [];
@@ -99,10 +142,17 @@ export class Controller extends EventTarget {
   async init() {
     this.state.status = 'loading';
     try {
-      if (!this.db) {
-        this.db = await openStorage({ adapter: this.opts.storage, idb: this.opts.idb });
-        this.state.storageKind = this.db.kind;
+      if (!this.raw) {
+        this.raw = await openStorage({ adapter: this.opts.storage, idb: this.opts.idb });
+        this.db = this.raw;
+        this.state.storageKind = this.raw.kind;
       }
+      // The lock and display settings are readable before unlocking.
+      const [lock, display] = await Promise.all([this.raw.get('meta', 'lock'), this.raw.get('meta', 'display')]);
+      this.state.display = cleanDisplay(display?.prefs);
+      this.state.lock = lock ? lockSummary(lock) : null;
+      if (lock && !this._key) return await this._initLocked(lock);
+      this.db = this._key ? sealingAdapter(this.raw, this._key) : this.raw;
       const [
         loaded,
         profile,
@@ -148,7 +198,13 @@ export class Controller extends EventTarget {
       this.state.profile = profile || null;
       this.state.draft = draft || null;
       this.state.assessments = (assessments || []).sort(byTakenAt);
-      this.state.progress = Object.fromEntries((progress || []).map((r) => [r.dayId, r]));
+      const round = profile?.round || 1;
+      this.state.progress = {};
+      this.state.pastProgress = {};
+      for (const r of progress || []) {
+        if (roundOf(r) === round) this.state.progress[baseDayId(r.dayId)] = r;
+        else (this.state.pastProgress[roundOf(r)] ||= {})[baseDayId(r.dayId)] = r;
+      }
       this.state.checkIns = checkIns || [];
       this.state.journal = journal || [];
       this.state.safetyEvents = events || [];
@@ -163,21 +219,46 @@ export class Controller extends EventTarget {
       this.state.toolDrafts = Object.fromEntries(DRAFT_TOOLS.map((k) => [k, metaByKey[`draft-${k}`] || null]).filter(([, v]) => v));
       this.state.journalDrafts = metaByKey.journalDrafts?.drafts || {};
       this.state.sosPrefs = metaByKey.sosPrefs?.prefs || {};
-      this.state.clockOffset = Number(clock?.offsetMs) || 0;
+      // The test clock only applies while the testing tools are on.
+      this.state.clockOffset = this.testingTools ? Number(clock?.offsetMs) || 0 : 0;
       setClockOffset(this.state.clockOffset);
+      this.state.lastBackup = metaByKey.lastBackup?.at || null;
       this.state.region = this._pickRegion();
       this.state.status = loaded.missing.length ? 'error' : 'ready';
     } catch (e) {
       console.error('[mental-strength] init failed:', e);
       this.state.status = 'error';
       this.state.error = String(e?.message || e);
-      if (!this.db) {
-        this.db = memoryAdapter();
+      if (!this.raw) {
+        this.raw = memoryAdapter();
+        this.db = this.raw;
         this.state.storageKind = 'memory';
       }
       this.state.region = this.state.region || this._pickRegion();
     }
     this.emit();
+  }
+
+  /** Locked: only the content loads (for help and the lock screen); everything personal stays sealed. */
+  async _initLocked(lock) {
+    // Locking while the app is open keeps the content already loaded.
+    if (!this.state.content?.ui) {
+      const loaded = await loadContent({ baseUrl: this.opts.contentUrl, fetchImpl: this.opts.fetchImpl });
+      this.state.content = loaded.content;
+      this.state.missing = loaded.missing;
+      this.t = createT(loaded.content.ui);
+      this._days = flattenDays(loaded.content.phases?.filter(Boolean));
+      this._patterns = compilePatterns(loaded.content.safety?.patterns);
+    }
+    this.db = lockedAdapter(this.raw);
+    this._clearData();
+    this.state.region = lock.region && isRegion(lock.region, this.helplines) ? lock.region : this._pickRegion();
+    this.state.status = this.state.missing?.length ? 'error' : 'locked';
+    this.emit();
+  }
+
+  get testingTools() {
+    return this.opts.testingTools !== false;
   }
 
   // ---------- queries ----------
@@ -200,6 +281,16 @@ export class Controller extends EventTarget {
 
   get onboarded() {
     return !!this.state.profile;
+  }
+
+  /** Which time through the 60 days this is: 1, then 2 after going again, and so on. */
+  get round() {
+    return this.state.profile?.round || 1;
+  }
+
+  /** Marks a day-linked record with the round it belongs to (the first round needs no mark). */
+  _roundTag() {
+    return this.round > 1 ? { round: this.round } : {};
   }
 
   get latestAssessment() {
@@ -320,6 +411,11 @@ export class Controller extends EventTarget {
   async setRegion(region) {
     if (!isRegion(region, this.helplines)) return;
     this.state.region = region;
+    // The lock screen's helplines follow the chosen country.
+    if (this.state.lock) {
+      const lock = await this.raw.get('meta', 'lock');
+      if (lock) await this.raw.put('meta', { ...lock, region });
+    }
     if (this.state.profile) await this.saveProfile({ region });
     else if (this.state.draft) await this.updateDraft({ region });
     else this.emit();
@@ -363,32 +459,208 @@ export class Controller extends EventTarget {
     this.emit();
   }
 
-  /** Delete every record on this device and start again. */
-  async deleteAll() {
-    await this.db.destroy();
-    this.db = await openStorage({ adapter: this.opts.storage, idb: this.opts.idb });
-    this.state.storageKind = this.db.kind;
-    this.state.profile = null;
-    this.state.draft = null;
-    this.state.assessments = [];
-    this.state.progress = {};
-    this.state.checkIns = [];
-    this.state.journal = [];
-    this.state.safetyEvents = [];
-    this.state.streakSeen = null;
-    this.state.retest = null;
-    this.state.decodes = [];
-    this.state.asks = [];
-    this.state.thoughtRecords = [];
-    this.state.plans = [];
-    this.state.sosSessions = [];
-    this.state.toolDrafts = {};
-    this.state.journalDrafts = {};
-    this.state.sosPrefs = {};
-    this.state.alert = null;
-    this.state.clockOffset = 0;
+  /** Forgets everything personal held in memory (after locking or deleting). */
+  _clearData() {
+    Object.assign(this.state, {
+      profile: null,
+      draft: null,
+      assessments: [],
+      progress: {},
+      pastProgress: {},
+      checkIns: [],
+      journal: [],
+      safetyEvents: [],
+      streakSeen: null,
+      retest: null,
+      decodes: [],
+      asks: [],
+      thoughtRecords: [],
+      plans: [],
+      sosSessions: [],
+      toolDrafts: {},
+      journalDrafts: {},
+      sosPrefs: {},
+      alert: null,
+      clockOffset: 0,
+    });
     setClockOffset(0);
+  }
+
+  /** Deletes every record on this device, to start again. */
+  async deleteAll() {
+    const wasLocked = this.state.status === 'locked';
+    await this.db.destroy();
+    this.raw = await openStorage({ adapter: this.opts.storage, idb: this.opts.idb });
+    this.db = this.raw;
+    this._key = null;
+    this.state.storageKind = this.raw.kind;
+    this._clearData();
+    this.state.lock = null;
+    this.state.display = { ...DISPLAY_DEFAULTS };
+    this.state.lastBackup = null;
+    if (wasLocked) this.state.status = this.state.missing.length ? 'error' : 'ready';
     this.state.region = this._pickRegion();
+    this.emit();
+  }
+
+  // ---------- display ----------
+
+  /** Theme, text size and motion: kept readable while locked, so the lock screen looks right. */
+  async setDisplay(patch) {
+    const prefs = cleanDisplay({ ...this.state.display, ...patch });
+    this.state.display = prefs;
+    this.emit();
+    await this.db.put('meta', { key: 'display', prefs });
+  }
+
+  // ---------- reminders ----------
+
+  /** How many days calendar reminders repeat for: the days left, plus a week. */
+  reminderCount() {
+    const done = this._days.filter((d) => isComplete(this.state.progress[d.id])).length;
+    return reminderCount(this._days.length || 60, done);
+  }
+
+  // ---------- backups ----------
+
+  /** Everything, unsealed, ready to save as a backup file. */
+  async backupData() {
+    const dump = {};
+    for (const store of Object.keys(STORES)) dump[store] = await this.db.getAll(store);
+    return makeBackup(dump, { appVersion: VERSION, exportedAt: nowIso() });
+  }
+
+  /** Remembers when a backup was saved, to show in Settings. */
+  async noteBackup() {
+    const at = nowIso();
+    this.state.lastBackup = at;
+    this.emit();
+    await this.db.put('meta', { key: 'lastBackup', at });
+  }
+
+  /** What the person wrote, as Markdown, for reading. */
+  readableCopy(locale) {
+    return readableCopy(this, { locale, today: this.today() });
+  }
+
+  /** Reads a backup file's text: { error } or { data, exportedAt, summary }. */
+  checkBackup(text) {
+    return readBackup(text);
+  }
+
+  /**
+   * Replaces everything on this device with a backup (from checkBackup). What belongs to the
+   * device stays: the app lock (if on, the restored data is sealed with it), the display settings
+   * unless the backup has its own, and the test clock.
+   */
+  async restoreBackup(backup) {
+    if (!backup?.data) return false;
+    const keep = (key) => PLAIN_META.has(key) || DEVICE_META.has(key);
+    for (const store of Object.keys(STORES)) {
+      if (store === 'meta') {
+        for (const m of await this.db.getAll('meta')) if (!keep(m.key)) await this.db.delete('meta', m.key);
+      } else {
+        await this.db.clear(store);
+      }
+      for (const r of backup.data[store] || []) if (!(store === 'meta' && DEVICE_META.has(r.key))) await this.db.put(store, r);
+    }
+    // What's here now was backed up when that file was saved.
+    if (backup.exportedAt) await this.db.put('meta', { key: 'lastBackup', at: backup.exportedAt });
+    await this.init();
+    return true;
+  }
+
+  // ---------- app lock ----------
+
+  get lockAvailable() {
+    return lockAvailable();
+  }
+
+  /** Turns the lock on: everything stored is sealed with a new key that the passphrase opens. */
+  async enableLock(passphrase, { autoLockMinutes = 5 } = {}) {
+    if (this.state.lock || !this.raw) return { error: 'on' };
+    if (String(passphrase || '').length < MIN_PASSPHRASE) return { error: 'short' };
+    const minutes = AUTO_LOCK_CHOICES.includes(Number(autoLockMinutes)) ? Number(autoLockMinutes) : 5;
+    const opts = { autoLockMinutes: minutes, region: this.state.region, at: nowIso() };
+    if (this.opts.lockIterations) opts.iterations = this.opts.lockIterations;
+    const { record, key } = await createLock(passphrase, opts);
+    // The lock record goes first, so a record sealed below can always be opened.
+    await this.raw.put('meta', record);
+    this._key = key;
+    this.db = sealingAdapter(this.raw, key);
+    await this._sealAll();
+    this.state.lock = lockSummary(record);
+    this.emit();
+    return { ok: true };
+  }
+
+  /** Seals anything still stored readable (also finishes a sealing that was interrupted). */
+  async _sealAll() {
+    if (!this.db?.sealing) return;
+    for (const store of Object.keys(STORES)) {
+      for (const r of await this.raw.getAll(store)) {
+        if (!isSealed(r) && !(store === 'meta' && PLAIN_META.has(r.key))) await this.db.put(store, r);
+      }
+    }
+  }
+
+  /** Opens the lock. Returns { ok } or { error: 'wrong' }. */
+  async unlock(passphrase) {
+    const lock = await this.raw?.get('meta', 'lock');
+    if (!lock) return { ok: true };
+    const key = await openLock(lock, passphrase);
+    if (!key) return { error: 'wrong' };
+    this._key = key;
+    await this.init();
+    this._sealAll().catch((e) => console.warn('[mental-strength] sealing:', e?.message || e));
+    return { ok: true };
+  }
+
+  /** Locks now: the key is let go and everything personal leaves memory. */
+  async lock() {
+    if (!this.state.lock || !this._key) return;
+    await this.db.flush?.();
+    this._key = null;
+    const lock = await this.raw.get('meta', 'lock');
+    if (lock) await this._initLocked(lock);
+  }
+
+  /** Turns the lock off (needs the passphrase): everything is stored readable again. */
+  async disableLock(passphrase) {
+    const lock = await this.raw.get('meta', 'lock');
+    if (!lock) return { ok: true };
+    const key = await openLock(lock, passphrase);
+    if (!key) return { error: 'wrong' };
+    await this.db.flush?.();
+    for (const store of Object.keys(STORES)) {
+      for (const r of await this.raw.getAll(store)) if (isSealed(r)) await this.raw.put(store, await unsealRecord(key, r));
+    }
+    await this.raw.delete('meta', 'lock');
+    this._key = null;
+    this.db = this.raw;
+    this.state.lock = null;
+    this.emit();
+    return { ok: true };
+  }
+
+  /** A new passphrase for the same lock. Returns { ok } or { error: 'wrong' | 'short' }. */
+  async changePassphrase(current, next) {
+    if (String(next || '').length < MIN_PASSPHRASE) return { error: 'short' };
+    const lock = await this.raw.get('meta', 'lock');
+    if (!lock) return { error: 'off' };
+    const updated = await changeLock(lock, current, next);
+    if (!updated) return { error: 'wrong' };
+    await this.raw.put('meta', updated);
+    return { ok: true };
+  }
+
+  async setAutoLock(minutes) {
+    const m = Number(minutes);
+    if (!AUTO_LOCK_CHOICES.includes(m)) return;
+    const lock = await this.raw.get('meta', 'lock');
+    if (!lock) return;
+    await this.raw.put('meta', { ...lock, autoLockMinutes: m });
+    this.state.lock = lockSummary({ ...lock, autoLockMinutes: m });
     this.emit();
   }
 
@@ -426,7 +698,7 @@ export class Controller extends EventTarget {
 
   reflectionsFor(day) {
     return this.state.journal
-      .filter((e) => e.kind === 'reflection' && e.day === day.day)
+      .filter((e) => e.kind === 'reflection' && e.day === day.day && roundOf(e) === this.round)
       .sort((a, b) => (a.promptIndex ?? 0) - (b.promptIndex ?? 0));
   }
 
@@ -449,13 +721,19 @@ export class Controller extends EventTarget {
     this.emit();
   }
 
-  /** The Day-1 letter and, from Day 60, the reply. */
+  /** This round's Day-1 letter and, from Day 60, the reply. */
   letter() {
-    return this.state.journal.find((e) => e.kind === 'letter' && !e.replyTo) || null;
+    return this.state.journal.find((e) => e.kind === 'letter' && !e.replyTo && roundOf(e) === this.round) || null;
   }
 
   letterReply() {
-    return this.state.journal.find((e) => e.kind === 'letter' && e.replyTo) || null;
+    const letter = this.letter();
+    return (letter && this.state.journal.find((e) => e.kind === 'letter' && e.replyTo === letter.id)) || null;
+  }
+
+  /** A letter stays sealed until its round's Day 60. Letters from earlier rounds are open. */
+  letterSealed(entry) {
+    return entry?.kind === 'letter' && !entry.replyTo && roundOf(entry) === this.round && !this.letterOpen();
   }
 
   /** The letter opens once Day 60 is open. */
@@ -498,7 +776,12 @@ export class Controller extends EventTarget {
   }
 
   async _putProgress(day, patch) {
-    const prev = this.state.progress[day.id] || { dayId: day.id, day: day.day, unlockedOn: this.today() };
+    const prev = this.state.progress[day.id] || {
+      dayId: progressKey(day.id, this.round),
+      day: day.day,
+      ...this._roundTag(),
+      unlockedOn: this.today(),
+    };
     const rec = { ...prev, ...patch, updatedAt: nowIso() };
     await this.db.put('dayProgress', rec);
     this.state.progress = { ...this.state.progress, [day.id]: rec };
@@ -534,7 +817,7 @@ export class Controller extends EventTarget {
       const prev = existing.find((e) => (e.promptIndex ?? 0) === i);
       if (body) {
         texts.push(body);
-        await this._putJournal({ ...(prev || { id: newId('jr') }), kind: 'reflection', day: day.day, prompt, promptIndex: i, body });
+        await this._putJournal({ ...(prev || { id: newId('jr'), ...this._roundTag() }), kind: 'reflection', day: day.day, prompt, promptIndex: i, body });
       } else if (prev) {
         await this.db.delete('journal', prev.id);
         this.state.journal = this.state.journal.filter((e) => e.id !== prev.id);
@@ -578,6 +861,7 @@ export class Controller extends EventTarget {
       date: prev?.date || this.today(),
       day: day.day,
       dayId: day.id,
+      ...this._roundTag(),
       didIt: data.didIt,
       whatHappened: cleanText(data.whatHappened, MAX_NOTE),
       answer: cleanText(data.answer, MAX_NOTE),
@@ -642,7 +926,7 @@ export class Controller extends EventTarget {
     const body = cleanText(text, MAX_JOURNAL);
     if (!body) return null;
     const prev = this.letter();
-    await this._putJournal({ ...(prev || { id: newId('jr') }), kind: 'letter', day: 1, opensOnDay: this._days.length || 60, body });
+    await this._putJournal({ ...(prev || { id: newId('jr'), ...this._roundTag() }), kind: 'letter', day: 1, opensOnDay: this._days.length || 60, body });
     this.emit();
     return this._check([body], null, 'journal');
   }
@@ -652,7 +936,13 @@ export class Controller extends EventTarget {
     const body = cleanText(text, MAX_JOURNAL);
     if (!letter || !body) return null;
     const prev = this.letterReply();
-    await this._putJournal({ ...(prev || { id: newId('jr') }), kind: 'letter', day: this._days.length || 60, replyTo: letter.id, body });
+    await this._putJournal({
+      ...(prev || { id: newId('jr'), ...this._roundTag() }),
+      kind: 'letter',
+      day: this._days.length || 60,
+      replyTo: letter.id,
+      body,
+    });
     this.emit();
     return this._check([body], null, 'journal');
   }
@@ -665,7 +955,7 @@ export class Controller extends EventTarget {
     const entry = await this._putJournal({
       ...(prev || { id: newId('jr'), kind: ['free', 'expressive'].includes(kind) ? kind : 'free' }),
       ...(prompt ? { prompt: cleanText(prompt, 300) } : {}),
-      ...(Number.isInteger(day) ? { day } : {}),
+      ...(Number.isInteger(day) ? { day, ...(prev ? {} : this._roundTag()) } : {}),
       body: text,
     });
     if (draftKey) await this.clearJournalDraft(draftKey);
@@ -687,7 +977,7 @@ export class Controller extends EventTarget {
   // ---------- retests (Days 30 and 60) ----------
 
   async startRetest(kind) {
-    if (!['day30', 'day60'].includes(kind)) throw new Error(`Unknown retest ${kind}`);
+    if (!['day30', 'day60', 'extra'].includes(kind)) throw new Error(`Unknown retest ${kind}`);
     if (this.state.retest?.kind === kind) return this.state.retest;
     return this._putRetest({ key: 'retest', kind, answers: {}, startedAt: nowIso() });
   }
@@ -717,18 +1007,19 @@ export class Controller extends EventTarget {
     return this._putRetest({ ...r, wellbeingChoice: 'answer', wellbeing: { ...(r.wellbeing || {}), [itemId]: Number(value) } });
   }
 
-  /** Saves the retest. A second retest of the same kind replaces the first. */
+  /** Saves the retest. A second Day 30 or Day 60 check in a round replaces the first; monthly checks add up. */
   async completeRetest() {
     const a = this.assessment;
     const r = this.state.retest;
     if (!r || !allAnswered(a, r)) throw new Error('The check is not finished');
     const { scores, overall } = scoreAssessment(a, r.answers);
-    const prev = this.state.assessments.find((x) => x.kind === r.kind);
+    const prev = r.kind === 'extra' ? null : this.assessmentOfKind(r.kind);
     const record = {
       id: prev?.id || newId('as'),
       takenAt: nowIso(),
       date: this.today(),
       kind: r.kind,
+      ...this._roundTag(),
       version: a.version,
       answers: { ...r.answers },
       scores,
@@ -743,8 +1034,62 @@ export class Controller extends EventTarget {
     return record;
   }
 
+  /** The first check, or this round's latest check of a kind ('day30', 'day60' or the monthly 'extra'). */
   assessmentOfKind(kind) {
-    return this.state.assessments.find((x) => x.kind === kind) || null;
+    const list = this.state.assessments.filter((x) => x.kind === kind && (kind === 'baseline' || roundOf(x) === this.round));
+    return (kind === 'baseline' ? list[0] : list[list.length - 1]) || null;
+  }
+
+  /** What this round's checks are compared with: the first check, or the latest check before the round began. */
+  startingPoint() {
+    const id = this.round > 1 ? this.state.profile?.roundStartId : null;
+    return (id && this.state.assessments.find((x) => x.id === id)) || this.assessmentOfKind('baseline');
+  }
+
+  /** This round's latest check after the start (Day 30, Day 60 or monthly), or null. */
+  latestCheck() {
+    const list = this.state.assessments.filter((x) => x.kind !== 'baseline' && roundOf(x) === this.round);
+    return list[list.length - 1] || null;
+  }
+
+  /** Once the Day 60 check is done, a check is suggested every month or so. */
+  monthlyCheckDue() {
+    if (this.journey().status !== 'finished' || !this.assessmentOfKind('day60')) return false;
+    const last = this.state.assessments[this.state.assessments.length - 1];
+    const on = last?.date || String(last?.takenAt || '').slice(0, 10);
+    return !!on && daysBetween(on, this.today()) >= MONTHLY_DAYS;
+  }
+
+  // ---------- going again ----------
+
+  /** After Day 60, the journey can start again, one level harder. */
+  canGoAgain() {
+    return !!this.state.profile && this.journey().status === 'finished';
+  }
+
+  /**
+   * Starts the next round: Day 1 opens today and challenges start one level harder. This round's
+   * checks compare with the latest check so far. Nothing is deleted: earlier rounds stay in the
+   * journal, the courage log and the charts.
+   */
+  async startNextRound() {
+    if (!this.canGoAgain()) return false;
+    const from = this.round;
+    const last = this.state.assessments[this.state.assessments.length - 1];
+    const profile = {
+      ...this.state.profile,
+      round: from + 1,
+      roundStartedOn: this.today(),
+      roundStartId: last?.id || null,
+      defaultLevel: HARDER[this.state.profile.defaultLevel] || 'hard',
+      updatedAt: nowIso(),
+    };
+    await this.db.put('profile', profile);
+    this.state.profile = profile;
+    this.state.pastProgress = { ...this.state.pastProgress, [from]: this.state.progress };
+    this.state.progress = {};
+    this.emit();
+    return true;
   }
 
   // ---------- journal drafts (your text saves as you type) ----------
@@ -962,7 +1307,7 @@ export class Controller extends EventTarget {
     if (!def) return null;
     const list = this.plansOfKind(kind);
     if (def.single) return list[0] || null;
-    return list.find((p) => p.day === Number(day)) || null;
+    return list.find((p) => p.day === Number(day) && roundOf(p) === this.round) || null;
   }
 
   _planOpts() {
@@ -983,7 +1328,11 @@ export class Controller extends EventTarget {
     const plan = {
       id: prev?.id || newId('pl'),
       kind,
-      ...(prev?.day ? { day: prev.day } : Number.isInteger(Number(day)) && Number(day) > 0 ? { day: Number(day) } : {}),
+      ...(prev?.day
+        ? { day: prev.day, ...(prev.round ? { round: prev.round } : {}) }
+        : Number.isInteger(Number(day)) && Number(day) > 0
+          ? { day: Number(day), ...this._roundTag() }
+          : {}),
       createdAt: prev?.createdAt || now,
       createdOn: prev?.createdOn || this.today(),
       updatedAt: now,
@@ -1127,8 +1476,19 @@ export class Controller extends EventTarget {
 
   // ---------- progress ----------
 
+  /** Challenges done in every round so far. */
   challengeTotals() {
-    return challengeTotals({ days: this._days, progress: this.state.progress, checkIns: this.state.checkIns });
+    const rounds = [...Object.values(this.state.pastProgress), this.state.progress];
+    const each = rounds.map((progress) => challengeTotals({ days: this._days, progress, checkIns: this.state.checkIns }));
+    const sum = (f) => each.reduce((n, x) => n + f(x), 0);
+    const levels = { easy: sum((x) => x.levels.easy), medium: sum((x) => x.levels.medium), hard: sum((x) => x.levels.hard) };
+    return {
+      levels,
+      total: levels.easy + levels.medium + levels.hard,
+      partly: sum((x) => x.partly),
+      notToday: sum((x) => x.notToday),
+      completed: sum((x) => x.completed),
+    };
   }
 
   pillarPractice() {
@@ -1150,14 +1510,22 @@ export class Controller extends EventTarget {
 
   /** Every challenge done, ask made, criticism decoded and ladder rung climbed, newest first. */
   courageLog() {
-    return courageEntries({
+    const now = courageEntries({
       days: this._days,
       progress: this.state.progress,
+      round: this.round,
       checkIns: this.state.checkIns,
       asks: this.state.asks,
       decodes: this.state.decodes,
       ladder: this.ladder(),
     });
+    const before = Object.entries(this.state.pastProgress).flatMap(([round, progress]) =>
+      courageEntries({ days: this._days, progress, round: Number(round), checkIns: this.state.checkIns }),
+    );
+    if (!before.length) return now;
+    return [...now, ...before].sort(
+      (x, y) => String(y.date).localeCompare(String(x.date)) || String(y.at || '').localeCompare(String(x.at || '')),
+    );
   }
 
   /**
@@ -1231,6 +1599,7 @@ export class Controller extends EventTarget {
    * check-ins, then moves the test clock so Day n opens today.
    */
   async fillDaysUntil(target) {
+    if (!this.testingTools) return false;
     const n = Math.min(this._days.length, Math.floor(Number(target)));
     const first = this._days.findIndex((d) => !isComplete(this.state.progress[d.id])) + 1;
     if (!first || !(n > first)) return false;
@@ -1247,11 +1616,24 @@ export class Controller extends EventTarget {
       // A gentle, slightly uneven rise, so later charts have something to show.
       const mood = Math.max(4, Math.min(9, Math.round(5 + k / 25 + Math.sin(k * 1.7))));
       const confidence = Math.max(4, Math.min(9, Math.round(5 + k / 20 + Math.cos(k * 1.3))));
-      const ci = { id: newId('ci'), date, day: day.day, dayId: day.id, didIt: 'yes', mood, confidence, feelings: [], sample: true, createdAt: now, updatedAt: now };
+      const ci = {
+        id: newId('ci'),
+        date,
+        day: day.day,
+        dayId: day.id,
+        ...this._roundTag(),
+        didIt: 'yes',
+        mood,
+        confidence,
+        feelings: [],
+        sample: true,
+        createdAt: now,
+        updatedAt: now,
+      };
       await this.db.put('checkIns', ci);
       this.state.checkIns = [...this.state.checkIns, ci];
       const rec = {
-        ...(this.state.progress[day.id] || { dayId: day.id, day: day.day }),
+        ...(this.state.progress[day.id] || { dayId: progressKey(day.id, this.round), day: day.day, ...this._roundTag() }),
         unlockedOn: this.state.progress[day.id]?.unlockedOn || date,
         learnedAt: now,
         reflectedAt: now,
@@ -1276,6 +1658,7 @@ export class Controller extends EventTarget {
 
   /** Moves the app's clock forward a day, to try the journey without waiting. */
   async simulateNextDay() {
+    if (!this.testingTools) return;
     await this._setClock(this.state.clockOffset + DAY_MS);
   }
 

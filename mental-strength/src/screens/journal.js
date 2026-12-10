@@ -12,9 +12,14 @@ const matches = (text, q) =>
     .filter(Boolean)
     .every((w) => text.includes(w));
 
-/** The Day 1 letter stays sealed until Day 60 opens. */
+/** This round's Day 1 letter stays sealed until Day 60 opens. */
 export function isSealed(c, e) {
-  return e.kind === 'letter' && !e.replyTo && !c.letterOpen();
+  return c.letterSealed(e);
+}
+
+/** "Day 5", or "Round 2, Day 5" after going again. */
+export function dayLabel(t, e) {
+  return e.round > 1 ? t('journal.roundDayN', { round: e.round, n: e.day }) : t('journal.dayN', { n: e.day });
 }
 
 function lastDay(c) {
@@ -42,7 +47,7 @@ function preview(ctx, e) {
 function metaLine(ctx, e) {
   const { t } = ctx;
   const parts = [formatDate(e.createdAt, ctx.locale), t(`journal.kinds.${e.kind}`)];
-  if (e.day && e.kind !== 'letter') parts.push(t('journal.dayN', { n: e.day }));
+  if (e.day && e.kind !== 'letter') parts.push(dayLabel(t, e));
   return parts.join(' · ');
 }
 

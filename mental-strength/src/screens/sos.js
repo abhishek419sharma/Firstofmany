@@ -6,7 +6,9 @@ import { breathAt, cyclesFor } from '../core/tools.js';
 // SOS: calm, quick tools for hard moments. Nothing typed here is stored; only which tool was used.
 
 const canVibrate = () => typeof globalThis.navigator?.vibrate === 'function';
-const reducedMotion = () => !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+/** Reduce motion: the person's Display setting, or the device's. */
+const reducedMotion = (c) =>
+  c?.state.display?.motion === 'reduce' || !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const VIBRATE = { in: 40, top: 20, out: [30, 60, 30] };
 
 function sosPlan(c) {
@@ -159,7 +161,7 @@ export function breatheScreen(ctx) {
 }
 
 function breatheRunning(ctx, pattern) {
-  const { t } = ctx;
+  const { t, c } = ctx;
   const run = ctx.ui.run;
   const now = breathAt(pattern, run.cycles, (Date.now() - run.startedAt) / 1000);
   const step = now.step || pattern.steps[0];
@@ -189,7 +191,7 @@ function breatheRunning(ctx, pattern) {
     <div class="breathe">
       <p class="breath-cue" aria-live="polite">${step.cue}</p>
       <div class="breathe-stage">
-        <div class="breath-circle ${reducedMotion() ? 'still' : ''}" style=${styleMap(style)} aria-hidden="true"></div>
+        <div class="breath-circle ${reducedMotion(c) ? 'still' : ''}" style=${styleMap(style)} aria-hidden="true"></div>
         <p class="breath-count num" aria-hidden="true">${stepLeft}</p>
       </div>
     </div>

@@ -29,6 +29,9 @@ export function welcomeScreen(ctx) {
         ${t('welcome.cta')}
       </button>
     </div>
+    <p class="link-row section">
+      <a href=${ctx.href('/start/restore')} @click=${ctx.link('/start/restore')}>${t('welcome.restoreLink')}</a>
+    </p>
   `;
 }
 
@@ -223,7 +226,9 @@ export function rhythmScreen(ctx) {
       </div>
       <div class="field">
         <label for="rhythm-evening">${t('rhythm.eveningLabel')}</label>
-        <input id="rhythm-evening" name="evening" type="time" required .value=${DEFAULT_RHYTHM.evening} />
+        <input id="rhythm-evening" name="evening" type="time" required .value=${DEFAULT_RHYTHM.evening}
+          aria-describedby="rhythm-times-hint" />
+        <p class="hint" id="rhythm-times-hint">${t('rhythm.remindersHint')}</p>
       </div>
       <div class="field">
         <label for="rhythm-ifthen">${t('rhythm.ifThenLabel')}</label>

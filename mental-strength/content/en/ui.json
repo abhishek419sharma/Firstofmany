@@ -31,7 +31,8 @@
       "Acting on your values, even when it’s uncomfortable"
     ],
     "body": "Each day takes about 10 minutes: one idea from psychology research, a question to reflect on, and one small action.",
-    "cta": "Begin"
+    "cta": "Begin",
+    "restoreLink": "Moving from another phone? Restore a backup"
   },
   "consent": {
     "title": "Before you start",
@@ -120,6 +121,7 @@
     "lead": "Choose when you’ll do each part of your day.",
     "morningLabel": "Morning: learn and choose an action",
     "eveningLabel": "Evening: check in",
+    "remindersHint": "To be reminded at these times, add them to your phone’s calendar later, in Settings → Reminders.",
     "ifThenLabel": "Link it to something you already do (optional)",
     "ifThenHint": "Plans like this make you more likely to follow through. Psychologists call them implementation intentions.",
     "ifThenPlaceholder": "After I make my morning tea, I’ll open the app.",
@@ -180,7 +182,9 @@
     "finishedTitle": "You’ve finished the 60 days",
     "finishedLead": "The lessons, your journal and the Library stay here whenever you want them.",
     "letterLink": "Read your letter from Day 1",
-    "supportStruggling": "You said you’ve been struggling. Talking to a doctor or a mental health professional could help, alongside this app."
+    "supportStruggling": "You said you’ve been struggling. Talking to a doctor or a mental health professional could help, alongside this app.",
+    "roundEyebrow": "Round {round} · Day {n} of {total}",
+    "finishedRoundTitle": "You’ve finished round {n}"
   },
   "journey": {
     "title": "Your journey",
@@ -390,7 +394,14 @@
     "colStart": "Start",
     "colDay": "Day {n}",
     "noise": "Small shifts of a few points can be noise: scores move with your mood and your week. Look for bigger changes, and for what you’ve noticed in your days.",
-    "done": "Done"
+    "done": "Done",
+    "extraEyebrow": "Monthly check",
+    "extraTitle": "Your monthly check",
+    "extraLegend": "Latest",
+    "extraResultsLead": "Your latest scores next to your starting point, out of 100.",
+    "roundLegend": "Start of round {n}",
+    "roundResultsLead": "Your Day {n} scores next to where you started this round, out of 100.",
+    "colLatest": "Latest"
   },
   "journal": {
     "title": "Journal",
@@ -439,7 +450,8 @@
     "changePrompt": "Choose another prompt",
     "noPrompt": "No prompt, just write",
     "restored": "Your unsaved draft from {time} is back.",
-    "discardDraft": "Discard draft"
+    "discardDraft": "Discard draft",
+    "roundDayN": "Round {round}, Day {n}"
   },
   "tools": {
     "title": "Tools",
@@ -870,7 +882,9 @@
     "courageLink": "Open your courage log",
     "struggleTitle": "Finding things hard?",
     "struggleLead": "If things have felt heavy for a while, you don’t have to work it out alone.",
-    "struggleButton": "I’ve been struggling"
+    "struggleButton": "I’ve been struggling",
+    "scoresDueMonthly": "It’s been a month or more since your last check. Take it again to see how things are holding up.",
+    "scoresFromRound": "Where you started this round: your check on {date}."
   },
   "courage": {
     "title": "Your courage log",
@@ -892,7 +906,8 @@
       "challenge": "Day {day} challenge · {level}",
       "ask": "Ask · {outcome}",
       "decode": "Criticism worked through",
-      "climb": "Ladder climb"
+      "climb": "Ladder climb",
+      "challengeRound": "Round {round}, Day {day} challenge · {level}"
     },
     "partly": "partly done",
     "sting": "sting {before} → {after}",
@@ -1066,6 +1081,230 @@
     "fillButton": "Fill in days",
     "fillDone": "Done. Day {n} is open.",
     "fillNothing": "Choose a day after Day {n}."
+  },
+  "settingsMenu": {
+    "reminders": "Reminders",
+    "remindersAbout": "Learn at {morning}. Check in at {evening}.",
+    "journey": "Your journey",
+    "journeyAbout": "Challenges start at {level}.",
+    "journeyRound": "Round {n}. Challenges start at {level}.",
+    "help": "Country and trusted contact",
+    "helpContact": "{country}. Trusted contact: {name}.",
+    "helpNoContact": "{country}. No trusted contact yet.",
+    "display": "Display",
+    "displayAbout": "Colours: {theme}. Text: {text}.",
+    "lock": "App lock",
+    "lockOff": "Off.",
+    "lockOn": {
+      "one": "On. Locks after 1 minute away.",
+      "other": "On. Locks after {n} minutes away."
+    },
+    "lockOnNow": "On. Locks as soon as you leave the app.",
+    "lockUnavailable": "Not available in this browser.",
+    "data": "Your data",
+    "dataLast": "Back up, restore or delete. Last backup: {date}.",
+    "dataNever": "Back up, restore or delete. No backup yet.",
+    "about": "About",
+    "aboutAbout": "Version {version}. Not therapy or medical advice."
+  },
+  "reminders": {
+    "title": "Reminders",
+    "lead": "Two nudges a day: one in the morning to learn, one in the evening to check in.",
+    "timesTitle": "Your times",
+    "calendarTitle": "Add them to your calendar",
+    "calendarWhy": "This app works without a server, so it can’t send notifications. Your phone’s calendar can remind you instead.",
+    "calendarWhat": "Adds two daily reminders, each with an alert, for the next {n} days. You can change or delete them in your calendar at any time.",
+    "download": "Add to my calendar",
+    "downloadHint": "Saves a calendar file. Open it to add the reminders to Apple Calendar, Outlook and most other calendar apps.",
+    "downloaded": "Calendar file saved. Open it from your downloads to add the reminders.",
+    "googleTitle": "Using Google Calendar?",
+    "googleBody": "Google Calendar on Android often can’t open calendar files. Add each reminder from Google Calendar’s website instead.",
+    "googlePrivacy": "These links open Google’s website. They share the reminder’s name and times and this app’s address, and nothing you’ve written.",
+    "googleMorning": "Add the morning reminder",
+    "googleEvening": "Add the evening reminder",
+    "newTab": "(opens Google Calendar in a new tab)",
+    "changeNote": "If you change your times, delete the old reminders from your calendar, then add them again.",
+    "inAppTitle": "In the app",
+    "inAppBody": "After your evening time, Today also reminds you if the day isn’t finished.",
+    "morningTitle": "Mental Strength: today’s lesson",
+    "morningBody": "A few minutes to learn, reflect and choose today’s challenge.",
+    "eveningTitle": "Mental Strength: evening check-in",
+    "eveningBody": "How did today go? The check-in takes about two minutes."
+  },
+  "nudge": {
+    "checkin": "It’s evening: time to check in. It takes about two minutes.",
+    "late": "There’s still time today. Even the Easy challenge counts."
+  },
+  "data": {
+    "title": "Your data",
+    "lead": "Everything you enter stays in this browser, on this device. There’s no account, no server and no tracking.",
+    "risk": "If you clear this browser’s data, uninstall the app or lose your phone, your answers go with it. A backup keeps a copy safe.",
+    "backupTitle": "Back up everything",
+    "backupBody": "A backup file holds all your answers, writing, scores and settings. Use it to restore your data here, or to move it to a new phone.",
+    "backupPrivate": "Anyone who opens the file can read it, so keep it somewhere private.",
+    "backupLocked": "Your app lock doesn’t protect the backup file.",
+    "backupButton": "Save a backup",
+    "backupSaved": "Backup saved. Look for it in your downloads.",
+    "lastBackup": "Last backup: {date}.",
+    "noBackup": "You haven’t saved a backup yet.",
+    "copyTitle": "A copy you can read",
+    "copyBody": "Your journal, check-ins and tool entries as a text file, to read, print or keep. It can’t be restored into the app.",
+    "copyButton": "Save a readable copy",
+    "copySaved": "Readable copy saved. Look for it in your downloads.",
+    "restoreTitle": "Restore from a backup",
+    "restoreBody": "Replaces everything in the app on this device with what’s in a backup file.",
+    "restoreLabel": "Choose a backup file",
+    "restoreConfirmTitle": "Restore this backup?",
+    "restoreFrom": "Saved on {date}. It has:",
+    "restoreDays": {
+      "one": "1 day of the journey done",
+      "other": "{n} days of the journey done"
+    },
+    "restoreCheckIns": {
+      "one": "1 check-in",
+      "other": "{n} check-ins"
+    },
+    "restoreJournal": {
+      "one": "1 journal entry",
+      "other": "{n} journal entries"
+    },
+    "restoreTools": {
+      "one": "1 tool entry",
+      "other": "{n} tool entries"
+    },
+    "restoreWarning": "Everything in the app now will be replaced. This can’t be undone.",
+    "restoreKeepsLock": "Your app lock stays on, with the same passphrase.",
+    "restoreButton": "Replace with this backup",
+    "restoreCancel": "Cancel",
+    "restoreWorking": "Restoring…",
+    "restoreDone": "Your backup has been restored.",
+    "errors": {
+      "notJson": "That file isn’t a backup from this app. Choose the .json file you saved from Your data.",
+      "notBackup": "That file isn’t a backup from this app. Choose the .json file you saved from Your data.",
+      "newer": "This backup was made by a newer version of the app. Update the app, then try again.",
+      "sealed": "This backup is still locked, so it can’t be read.",
+      "read": "That file couldn’t be read. Try again, or choose another file.",
+      "failed": "Something went wrong while restoring. Try again with the same file."
+    },
+    "deleteTitle": "Delete everything",
+    "deleteBody": "To delete one entry, open it and choose Delete. To start again from nothing, delete everything.",
+    "restoreStartLead": "If you saved a backup from Mental Strength on another phone or browser, you can bring everything back here."
+  },
+  "lock": {
+    "title": "App lock",
+    "lead": "Lock the app with a passphrase, so someone who picks up your phone can’t read what you’ve written. While it’s on, everything the app stores is encrypted on this device.",
+    "unavailable": "App lock needs a secure (https) connection and an up-to-date browser, so it isn’t available here.",
+    "warningTitle": "Before you turn it on",
+    "warning": "If you forget your passphrase, your data can’t be recovered: not by you, and not by anyone else. There’s no account and no reset link.",
+    "warningBackup": "Save a backup first, and keep it somewhere private.",
+    "backupLink": "Go to Your data",
+    "passLabel": "Passphrase",
+    "passHint": "At least 8 characters. A short sentence is easy to remember and hard to guess.",
+    "confirmLabel": "Type it again",
+    "show": "Show what I type",
+    "autoLabel": "Lock the app when you’ve been away for",
+    "auto": {
+      "0": "Any time at all",
+      "1": "1 minute",
+      "5": "5 minutes",
+      "15": "15 minutes"
+    },
+    "turnOn": "Turn on app lock",
+    "turningOn": "Turning on…",
+    "short": "Use at least 8 characters.",
+    "mismatch": "The two passphrases don’t match.",
+    "onStatus": "App lock is on.",
+    "onNow": "The app locks as soon as you leave it.",
+    "onAfter": {
+      "one": "The app locks when you’ve been away for 1 minute.",
+      "other": "The app locks when you’ve been away for {n} minutes."
+    },
+    "lockNow": "Lock now",
+    "autoSaved": "Saved.",
+    "changeTitle": "Change your passphrase",
+    "changeButton": "Change passphrase",
+    "currentLabel": "Current passphrase",
+    "newLabel": "New passphrase",
+    "changed": "Passphrase changed.",
+    "wrong": "That passphrase didn’t work. Check for typing mistakes and try again.",
+    "offTitle": "Turn off app lock",
+    "offBody": "Your data stays on this device, stored without encryption.",
+    "offButton": "Turn off app lock",
+    "offDone": "App lock is off.",
+    "working": "Working…",
+    "cancel": "Cancel",
+    "screenEyebrow": "Mental Strength is locked",
+    "screenTitle": "Enter your passphrase",
+    "unlock": "Unlock",
+    "unlocking": "Unlocking…",
+    "forgot": "Forgot your passphrase?",
+    "forgotTitle": "If you’ve forgotten your passphrase",
+    "forgotBody": "It can’t be recovered or reset: without it, nobody can unlock your data. You can delete everything on this device and start again. If you saved a backup, you can restore it afterwards.",
+    "forgotDelete": "Delete everything and start again",
+    "forgotCancel": "Try again"
+  },
+  "display": {
+    "title": "Display",
+    "themeLabel": "Colours",
+    "themes": {
+      "system": "Match my device",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "textLabel": "Text size",
+    "texts": {
+      "standard": "Standard",
+      "large": "Large",
+      "larger": "Larger"
+    },
+    "textHint": "Makes the writing on each page bigger. Your browser’s zoom works too.",
+    "motionLabel": "Motion",
+    "motions": {
+      "system": "Match my device",
+      "reduce": "Reduce motion"
+    },
+    "motionHint": "Reduce motion turns off animations, including the breathing circle, which then shows the count only."
+  },
+  "again": {
+    "settingsTitle": "Your journey",
+    "roundNow": "You’re on round {n} of the 60 days.",
+    "roundTitle": "Go again",
+    "notYet": "When you’ve finished Day 60, you can go through the 60 days again, one level harder.",
+    "ready": "You’ve finished the 60 days. You can go through them again, one level harder.",
+    "link": "Go again, one level harder",
+    "eyebrow": "Round {n}",
+    "title": "Go again, one level harder",
+    "lead": "The same 60 days, with each challenge starting one level harder. You know the ideas now: this time is about using them when it’s harder.",
+    "points": [
+      "Your journal, tools, scores and courage log stay as they are.",
+      "Day 1 opens today, and your streak starts fresh.",
+      "You’ll take the check again on Day 30 and Day 60, and compare it with your scores now."
+    ],
+    "level": "Each day’s challenge starts at {level}. You can still choose another level on the day.",
+    "levelHard": "Each day’s challenge starts at Hard. You can still choose another level on the day.",
+    "start": "Start round {n}",
+    "notNow": "Not now",
+    "monthlyTitle": "Monthly check",
+    "monthlyBody": "Take the 4C check again about once a month, to see how things are holding up.",
+    "monthlyDue": "It’s been a month or more since your last check.",
+    "monthlyLink": "Take the check",
+    "whatNext": "What next"
+  },
+  "backup": {
+    "copyTitle": "Mental Strength: your entries",
+    "copyLead": "Saved on {date}. Everything you wrote in the app, oldest first in each section.",
+    "sections": {
+      "journal": "Journal",
+      "checkIns": "Check-ins",
+      "courage": "Courage log notes"
+    },
+    "letterSealed": "This letter stays sealed until Day {n}. Your backup file keeps a copy.",
+    "checkInTitle": "{date} · Day {n} check-in",
+    "checkInTitleRound": "{date} · Round {round}, Day {n} check-in",
+    "moodLine": "Mood {mood} out of 10 · Confidence {confidence} out of 10",
+    "feelingsLine": "Feelings: {list}",
+    "dayQuestion": "The day’s question",
+    "sting": "How much it stung: {before} out of 10, then {after}"
   },
   "regions": {
     "label": "Country"

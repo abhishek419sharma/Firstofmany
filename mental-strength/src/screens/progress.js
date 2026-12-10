@@ -5,7 +5,7 @@ import { trendChart, trendKey } from '../ui/charts.js';
 import { askStats } from '../core/tools.js';
 import { courageCounts } from '../core/progress.js';
 import { formatDate, formatShortDate, formatMonth } from '../core/dates.js';
-import { retestKind } from './retest.js';
+import { retestKind, startLabel, checkLabel } from './retest.js';
 
 const LEVELS = ['easy', 'medium', 'hard'];
 const COURAGE_KINDS = ['challenge', 'ask', 'decode', 'climb'];
@@ -45,28 +45,27 @@ function journeySection(ctx) {
 function scoresSection(ctx) {
   const { t, c } = ctx;
   const a = c.assessment;
-  const base = c.assessmentOfKind('baseline');
+  const base = c.startingPoint();
   if (!base) return '';
-  const latest = c.assessmentOfKind('day60') || c.assessmentOfKind('day30');
-  // A check that's due and not yet taken.
+  const latest = c.latestCheck();
+  // A check that's due and not yet taken (after Day 60, the monthly check once a month has passed).
   const due = retestKind(c);
-  const dueNow = due && !c.assessmentOfKind(due) ? due : null;
+  const dueNow = due === 'extra' ? (c.monthlyCheckDue() ? due : null) : due && !c.assessmentOfKind(due) ? due : null;
   const dueLine = dueNow
-    ? html`<p>${t('progress.scoresDue', { n: dueNow === 'day60' ? 60 : 30 })}</p>
+    ? html`<p>${dueNow === 'extra' ? t('progress.scoresDueMonthly') : t('progress.scoresDue', { n: dueNow === 'day60' ? 60 : 30 })}</p>
         <p class="link-row"><a href=${ctx.href('/retest')} @click=${ctx.link('/retest')}>${t('act.tools.retest')}</a></p>`
     : '';
   if (!latest) {
+    let from = dueNow ? 'progress.scoresFrom' : 'progress.scoresBaseline';
+    if (c.round > 1) from = 'progress.scoresFromRound';
     return html`<section class="section" aria-labelledby="progress-scores">
       <h2 id="progress-scores">${t('progress.scoresTitle')}</h2>
-      <p class="small muted">
-        ${t(dueNow ? 'progress.scoresFrom' : 'progress.scoresBaseline', { date: formatDate(base.date || base.takenAt, ctx.locale) })}
-      </p>
+      <p class="small muted">${t(from, { date: formatDate(base.date || base.takenAt, ctx.locale) })}</p>
       <div class="card">${meterList(ctx, base.scores, { compact: true })}</div>
       ${dueLine}
       <p class="link-row"><a href=${ctx.href('/results')} @click=${ctx.link('/results')}>${t('progress.scoresMeaning')}</a></p>
     </section>`;
   }
-  const n = latest.kind === 'day60' ? 60 : 30;
   const rows = [
     { name: t('results.overall'), before: base.overall, now: latest.overall },
     ...a.pillarOrder.map((p) => ({ name: a.pillars[p].name, before: base.scores[p], now: latest.scores[p] })),
@@ -75,8 +74,8 @@ function scoresSection(ctx) {
     <h2 id="progress-scores">${t('progress.scoresTitle')}</h2>
     <div class="card">
       <p class="legend" aria-hidden="true">
-        <span><i></i>${t('retest.legendStart')}</span>
-        <span><i class="now"></i>${t('retest.legendNow', { n })}</span>
+        <span><i></i>${startLabel(ctx)}</span>
+        <span><i class="now"></i>${checkLabel(ctx, latest)}</span>
       </p>
       ${compareList(ctx, rows)}
     </div>
@@ -235,9 +234,9 @@ function struggleSection(ctx) {
 
 // ---------- courage log ----------
 
-/** Where an entry came from, to open it. */
-function entryPath(e) {
-  if (e.kind === 'challenge') return `/day/${e.day}`;
+/** Where an entry came from, to open it. Challenges from an earlier round open the lesson in the Library. */
+function entryPath(c, e) {
+  if (e.kind === 'challenge') return (e.round || 1) === c.round ? `/day/${e.day}` : `/library/day/${e.day}`;
   if (e.kind === 'ask') return `/tools/rejections/${e.id}`;
   if (e.kind === 'decode') return `/tools/decoder/${e.id}`;
   return `/tools/ladder/${e.rungId}`;
@@ -250,7 +249,8 @@ export function entryTitle(e) {
 function entryMeta(ctx, e) {
   const { t } = ctx;
   if (e.kind === 'challenge') {
-    const kind = t('courage.kinds.challenge', { day: e.day, level: t(`levels.${e.level}`) });
+    const vars = { day: e.day, round: e.round, level: t(`levels.${e.level}`) };
+    const kind = e.round > 1 ? t('courage.kinds.challengeRound', vars) : t('courage.kinds.challenge', vars);
     return e.didIt === 'partly' ? `${kind} · ${t('courage.partly')}` : kind;
   }
   if (e.kind === 'ask') return t('courage.kinds.ask', { outcome: t(`asks.outcomes.${e.outcome}`) });
@@ -307,7 +307,7 @@ function byMonth(entries) {
 
 function courageItem(ctx, e, star, note) {
   const { t, c } = ctx;
-  const path = entryPath(e);
+  const path = entryPath(ctx.c, e);
   const title = entryTitle(e);
   const notePath = `/progress/courage/${encodeURIComponent(e.key)}`;
   return html`<li class="courage-item ${star ? 'starred' : ''}">

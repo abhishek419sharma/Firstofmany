@@ -6,13 +6,27 @@ import { compareList } from '../ui/parts.js';
 
 const KIND_DAY = { day30: 30, day60: 60 };
 
-/** Which check is due: the Day 30 check from Day 30, the Day 60 check from Day 60. */
+/**
+ * Which check the Retest screens take: the Day 30 check from Day 30, the Day 60 check from Day 60,
+ * and once the 60 days and the Day 60 check are done, the optional monthly check ('extra').
+ */
 export function retestKind(c) {
   const j = c.journey();
   const last = c.days.length;
+  if (j.status === 'finished' && c.assessmentOfKind('day60')) return 'extra';
   if (j.status === 'finished' || j.currentDay >= last) return 'day60';
   if (j.currentDay >= 30) return 'day30';
   return null;
+}
+
+/** "Start", or "Start of round 2" after going again. */
+export function startLabel(ctx) {
+  return ctx.c.round > 1 ? ctx.t('retest.roundLegend', { n: ctx.c.round }) : ctx.t('retest.legendStart');
+}
+
+/** "Day 30", "Day 60" or, for a monthly check, "Latest". */
+export function checkLabel(ctx, check) {
+  return check.kind === 'extra' ? ctx.t('retest.extraLegend') : ctx.t('retest.legendNow', { n: KIND_DAY[check.kind] });
 }
 
 /** Every screen of the retest that applies, in order. */
@@ -93,10 +107,13 @@ function pickAndAdvance(ctx, path, save) {
 export function retestIntroScreen(ctx) {
   const { t, c } = ctx;
   const kind = retestKind(c);
+  const extra = kind === 'extra';
   const n = KIND_DAY[kind];
   const draft = c.state.retest?.kind === kind ? c.state.retest : null;
   const started = draft && Object.keys(draft.answers || {}).length > 0;
-  const previous = c.assessmentOfKind(kind);
+  // Monthly checks add up; a second Day 30 or Day 60 check replaces the first.
+  const previous = extra ? null : c.assessmentOfKind(kind);
+  const last = c.latestCheck();
   const start = async () => {
     await c.startRetest(kind);
     const a = c.assessment;
@@ -108,8 +125,8 @@ export function retestIntroScreen(ctx) {
     }
   };
   return html`
-    <p class="eyebrow">${t('retest.eyebrow', { n })}</p>
-    <h1 tabindex="-1">${t('retest.title', { n })}</h1>
+    <p class="eyebrow">${extra ? t('retest.extraEyebrow') : t('retest.eyebrow', { n })}</p>
+    <h1 tabindex="-1">${extra ? t('retest.extraTitle') : t('retest.title', { n })}</h1>
     <p class="lead">${t('retest.lead')}</p>
     <ul class="points">
       ${t('retest.points').map((p) => html`<li>${p}</li>`)}
@@ -117,7 +134,7 @@ export function retestIntroScreen(ctx) {
     ${previous ? html`<p class="small muted">${t('retest.replaces', { date: formatDate(previous.date, ctx.locale) })}</p>` : ''}
     <div class="actions">
       <button class="btn btn-primary" @click=${start}>${started ? t('retest.resume') : t('retest.start')}</button>
-      ${previous
+      ${previous || (extra && last)
         ? html`<a class="btn btn-secondary" href=${ctx.href('/retest/results')} @click=${ctx.link('/retest/results')}
             >${t('retest.seeLast')}</a
           >`
@@ -185,54 +202,56 @@ export function retestWellbeingItemScreen(ctx, n) {
 export function retestResultsScreen(ctx) {
   const { t, c } = ctx;
   const a = c.assessment;
-  const base = c.assessmentOfKind('baseline');
-  const d30 = c.assessmentOfKind('day30');
-  const d60 = c.assessmentOfKind('day60');
-  const latest = d60 || d30;
+  const base = c.startingPoint();
+  const latest = c.latestCheck();
   if (!base || !latest) return html`<h1 tabindex="-1">${t('retest.resultsTitle')}</h1>`;
-  const n = latest === d60 ? 60 : 30;
+  const extra = latest.kind === 'extra';
+  const n = KIND_DAY[latest.kind];
+  let lead = t('retest.resultsLead', { n });
+  if (extra) lead = t('retest.extraResultsLead');
+  else if (c.round > 1) lead = t('retest.roundResultsLead', { n });
   const rows = [
     { name: t('results.overall'), before: base.overall, now: latest.overall },
     ...a.pillarOrder.map((p) => ({ name: a.pillars[p].name, before: base.scores[p], now: latest.scores[p] })),
   ];
+  // Every check in this round, side by side, once there are two or more.
+  const cols = [
+    { label: startLabel(ctx), a: base },
+    ...['day30', 'day60'].map((k) => ({ label: t('retest.colDay', { n: KIND_DAY[k] }), a: c.assessmentOfKind(k) })).filter((x) => x.a),
+    ...(extra ? [{ label: t('retest.colLatest'), a: latest }] : []),
+  ];
   const flagged =
     latest.wellbeing && a.wellbeing.screens.some((s) => Number.isFinite(latest.wellbeing[s.id]) && latest.wellbeing[s.id] >= s.flagAt);
   return html`
-    <p class="eyebrow">${t('retest.eyebrow', { n })}</p>
+    <p class="eyebrow">${extra ? t('retest.extraEyebrow') : t('retest.eyebrow', { n })}</p>
     <h1 tabindex="-1">${t('retest.resultsTitle')}</h1>
-    <p class="lead">${t('retest.resultsLead', { n })}</p>
+    <p class="lead">${lead}</p>
     <div class="card">
       <p class="legend" aria-hidden="true">
-        <span><i></i>${t('retest.legendStart')}</span>
-        <span><i class="now"></i>${t('retest.legendNow', { n })}</span>
+        <span><i></i>${startLabel(ctx)}</span>
+        <span><i class="now"></i>${checkLabel(ctx, latest)}</span>
       </p>
       ${compareList(ctx, rows)}
     </div>
-    ${d30 && d60
+    ${cols.length >= 3
       ? html`<div class="section table-wrap">
           <table class="scores">
             <caption>${t('results.tableCaption')}</caption>
             <thead>
               <tr>
                 <th scope="col">${t('results.pillarHeader')}</th>
-                <th scope="col">${t('retest.colStart')}</th>
-                <th scope="col">${t('retest.colDay', { n: 30 })}</th>
-                <th scope="col">${t('retest.colDay', { n: 60 })}</th>
+                ${cols.map((col) => html`<th scope="col">${col.label}</th>`)}
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">${t('results.overall')}</th>
-                <td class="num">${base.overall}</td>
-                <td class="num">${d30.overall}</td>
-                <td class="num">${d60.overall}</td>
+                ${cols.map((col) => html`<td class="num">${col.a.overall}</td>`)}
               </tr>
               ${a.pillarOrder.map(
                 (p) => html`<tr>
                   <th scope="row">${a.pillars[p].name}</th>
-                  <td class="num">${base.scores[p]}</td>
-                  <td class="num">${d30.scores[p]}</td>
-                  <td class="num">${d60.scores[p]}</td>
+                  ${cols.map((col) => html`<td class="num">${col.a.scores[p]}</td>`)}
                 </tr>`,
               )}
             </tbody>

@@ -8,6 +8,7 @@ const icon = (body) =>
 
 export const icons = {
   back: () => icon(svg`<path d="M15 18l-6-6 6-6"/>`),
+  clock: () => icon(svg`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`),
   settings: () =>
     icon(svg`<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>`),
   phone: () => icon(svg`<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>`),

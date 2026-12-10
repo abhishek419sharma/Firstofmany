@@ -48,7 +48,7 @@ export function isTimeString(s) {
   return typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 }
 
-/** "10 December 2026" in the user's locale. Accepts a date string or an ISO timestamp. */
+/** Formats a date string or an ISO timestamp in the user's locale. */
 function formatWith(value, locale, options) {
   const d = isDateString(value) ? parseLocalDate(value) : new Date(value);
   if (Number.isNaN(d.getTime())) return '';
@@ -59,6 +59,7 @@ function formatWith(value, locale, options) {
   }
 }
 
+/** "10 December 2026" in the user's locale. Accepts a date string or an ISO timestamp. */
 export function formatDate(value, locale) {
   return formatWith(value, locale, { day: 'numeric', month: 'long', year: 'numeric' });
 }

@@ -67,6 +67,13 @@ export const styles = css`
   :host([theme='dark']) {
     ${unsafeCSS(dark)}
   }
+  /* The person's own choice in Display settings comes last, so it wins over the device and the host. */
+  :host([data-theme='light']) {
+    ${unsafeCSS(light)}
+  }
+  :host([data-theme='dark']) {
+    ${unsafeCSS(dark)}
+  }
   :host([hidden]) {
     display: none;
   }
@@ -96,6 +103,13 @@ export const styles = css`
   }
   .app > main {
     flex: 1 0 auto;
+  }
+  /* Text size (Display settings): the page grows, the bars at the top and bottom stay as they are. */
+  :host([data-text='large']) .app > main {
+    zoom: 1.15;
+  }
+  :host([data-text='larger']) .app > main {
+    zoom: 1.3;
   }
 
   /* ---------- top bar ---------- */
@@ -925,6 +939,9 @@ export const styles = css`
   .chip input:focus-visible + span {
     outline: 3px solid var(--_accent);
     outline-offset: 2px;
+  }
+  .chips + .hint {
+    margin-top: 8px;
   }
   details.more summary {
     display: flex;
@@ -1870,6 +1887,64 @@ export const styles = css`
       transition: none !important;
       animation: none !important;
     }
+  }
+  :host([data-motion='reduce']) *,
+  :host([data-motion='reduce']) *::before,
+  :host([data-motion='reduce']) *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* ---------- settings ---------- */
+  .settings-list a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .settings-list a > span {
+    grid-column: 1;
+  }
+  .settings-list a > svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 20px;
+    height: 20px;
+    color: var(--_muted);
+  }
+  .plain-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .notice-title {
+    margin: 0 0 6px;
+    font-size: 17px;
+  }
+  .notice a {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  /* ---------- evening nudge on Today ---------- */
+  .nudge {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--_accent-soft);
+    color: var(--_accent-strong);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .nudge svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
   }
   @media (forced-colors: active) {
     .btn,

@@ -9,7 +9,7 @@
 //   const app = mount(document.querySelector('#mind'), { basePath: '#/mind', region: 'IN' });
 //   app.unmount();
 //
-// See README.md for every option.
+// See docs/EMBEDDING.md for every option.
 import { MentalStrengthApp } from './src/app.js';
 import { VERSION } from './src/core/version.js';
 
@@ -21,7 +21,7 @@ if (!customElements.get(TAG)) customElements.define(TAG, MentalStrengthApp);
  * Add the app inside a host element.
  * @param {HTMLElement} target
  * @param {{ basePath?: string, region?: string, routing?: 'hash'|'memory', contentUrl?: string,
- *           theme?: 'light'|'dark', storage?: object }} [options]
+ *           theme?: 'light'|'dark', storage?: object, testingTools?: boolean }} [options]
  * @returns {{ element: HTMLElement, unmount: () => void }}
  */
 export function mount(target, options = {}) {
@@ -31,6 +31,8 @@ export function mount(target, options = {}) {
   const attrs = { 'base-path': options.basePath, region: options.region, routing: options.routing,
     'content-url': options.contentUrl, theme: options.theme };
   for (const [name, value] of Object.entries(attrs)) if (value) el.setAttribute(name, value);
+  // For trying the journey without waiting a day between lessons. Leave it off in a release.
+  if (options.testingTools) el.setAttribute('testing-tools', '');
   // Storage must be set before the element is added to the page.
   if (options.storage) el.storage = options.storage;
   target.appendChild(el);

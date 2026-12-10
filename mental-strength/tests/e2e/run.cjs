@@ -1231,6 +1231,12 @@ const tests = {
     await page.getByRole('link', { name: 'Settings' }).click();
     await hashIs(page, '#/settings');
     await shot(page, '12-settings');
+    // Each row says how it's set now.
+    await page.getByRole('link', { name: /^Your journey Challenges start at Medium\./ }).waitFor();
+    await page.getByRole('link', { name: /^App lock Off\./ }).waitFor();
+    await page.getByRole('link', { name: /^Your data Back up, restore or delete\. No backup yet\./ }).waitFor();
+    await page.getByRole('link', { name: /^Country and trusted contact/ }).click();
+    await hashIs(page, '#/settings/help');
     await page.getByLabel('Name').fill('Asha');
     await page.getByLabel('Phone number').fill('12');
     await page.getByRole('button', { name: 'Save contact' }).click();
@@ -1249,7 +1255,19 @@ const tests = {
     await page.getByRole('button', { name: 'Back' }).click();
     await hashIs(page, '#/sos');
     await page.getByRole('button', { name: 'Back' }).click();
+    await hashIs(page, '#/settings/help');
+    await page.getByRole('button', { name: 'Back' }).click();
     await hashIs(page, '#/settings');
+    await page.getByRole('link', { name: /^Country and trusted contact New Zealand\. Trusted contact: Asha\./ }).waitFor();
+    // Sub-screens go back to the list, even after a reload.
+    await page.getByRole('link', { name: /^About/ }).click();
+    await hashIs(page, '#/settings/about');
+    await page.reload();
+    await hashIs(page, '#/settings/about');
+    await page.getByRole('button', { name: 'Back' }).click();
+    await hashIs(page, '#/settings');
+    await page.getByRole('link', { name: /^Your data/ }).click();
+    await hashIs(page, '#/settings/data');
     await page.getByRole('button', { name: 'Delete all my data' }).click();
     await page.getByRole('button', { name: 'Delete everything' }).click();
     await hashIs(page, '#/start');
@@ -1258,6 +1276,323 @@ const tests = {
     assert.deepEqual(await readStore(page, 'assessments'), []);
     await page.reload();
     await hashIs(page, '#/start');
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'reminders: calendar file, Google Calendar links and the evening nudge'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'low' });
+    await page.getByRole('link', { name: 'Settings' }).click();
+    await page.getByRole('link', { name: /^Reminders/ }).click();
+    await hashIs(page, '#/settings/reminders');
+    await page.getByLabel('Evening: check in').fill('21:15');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.locator('.status-text', { hasText: 'Saved' }).waitFor();
+    await page.getByText('Adds two daily reminders, each with an alert, for the next 67 days.').waitFor();
+    await shot(page, '110-reminders');
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Add to my calendar' }).click()]);
+    assert.equal(file.suggestedFilename(), 'mental-strength-reminders.ics');
+    const ics = fs.readFileSync(await file.path(), 'utf8');
+    assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
+    assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 2);
+    assert.match(ics, /DTSTART:\d{8}T073000\r\n/);
+    assert.match(ics, /DTSTART:\d{8}T211500\r\n/);
+    assert.equal((ics.match(/RRULE:FREQ=DAILY;COUNT=67\r\n/g) || []).length, 2);
+    assert.match(ics, /SUMMARY:Mental Strength: today’s lesson\r\n/);
+    assert.match(ics.replace(/\r\n /g, ''), /URL:http:\/\/localhost:\d+\/mental-strength\/#\/today\r\n/);
+    assert.ok(!ics.includes('morning tea'), 'nothing the person wrote goes into the calendar');
+    await page.getByText('Calendar file saved.').waitFor();
+    const links = page.locator('main a[href^="https://calendar.google.com/calendar/render?"]');
+    assert.equal(await links.count(), 2);
+    for (const href of await links.evaluateAll((as) => as.map((a) => a.href))) {
+      const u = new URL(href);
+      assert.equal(u.searchParams.get('action'), 'TEMPLATE');
+      // Chromium reports India's zone by its older name; Google Calendar accepts both.
+      assert.match(u.searchParams.get('ctz'), /^Asia\/(Kolkata|Calcutta)$/);
+      assert.equal(u.searchParams.get('recur'), 'RRULE:FREQ=DAILY;COUNT=67');
+      assert.ok(!href.includes('tea'));
+    }
+    assert.deepEqual(await links.evaluateAll((as) => as.map((a) => [a.target, a.rel])), [
+      ['_blank', 'noopener noreferrer'],
+      ['_blank', 'noopener noreferrer'],
+    ]);
+    // Calendar reminders keep one id, which some calendar apps use to update rather than duplicate them.
+    const [again] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Add to my calendar' }).click()]);
+    const uid = (text) => text.match(/UID:(.+)\r\n/)[1];
+    assert.equal(uid(fs.readFileSync(await again.path(), 'utf8')), uid(ics));
+    await page.getByRole('button', { name: 'Back' }).click();
+    await hashIs(page, '#/settings');
+    await page.getByRole('button', { name: 'Back' }).click();
+    await hashIs(page, '#/today');
+    // Today, in the morning and then after the evening time, with the day not done yet.
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const timeIs = async (hhmm) => {
+      await page.clock.setFixedTime(new Date(`${today}T${hhmm}:00+05:30`));
+      await page.reload();
+      await page.getByRole('link', { name: 'Start', exact: true }).waitFor();
+    };
+    await timeIs('09:00');
+    assert.equal(await page.locator('.nudge').count(), 0, 'no nudge before the evening time');
+    await timeIs('21:30');
+    await page.locator('.nudge', { hasText: 'There’s still time today. Even the Easy challenge counts.' }).waitFor();
+    await shot(page, '111-today-nudge');
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'backup: save a backup and a readable copy, then restore on a new phone'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'low' });
+    const now = new Date().toISOString();
+    await seedDays(page, [
+      { level: 'easy', didIt: 'yes', mood: 5, confidence: 6 },
+      { level: 'medium', didIt: 'partly', mood: 6, confidence: 6 },
+    ], { journal: [{ id: 'jr-backup', kind: 'free', body: 'The meeting went better than I feared.', createdAt: now, updatedAt: now }] });
+    await page.goto(`${base}${APP}#/settings/data`);
+    await hashIs(page, '#/settings/data');
+    await page.getByText('You haven’t saved a backup yet.').waitFor();
+    await shot(page, '112-data');
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a backup' }).click()]);
+    assert.match(file.suggestedFilename(), /^mental-strength-backup-\d{4}-\d{2}-\d{2}\.json$/);
+    const backupPath = await file.path();
+    const backup = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
+    assert.equal(backup.format, 'mental-strength-backup');
+    assert.equal(backup.version, 1);
+    assert.ok(backup.data.journal.some((e) => e.body === 'The meeting went better than I feared.'));
+    assert.equal(backup.data.checkIns.length, 2);
+    assert.ok(!backup.data.meta.some((m) => m.key === 'lock' || m.key === 'devClock'));
+    await page.getByText('Backup saved.').waitFor();
+    await page.getByText(/Last backup: /).waitFor();
+    const [copy] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a readable copy' }).click()]);
+    assert.match(copy.suggestedFilename(), /^mental-strength-entries-\d{4}-\d{2}-\d{2}\.md$/);
+    const md = fs.readFileSync(await copy.path(), 'utf8');
+    assert.match(md, /^# Mental Strength: your entries\n/);
+    assert.match(md, /The meeting went better than I feared\./);
+    assert.match(md, /## Check-ins/);
+    assert.match(md, /Mood 6 out of 10 · Confidence 6 out of 10/);
+    assert.deepEqual(errors, []);
+
+    // A new phone: restore from the welcome screen, without setting anything up first.
+    const fresh = await newPage(browser);
+    await fresh.page.goto(base + APP);
+    await hashIs(fresh.page, '#/start');
+    await fresh.page.getByRole('link', { name: 'Moving from another phone? Restore a backup' }).click();
+    await hashIs(fresh.page, '#/start/restore');
+    const notBackup = path.join(path.dirname(backupPath), 'not-a-backup.json');
+    fs.writeFileSync(notBackup, '{"hello": "world"}');
+    await fresh.page.getByLabel('Choose a backup file').setInputFiles(notBackup);
+    await fresh.page.getByText('That file isn’t a backup from this app.').waitFor();
+    await fresh.page.getByLabel('Choose a backup file').setInputFiles(backupPath);
+    await fresh.page.getByRole('heading', { name: 'Restore this backup?' }).waitFor();
+    await fresh.page.getByText('2 days of the journey done').waitFor();
+    await fresh.page.getByText('1 journal entry', { exact: true }).waitFor();
+    await shot(fresh.page, '113-restore');
+    await fresh.page.getByRole('button', { name: 'Replace with this backup' }).click();
+    await hashIs(fresh.page, '#/today');
+    await fresh.page.getByRole('link', { name: 'Journal', exact: true }).click();
+    await fresh.page.getByText('The meeting went better than I feared.').waitFor();
+    const profile = (await readStore(fresh.page, 'profile'))[0];
+    assert.equal(profile.ifThen, 'After I make my morning tea, I’ll open the app.');
+    await fresh.page.goto(`${base}${APP}#/settings/data`);
+    await fresh.page.getByText(/Last backup: /).waitFor();
+    assert.deepEqual(fresh.errors, []);
+    await fresh.context.close();
+    await context.close();
+  },
+
+  async 'app lock: sealed on the device, locks and unlocks, then turns off'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'low' });
+    const now = new Date().toISOString();
+    await seedDays(page, [{ level: 'easy', didIt: 'yes', mood: 5, confidence: 6 }], {
+      journal: [{ id: 'jr-secret', kind: 'free', body: 'Words only I should read.', createdAt: now, updatedAt: now }],
+    });
+    await page.goto(`${base}${APP}#/settings/lock`);
+    await hashIs(page, '#/settings/lock');
+    await page.getByText('If you forget your passphrase, your data can’t be recovered').waitFor();
+    await shot(page, '114-lock-setup');
+    await page.getByRole('button', { name: 'Turn on app lock' }).click();
+    await page.getByText('Use at least 8 characters.').waitFor();
+    await page.getByLabel('Passphrase', { exact: true }).fill('a quiet river');
+    await page.getByLabel('Type it again').fill('a quiet rivers');
+    await page.getByRole('button', { name: 'Turn on app lock' }).click();
+    await page.getByText('The two passphrases don’t match.').waitFor();
+    await page.getByLabel('Type it again').fill('a quiet river');
+    await page.getByRole('button', { name: 'Turn on app lock' }).click();
+    await page.getByText('App lock is on.').waitFor();
+    // Everything personal is stored sealed: the words can't be found in the database.
+    for (const store of ['profile', 'journal', 'checkIns', 'dayProgress', 'assessments']) {
+      const raw = JSON.stringify(await readStore(page, store));
+      assert.ok(!raw.includes('Words only I should read') && !raw.includes('morning tea'), `${store} is sealed`);
+      assert.ok((await readStore(page, store)).every((r) => r.sealed), `${store} records are sealed`);
+    }
+    await page.getByRole('button', { name: 'Lock now' }).click();
+    await page.getByRole('heading', { name: 'Enter your passphrase' }).waitFor();
+    await shot(page, '115-locked');
+    assert.equal(await page.getByRole('link', { name: 'Settings' }).count(), 0, 'no settings while locked');
+    await page.getByLabel('Passphrase', { exact: true }).fill('a loud river');
+    await page.getByRole('button', { name: 'Unlock' }).click();
+    await page.getByText('That passphrase didn’t work.').waitFor();
+    await page.getByLabel('Passphrase', { exact: true }).fill('a quiet river');
+    await page.getByRole('button', { name: 'Unlock' }).click();
+    await page.getByRole('heading', { name: 'App lock', level: 1 }).waitFor();
+    await hashIs(page, '#/settings/lock');
+    // Locked again on the next visit, and Get help now still works while locked.
+    await page.goto(`${base}${APP}#/journal`);
+    await page.reload();
+    await page.getByRole('heading', { name: 'Enter your passphrase' }).waitFor();
+    await page.getByRole('link', { name: 'SOS: get help now' }).click();
+    await hashIs(page, '#/help');
+    await page.getByRole('heading', { name: 'Get help now' }).waitFor();
+    await page.getByRole('button', { name: 'Back' }).click();
+    await hashIs(page, '#/journal');
+    await page.getByLabel('Passphrase', { exact: true }).fill('a quiet river');
+    await page.getByRole('button', { name: 'Unlock' }).click();
+    await page.getByText('Words only I should read.').waitFor();
+    // Locks when you leave the app, if that's the choice.
+    await page.goto(`${base}${APP}#/settings/lock`);
+    await page.getByRole('radio', { name: 'Any time at all' }).check();
+    await page.locator('.status-text', { hasText: 'Saved.' }).waitFor();
+    const setVisibility = (state) =>
+      page.evaluate((state) => {
+        Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, state);
+    await setVisibility('hidden');
+    await setVisibility('visible');
+    await page.getByRole('heading', { name: 'Enter your passphrase' }).waitFor();
+    await page.getByLabel('Passphrase', { exact: true }).fill('a quiet river');
+    await page.getByRole('button', { name: 'Unlock' }).click();
+    await page.getByRole('heading', { name: 'App lock', level: 1 }).waitFor();
+    // A new passphrase.
+    await page.getByRole('button', { name: 'Change passphrase' }).click();
+    await page.getByLabel('Current passphrase').fill('wrong one here');
+    await page.getByLabel('New passphrase').fill('a calm lake today');
+    await page.getByLabel('Type it again').fill('a calm lake today');
+    await page.getByRole('button', { name: 'Change passphrase' }).click();
+    await page.getByText('That passphrase didn’t work.').waitFor();
+    await page.getByLabel('Current passphrase').fill('a quiet river');
+    await page.getByRole('button', { name: 'Change passphrase' }).click();
+    await page.getByText('Passphrase changed.').waitFor();
+    // Off again: everything is stored readable.
+    await page.getByRole('button', { name: 'Turn off app lock' }).click();
+    await page.getByLabel('Current passphrase').fill('a quiet river');
+    await page.locator('form').getByRole('button', { name: 'Turn off app lock' }).click();
+    await page.getByText('That passphrase didn’t work.').waitFor();
+    await page.getByLabel('Current passphrase').fill('a calm lake today');
+    await page.locator('form').getByRole('button', { name: 'Turn off app lock' }).click();
+    await page.getByText('App lock is off.').waitFor();
+    const journal = await readStore(page, 'journal');
+    assert.ok(journal.some((e) => e.body === 'Words only I should read.' && !e.sealed));
+    assert.ok(!(await readStore(page, 'meta')).some((m) => m.key === 'lock'));
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'app lock: a forgotten passphrase means deleting everything and starting again'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'low' });
+    await page.goto(`${base}${APP}#/settings/lock`);
+    await page.getByLabel('Passphrase', { exact: true }).fill('remember this one');
+    await page.getByLabel('Type it again').fill('remember this one');
+    await page.getByRole('button', { name: 'Turn on app lock' }).click();
+    await page.getByText('App lock is on.').waitFor();
+    await page.getByRole('button', { name: 'Lock now' }).click();
+    await page.getByRole('button', { name: 'Forgot your passphrase?' }).click();
+    await page.getByRole('heading', { name: 'If you’ve forgotten your passphrase' }).waitFor();
+    await shot(page, '116-forgot');
+    await page.getByRole('button', { name: 'Delete everything and start again' }).click();
+    await hashIs(page, '#/start');
+    await page.getByRole('heading', { name: 'Strong doesn’t mean unfeeling' }).waitFor();
+    assert.deepEqual(await readStore(page, 'profile'), []);
+    assert.deepEqual(await readStore(page, 'meta'), []);
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'display: colours, text size and motion, kept after a reload'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'low' });
+    await page.goto(`${base}${APP}#/settings/display`);
+    await hashIs(page, '#/settings/display');
+    const host = app(page);
+    const bg = () => host.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const light = await bg();
+    await page.getByRole('radio', { name: 'Dark', exact: true }).check();
+    assert.equal(await host.getAttribute('data-theme'), 'dark');
+    assert.notEqual(await bg(), light);
+    await page.getByRole('radio', { name: 'Larger', exact: true }).check();
+    assert.equal(await host.getAttribute('data-text'), 'larger');
+    assert.equal(await host.evaluate((el) => getComputedStyle(el.shadowRoot.querySelector('main')).zoom), '1.3');
+    await page.getByRole('radio', { name: 'Reduce motion', exact: true }).check();
+    assert.equal(await host.getAttribute('data-motion'), 'reduce');
+    await shot(page, '117-display');
+    await page.reload();
+    await hashIs(page, '#/settings/display');
+    await page.getByRole('heading', { name: 'Display' }).waitFor();
+    assert.deepEqual(
+      [await host.getAttribute('data-theme'), await host.getAttribute('data-text'), await host.getAttribute('data-motion')],
+      ['dark', 'larger', 'reduce'],
+    );
+    await page.getByRole('radio', { name: 'Match my device', exact: true }).first().check();
+    await page.getByRole('radio', { name: 'Standard', exact: true }).check();
+    assert.equal(await host.getAttribute('data-theme'), null);
+    assert.equal(await host.getAttribute('data-text'), null);
+    assert.equal(await bg(), light);
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'after Day 60: the monthly check, then going again one level harder'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'low' });
+    const ago = (n) => new Date(Date.now() - n * 86400000);
+    const local = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const check = (id, kind, daysAgo, scores, overall) => ({
+      id, kind, takenAt: ago(daysAgo).toISOString(), date: local(ago(daysAgo)), version: assessment.version, answers: {}, scores, overall,
+    });
+    const days = DAYS.map((d, i) => ({ level: 'medium', didIt: 'yes', mood: 6 + (i % 3), confidence: 6 }));
+    // The first check, moved back to before Day 1.
+    const baseline = (await readStore(page, 'assessments'))[0];
+    await seedDays(page, days, {
+      assessments: [
+        { ...baseline, takenAt: ago(61).toISOString(), date: local(ago(61)) },
+        check('as-d30', 'day30', 45, { control: 65, commitment: 75, challenge: 35, confidence: 55 }, 58),
+        check('as-d60', 'day60', 31, { control: 70, commitment: 80, challenge: 45, confidence: 60 }, 64),
+      ],
+      journal: [{ id: 'jr-r1', kind: 'reflection', day: 5, prompt: 'A question', promptIndex: 0, body: 'From the first time through.',
+        createdAt: ago(55).toISOString(), updatedAt: ago(55).toISOString() }],
+    });
+    await page.goto(`${base}${APP}#/today`);
+    await page.getByRole('heading', { name: 'You’ve finished the 60 days' }).waitFor();
+    await page.getByText('It’s been a month or more since your last check.').waitFor();
+    await shot(page, '118-finished');
+    await page.getByRole('link', { name: 'Take the check' }).click();
+    await hashIs(page, '#/retest');
+    await page.getByRole('heading', { name: 'Your monthly check' }).waitFor();
+    await page.getByRole('button', { name: 'Back' }).click();
+    await hashIs(page, '#/today');
+    await page.getByRole('link', { name: 'Go again, one level harder' }).click();
+    await hashIs(page, '#/journey/again');
+    await page.getByText('Each day’s challenge starts at Hard.').waitFor();
+    await shot(page, '119-again');
+    await page.getByRole('button', { name: 'Start round 2' }).click();
+    await hashIs(page, '#/today');
+    await page.getByText('Round 2 · Day 1 of 60').waitFor();
+    assert.equal(await page.locator('.steps .step.done').count(), 0, 'a fresh Day 1');
+    // The first time through is all still there.
+    await page.goto(`${base}${APP}#/progress/courage`);
+    await page.getByText('Day 60 challenge · Medium').waitFor();
+    await page.goto(`${base}${APP}#/journal`);
+    await page.getByText(/Day 5/).first().waitFor();
+    await page.goto(`${base}${APP}#/settings/journey`);
+    await page.getByText('You’re on round 2 of the 60 days.').waitFor();
+    assert.ok(await page.getByRole('radio', { name: 'Hard' }).isChecked());
+    // Day 1's reflection is new for this round.
+    await page.goto(`${base}${APP}#/day/1/reflect`);
+    await hashIs(page, '#/day/1/reflect');
+    assert.equal(await page.locator('main textarea').first().inputValue(), '');
     assert.deepEqual(errors, []);
     await context.close();
   },
@@ -1287,6 +1622,8 @@ const tests = {
     await page.getByRole('heading', { name: 'Host home' }).waitFor();
     await page.getByRole('navigation').getByRole('link', { name: 'Mind' }).click();
     await hashIs(page, '#/mind/start');
+    // Embedded without the testing-tools attribute, the clock can't be moved.
+    assert.equal(await app(page).evaluate((el) => el.hasAttribute('testing-tools') || el._controller.testingTools), false);
     await page.getByRole('button', { name: 'Begin' }).click();
     await hashIs(page, '#/mind/start/consent');
     // Console messages arrive asynchronously; wait briefly for both events.

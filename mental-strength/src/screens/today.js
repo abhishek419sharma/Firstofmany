@@ -2,6 +2,9 @@ import { html } from '../../vendor/lit.js';
 import { icons } from '../ui/icons.js';
 import { progressBar } from '../ui/parts.js';
 import { STEPS, nextStep, stepsDone, dayInPhase, isFirstOfPhase, dayStatus } from '../core/journey.js';
+import { eveningNudge } from '../core/calendar.js';
+import { now } from '../core/dates.js';
+import { retestKind } from './retest.js';
 
 const STEP_SLUG = { learn: 'learn', reflect: 'reflect', act: 'act', checkin: 'check-in' };
 
@@ -49,6 +52,19 @@ function continueLabel(ctx, day) {
   const step = nextStep(rec);
   if (isFirstOfPhase(day.day) && !rec?.introSeenAt && !rec?.learnedAt) return ctx.t('today.start');
   return step === 'learn' ? ctx.t('today.start') : ctx.t(`today.continue.${step}`);
+}
+
+/** "Day 5 of 60", or "Round 2 · Day 5 of 60" after going again. */
+function dayEyebrow(ctx, n, total) {
+  const round = ctx.c.round;
+  return round > 1 ? ctx.t('today.roundEyebrow', { round, n, total }) : ctx.t('today.eyebrow', { n, total });
+}
+
+/** After the evening reminder time, a gentle line if the day isn't finished. */
+function nudgeLine(ctx, day) {
+  const { t, c } = ctx;
+  const kind = eveningNudge({ times: c.state.profile?.reminders, now: now(), step: nextStep(c.progressFor(day)) });
+  return kind ? html`<p class="nudge">${icons.clock()}<span>${t(`nudge.${kind}`)}</span></p>` : '';
 }
 
 function streakCard(ctx) {
@@ -137,12 +153,12 @@ export function todayScreen(ctx) {
   if (j.status === 'waiting') return waitingView(ctx, j);
   const day = j.current;
   return html`
-    <p class="eyebrow">${t('today.eyebrow', { n: day.day, total: j.total })}</p>
+    <p class="eyebrow">${dayEyebrow(ctx, day.day, j.total)}</p>
     <h1 tabindex="-1">${day.title}</h1>
     <p class="lead">${day.learn.keyIdea}</p>
     <div class="stack">
       <div class="card">
-        ${dayStepList(ctx, day)}
+        ${nudgeLine(ctx, day)} ${dayStepList(ctx, day)}
         <a class="btn btn-primary" href=${ctx.href(continuePath(c, day))} @click=${ctx.link(continuePath(c, day))}
           >${continueLabel(ctx, day)}</a
         >
@@ -157,7 +173,7 @@ function waitingView(ctx, j) {
   const last = j.lastCompleted.day;
   const ci = c.checkInFor(last);
   return html`
-    <p class="eyebrow">${t('today.eyebrow', { n: last.day, total: j.total })}</p>
+    <p class="eyebrow">${dayEyebrow(ctx, last.day, j.total)}</p>
     <h1 tabindex="-1">${t('today.doneTitle')}</h1>
     <p class="lead">${t('today.tomorrow', { n: j.current.day, title: j.current.title })}</p>
     <div class="stack">
@@ -171,13 +187,28 @@ function waitingView(ctx, j) {
   `;
 }
 
+/** After Day 60: go again at a harder level, and the monthly check when it's due. */
+function nextCard(ctx) {
+  const { t, c } = ctx;
+  const monthly = retestKind(c) === 'extra' && c.monthlyCheckDue();
+  return html`<div class="card">
+    <h2>${t('again.whatNext')}</h2>
+    ${monthly
+      ? html`<p>${t('again.monthlyDue')}</p>
+          <p class="link-row"><a href=${ctx.href('/retest')} @click=${ctx.link('/retest')}>${t('again.monthlyLink')}</a></p>`
+      : ''}
+    <p>${t('again.ready')}</p>
+    <a class="btn btn-secondary" href=${ctx.href('/journey/again')} @click=${ctx.link('/journey/again')}>${t('again.link')}</a>
+  </div>`;
+}
+
 function finishedView(ctx) {
   const { t, c } = ctx;
   return html`
-    <h1 tabindex="-1">${t('today.finishedTitle')}</h1>
+    <h1 tabindex="-1">${c.round > 1 ? t('today.finishedRoundTitle', { n: c.round }) : t('today.finishedTitle')}</h1>
     <p class="lead">${t('today.finishedLead')}</p>
     <div class="stack">
-      ${supportCard(ctx)} ${streakCard(ctx)}
+      ${supportCard(ctx)} ${nextCard(ctx)} ${streakCard(ctx)}
       ${moreLinks(ctx, [
         ...(c.letter() ? [{ path: `/day/${c.days.length}/letter`, label: t('today.letterLink'), icon: icons.letter() }] : []),
       ])}

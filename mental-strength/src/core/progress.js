@@ -136,15 +136,17 @@ export const courageKey = (kind, id) => `${kind}.${id}`;
 /**
  * Everything hard you've done on purpose: challenges done (fully or partly), Rejection Challenge
  * asks, criticism worked through in the Decoder, and climbs on the discomfort ladder.
- * Newest first.
+ * Newest first. `round` is which time through the 60 days `progress` belongs to.
  */
-export function courageEntries({ days, progress, checkIns, asks = [], decodes = [], ladder = null }) {
+export function courageEntries({ days, progress, round = 1, checkIns, asks = [], decodes = [], ladder = null }) {
   const entries = [];
   for (const { day, record, checkIn } of completedDays({ days, progress, checkIns })) {
     if (!checkIn || !DID_IT.has(checkIn.didIt)) continue;
     entries.push({
-      key: courageKey('day', day.id),
+      // Later rounds get their own keys, so a star from the first time through stays where it was.
+      key: courageKey('day', round > 1 ? `${day.id}@${round}` : day.id),
       kind: 'challenge',
+      round,
       date: record.completedOn,
       at: record.completedAt,
       day: day.day,

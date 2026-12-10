@@ -382,7 +382,12 @@ export function aboutScreen(ctx) {
 function testTools(ctx) {
   const { t, c } = ctx;
   const days = Math.round(c.state.clockOffset / DAY_MS);
-  return html`<details class="card test-tools section" ?open=${days > 0}>
+  // Open to start with while the clock is ahead; after that, it stays as the person left it.
+  const open = ctx.ui.testToolsOpen ?? days > 0;
+  const toggled = (e) => {
+    if (ctx.ui.testToolsOpen !== e.target.open) ctx.setUi({ testToolsOpen: e.target.open });
+  };
+  return html`<details class="card test-tools section" ?open=${open} @toggle=${toggled}>
     <summary class="label">${t('settings.testTitle')}</summary>
     <p>${t('settings.testBody')}</p>
     <p class="small" role="status">
@@ -390,6 +395,7 @@ function testTools(ctx) {
     </p>
     <div class="btn-row">
       <button class="btn btn-secondary" @click=${() => c.simulateNextDay()}>${t('settings.testNext')}</button>
+      <button class="btn btn-secondary" @click=${() => c.simulateNextDay(30)}>${t('settings.testMonth')}</button>
       ${days ? html`<button class="btn btn-quiet" @click=${() => c.resetClock()}>${t('settings.testReset')}</button>` : ''}
     </div>
     <p class="hint">${t('settings.testNote')}</p>

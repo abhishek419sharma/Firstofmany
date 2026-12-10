@@ -221,6 +221,16 @@ async function seedDays(page, days, extra = {}) {
 
 const focusedId = (page) => app(page).evaluate((el) => el.shadowRoot.activeElement?.id || '');
 
+/** Waits until a record in the store passes the test (saves happen just after the screen updates). */
+async function storedSoon(page, store, test, timeoutMs = 5000) {
+  const until = Date.now() + timeoutMs;
+  for (;;) {
+    if ((await readStore(page, store)).some(test)) return;
+    if (Date.now() > until) throw new Error(`Nothing in ${store} matched in time`);
+    await page.waitForTimeout(50);
+  }
+}
+
 function readStore(page, store) {
   return page.evaluate(
     (store) =>
@@ -943,6 +953,16 @@ const tests = {
     await page.goto(`${base}${APP}#/today`);
     await hashIs(page, '#/today');
     assert.equal((await h1(page).textContent()).trim(), DAYS[30].title);
+    // A month ahead in one tap (for the monthly check after Day 60). Skipped days count as missed.
+    await page.goto(`${base}${APP}#/settings`);
+    const tools = page.locator('details.test-tools');
+    if (!(await tools.evaluate((d) => d.open))) await tools.locator('summary').click();
+    const ahead = async () => Number((await page.getByText(/The app is \d+ days? ahead/).textContent()).match(/\d+/)[0]);
+    const before = await ahead();
+    await page.getByRole('button', { name: 'Move 30 days ahead' }).click();
+    await page.getByText(`The app is ${before + 30} days ahead`, { exact: false }).waitFor();
+    await page.getByRole('button', { name: 'Back to the real date' }).click();
+    await page.getByText('The app is using the real date.').waitFor();
     const progress = await readStore(page, 'dayProgress');
     assert.equal(progress.filter((p) => p.completedOn).length, 30);
     assert.equal((await readStore(page, 'checkIns')).length, 30);
@@ -1528,6 +1548,7 @@ const tests = {
     await page.getByRole('radio', { name: 'Reduce motion', exact: true }).check();
     assert.equal(await host.getAttribute('data-motion'), 'reduce');
     await shot(page, '117-display');
+    await storedSoon(page, 'meta', (r) => r.key === 'display' && r.prefs?.motion === 'reduce');
     await page.reload();
     await hashIs(page, '#/settings/display');
     await page.getByRole('heading', { name: 'Display' }).waitFor();

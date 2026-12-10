@@ -331,7 +331,9 @@ test('with the testing tools off, the test clock is ignored and days can’t be 
   const { c } = await make(storage);
   await onboard(c);
   await c.simulateNextDay();
-  assert.ok(c.state.clockOffset > 0);
+  assert.equal(c.state.clockOffset, 86400000);
+  await c.simulateNextDay(30);
+  assert.equal(c.state.clockOffset, 31 * 86400000, 'a month ahead, for trying the monthly check');
   const { c: release } = await make(storage, { testingTools: false });
   assert.equal(release.state.clockOffset, 0);
   assert.equal(await release.fillDaysUntil(5), false);

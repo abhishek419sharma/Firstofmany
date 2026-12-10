@@ -1074,6 +1074,7 @@
     },
     "testReal": "The app is using the real date.",
     "testNext": "Move to the next day",
+    "testMonth": "Move 30 days ahead",
     "testReset": "Back to the real date",
     "testNote": "Days you skip over count as missed, as if they really happened. When you’ve finished testing, use Delete all my data to start fresh.",
     "fillLabel": "Fill in days up to Day…",

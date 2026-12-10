@@ -1656,10 +1656,11 @@ export class Controller extends EventTarget {
     return true;
   }
 
-  /** Moves the app's clock forward a day, to try the journey without waiting. */
-  async simulateNextDay() {
+  /** Moves the app's clock forward a day (or more), to try the journey without waiting. */
+  async simulateNextDay(days = 1) {
     if (!this.testingTools) return;
-    await this._setClock(this.state.clockOffset + DAY_MS);
+    const n = Math.max(1, Math.floor(Number(days)) || 1);
+    await this._setClock(this.state.clockOffset + n * DAY_MS);
   }
 
   async resetClock() {

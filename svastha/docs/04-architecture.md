@@ -400,11 +400,16 @@ and the course text at once; the choice is saved with the other settings (`local
   that fell back to English, and reference entries (whose titles stay English), are marked `lang="en"`, so screen
   readers use an English voice for them; `<html lang>` follows the language.
 - **Sanskrit in Hindi** is written in Devanagari: glossary terms show their Devanagari form instead of IAST, and
-  the term popover leads with it.
+  the term popover leads with it. The glossary page follows the Devanagari alphabet under its first letters, and
+  search shows Sanskrit and verses in Devanagari. Botanical names stay in Latin, marked `lang="la"`.
+- **Borrowed text.** A module that shows text from another (the herb cards name the tastes of Module 8, the plan
+  names the breathing practices of Module 16) lists it among its own sources in `hindi.test.ts`, so its Hindi
+  file carries it and the page does not wait for the other module's file.
 - **Checks**: `src/i18n/hindi.test.ts` fails if a translated part of the course has an English text without its
   Hindi, a leftover entry, or a translation that dropped markup (glossary links, references, links, placeholders,
   bold) or used IAST; `UPDATE_HI=1` regenerates the lists in course order. `tests/e2e/hindi.spec.ts` checks the
-  switch, Module 1 and the everyday pages at 375 px for leftover English, and axe on Hindi pages.
+  switch, every lesson page, cheat sheet and tool, the glossary, search, the final exam and the certificate at 375 px
+  for leftover English, and axe on Hindi pages.
 - **Type**: Hindi body text in Noto Sans Devanagari beside Source Sans 3, headings in Noto Serif Devanagari beside
   Literata; taller lines, no letter-spacing, no synthetic italic. Style and word list: `docs/06-hindi-style.md`.
 - No text is baked into SVGs: diagrams receive their labels from content, so they can be translated.

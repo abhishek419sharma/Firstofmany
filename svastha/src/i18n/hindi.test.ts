@@ -118,7 +118,8 @@ const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m17: async () => [await loadModule('m17'), V17, Object.values(V2.QUALITY_BY_ID).map((q) => q.name), Object.values(V8.TASTE_BY_ID).map((x) => x.name), V9.EXPLORER_TEXT.effect, V9.EXPLORER_TEXT.vipaka, V9.EXPLORER_TEXT.mine],
   // Module 18's rasayana wheel fills the ojas jar of Module 6.
   m18: async () => [await loadModule('m18'), V18, V6.OJAS_TEXT.levels],
-  m19: async () => [await loadModule('m19'), V19],
+  // Module 19's plan names the breathing practices, sequences and meditation styles of Module 16.
+  m19: async () => [await loadModule('m19'), V19, Object.values(V16.BREATHS).map((b) => b.name), Object.values(V16.SEQUENCES).map((x) => x.title), Object.values(V16.MEDITATION_STYLES).map((m) => m.name)],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
   // The six tastes' names show in many modules' activities (8, 9, 12, 17), so they are core.

@@ -79,7 +79,7 @@ export default function ConceptMap() {
   const cross = CROSS.filter((x) => x.from === active || x.to === active).map((x) => ({ id: x.from === active ? x.to : x.from, why: x.why }));
   const linked = new Set<MapNodeId>([...cross.map((x) => x.id), ...(builds ? [builds.from] : []), ...(leads ? [leads.to] : [])]);
   const name = (id: MapNodeId) => l(MAP_NODES[INDEX[id]]!.name);
-  const levelName = (n: number) => fill(l(MAP_TEXT.level), { n, name: LEVELS[n - 1]?.title ?? '' });
+  const levelName = (n: number) => fill(l(MAP_TEXT.level), { n, name: l(LEVELS[n - 1]?.title) });
 
   const choose = (id: MapNodeId, e?: MouseEvent) => {
     setActive(id);

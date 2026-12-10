@@ -12,7 +12,10 @@ import type { SearchDoc } from '@/engine/search';
 
 type L = (x: LText | string | undefined) => string;
 
-const plain = (s: string) => toPlain(s, (id) => TERMS[id]?.sa.iast ?? id);
+/** Sanskrit in the reader's script: IAST in English, Devanagari in Hindi (set by searchDocs). */
+let deva = false;
+const sa = (x: { iast: string; deva: string } | undefined) => (x ? (deva ? x.deva : x.iast) : '');
+const plain = (s: string) => toPlain(s, (id) => sa(TERMS[id]?.sa) || id);
 const lessonPath = (id: string) => {
   const [m, n] = id.split('.');
   return `/learn/${m}/${n}`;
@@ -23,12 +26,12 @@ function blockText(b: Block, l: L): string[] {
     case 'p': case 'heading': return [l(b.text)];
     case 'list': return b.items.map(l);
     case 'callout': return [l(b.title), l(b.text)];
-    case 'verse': return [b.iast, l(b.translation)];
+    case 'verse': return [deva ? b.deva : b.iast, l(b.translation)];
     case 'table': return [l(b.caption), ...b.columns.map(l), ...b.rows.flat().map(l)];
     case 'compare': return [l(b.left.title), ...b.left.items.map(l), l(b.right.title), ...b.right.items.map(l)];
     case 'steps': return b.steps.flatMap((s) => [l(s.title), l(s.text)]);
     case 'diagram': return [l(b.alt)];
-    case 'term': return [TERMS[b.term]?.sa.iast ?? ''];
+    case 'term': return [sa(TERMS[b.term]?.sa)];
     default: return [];
   }
 }
@@ -49,14 +52,15 @@ function lessonText(lesson: Lesson, l: L): string {
 
 const pageText = (blocks: Block[], l: L) => blocks.flatMap((b) => blockText(b, l)).map(plain).join(' ');
 
-export function searchDocs(built: ModuleContent[], l: L, labels: { module: (n: number) => string; preparing: string; literally: (s: string) => string; pages: Record<'sources' | 'disclaimer' | 'about' | 'practice' | 'glossary' | 'cards' | 'me', string> }): SearchDoc[] {
+export function searchDocs(built: ModuleContent[], l: L, labels: { module: (n: number) => string; preparing: string; literally: (s: string) => string; pages: Record<'sources' | 'disclaimer' | 'about' | 'practice' | 'glossary' | 'cards' | 'me', string>; deva?: boolean }): SearchDoc[] {
+  deva = !!labels.deva;
   const docs: SearchDoc[] = [];
   for (const m of MODULES) {
     const content = built.find((x) => x.id === m.id);
     docs.push({
       id: `module:${m.id}`, kind: 'module', title: `${labels.module(m.number)}: ${l(m.title)}`,
       names: m.sa.map((s) => `${s.iast} ${s.deva}`).join(' '),
-      text: plain(`${l(m.goal)} ${m.interactives.join(', ')}`), url: `/learn/${m.number}`,
+      text: plain(`${l(m.goal)} ${m.interactives.map(l).join(', ')}`), url: `/learn/${m.number}`,
       hint: content ? undefined : labels.preparing,
     });
     for (const o of m.lessons) {

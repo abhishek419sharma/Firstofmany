@@ -39,6 +39,7 @@ export default function Search() {
           sources: t('pages.sources'), disclaimer: t('pages.disclaimer'), about: t('pages.about'), practice: t('practice.title'),
           glossary: t('glossary.title'), cards: t('cards.title'), me: t('me.title'),
         },
+        deva: i18n.language === 'hi',
       };
       const p = (async () => {
         const [{ default: MiniSearchCtor }, built] = await Promise.all([import('minisearch'), loadAllBuilt(), needHindi('glossary')]);

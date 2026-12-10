@@ -44,7 +44,9 @@ async function leftoverEnglish(page: Page): Promise<string[]> {
   return page.evaluate((kept) => {
     const main = (document.querySelector('main') ?? document.body).cloneNode(true) as HTMLElement;
     main.querySelectorAll('.ref-text, .reflist, [lang="sa-Latn"], .iast, .verse-iast, .tp-iast, .tc-iast, .seg [lang="en"], script, style').forEach((el) => el.remove());
-    const words = (main.textContent ?? '').match(/[A-Za-z][A-Za-z’'-]{2,}/g) ?? [];
+    // Web addresses (an edition a verse number was checked in, such as holy-bhagavad-gita.org) stay as written.
+    const text = (main.textContent ?? '').replace(/\b[\w-]+(?:\.[\w-]+)*\.(?:org|com|net|edu|in)\b/g, ' ');
+    const words = text.match(/[A-Za-z][A-Za-z’'-]{2,}/g) ?? [];
     return [...new Set(words.filter((w) => !/^(Svastha|English|Asha|doi|https?|www)$/i.test(w) && !kept.includes(w)))];
   }, KEPT);
 }
@@ -95,7 +97,9 @@ test('the translated modules and the everyday pages read in Hindi at 375 px: not
     await expect(page.locator('html'), url).toHaveAttribute('lang', 'hi');
     problems.push(...(await pageProblems(page)).map((p) => `${url}: ${p}`));
     const text = await page.locator('main').innerText();
-    if (text.includes(HI.pages.errorTitle) || text.includes(HI.pages.notFoundTitle)) problems.push(`${url}: error page`);
+    // The heading, not the whole page: a lesson's story may say "something has gone wrong" too.
+    const headings = await page.locator('main h1').allInnerTexts();
+    if (headings.some((h) => h === HI.pages.errorTitle || h === HI.pages.notFoundTitle)) problems.push(`${url}: error page`);
     if (!/[ऀ-ॿ]/.test(text)) problems.push(`${url}: no Hindi on the page`);
     if (strict.includes(url)) {
       const english = await leftoverEnglish(page);

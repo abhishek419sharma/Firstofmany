@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Before Android 12, and behind the web page while it starts: the cream page with the logo in the middle. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/svastha_paper" />
+    <item android:gravity="center" android:width="96dp" android:height="96dp" android:drawable="@drawable/splash_logo" />
+</layer-list>

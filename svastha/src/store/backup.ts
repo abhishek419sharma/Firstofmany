@@ -9,6 +9,7 @@ import { pickProfile, useProfile } from './profile';
 import { pickProgress, useProgress } from './progress';
 import { pickSettings, useSettings } from './settings';
 import type { BackupFile } from './backup-schema';
+import { saveFile } from '@/app/native';
 
 export const SCHEMA_VERSION = 1;
 
@@ -27,16 +28,9 @@ export function snapshot(): BackupFile {
   } as BackupFile;
 }
 
-export function downloadBackup(today: string) {
+export function downloadBackup(today: string): Promise<void> {
   const blob = new Blob([JSON.stringify(snapshot(), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `svastha-backup-${today}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return saveFile(blob, `svastha-backup-${today}.json`);
 }
 
 export type ImportCheck =

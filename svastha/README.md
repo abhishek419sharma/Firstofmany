@@ -53,6 +53,21 @@ Hosted as its own website, Svastha installs like an app and works offline: it op
 
 To host it in a folder, build with its address as the base, for example `SVASTHA_BASE=/Firstofmany/ayurveda/ npm run build`, and copy `dist/` there. The claude.ai preview cannot be installed: its frame keeps no service worker.
 
+## Android app (APK)
+
+`release/Svastha-<version>.apk` is the whole course packed into an Android app (Android 8 or newer): every lesson, the Hindi and the fonts are inside it, so it needs no website and no connection. To install it, open the file on the phone and allow installing from this source when Android asks. A newer APK installs over an older one and keeps your progress; uninstalling the app erases it, so export your data first (Me → Your data).
+
+In the app, *Export my data* and *Download as PNG* open Android's share sheet (save to Files or Drive, or send it), and *Print* opens Android's print service, which can also save a PDF. Location for sunrise times asks for Android's permission the first time.
+
+To build it you need JDK 21, the Android SDK (platform 37, with `ANDROID_HOME` set) and Node 24 for the Capacitor command:
+
+```sh
+npm run build:android   # web build for the app → cap sync → signed APK in release/
+node scripts/android-icons.mjs   # only after changing the logo: redraws the launcher icons and splash logo
+```
+
+The APK is signed with `android/app/svastha-sideload.jks`, kept in the repository on purpose so that every build can update the last one. It is not a secret and is only for installing by hand; publishing on Google Play would need a private upload key. Raise `versionCode` in `android/app/build.gradle` for each APK you hand out.
+
 ## In Hindi
 
 A switch in the top bar (हिंदी / English), and a Language setting on the Me page, change the whole app to Hindi and back; the choice is remembered. The interface, the course outline (every level, module and lesson title and summary), the About, Disclaimer and Sources pages, every safety note, the badges, the practice list, the seasons, the Me page, the practice tools and all 19 modules (lessons 1.1–19.4, with their cheat sheets, diagrams, interactives, quizzes and glossary terms, the quick dosha quiz, the full Prakriti and Vikriti assessment, the notes and dish names of the food database, the herb database, the plan generator, the final exam and the certificate) are in Hindi. Reference titles stay in English, as published. A module added later and not yet translated would say so and show in English, marked as English for screen readers. Sanskrit terms show in Devanagari; Hindi body text is set in Noto Sans Devanagari. Hindi files load only for readers who switch to Hindi. The style guide and word list every translation follows are in `docs/06-hindi-style.md`; how it works is in `docs/04-architecture.md` § 14. A fluent Hindi reader should review the translations, the safety notes first.

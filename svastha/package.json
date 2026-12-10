@@ -15,9 +15,14 @@
     "build:fast": "vite build && node scripts/spa-fallback.mjs && node scripts/service-worker.mjs && node scripts/check-bundle.mjs",
     "preview": "vite preview --port 4173",
     "e2e": "playwright test",
-    "build:preview": "VITE_TARGET=preview SVASTHA_BASE=./ vite build --outDir dist-preview && node scripts/check-bundle.mjs dist-preview"
+    "build:preview": "VITE_TARGET=preview SVASTHA_BASE=./ vite build --outDir dist-preview && node scripts/check-bundle.mjs dist-preview",
+    "build:android": "VITE_TARGET=android vite build --outDir dist-android && node scripts/check-bundle.mjs dist-android && cap sync android && cd android && ./gradlew --quiet assembleRelease && cd .. && node scripts/copy-apk.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
     "@fontsource-variable/noto-sans-devanagari": "5.3.2",
     "@fontsource-variable/noto-serif-devanagari": "5.3.0",
     "@fontsource-variable/source-sans-3": "5.3.1",
@@ -35,6 +40,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@capacitor/cli": "^9.1.1",
     "@playwright/test": "1.63.0",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",

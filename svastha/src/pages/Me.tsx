@@ -4,7 +4,7 @@
  */
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { PREVIEW } from '@/app/target';
+import { NATIVE, PREVIEW } from '@/app/target';
 import { install, isIos, useInstall } from '@/app/install';
 import { useTranslation } from 'react-i18next';
 import { BADGES } from '@/content/badges';
@@ -46,7 +46,7 @@ export default function Me() {
     <div className="page page-narrow me">
       <PageHead title={t('me.title')} />
       <nav className="me-toc" aria-label={t('me.sections')}>
-        {(['constitution', 'badges', 'habits', 'settings', 'place', 'day', 'data', ...(PREVIEW ? [] : ['app' as const]), 'more'] as const).map((s) => (
+        {(['constitution', 'badges', 'habits', 'settings', 'place', 'day', 'data', ...(PREVIEW || NATIVE ? [] : ['app' as const]), 'more'] as const).map((s) => (
           <a key={s} href={`#${s}`} className="chip">{t(`me.toc.${s}`)}</a>
         ))}
       </nav>
@@ -63,7 +63,7 @@ export default function Me() {
         <Suspense fallback={null}><RoutineSummary /></Suspense>
       </Section>
       <DataSection />
-      {!PREVIEW && <AppSection />}
+      {!PREVIEW && !NATIVE && <AppSection />}
       <MoreSection />
     </div>
   );
@@ -284,7 +284,7 @@ function DataSection() {
       {PREVIEW && <p className="hint">{t('me.previewExport')}</p>}
       <div className="btn-row">
         {!PREVIEW && (
-          <button type="button" className="btn btn-primary" onClick={() => downloadBackup(today)}>
+          <button type="button" className="btn btn-primary" onClick={() => void downloadBackup(today)}>
             <Icon name="download" /> {t('me.export')}
           </button>
         )}

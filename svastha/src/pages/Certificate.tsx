@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { CERT_TEXT, EXAM_TITLE } from '@/content/visuals/m19';
 import { PREVIEW } from '@/app/target';
+import { printPage } from '@/app/native';
 import { useL, useTitle } from '@/app/hooks';
 import { lessonUrl } from '@/app/urls';
 import { CertificateArt } from '@/interactives/m19/CertificateArt';
@@ -30,7 +31,7 @@ export default function CertificatePage() {
               <p className="hint">{t('sheet.previewPrint')}</p>
             ) : (
               <>
-                <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+                <button type="button" className="btn btn-primary" onClick={() => void printPage()}>
                   <Icon name="print" /> {l(CERT_TEXT.pdf)}
                 </button>
                 <p className="hint">{l(CERT_TEXT.printHint)}</p>

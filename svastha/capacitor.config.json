@@ -1,0 +1,11 @@
+{
+  "appId": "app.svastha.ayurveda",
+  "appName": "Svastha",
+  "webDir": "dist-android",
+  "backgroundColor": "#FAF6EE",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

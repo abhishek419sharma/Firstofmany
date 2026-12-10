@@ -15,6 +15,7 @@ import { useProfile } from '@/store/profile';
 import { useProgress } from '@/store/progress';
 import { Icon } from '@/ui/Icon';
 import { CertificateArt, certificatePng } from './CertificateArt';
+import { saveFile } from '@/app/native';
 
 export const MAX_CERT_NAME = 60;
 
@@ -54,14 +55,7 @@ export default function Certificate() {
     if (!svg.current) return;
     setPng('making');
     try {
-      const blob = await certificatePng(svg.current);
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'svastha-certificate.png';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      await saveFile(await certificatePng(svg.current), 'svastha-certificate.png');
       setPng('idle');
     } catch {
       setPng('failed');

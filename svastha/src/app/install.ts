@@ -6,7 +6,7 @@
  * in development, and not in the claude.ai preview, whose frame cannot keep one.
  */
 import { create } from 'zustand';
-import { PREVIEW } from './target';
+import { NATIVE, PREVIEW } from './target';
 
 /** The event Chrome, Edge and Samsung Internet fire when the page could be installed. Not in the DOM typings. */
 interface InstallPromptEvent extends Event {
@@ -45,7 +45,7 @@ export async function install(): Promise<boolean> {
 
 /** Called once at start-up. */
 export function setupInstall() {
-  if (PREVIEW || typeof window === 'undefined') return;
+  if (PREVIEW || NATIVE || typeof window === 'undefined') return;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault(); // keep it for the button on the Me page rather than the browser's own bar
     useInstall.setState({ prompt: e as InstallPromptEvent });

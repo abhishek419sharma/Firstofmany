@@ -2,6 +2,7 @@
 import { lazy, Suspense } from 'react';
 import { Link, useParams } from 'react-router';
 import { PREVIEW } from '@/app/target';
+import { printPage } from '@/app/native';
 import { useTranslation } from 'react-i18next';
 import { MODULE_BY_ID } from '@/content/course';
 import { useL, useModuleContent, useTitle } from '@/app/hooks';
@@ -66,7 +67,7 @@ export default function CheatSheet() {
           <p className="hint">{t('sheet.previewPrint')}</p>
         ) : (
           <>
-            <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+            <button type="button" className="btn btn-primary" onClick={() => void printPage()}>
               <Icon name="print" /> {t('sheet.print')}
             </button>
             <p className="hint">{t('sheet.printHint')}</p>

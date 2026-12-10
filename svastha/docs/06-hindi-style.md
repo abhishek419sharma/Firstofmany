@@ -177,6 +177,14 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | tongue scraping; oil pulling; nasal drops; self-massage | जीभ साफ़ करना; तेल का कुल्ला; नाक में बूँदें; तेल मालिश / अभ्यंग |
 | brahma muhurta (in running text) | ब्रह्म मुहूर्त (the glossary heading keeps the classical ब्राह्म मुहूर्त) |
 | wind-down; practice (in the routine) | शांत होने का समय; नित्यकर्म |
+| the six seasons (beside or for the Sanskrit) | शिशिर, वसंत, ग्रीष्म, वर्षा, शरद, हेमंत; ऋतु, ऋतुएँ; ऋतुसंधि (in running text), ऋतु-संधि in the activity's name |
+| the half-years of taking and giving back | आदान काल, विसर्ग काल (लेने / लौटाने का समय when explained) |
+| build-up, flare, settling (of a dosha) | संचय, प्रकोप, प्रशम in diagrams; जमा होना, भड़कना, शांत होना in sentences |
+| moonlit water (hamsodaka); dry powder rub (udvartana) | चाँदनी में रखा पानी; उबटन |
+| sattva, rajas, tamas; sattvic, rajasic, tamasic | सत्त्व, रजस्, तमस्; सात्त्विक, राजसिक, तामसिक |
+| strength of mind, graded superior, medium, inferior | सत्त्व बल (मन का बल in plain wording); उत्तम, मध्यम, हीन |
+| modern / traditional / classical teaching | आधुनिक / पारंपरिक / शास्त्रीय मत |
+| rung (of the practice ladder); bowl (Three Bowls) | पायदान; कटोरा |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

@@ -100,7 +100,7 @@ html[data-theme="dark"] {
   html[lang="hi"] :is(h1, h2, h3, h4) { line-height: 1.4; }
   html[lang="hi"] * { letter-spacing: 0 !important; }
   html[lang="hi"] em { font-style: normal; font-weight: 600; }
-  html[lang="hi"] svg text { font-style: normal !important; }
+  html[lang="hi"] svg :is(text, tspan) { font-style: normal !important; }
   html[lang="hi"] :is(p, li, td, th, dd, dt, figcaption, blockquote) .deva { font-size: 1em; line-height: inherit; }
 }
 

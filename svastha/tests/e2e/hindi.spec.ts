@@ -76,7 +76,8 @@ test('the switch puts the whole app into Hindi and back, and remembers the choic
 });
 
 test('the translated modules and the everyday pages read in Hindi at 375 px: nothing left in English, no errors, no sideways scroll', async ({ page, context }) => {
-  test.setTimeout(600_000);
+  // Every lesson page of every translated module: about a minute and a quarter a module at 375 px.
+  test.setTimeout(120_000 + TRANSLATED.length * 75_000);
   await seed(context, { profile: { name: 'Asha' }, settings: { locale: 'hi', skipAhead: true } });
   const errors = watchErrors(page);
   const strict = [

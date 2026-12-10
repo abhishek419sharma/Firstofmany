@@ -24,7 +24,7 @@ Versions are the current releases as of December 2026 and will be pinned in `pac
 | @dnd-kit | 6.3 | Drag and drop with keyboard and screen-reader support (Thali Builder, Element Combiner, sorting games) |
 | MiniSearch | 7.2 | Site-wide search, indexed in the browser on the first search |
 | Fontsource | 5.3 | Self-hosted Literata, Source Sans 3 and Noto Serif Devanagari |
-| vite-plugin-pwa | 2.0 | Service worker: works offline after the first visit |
+| Own service worker | — | `scripts/service-worker.mjs` writes `dist/sw.js` from `scripts/sw-template.js` after each build: the whole course works offline after the first visit, and the app can be installed |
 | i18next | 27.2 | Interface strings with plurals, in English and Hindi |
 | Vitest | 5.1 | Unit, engine and content tests |
 | Playwright + @axe-core/playwright | 1.65, 4.14 | End-to-end, mobile-width, print and accessibility tests |
@@ -42,7 +42,7 @@ svastha/
   index.html             inline theme script (no flash of the wrong theme), font preloads
   package.json  tsconfig.json  vite.config.ts  playwright.config.ts
   public/                favicon.svg, manifest, robots.txt
-  scripts/               check-fonts.mjs · spa-fallback.mjs · gen-course-outline.mjs  (the content check runs as vitest tests in src/content/)
+  scripts/               check-fonts.mjs · spa-fallback.mjs · service-worker.mjs + sw-template.js · gen-course-outline.mjs  (the content check runs as vitest tests in src/content/)
   src/
     main.tsx  App.tsx  routes.tsx
     app/                 shell: layout, navigation, theme, folio navigator, error boundary, toasts
@@ -434,4 +434,6 @@ and the course text at once; the choice is saved with the other settings (`local
 - `npm run build` runs the type check, the unit and content tests and the font check, then `vite build`, producing a static `dist/` folder. `npm run e2e` then runs the Playwright suite against it.
 - Any static host works: GitHub Pages (from this repository with a GitHub Actions workflow), Netlify, Cloudflare Pages or Vercel. The base path is configurable for hosting in a subfolder.
 - Deep links work on every host: the build copies `index.html` to `404.html` for GitHub Pages, and a rewrite rule is included for the others.
-- The service worker precaches the app shell and caches each module when it is first opened. When a new version is deployed, a small "Update available" prompt appears, so learners are never stuck on stale content.
+- **Installing as an app.** `public/manifest.webmanifest` (name, `standalone` display, cream background, icons in `public/icons/` including a maskable one and an Apple touch icon) and the service worker make the site installable: Chrome, Edge and Samsung Internet offer Install, Safari on iPhone and iPad offers Add to Home Screen. `src/app/install.ts` keeps the browser's install prompt for the "Install the app" section of the Me page, which shows a button where the browser offers one and the steps where it does not (iPhone and iPad), and says so once the app is installed. The section is hidden in the claude.ai preview.
+- **The service worker** (`dist/sw.js`, registered by `src/app/install.ts` in production builds only, never in the preview). On install it saves every file the app can load (about 9 MB: the course, its Hindi, the fonts in WOFF2), so every lesson opens offline once the first visit has finished loading. Pages come from the network when online, so a new version shows on the next visit, and from the saved copy when offline (any address of the app, since they are all the same page); hashed files come from the saved copy first. Its version is a hash of the files and of the worker's code, so each build replaces it; the previous version's files are kept one update longer, for a tab still open on it. Cache lookups ignore `Vary`, which some servers add. Playwright blocks service workers except in `tests/e2e/offline.spec.ts`, which checks the manifest and its icons, then opens a lesson and the glossary with the network off.
+- **Hosting in a folder:** `SVASTHA_BASE=/Firstofmany/ayurveda/ npm run build` builds for that address; the manifest, icons and worker use relative addresses, so they follow the base. On GitHub Pages a folder's own `404.html` is not used (only the site's top-level one is), so a deep link opened before the first visit falls on the site's 404 page; once the worker is installed, every address of the app opens, online or offline.

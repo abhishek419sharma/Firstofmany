@@ -43,6 +43,16 @@ Phase 11 also adds Module 19, *Your Personal Ayurveda Plan* (lessons 19.1–19.4
 
 The final quality pass checks the whole course at 375 px wide, in light and in dark: every page of every lesson, every module page, cheat sheet, practice tool, glossary entry and search, for console errors, sideways scrolling, raw markup and anything left unfinished (an "in preparation" note, a placeholder, a missing page); then it follows every link on those pages to see that each opens a real page. axe checks 411 pages against WCAG 2.1 AA in both themes, every interactive is played through, the cheat sheets and the certificate are printed to PDF and their pages counted, and the build fails if the code needed at start-up goes over its 620 kB budget. The content checks (no placeholders, no claim words without a reviewed exemption, verse numbers only with a checked edition, every term and reference resolving, a diagram, an interactive and a five-question quiz in every lesson) pass on all 83 lessons.
 
+## Install it as an app
+
+Hosted as its own website, Svastha installs like an app and works offline: it opens from the home screen in its own window, and once the first visit has finished loading, every lesson opens without a connection.
+
+- **Android (Chrome, Edge, Samsung Internet):** open the site, then the browser menu → *Install app* (or *Add to Home screen*). The Me page has an *Install Svastha* button where the browser offers one.
+- **iPhone and iPad:** open the site in Safari, tap *Share*, then *Add to Home Screen*.
+- **Computer (Chrome or Edge):** the install icon at the right of the address bar, or the menu → *Install Svastha*.
+
+To host it in a folder, build with its address as the base, for example `SVASTHA_BASE=/Firstofmany/ayurveda/ npm run build`, and copy `dist/` there. The claude.ai preview cannot be installed: its frame keeps no service worker.
+
 ## In Hindi
 
 A switch in the top bar (हिंदी / English), and a Language setting on the Me page, change the whole app to Hindi and back; the choice is remembered. The interface, the course outline (every level, module and lesson title and summary), the About, Disclaimer and Sources pages, every safety note, the badges, the practice list, the seasons, the Me page, the practice tools and all 19 modules (lessons 1.1–19.4, with their cheat sheets, diagrams, interactives, quizzes and glossary terms, the quick dosha quiz, the full Prakriti and Vikriti assessment, the notes and dish names of the food database, the herb database, the plan generator, the final exam and the certificate) are in Hindi. Reference titles stay in English, as published. A module added later and not yet translated would say so and show in English, marked as English for screen readers. Sanskrit terms show in Devanagari; Hindi body text is set in Noto Sans Devanagari. Hindi files load only for readers who switch to Hindi. The style guide and word list every translation follows are in `docs/06-hindi-style.md`; how it works is in `docs/04-architecture.md` § 14. A fluent Hindi reader should review the translations, the safety notes first.
@@ -111,7 +121,7 @@ Answered after Phase 1 ("go with your defaults"):
 3. Any quiz score unlocks the next lesson; 4 out of 5 marks it mastered.
 4. Sunrise comes from a city list, or from the device location only when the learner asks; 6:00 if neither.
 5. The name stays "Svastha — Learn Ayurveda, Step by Step".
-6. No hosting yet. The build is a static folder that any host can serve.
+6. The build is a static folder that any host can serve, and it installs as an app with offline use (see *Install it as an app*).
 
 ---
 

@@ -5,6 +5,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { PREVIEW } from '@/app/target';
+import { install, isIos, useInstall } from '@/app/install';
 import { useTranslation } from 'react-i18next';
 import { BADGES } from '@/content/badges';
 import { liveStreak } from '@/engine/badges';
@@ -45,7 +46,7 @@ export default function Me() {
     <div className="page page-narrow me">
       <PageHead title={t('me.title')} />
       <nav className="me-toc" aria-label={t('me.sections')}>
-        {(['constitution', 'badges', 'habits', 'settings', 'place', 'day', 'data', 'more'] as const).map((s) => (
+        {(['constitution', 'badges', 'habits', 'settings', 'place', 'day', 'data', ...(PREVIEW ? [] : ['app' as const]), 'more'] as const).map((s) => (
           <a key={s} href={`#${s}`} className="chip">{t(`me.toc.${s}`)}</a>
         ))}
       </nav>
@@ -62,6 +63,7 @@ export default function Me() {
         <Suspense fallback={null}><RoutineSummary /></Suspense>
       </Section>
       <DataSection />
+      {!PREVIEW && <AppSection />}
       <MoreSection />
     </div>
   );
@@ -351,6 +353,30 @@ function DataSection() {
       >
         <p>{t('me.resetText')}</p>
       </Dialog>
+    </Section>
+  );
+}
+
+/** Install as an app: the browser's own prompt where there is one, the steps where there is not. */
+function AppSection() {
+  const { t } = useTranslation();
+  const { prompt, installed } = useInstall();
+  return (
+    <Section id="app" title={t('me.app.title')}>
+      {installed ? (
+        <p>{t('me.app.installed')}</p>
+      ) : (
+        <>
+          <p>{t('me.app.lede')}</p>
+          {prompt ? (
+            <button type="button" className="btn btn-primary" onClick={() => void install()}>
+              <Icon name="leaf" /> {t('me.app.button')}
+            </button>
+          ) : (
+            <p className="hint">{t(isIos() ? 'me.app.ios' : 'me.app.other')}</p>
+          )}
+        </>
+      )}
     </Section>
   );
 }

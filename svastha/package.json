@@ -11,8 +11,8 @@
     "content:check": "vitest run src/content",
     "fonts:check": "node scripts/check-fonts.mjs",
     "check": "npm run typecheck && npm run test && npm run fonts:check",
-    "build": "npm run check && vite build && node scripts/spa-fallback.mjs && node scripts/check-bundle.mjs",
-    "build:fast": "vite build && node scripts/spa-fallback.mjs && node scripts/check-bundle.mjs",
+    "build": "npm run check && vite build && node scripts/spa-fallback.mjs && node scripts/service-worker.mjs && node scripts/check-bundle.mjs",
+    "build:fast": "vite build && node scripts/spa-fallback.mjs && node scripts/service-worker.mjs && node scripts/check-bundle.mjs",
     "preview": "vite preview --port 4173",
     "e2e": "playwright test",
     "build:preview": "VITE_TARGET=preview SVASTHA_BASE=./ vite build --outDir dist-preview && node scripts/check-bundle.mjs dist-preview"

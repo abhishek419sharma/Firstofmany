@@ -484,6 +484,14 @@
     "resetConfirm": "Erase",
     "resetDone": "All data erased.",
     "redoOnboarding": "Go through setup again",
+    "app": {
+      "title": "Install the app",
+      "lede": "Install Svastha on this phone or computer. It opens from your home screen or app list in its own window, like any other app, and once it has loaded, every lesson works without a connection.",
+      "button": "Install Svastha",
+      "installed": "Svastha is installed on this device. Open it from your home screen or app list; every lesson works without a connection.",
+      "ios": "On iPhone or iPad, open this page in Safari, tap the Share button, then Add to Home Screen.",
+      "other": "In your browser’s menu, choose Install app or Add to Home screen. On iPhone or iPad, use Safari: tap Share, then Add to Home Screen."
+    },
     "more": "More",
     "streakBest_one": "Best streak: {{count}} day",
     "streakBest_other": "Best streak: {{count}} days",
@@ -499,6 +507,7 @@
       "place": "Place",
       "day": "Your day",
       "data": "Your data",
+      "app": "App",
       "more": "More"
     },
     "previewExport": "Export is switched off in this claude.ai preview. It works when the course is hosted as its own website. Import still works."

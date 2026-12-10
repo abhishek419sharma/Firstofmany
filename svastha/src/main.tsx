@@ -11,6 +11,7 @@ import './i18n';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { setupInstall } from './app/install';
 import { prefetchLibrary } from './app/library';
 import { setLanguage } from './i18n/hindi';
 import { useSettings } from './store/settings';
@@ -23,6 +24,8 @@ const fontFace = (family: string, url: string) =>
 const face = document.createElement('style');
 face.textContent = fontFace('Svastha Devanagari', devanagariFont) + fontFace('Svastha Devanagari Sans', devanagariSans);
 document.head.appendChild(face);
+
+setupInstall();
 
 const root = createRoot(document.getElementById('root')!);
 // A reader who chose Hindi sees it from the first paint. If it cannot load (offline on a first visit), English.

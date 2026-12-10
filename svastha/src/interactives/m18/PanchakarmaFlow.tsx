@@ -6,6 +6,7 @@
 import { useId, useRef, useState } from 'react';
 import { FLOW_STEPS, FLOW_TEXT, PHASES, THERAPIES, type TherapyId } from '@/content/visuals/m18';
 import { useL } from '@/app/hooks';
+import { SaPart } from '@/ui/SaName';
 import { Icon } from '@/ui/Icon';
 
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(vars[k] ?? ''));
@@ -43,7 +44,7 @@ export default function PanchakarmaFlow() {
 
       <section className={`ix-panel flow-card flow-phase-${step.phase}`} aria-labelledby={headId}>
         <p className="label flow-phase">
-          {l(phase.name)} · <i lang="sa-Latn" className="iast">{phase.iast}</i>
+          {l(phase.name)}<SaPart x={phase} beside={l(phase.name)} />
         </p>
         <h3 className="ix-panel-title" id={headId} ref={heading} tabIndex={-1}>
           {l(step.name)}
@@ -75,8 +76,7 @@ export default function PanchakarmaFlow() {
             </div>
             <div className="flow-therapy" aria-live="polite">
               <p className="flow-therapy-name">
-                <strong>{l(t.name)}</strong>, <i lang="sa-Latn" className="iast">{t.iast}</i>{' '}
-                <span lang="sa" className="deva">{t.deva}</span>
+                <strong>{l(t.name)}</strong><SaPart x={t} beside={l(t.name)} sep=", " />
               </p>
               <dl className="flow-facts">
                 <dt>{l(FLOW_TEXT.chiefly)}</dt>

@@ -10,6 +10,7 @@ import { LESSON_OUTLINE, LEVELS, moduleOf } from '@/content/course';
 import { splitTakeaway } from '@/content/flashcards';
 import { MAP_LINKS, MAP_NODES, MAP_TEXT, type MapNodeId } from '@/content/visuals/m19';
 import { useL, useModuleContent, useReducedMotion } from '@/app/hooks';
+import { SaPart } from '@/ui/SaName';
 import { lessonUrl } from '@/app/urls';
 import { useProgress } from '@/store/progress';
 import { Icon } from '@/ui/Icon';
@@ -152,7 +153,7 @@ export default function ConceptMap() {
           <p className="label">{fill(l(MAP_TEXT.step), { i: i + 1, n: MAP_NODES.length })} · {levelName(node.level)}</p>
           <h2 className="map-name" aria-live="polite">
             {l(node.name)}
-            {node.iast && <> <span className="iast" lang="sa-Latn">{node.iast}</span></>}
+            <SaPart x={node} beside={l(node.name)} sep=" " />
           </h2>
           <p>{l(node.what)}</p>
           {complete(node) && <p className="map-done"><Icon name="check" /> {l(MAP_TEXT.complete)}</p>}

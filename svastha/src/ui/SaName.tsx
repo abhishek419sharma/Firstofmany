@@ -24,3 +24,9 @@ export function useHasSaName() {
   const { sa } = useSanskrit();
   return (x: { iast?: string; deva?: string }, beside: string) => !!sa(x, beside);
 }
+
+/** A separator and then SaName, or nothing at all when there is no Sanskrit to show (`sep` defaults to " · "). */
+export function SaPart({ x, beside, sep = ' · ' }: { x: { iast?: string; deva?: string }; beside: string; sep?: string }) {
+  const has = useHasSaName();
+  return has(x, beside) ? <>{sep}<SaName iast={x.iast} deva={x.deva} beside={beside} /></> : null;
+}

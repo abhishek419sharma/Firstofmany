@@ -4,7 +4,7 @@
  * rasayana wheel, with ojas at its hub. Every label comes from content (visuals/m18).
  */
 import { BOWL_DIAGRAM, PHASES, PHASES_DIAGRAM, SPOKES, SPOKES_DIAGRAM, TWO_PATHS } from '@/content/visuals/m18';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import type { DiagramProps } from './registry';
 import { INK, head, iast, label, note, wrap } from './kit';
 
@@ -26,12 +26,13 @@ const arrowDown = (x: number, y0: number, y1: number) => `M${x} ${y0}V${y1}M${x 
 // ── 18.1 Two ways to restore balance ──────────────────────────────────
 export function TwoPaths({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const T = TWO_PATHS;
   const node = (x: number, y: number, w: number, n: typeof T.nourishing, fill: string) => (
     <g>
       <rect x={x} y={y} width={w} height="54" rx="10" fill={fill} stroke="var(--line-strong)" strokeWidth="1.2" />
       <text x={x + w / 2} y={y + 18} textAnchor="middle" style={{ ...label, fontSize: 12.5 }}>{l(n.name)}</text>
-      <text x={x + w / 2} y={y + 32} textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontSize: 11.5 }}>{n.iast}</text>
+      <text x={x + w / 2} y={y + 32} textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 11.5 }}>{sa(n, l(n.name))}</text>
       <text x={x + w / 2} y={y + 46} textAnchor="middle" style={{ ...note, fontSize: 10.5 }}>{l(n.text)}</text>
     </g>
   );
@@ -45,7 +46,7 @@ export function TwoPaths({ alt }: DiagramProps) {
     <g>
       <rect x={x} y={TOP} width={COL} height={bottom - TOP} rx="12" fill={tint} stroke="var(--line-strong)" strokeWidth="1.2" />
       <text x={x + 14} y={TOP + 22} style={{ ...label, fontSize: 13 }}>{l(n.name)}</text>
-      <text x={x + 14} y={TOP + 38} lang="sa-Latn" style={{ ...iast, fontSize: 12 }}>{n.iast}</text>
+      <text x={x + 14} y={TOP + 38} lang={lang} style={{ ...iast, fontSize: 12 }}>{sa(n, l(n.name))}</text>
       <text x={x + 14} y={TOP + 54} style={{ ...note, fontSize: 11 }}>{l(n.text)}</text>
       <path d={`M${x + 12} ${TOP + 62}H${x + COL - 12}`} stroke="var(--line-strong)" strokeWidth="1" />
       {items.map((it, k) => (
@@ -78,13 +79,16 @@ export function TwoPaths({ alt }: DiagramProps) {
 // ── 18.2 The three phases of panchakarma ──────────────────────────────
 export function PanchakarmaPhases({ alt }: DiagramProps) {
   const l = useL();
+  const { hi, sa, lang } = useSanskrit();
+  // In Hindi the closing step usually already names rasayana (रसायन), so the Sanskrit is not repeated after it.
+  const rasayana = hi && l(PHASES_DIAGRAM.then).includes(sa(PHASES_DIAGRAM.rasayana)) ? '' : sa(PHASES_DIAGRAM.rasayana);
   const D = PHASES_DIAGRAM;
   const [pre, main, post] = PHASES;
   const panel = (y: number, h: number, p: typeof pre, fill: string, side?: string) => (
     <g>
       <rect x="8" y={y} width="344" height={h} rx="12" fill={fill} stroke="var(--line-strong)" strokeWidth="1.2" />
       <text x="22" y={y + 21} style={{ ...label, fontSize: 13 }}>{l(p!.name)}</text>
-      <text x="22" y={y + 36} lang="sa-Latn" style={{ ...iast, fontSize: 11.5 }}>{p!.iast}</text>
+      <text x="22" y={y + 36} lang={lang} style={{ ...iast, fontSize: 11.5 }}>{sa(p!, l(p!.name))}</text>
       {side && <text x="338" y={y + 21} textAnchor="end" style={{ ...note, fontSize: 10.5 }}>{side}</text>}
     </g>
   );
@@ -140,7 +144,7 @@ export function PanchakarmaPhases({ alt }: DiagramProps) {
       <path d={arrowDown(180, y3 + h3 + 2, y4 - 2)} fill="none" stroke={INK} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       <rect x="90" y={y4} width="180" height="30" rx="15" fill="var(--turmeric-tint)" stroke={INK} strokeWidth="1.3" />
       <text x="180" y={y4 + 19} textAnchor="middle" style={{ ...label, fontSize: 12 }}>
-        {l(D.then)} <tspan lang="sa-Latn" style={{ ...iast, fontSize: 11.5 }}>({D.rasayana.iast})</tspan>
+        {l(D.then)}{rasayana && <tspan lang={lang} style={{ ...iast, fontSize: 11.5 }}> ({rasayana})</tspan>}
       </text>
     </svg>
   );

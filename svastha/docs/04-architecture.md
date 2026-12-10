@@ -396,7 +396,7 @@ and the course text at once; the choice is saved with the other settings (`local
   library, the Sources notes with that page. Switching waits for the files, so the page changes language in one
   step; offline, it stays in English and says why.
 - **Honest about what is missing.** In Hindi, a lesson, module page, cheat sheet or tool from a module not yet
-  translated shows a note that it is in English, and the course map lists what is in Hindi so far. Rich text
+  translated shows a note that it is in English, and until every module is in Hindi the course map lists what is so far. Rich text
   that fell back to English, and reference entries (whose titles stay English), are marked `lang="en"`, so screen
   readers use an English voice for them; `<html lang>` follows the language.
 - **Sanskrit in Hindi** is written in Devanagari: glossary terms show their Devanagari form instead of IAST, and

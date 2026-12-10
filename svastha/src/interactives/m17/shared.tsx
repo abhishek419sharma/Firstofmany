@@ -33,9 +33,15 @@ export function usePotency() {
     l(h.virya === 'heating' ? (h.strong ? EXPLORER_TEXT.stronglyHeating : EXPLORER_TEXT.heating) : h.strong ? EXPLORER_TEXT.stronglyCooling : EXPLORER_TEXT.cooling);
 }
 
+/** "Also labelled Emblica officinalis": the botanical names themselves marked as Latin. */
+function LatinOld({ names }: { names: string[] }) {
+  const l = useL();
+  const [before, after = ''] = l(CARD_TEXT.latinOld).split('{{names}}');
+  return <>{before}<i lang="la">{names.join(', ')}</i>{after}</>;
+}
+
 /** The herb's other names: Sanskrit (with its script), Hindi, and the botanical name in italics. */
 export function HerbNames({ herb }: { herb: Herb }) {
-  const l = useL();
   const { hi, sa } = useSanskrit();
   const n = herb.names;
   // In Hindi the card's title is already the Hindi name, so only the Sanskrit shows here, and only if it differs.
@@ -56,8 +62,8 @@ export function HerbNames({ herb }: { herb: Herb }) {
       <br />
         </>
       )}
-      <i lang="la">{n.latin}</i> <span className="muted">({n.family})</span>
-      {n.latinOld && n.latinOld.length > 0 && <span className="muted"> · {fill(l(CARD_TEXT.latinOld), { names: n.latinOld.join(', ') })}</span>}
+      <i lang="la">{n.latin}</i> <span className="muted">(<span lang="la">{n.family}</span>)</span>
+      {n.latinOld && n.latinOld.length > 0 && <span className="muted"> · <LatinOld names={n.latinOld} /></span>}
     </p>
   );
 }

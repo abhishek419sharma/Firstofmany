@@ -37,17 +37,17 @@ async function folios(page: Page, lessons: string[]): Promise<string[]> {
 
 /**
  * English words still in the page's main text: Latin words of three letters or more, leaving out reference
- * entries (their titles stay English), IAST transliteration, the names of the two languages, the seeded learner's
+ * entries (their titles stay English), IAST transliteration, botanical Latin, the names of the two languages, the seeded learner's
  * name, and the Latin words that the Hindi translations themselves keep.
  */
 async function leftoverEnglish(page: Page): Promise<string[]> {
   return page.evaluate((kept) => {
     const main = (document.querySelector('main') ?? document.body).cloneNode(true) as HTMLElement;
-    main.querySelectorAll('.ref-text, .reflist, [lang="sa-Latn"], .iast, .verse-iast, .tp-iast, .tc-iast, .seg [lang="en"], script, style').forEach((el) => el.remove());
+    main.querySelectorAll('.ref-text, .reflist, [lang="sa-Latn"], .iast, .verse-iast, .tp-iast, .tc-iast, .seg [lang="en"], [lang="la"], .ref-text, script, style').forEach((el) => el.remove());
     // Web addresses (an edition a verse number was checked in, such as holy-bhagavad-gita.org) stay as written.
     const text = (main.textContent ?? '').replace(/\b[\w-]+(?:\.[\w-]+)*\.(?:org|com|net|edu|in)\b/g, ' ');
     const words = text.match(/[A-Za-z][A-Za-z’'-]{2,}/g) ?? [];
-    return [...new Set(words.filter((w) => !/^(Svastha|English|Asha|doi|https?|www)$/i.test(w) && !kept.includes(w)))];
+    return [...new Set(words.filter((w) => !/^(Svastha|English|Asha|SV-|doi|https?|www)$/i.test(w) && !kept.includes(w)))];
   }, KEPT);
 }
 
@@ -88,8 +88,11 @@ test('the translated modules and the everyday pages read in Hindi at 375 px: not
     ...PRACTICE_TOOLS.filter((x) => x.built && TRANSLATED.includes(x.module)).map((x) => `/practice/${x.id}`),
     ...(await folios(page, LESSONS)),
   ];
-  // Pages that also list text from modules not translated yet: checked for problems, not for English.
-  const mixed = ['/glossary', '/search?q=आयुर्वेद', '/search?q=dosha'];
+  // Pages that also list text from modules not translated yet: checked for problems, and for English only once
+  // every module is in Hindi.
+  const lists = ['/glossary', '/search?q=आयुर्वेद', '/search?q=dosha'];
+  if (UNTRANSLATED === undefined) strict.push(...lists);
+  const mixed = UNTRANSLATED === undefined ? [] : lists;
   const problems: string[] = [];
   for (const url of [...strict, ...mixed]) {
     await page.goto(url);
@@ -105,9 +108,60 @@ test('the translated modules and the everyday pages read in Hindi at 375 px: not
       const english = await leftoverEnglish(page);
       if (english.length) problems.push(`${url}: English left: ${english.slice(0, 12).join(' ')}`);
       if (await page.locator('.hindi-note').count()) {
-        if (url !== '/learn') problems.push(`${url}: says it is not in Hindi`);
+        if (url !== '/learn' || UNTRANSLATED === undefined) problems.push(`${url}: says it is not in Hindi`);
       }
     }
+  }
+  expect(problems).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('the final exam, its marked result and the certificate read in Hindi at 375 px', async ({ page, context }) => {
+  test.skip(UNTRANSLATED !== undefined, 'not every module is in Hindi yet');
+  test.setTimeout(300_000);
+  const M19 = hiFile('m19.json') as Record<string, string>;
+  await seed(context, { profile: { name: 'Asha' }, settings: { locale: 'hi', skipAhead: true } });
+  const errors = watchErrors(page);
+  const problems: string[] = [];
+  const check = async (where: string) => {
+    problems.push(...(await pageProblems(page)).map((p) => `${where}: ${p}`));
+    const english = await leftoverEnglish(page);
+    if (english.length) problems.push(`${where}: English left: ${english.slice(0, 12).join(' ')}`);
+  };
+  await page.goto(lessonPath('19.4', 'interactive'));
+  await page.getByRole('button', { name: M19['Start the exam'] }).click();
+  // Every one of the forty questions, drawn from all nineteen modules, then the result that explains each.
+  for (let i = 0; i < 40; i++) {
+    await expect(page.locator('.exam-top .label')).toContainText(`${i + 1}`);
+    await check(`exam question ${i + 1}`);
+    const selects = page.locator('.match select');
+    if (await selects.count()) {
+      for (const s of await selects.all()) await s.selectOption({ index: 1 });
+    } else if (!(await page.locator('.order-list').count())) {
+      await page.locator('.opts button.opt').first().click();
+    }
+    await page.getByRole('button', { name: M19[i === 39 ? 'Finish and see my result' : 'Next question'] }).click();
+  }
+  await expect(page.locator('.exam-verdict')).toBeFocused();
+  await check('exam result');
+  // Every lesson done and the certificate made: Today's closing card, the certificate on the lesson and on its own page.
+  await page.evaluate((done) => {
+    const raw = JSON.parse(localStorage.getItem('svastha:progress') ?? '{"state":{},"version":1}');
+    raw.state.lessons = Object.fromEntries(done.map((id) => [id, { status: 'completed', attempts: [], mastered: false }]));
+    const ids = Array.from({ length: 40 }, (_, i) => `q${i}`);
+    const pass = { at: '2026-12-10T07:00:00.000Z', questionIds: ids, answers: ids.map(() => '0'), score: 33, passed: true };
+    raw.state.exam = { ...raw.state.exam, attempts: [...(raw.state.exam?.attempts ?? []), pass] };
+    raw.state.certificate = { name: 'Asha', issuedAt: '2026-12-10T08:00:00.000Z', serial: 'SV-2026-482-1937' };
+    localStorage.setItem('svastha:progress', JSON.stringify(raw));
+  }, BUILT_LESSONS);
+  await page.goto('/');
+  await expect(page.locator('main a[href="/certificate"]')).toBeVisible();
+  await check('/ (course finished)');
+  for (const url of [lessonPath('19.4', 'interactive-2'), '/certificate']) {
+    await page.goto(url);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('main svg text').first()).toBeAttached();
+    await check(url);
   }
   expect(problems).toEqual([]);
   expect(errors).toEqual([]);

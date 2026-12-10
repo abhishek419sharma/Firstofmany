@@ -89,7 +89,7 @@
   "Making yourself vomit, strong laxatives, home enemas, salt-water flushes and days of drinking ghee can cause **dehydration**, **dangerously low salts such as potassium**, injury and fainting. Purifying treatment belongs only with a **qualified Ayurvedic doctor** who has examined you. If you feel unwell after a laxative or a “detox” product, stop it and see a doctor.": "जान-बूझकर उल्टी करना, तेज़ जुलाब, घर पर एनिमा, नमक का पानी पीकर पेट साफ़ करना और कई दिनों तक घी पीना, इन सबसे **शरीर में पानी की कमी**, **पोटैशियम जैसे लवणों का खतरनाक हद तक घट जाना**, चोट और बेहोशी हो सकती है। शोधन उपचार सिर्फ़ ऐसे **योग्य आयुर्वेदिक डॉक्टर** के हाथ में होना चाहिए जिसने आपकी जाँच की हो। अगर किसी जुलाब या “डिटॉक्स” उत्पाद के बाद आपकी तबीयत ठीक न लगे, तो उसे बंद करें और डॉक्टर को दिखाएँ।",
   "An educational overview, not a guide": "एक शैक्षिक परिचय, कोई मार्गदर्शिका नहीं",
   "Panchakarma is a medical treatment. Have it **only under the supervision of a qualified Ayurvedic doctor** (BAMS or MD Ayurveda) in a properly run centre, after an examination and a word with your own doctor. **Nothing in this lesson is a guide to doing it yourself.**": "पंचकर्म एक चिकित्सा उपचार है। इसे **केवल किसी योग्य आयुर्वेदिक डॉक्टर (BAMS या MD आयुर्वेद) की देखरेख में** किसी ठीक से चलने वाले केंद्र में कराएँ, जाँच करवाने और अपने डॉक्टर से बात करने के बाद। **इस पाठ की कोई भी बात इसे खुद करने की मार्गदर्शिका नहीं है।**",
-  "Before a kitchari reset": "खिचड़ी रीसेट से पहले",
+  "Before a kitchari reset": "खिचड़ी के विराम से पहले",
   "Check with your doctor first if you are **pregnant or breastfeeding**, take **medicine for diabetes**, are **underweight**, or have had an **eating disorder**. Children, frail older people and anyone who is ill should eat kitchari as an ordinary meal, not as a reset. Stop and eat normally if you feel **faint, dizzy or unwell**.": "अगर आप **गर्भवती हैं या स्तनपान कराती हैं**, **डायबिटीज़ की दवा** लेते हैं, आपका **वज़न सामान्य से कम** है, या आपको कभी **खान-पान से जुड़ा कोई विकार (ईटिंग डिसऑर्डर)** रहा है, तो पहले अपने डॉक्टर से पूछ लें। बच्चों, कमज़ोर बुज़ुर्गों और किसी भी बीमार व्यक्ति को खिचड़ी आम भोजन की तरह खानी चाहिए, रीसेट की तरह नहीं। अगर **बेहोशी-सी लगे, चक्कर आए या तबीयत ठीक न लगे**, तो रीसेट रोककर सामान्य भोजन करें।",
   "First Leaf": "पहली कोंपल",
   "Completed Module 1, What Ayurveda Is.": "मॉड्यूल 1 ‘आयुर्वेद क्या है’ पूरा किया।",
@@ -126,9 +126,9 @@
   "Kitchen Pharmacist": "रसोई का वैद्य",
   "Completed Module 17, Herbs, Spices & the Kitchen Pharmacy.": "मॉड्यूल 17 ‘जड़ी-बूटियाँ, मसाले और रसोई का दवाख़ाना’ पूरा किया।",
   "Renewal": "नवजीवन",
-  "Completed Module 18, Cleansing & Rejuvenation.": "मॉड्यूल 18 ‘शोधन और कायाकल्प’ पूरा किया।",
+  "Completed Module 18, Cleansing & Rejuvenation.": "मॉड्यूल 18 ‘शुद्धि और कायाकल्प’ पूरा किया।",
   "The Whole Picture": "पूरी तस्वीर",
-  "Completed Module 19, Your Personal Ayurveda Plan.": "मॉड्यूल 19 ‘आपकी व्यक्तिगत आयुर्वेद योजना’ पूरा किया।",
+  "Completed Module 19, Your Personal Ayurveda Plan.": "मॉड्यूल 19 ‘आपकी अपनी आयुर्वेद योजना’ पूरा किया।",
   "Svastha": "स्वस्थ",
   "Passed the final exam: the course is complete.": "अंतिम परीक्षा पास की: पाठ्यक्रम पूरा हुआ।",
   "First Look": "पहली झलक",
@@ -455,7 +455,7 @@
   "the six stages with signs and what helps at each, early signals by dosha, red flags, what to expect at a consultation.": "छह चरण, हर चरण के लक्षण और उसमें क्या मदद करता है; दोष के अनुसार शुरुआती संकेत; ख़तरे के संकेत; और वैद्य से परामर्श में क्या उम्मीद करें।",
   "Six-Stage Scrubber": "छह चरणों का स्लाइडर",
   "Early Signals Radar": "शुरुआती संकेतों का रडार",
-  "Consultation Walk-through": "परामर्श, कदम-दर-कदम",
+  "Consultation Walk-through": "परामर्श, क़दम-दर-क़दम",
   "Pulse Waveform Demo": "नाड़ी की तरंग का प्रदर्शन",
   "Tongue Map": "जीभ का मानचित्र",
   "The Six Stages": "छह चरण",
@@ -683,5 +683,6 @@
   "Uttaratantra": "उत्तरतंत्र",
   "ch.": "अध्याय",
   "verse": "श्लोक",
-  "verses": "श्लोक"
+  "verses": "श्लोक",
+  "Bhoja’s commentary": "भोज की टीका"
 }

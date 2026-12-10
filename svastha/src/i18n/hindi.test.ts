@@ -28,6 +28,8 @@ import * as V14 from '@/content/visuals/m14';
 import * as V15 from '@/content/visuals/m15';
 import * as V16 from '@/content/visuals/m16';
 import * as V17 from '@/content/visuals/m17';
+import * as V18 from '@/content/visuals/m18';
+import * as V19 from '@/content/visuals/m19';
 import { ELEMENTS, GUNA_PAIRS } from '@/content/visuals/m02';
 import * as FOODS from '@/content/foods';
 import * as HERB_DATA from '@/content/herbs';
@@ -112,7 +114,11 @@ const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m14: async () => [await loadModule('m14'), V14],
   m15: async () => [await loadModule('m15'), V15],
   m16: async () => [await loadModule('m16'), V16],
-  m17: async () => [await loadModule('m17'), V17],
+  // Module 17's herb cards name the qualities (Module 2), the tastes (Module 8) and each dosha effect and after-effect (Module 9).
+  m17: async () => [await loadModule('m17'), V17, Object.values(V2.QUALITY_BY_ID).map((q) => q.name), Object.values(V8.TASTE_BY_ID).map((x) => x.name), V9.EXPLORER_TEXT.effect, V9.EXPLORER_TEXT.vipaka, V9.EXPLORER_TEXT.mine],
+  // Module 18's rasayana wheel fills the ojas jar of Module 6.
+  m18: async () => [await loadModule('m18'), V18, V6.OJAS_TEXT.levels],
+  m19: async () => [await loadModule('m19'), V19],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
   // The six tastes' names show in many modules' activities (8, 9, 12, 17), so they are core.

@@ -37,9 +37,12 @@ export function formatCitation(c: Citation, tr: (en: string) => string = (en) =>
   let s = tr(TEXT_NAMES[c.text]);
   if (c.sthana) s += `, ${tr(c.text === 'sushruta' && c.sthana === 'uttara' ? 'Uttaratantra' : SECTION_NAMES[c.sthana])}`;
   if (c.chapter) s += ` ${tr('ch.')} ${c.chapter}`;
-  if (c.verse && c.checkedIn) s += `, ${tr(/[–,-]/.test(c.verse) ? 'verses' : 'verse')} ${c.verse} (${c.checkedIn})`;
+  if (c.verse && c.checkedIn) s += `, ${tr(/[–,-]/.test(c.verse) ? 'verses' : 'verse')} ${c.verse} (${c.checkedIn.split(', ').map(tr).join(', ')})`;
   return s;
 }
 
+/** Words in the editions a verse was checked in, besides web addresses (`checkedIn: 'wisdomlib.org, Bhoja’s commentary'`). */
+const CHECKED_IN_WORDS = ['Bhoja’s commentary'];
+
 /** Every name and word formatCitation can show, for the Hindi dictionary. */
-export const CITATION_WORDS: string[] = [...Object.values(TEXT_NAMES), ...Object.values(SECTION_NAMES), 'Uttaratantra', 'ch.', 'verse', 'verses'];
+export const CITATION_WORDS: string[] = [...Object.values(TEXT_NAMES), ...Object.values(SECTION_NAMES), 'Uttaratantra', 'ch.', 'verse', 'verses', ...CHECKED_IN_WORDS];

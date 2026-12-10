@@ -33,7 +33,7 @@ function SourceLine({ refs }: { refs: string[] }) {
       {found.map((r, k) => (
         <span key={r.id}>
           {k > 0 && '; '}
-          {r.url ? <a href={r.url} target="_blank" rel="noreferrer">{r.authors} ({r.year})</a> : <>{r.authors} ({r.year})</>}
+          <span className="ref-text" lang="en">{r.url ? <a href={r.url} target="_blank" rel="noreferrer">{r.authors} ({r.year})</a> : <>{r.authors} ({r.year})</>}</span>
         </span>
       ))}
     </p>

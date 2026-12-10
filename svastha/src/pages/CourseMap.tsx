@@ -2,7 +2,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { ModuleOutline } from '@/content/schema';
-import { isBuilt, LESSON_ORDER, LEVELS, MODULE_BY_ID, moduleOf } from '@/content/course';
+import { isBuilt, LESSON_ORDER, LEVELS, MODULE_BY_ID, MODULES, moduleOf } from '@/content/course';
 import { nextLesson, type LessonProgress } from '@/engine/unlock';
 import { useL, useList, useTitle } from '@/app/hooks';
 import { HINDI_MODULES } from '@/i18n/hindi';
@@ -25,7 +25,8 @@ export default function CourseMap() {
   return (
     <div className="page page-narrow">
       <PageHead title={t('learn.title')} lede={t('learn.lede')} />
-      {i18n.language === 'hi' && (
+      {/* What is in Hindi so far, until every module is. */}
+      {i18n.language === 'hi' && HINDI_MODULES.size < MODULES.length && (
         <p className="hindi-note" role="note">
           <Icon name="earth" className="icon-sm" />{' '}
           {t('lang.progress', { modules: list([...HINDI_MODULES].map((id) => t('app.module', { n: MODULE_BY_ID[id]?.number ?? 0 }))) })}

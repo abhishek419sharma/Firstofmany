@@ -198,6 +198,12 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | blood; blood thinners; mucus | ख़ून; ख़ून पतला करने वाली दवाएँ; बलगम |
 | formula; vehicle; side effect; red flag | नुस्खा; अनुपान; दुष्प्रभाव; ख़तरे का संकेत |
 | spice box (the activity) | मसाला डब्बा: छूकर जानें; the lesson and the box itself: मसालदानी |
+| cleansing; palliation; rejuvenation | शोधन (शुद्धि in titles); शमन; कायाकल्प, with रसायन where the text means the Sanskrit |
+| the five actions of panchakarma | पंचकर्म: वमन, विरेचन, बस्ति, नस्य, रक्तमोक्षण; preparation and after-care पूर्वकर्म, पश्चात्कर्म |
+| a home reset (the kitchari day) | विराम: खिचड़ी का विराम (never रीसेट, and never शोधन, which is the clinic's work) |
+| ojas jar (Lesson 6.4, and again in 18.4) | जार |
+| habit; streak (days in a row); step | आदत; सिलसिला (masculine: टूटा हुआ सिलसिला); क़दम, with the nukta |
+| final exam; certificate; it is certified that | अंतिम परीक्षा; प्रमाणपत्र; प्रमाणित किया जाता है कि |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

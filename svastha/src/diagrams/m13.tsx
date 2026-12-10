@@ -7,7 +7,7 @@ import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Dosha } from '@/content/schema';
 import { DOSHA_GUNA, DOSHA_GUNA_GRID, GUNA_INFO, GUNA_TRIANGLE, GUNAS, SATTVA_LADDER, THREE_BOWLS, type Guna, type GunaMix } from '@/content/visuals/m13';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { ink } from '@/art/ink';
 import type { DiagramProps } from './registry';
 import { INK, iast, label, note, wrap } from './kit';
@@ -52,6 +52,7 @@ export function leadingGuna(mix: GunaMix): Guna | null {
  */
 export function GunaTriangleArt({ mix, noted = false }: { mix: GunaMix; noted?: boolean }) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const clip = useId().replace(/:/g, '');
   const path = `M${TRI.sattva.x} ${TRI.sattva.y}L${TRI.tamas.x} ${TRI.tamas.y}L${TRI.rajas.x} ${TRI.rajas.y}Z`;
   const p = gunaPoint(mix);
@@ -60,7 +61,7 @@ export function GunaTriangleArt({ mix, noted = false }: { mix: GunaMix; noted?: 
   const corner = (g: Guna, x: number, y: number, anchor: 'start' | 'middle' | 'end') => (
     <g key={g}>
       <text x={x} y={y} textAnchor={anchor} style={{ ...label, fontSize: 14, fill: GUNA_COLOUR[g].text }}>
-        <tspan lang="sa-Latn" style={{ ...iast, fontWeight: 600, fill: GUNA_COLOUR[g].text }}>{GUNA_INFO[g].iast}</tspan>
+        <tspan lang={lang} style={{ ...iast, fontWeight: 600, fill: GUNA_COLOUR[g].text }}>{sa(GUNA_INFO[g])}</tspan>
         <tspan> · {l(GUNA_INFO[g].gist)}</tspan>
       </text>
       <text x={x} y={y + 17} textAnchor={anchor} style={{ ...note, fontSize: 12 }}>{l(GUNA_INFO[g].words)}</text>
@@ -111,6 +112,7 @@ const GRID_ROWS: Dosha[] = ['vata', 'pitta', 'kapha'];
 const COLUMN_FILL: Record<Guna, string> = { sattva: 'var(--surface)', rajas: 'var(--paper-sunk)', tamas: 'var(--line)' };
 
 export function DoshaGunaGrid({ alt }: DiagramProps) {
+  const { sa, lang } = useSanskrit();
   const { t } = useTranslation();
   const l = useL();
   const bottom = GRID.y0 + 3 * (GRID.h + GRID.gap);
@@ -120,7 +122,7 @@ export function DoshaGunaGrid({ alt }: DiagramProps) {
         const x = GRID.x0 + c * (GRID.w + GRID.gap);
         return (
           <g key={g}>
-            <text x={x + GRID.w / 2} y="14" textAnchor="middle" lang="sa-Latn" style={{ ...iast, fontWeight: 600, fontSize: 13.5, fill: GUNA_COLOUR[g].text }}>{GUNA_INFO[g].iast}</text>
+            <text x={x + GRID.w / 2} y="14" textAnchor="middle" lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 13.5, fill: GUNA_COLOUR[g].text }}>{sa(GUNA_INFO[g])}</text>
             <path d={`M${x + 8} 24H${x + GRID.w - 8}`} stroke={GUNA_COLOUR[g].c} strokeWidth="3" strokeLinecap="round" />
           </g>
         );

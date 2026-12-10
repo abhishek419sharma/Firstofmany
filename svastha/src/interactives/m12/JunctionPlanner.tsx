@@ -11,7 +11,7 @@ import { SEASON_BY_ID, TEMPERATE_SEASONS } from '@/content/time/seasons';
 import { JUNCTION_SWAPS_SIX, JUNCTION_SWAPS_THREE, JUNCTION_TEXT } from '@/content/visuals/m12';
 import { addDays, daysBetween, ymdFromISO } from '@/engine/dates';
 import { boundariesAround, QUARTER_STEPS } from '@/engine/year';
-import { useL, useNow } from '@/app/hooks';
+import { useL, useNow, useSanskrit } from '@/app/hooks';
 import { toast } from '@/app/notify';
 import { useHabits } from '@/store/habits';
 import { useProfile } from '@/store/profile';
@@ -35,6 +35,7 @@ export default function JunctionPlanner() {
   const idx = Math.min(all.list.length - 1, Math.max(0, all.current + shift));
   const b = all.list[idx]!;
   const three = all.model === 'temperate-three';
+  const { sa, lang, className: saClass } = useSanskrit();
   const title = (k: string) => (three ? l(TEMPERATE_SEASONS[k as Dosha].name) : l(SEASON_BY_ID[k as Season].english));
   const swaps = three ? JUNCTION_SWAPS_THREE[b.to as Dosha] : JUNCTION_SWAPS_SIX[b.to as Season];
   const start = addDays(b.date, -7), end = addDays(b.date, 6);
@@ -51,8 +52,8 @@ export default function JunctionPlanner() {
         <p className="label">{l(idx === all.current ? JUNCTION_TEXT.next : JUNCTION_TEXT.other)}</p>
         <h3 id={headingId}>
           {fill(l(JUNCTION_TEXT.heading), { from: title(b.from), to: title(b.to) })}
-          {!three && (
-            <span className="jp-sa"> · <span className="iast" lang="sa-Latn">{SEASON_BY_ID[b.from as Season].sa.iast}</span> → <span className="iast" lang="sa-Latn">{SEASON_BY_ID[b.to as Season].sa.iast}</span></span>
+          {!three && sa(SEASON_BY_ID[b.from as Season].sa, title(b.from)) && (
+            <span className="jp-sa"> · <span className={saClass} lang={lang}>{sa(SEASON_BY_ID[b.from as Season].sa)}</span> → <span className={saClass} lang={lang}>{sa(SEASON_BY_ID[b.to as Season].sa)}</span></span>
           )}
         </h3>
         <p>{fill(l(JUNCTION_TEXT.window), { start: dayMonth(start), end: dayMonth(end), to: title(b.to), boundary: dayMonth(b.date) })}</p>

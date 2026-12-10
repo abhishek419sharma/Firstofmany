@@ -15,7 +15,7 @@ import { YearWheelArt } from '@/diagrams/m12';
 import { addDays } from '@/engine/dates';
 import { cycleIn, SIX } from '@/engine/seasons';
 import { seasonStarts } from '@/engine/year';
-import { useL, useNow, useSeason } from '@/app/hooks';
+import { useL, useNow, useSanskrit, useSeason } from '@/app/hooks';
 import { useProfile } from '@/store/profile';
 import { Icon } from '@/ui/Icon';
 import { doshaClass, Tags } from '@/ui/kit';
@@ -32,6 +32,9 @@ export default function SeasonWheel() {
   const [sel, setSel] = useState<Season>(now);
   const chips = useRef<(HTMLButtonElement | null)[]>([]);
   const name = useSeasonName();
+  const { sa, lang, className: saClass } = useSanskrit();
+  /** The season's Sanskrit and its name, the name left out when it is the same word (Hindi). */
+  const both = (s: Season) => (sa(SEASON_BY_ID[s].sa, name(s)) ? `${sa(SEASON_BY_ID[s].sa)}, ${name(s)}` : name(s));
 
   const i = SIX.indexOf(sel);
   const choose = (s: Season, focus = false) => {
@@ -61,8 +64,8 @@ export default function SeasonWheel() {
   const junction = season.six.junction;
   const showJunction = junction && (junction.from === sel || junction.to === sel);
   const wheelLabel = fill(l(SEASON_WHEEL_TEXT.wheelLabel), {
-    season: `${info.sa.iast}, ${l(info.english).toLocaleLowerCase('en')}`, dates,
-    today: `${SEASON_BY_ID[now].sa.iast}, ${name(now)}`,
+    season: sa(info.sa, l(info.english)) ? `${sa(info.sa)}, ${l(info.english).toLocaleLowerCase('en')}` : l(info.english), dates,
+    today: both(now),
   });
 
   return (
@@ -81,8 +84,8 @@ export default function SeasonWheel() {
             tabIndex={sel === s ? 0 : -1}
             onClick={() => choose(s)}
           >
-            <span className="iast" lang="sa-Latn">{SEASON_BY_ID[s].sa.iast}</span>
-            <span className="sw-chip-en">{l(SEASON_BY_ID[s].english)}</span>
+            <span className={saClass} lang={lang}>{sa(SEASON_BY_ID[s].sa)}</span>
+            {sa(SEASON_BY_ID[s].sa, l(SEASON_BY_ID[s].english)) && <span className="sw-chip-en">{l(SEASON_BY_ID[s].english)}</span>}
             {s === now && <span className="sw-now">{l(SEASON_WHEEL_TEXT.now)}</span>}
           </button>
         ))}
@@ -96,8 +99,8 @@ export default function SeasonWheel() {
       </div>
       <section className="card sw-card" aria-live="polite">
         <h3>
-          <span className="iast" lang="sa-Latn">{info.sa.iast}</span> <span className="deva" lang="sa">{info.sa.deva}</span>
-          <span className="sw-card-en"> · {l(info.english)}</span>
+          {lang === 'sa-Latn' && <><span className="iast" lang="sa-Latn">{info.sa.iast}</span> </>}<span className="deva" lang="sa">{info.sa.deva}</span>
+          {sa(info.sa, l(info.english)) && <span className="sw-card-en"> · {l(info.english)}</span>}
           {sel === now && <span className="sw-now">{l(SEASON_WHEEL_TEXT.now)}</span>}
         </h3>
         <p className="muted">{dates}. {l(calendar)}</p>

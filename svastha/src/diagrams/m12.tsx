@@ -15,7 +15,7 @@ import {
 } from '@/content/visuals/m12';
 import { DOSHA_CYCLE, SIX } from '@/engine/seasons';
 import { HALF_MONTHS, LIFE_BOUNDS, QUARTER_STEPS, tideLevel } from '@/engine/year';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { deg, ringSegment } from '@/ui/geometry';
 import { ink } from '@/art/ink';
 import type { DiagramProps } from './registry';
@@ -80,6 +80,7 @@ function bandPath(cx: number, cy: number) {
  */
 export function YearWheelArt({ selected, today, onPick }: { selected?: Season; today?: Season; onPick?: (s: Season) => void }) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const { cx, cy, r0, r1 } = WHEEL;
   return (
     <g>
@@ -102,8 +103,8 @@ export function YearWheelArt({ selected, today, onPick }: { selected?: Season; t
               stroke={on ? INK : 'var(--surface)'}
               strokeWidth={on ? 2 : 2.5}
             />
-            <text x={f(x)} y={f(y - 10)} textAnchor="middle" lang="sa-Latn" style={{ ...iast, fill: INK, fontSize: 13.5 }}>{info.sa.iast}</text>
-            <text x={f(x)} y={f(y + 5)} textAnchor="middle" style={{ ...label, fontSize: 10.5 }}>{l(info.english)}</text>
+            <text x={f(x)} y={f(y - 10)} textAnchor="middle" lang={lang} style={{ ...iast, fill: INK, fontSize: 13.5 }}>{sa(info.sa)}</text>
+            <text x={f(x)} y={f(y + 5)} textAnchor="middle" style={{ ...label, fontSize: 10.5 }}>{sa(info.sa, l(info.english)) && l(info.english)}</text>
             <text x={f(x)} y={f(y + 19)} textAnchor="middle" style={{ ...note, fontSize: 11, fill: on ? INK : 'var(--ink-muted)' }}>{l(TASTE_BY_ID[SEASON_TASTE[s]].name).toLocaleLowerCase()}</text>
             {today === s && (
               <circle cx={f(cx + (r1 + 8) * Math.cos(mid))} cy={f(cy + (r1 + 8) * Math.sin(mid))} r="4.5" fill="var(--kumkum)" stroke="var(--surface)" strokeWidth="1.5" />
@@ -122,9 +123,10 @@ export function YearWheelArt({ selected, today, onPick }: { selected?: Season; t
 /** The key under the wheel: the two half-years and the strength band. */
 export function YearWheelKey({ y }: { y: number }) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const rows = [
-    { mark: <SunMark cx={22} cy={y} r={6} />, sa: YEAR_WHEEL.taking.iast, text: l(YEAR_WHEEL.taking.text) },
-    { mark: <MoonMark cx={22} cy={y + 30} r={8} />, sa: YEAR_WHEEL.giving.iast, text: l(YEAR_WHEEL.giving.text) },
+    { mark: <SunMark cx={22} cy={y} r={6} />, sa: sa(YEAR_WHEEL.taking), text: l(YEAR_WHEEL.taking.text) },
+    { mark: <MoonMark cx={22} cy={y + 30} r={8} />, sa: sa(YEAR_WHEEL.giving), text: l(YEAR_WHEEL.giving.text) },
   ];
   return (
     <g>
@@ -132,7 +134,7 @@ export function YearWheelKey({ y }: { y: number }) {
         <g key={i}>
           {r.mark}
           <text x="44" y={y + 4 + i * 30} style={{ ...body, fontSize: 12.5 }}>
-            <tspan lang="sa-Latn" style={{ ...iast, fill: INK, fontSize: 13.5 }}>{r.sa}</tspan>
+            <tspan lang={lang} style={{ ...iast, fill: INK, fontSize: 13.5 }}>{r.sa}</tspan>
             <tspan dx="6">{r.text}</tspan>
           </text>
         </g>
@@ -173,6 +175,7 @@ function tidePath(d: Dosha, base: number) {
  * the start of śiśira) adds a marker; `focus` draws the learner's own dosha a little heavier.
  */
 export function TideStripsArt({ pos, focus }: { pos?: number; focus?: Dosha | null }) {
+  const { sa, lang } = useSanskrit();
   const { t } = useTranslation();
   const l = useL();
   const bottom = TIDES.top + DOSHAS.length * TIDES.strip;
@@ -185,8 +188,8 @@ export function TideStripsArt({ pos, focus }: { pos?: number; focus?: Dosha | nu
           <g key={s}>
             <rect x={f(x)} y={TIDES.top - 8} width={f(colW)} height={bottom - TIDES.top + 8} fill={halfWash(s)} opacity=".55" />
             {i > 0 && <path d={`M${f(x)} ${TIDES.top - 8}V${bottom}`} stroke="var(--line)" strokeWidth="1" />}
-            <text x={f(x + colW / 2)} y="14" textAnchor="middle" lang="sa-Latn" style={{ ...iast, fill: INK, fontSize: 11.5 }}>{SEASON_BY_ID[s].sa.iast}</text>
-            {wrap(l(SEASON_BY_ID[s].english), 7).map((ln, k) => (
+            <text x={f(x + colW / 2)} y="14" textAnchor="middle" lang={lang} style={{ ...iast, fill: INK, fontSize: 11.5 }}>{sa(SEASON_BY_ID[s].sa)}</text>
+            {wrap(sa(SEASON_BY_ID[s].sa, l(SEASON_BY_ID[s].english)) && l(SEASON_BY_ID[s].english), 7).map((ln, k) => (
               <text key={k} x={f(x + colW / 2)} y={27 + k * 10.5} textAnchor="middle" style={{ ...body, fontSize: 9.5, fill: 'var(--ink-muted)' }}>{ln}</text>
             ))}
           </g>
@@ -245,6 +248,7 @@ export function DoshaTideCurves({ alt }: DiagramProps) {
 // ── 12.3 The six regimens ────────────────────────────────────────────
 export function SeasonGrid({ alt }: DiagramProps) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const W = 172, H = 168;
   const rows = [['favour', SEASON_GRID.favour], ['do', SEASON_GRID.do], ['ease', SEASON_GRID.ease]] as const;
   return (
@@ -260,7 +264,7 @@ export function SeasonGrid({ alt }: DiagramProps) {
             <path d={`M${x} ${y + 12}a12 12 0 0 1 12-12h${W - 24}a12 12 0 0 1 12 12v22h-${W}Z`} fill={halfWash(s)} />
             <text x={x + 10} y={y + 22} style={{ ...label, fontSize: 13.5 }}>
               {l(info.english)}
-              <tspan dx="6" lang="sa-Latn" style={{ ...iast, fontSize: 12.5 }}>{info.sa.iast}</tspan>
+              {sa(info.sa, l(info.english)) && <tspan dx="6" lang={lang} style={{ ...iast, fontSize: 12.5 }}>{sa(info.sa, l(info.english))}</tspan>}
             </text>
             {rows.map(([k, name]) => {
               const lines = wrap(l(tile[k]), 26);

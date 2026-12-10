@@ -6,12 +6,13 @@
 import { useState } from 'react';
 import { GUNA_DIAL_TEXT, GUNA_INFO, GUNA_SCENES, GUNAS } from '@/content/visuals/m13';
 import { GunaTriangleArt, leadingGuna, TRI_VIEW } from '@/diagrams/m13';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { Icon } from '@/ui/Icon';
 import { fill } from '../m08/shared';
 
 export default function GunaDial() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const [i, setI] = useState(0);
   const total = GUNA_SCENES.length;
   const scene = GUNA_SCENES[i]!;
@@ -47,7 +48,7 @@ export default function GunaDial() {
           <ul className="guna-bars">
             {GUNAS.map((g) => (
               <li key={g} className={`g-${g}`}>
-                <span className="guna-bar-name"><span lang="sa-Latn" className="iast">{GUNA_INFO[g].iast}</span> {l(GUNA_INFO[g].gist)}</span>
+                <span className="guna-bar-name"><span lang={lang} className={saClass}>{sa(GUNA_INFO[g])}</span> {l(GUNA_INFO[g].gist)}</span>
                 <span className="guna-bar" aria-hidden="true"><span style={{ width: `${scene.mix[g]}%` }} /></span>
                 <b>{scene.mix[g]}%</b>
               </li>

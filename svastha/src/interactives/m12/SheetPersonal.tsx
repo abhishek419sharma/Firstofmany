@@ -12,7 +12,7 @@ import { SEASON_SHEET } from '@/content/visuals/m12';
 import { addDays, isoFromYMD, ymdFromISO } from '@/engine/dates';
 import { SIX, THREE } from '@/engine/seasons';
 import { boundariesAround, seasonStarts, threeStarts } from '@/engine/year';
-import { useFocus, useL, useNow, useSeason } from '@/app/hooks';
+import { useFocus, useL, useNow, useSanskrit, useSeason } from '@/app/hooks';
 import { useProfile } from '@/store/profile';
 import { fill } from '../m08/shared';
 import { actAndWatch, dayMonth, useSeasonName } from './shared';
@@ -26,6 +26,7 @@ export default function SheetPersonal() {
   const season = useSeason(today);
   const { focus } = useFocus();
   const name = useSeasonName();
+  const { sa, lang, className: saClass } = useSanskrit();
   const y = Number(today.slice(0, 4));
   const three = !!season.three;
   const now = (season.three ?? season.six).key;
@@ -34,7 +35,7 @@ export default function SheetPersonal() {
   const next = b.list[b.current]!;
   const rows = three
     ? THREE.map((d) => ({ key: d, label: l(TEMPERATE_SEASONS[d as Dosha].name), sa: null, start: threeStarts(region.hemisphere)[d] }))
-    : SIX.map((s) => ({ key: s, label: l(SEASON_BY_ID[s].english), sa: SEASON_BY_ID[s].sa.iast, start: seasonStarts(region)[s] }));
+    : SIX.map((s) => ({ key: s, label: l(SEASON_BY_ID[s].english), sa: sa(SEASON_BY_ID[s].sa, l(SEASON_BY_ID[s].english)), start: seasonStarts(region)[s] }));
   const mine = focus ? actAndWatch(focus) : null;
 
   return (
@@ -55,7 +56,7 @@ export default function SheetPersonal() {
           {rows.map((r) => (
             <li key={r.key} className={r.key === now ? 'now' : undefined}>
               <b>{r.label}</b>
-              {r.sa && <> <span className="iast" lang="sa-Latn">{r.sa}</span></>}
+              {r.sa && <> <span className={saClass} lang={lang}>{r.sa}</span></>}
               {' · '}{fill(l(SEASON_SHEET.from), { date: dayMonth(isoFromYMD({ y, m: r.start.month, d: r.start.day })) })}
               {r.key === now && <> · <i>{l(SEASON_SHEET.now)}</i></>}
             </li>

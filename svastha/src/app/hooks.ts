@@ -35,7 +35,7 @@ export function useL() {
 }
 
 /** Devanagari spellings compared loosely: a nasal before a consonant equals the anusvara (इन्द्रिय = इंद्रिय). */
-const fold = (s: string) => s.normalize('NFC').replace(/[\s-]/g, '').replace(/[ङञणनम]्(?=[क-ह])/g, 'ं');
+const fold = (s: string) => s.normalize('NFC').replace(/्(?=[\s-]|$)/g, '').replace(/[\s-]/g, '').replace(/[ङञणनम]्(?=[क-ह])/g, 'ं');
 
 /**
  * Sanskrit for display next to course text: in Hindi in Devanagari (the content's own Devanagari when it has

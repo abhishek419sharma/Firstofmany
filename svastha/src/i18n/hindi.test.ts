@@ -16,6 +16,8 @@ import * as V3 from '@/content/visuals/m03';
 import * as V4 from '@/content/visuals/m04';
 import { ASSESSMENT_TEXT, PROFILE_TEXT, TYPE_PORTRAITS } from '@/content/visuals/m04';
 import * as V5 from '@/content/visuals/m05';
+import * as V6 from '@/content/visuals/m06';
+import * as V7 from '@/content/visuals/m07';
 import { PRACTICE_TEXT, ROUTINE_SUMMARY, WIND_DOWN_CARDS } from '@/content/visuals/m11';
 import * as QUICK from '@/content/assessment/quick';
 import * as PRAKRITI from '@/content/assessment/prakriti';
@@ -84,6 +86,8 @@ const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m3: async () => [await loadModule('m3'), V3],
   m4: async () => [await loadModule('m4'), V4, PRAKRITI, VIKRITI],
   m5: async () => [await loadModule('m5'), V5],
+  m6: async () => [await loadModule('m6'), V6],
+  m7: async () => [await loadModule('m7'), V7],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
   core: async () => texts([PAGES, SAFETY, BADGES, PRACTICE, CLOCK, SEASONS, ME_PAGE], [...outline, ...CITATION_WORDS]),

@@ -144,6 +144,19 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | ama; undigested residue; waste (of the body) | आम; बिना पचा अवशेष; मल (अपशिष्ट where मल would read as stool) |
 | fennel; dry ginger; long pepper | सौंफ़; सोंठ; पिप्पली |
 | stamina | दम-ख़म |
+| tissue, dhatu (feminine) | धातु: सात धातुएँ; modern “tissue” ऊतक |
+| the seven tissues | रस (प्लाज़्मा), रक्त, मांस, मेद (वसा), अस्थि (हड्डी), मज्जा, शुक्र (प्रजनन धातु) |
+| secondary tissue; by-product | उपधातु; उप-उत्पाद |
+| waste, mala; stool; urine; sweat | मल (अपशिष्ट); मल, पुरीष; मूत्र (पेशाब in everyday sentences); पसीना, स्वेद |
+| natural urge; to hold back an urge | प्राकृतिक वेग; वेग रोकना |
+| channel (srotas) | नलिका, नलिकाएँ; स्रोतस् where the Sanskrit is meant; an irrigation channel नाली |
+| vessels; tendons; sinews | वाहिकाएँ; कंडराएँ; स्नायु |
+| ojas, tejas, prana | ओज (not ओजस् in running text), तेजस्, प्राण; vitality जीवनी-शक्ति |
+| the six stages | संचय, प्रकोप, प्रसर, स्थानसंश्रय, व्यक्ति, भेद; stage चरण; weak spot कमज़ोर स्थान |
+| early signs; red flags | पूर्वरूप, शुरुआती संकेत; ख़तरे के संकेत |
+| practitioner; examination; pulse; the three fingers | वैद्य (आयुर्वेदिक चिकित्सक in safety text); परीक्षा, जाँच; नाड़ी; तर्जनी, मध्यमा, अनामिका |
+| self-care; professional care | स्व-देखभाल; पेशेवर देखभाल |
+| “Choose all that apply” | सभी सही विकल्प चुनें |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

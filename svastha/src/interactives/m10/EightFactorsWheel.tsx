@@ -4,7 +4,7 @@
  * every strike turns green on the wheel, with its fix.
  */
 import { useState } from 'react';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import { FACTOR_MEALS, FACTOR_WHEEL, FACTORS, FACTORS_TEXT, type FactorId } from '@/content/visuals/m10';
 import { FactorWheelArt, type FactorState } from '@/diagrams/m10';
 import { Icon } from '@/ui/Icon';
@@ -16,6 +16,7 @@ type Answer = 'fine' | 'strike';
 
 export default function EightFactorsWheel() {
   const l = useL();
+  const { sa, lang, className: saClass } = useSanskrit();
   const [mealId, setMealId] = useState(FACTOR_MEALS[0]!.id);
   const [answers, setAnswers] = useState<Partial<Record<FactorId, Answer>>>({});
   const [fixed, setFixed] = useState(false);
@@ -56,7 +57,7 @@ export default function EightFactorsWheel() {
               return (
                 <li key={f.id} className={shown ? (call.strike ? (fixed ? 'fixed' : 'strike') : 'fine') : ''}>
                   <p className="factors-q">
-                    <b>{l(f.name)}</b> <i lang="sa-Latn">{f.sa.iast}</i>
+                    <b>{l(f.name)}</b> {sa(f.sa, l(f.name)) && <i className={saClass} lang={lang}>{sa(f.sa, l(f.name))}</i>}
                     <span className="muted"> · {l(f.question)}</span>
                   </p>
                   {!fixed && (

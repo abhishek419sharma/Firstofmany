@@ -4,7 +4,7 @@
  * comes from content (visuals/m10.ts) or the interface strings.
  */
 import { useTranslation } from 'react-i18next';
-import { useL } from '@/app/hooks';
+import { useL, useSanskrit } from '@/app/hooks';
 import type { Dosha } from '@/content/schema';
 import { CLOCK_OVERLAY, COMBO_CHART, FACTOR_WHEEL, FACTORS, PLACE_SETTING, STOMACH_DIAGRAM, type ComboGlyph } from '@/content/visuals/m10';
 import { clockBlocks, type ClockBlock } from '@/engine/clock';
@@ -146,6 +146,7 @@ const STATE_STROKE: Record<FactorState, string> = { unknown: INK, strike: 'var(-
 /** The wheel itself, shared with the Eight Factors Wheel interactive, which colours each spoke by its verdict. */
 export function FactorWheelArt({ states, hub }: { states?: FactorState[]; hub: string }) {
   const l = useL();
+  const { sa, lang } = useSanskrit();
   const CX = 180, CY = 200, R = 126;
   return (
     <>
@@ -169,7 +170,7 @@ export function FactorWheelArt({ states, hub }: { states?: FactorState[]; hub: s
             <text x={gx} y={ty} textAnchor="middle" style={{ ...label, fontSize: 12.5 }}>
               {lines.map((ln, k) => <tspan key={k} x={gx} dy={k ? 14 : 0}>{ln}</tspan>)}
             </text>
-            <text x={gx} y={ty + lines.length * 14} textAnchor="middle" style={{ ...iast, fontSize: 11 }} lang="sa-Latn">{fc.sa.iast}</text>
+            <text x={gx} y={ty + lines.length * 14} textAnchor="middle" style={{ ...iast, fontSize: 11 }} lang={lang}>{sa(fc.sa, l(fc.name))}</text>
           </g>
         );
       })}

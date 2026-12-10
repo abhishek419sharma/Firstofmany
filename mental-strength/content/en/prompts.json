@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "note": "Journal prompts. kind \"expressive\" marks expressive writing, which shows its safety note.",
+  "prompts": [
+    { "id": "on-your-mind", "kind": "free", "text": "What’s on your mind right now?" },
+    { "id": "went-well", "kind": "free", "text": "What went well today, and what was your part in it?" },
+    { "id": "avoiding", "kind": "free", "text": "What are you avoiding? What’s the smallest next step?" },
+    { "id": "strongest", "kind": "free", "text": "When did you feel steadiest this week? What helped?" },
+    { "id": "comment", "kind": "free", "text": "Which comment has stuck with you lately? What would a fair-minded friend say about it?" },
+    { "id": "control", "kind": "free", "text": "What are you worried about? Which parts can you control, and which can’t you?" },
+    { "id": "learned", "kind": "free", "text": "What did you learn about yourself this week?" },
+    { "id": "thanks", "kind": "free", "text": "Who helped you recently? What would you like to thank them for?" },
+    { "id": "unafraid", "kind": "free", "text": "What would you do this week if you weren’t worried about what people think?" },
+    {
+      "id": "expressive",
+      "kind": "expressive",
+      "text": "Write about your deepest thoughts and feelings about something that’s weighing on you.",
+      "note": "Set a timer for 15 to 20 minutes, and keep writing without worrying about spelling. If it starts to feel overwhelming, stop, and switch to something lighter. If it brings up something you can’t handle alone, tap SOS and use Get help."
+    }
+  ]
+}

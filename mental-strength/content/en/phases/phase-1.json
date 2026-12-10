@@ -462,7 +462,8 @@
           "hard": "Also write an if-then plan for the next time that pattern shows up."
         },
         "ifThenIdea": "If I notice myself mind-reading in a meeting, then I’ll ask: “What do I actually know?”",
-        "tool": "review"
+        "tool": "review",
+        "planKind": "pattern-profile"
       },
       "checkinQuestion": "Which pattern do you most want to work on in Phase 2?"
     }

@@ -44,9 +44,9 @@ test('missing content is reported, and help still has numbers', async () => {
   const { c } = await make({ fetchImpl: async () => ({ ok: false, status: 503 }) });
   assert.equal(c.state.status, 'error');
   assert.deepEqual(c.state.missing.sort(), [
-    'assessment', 'emotions', 'frameworks',
+    'asks', 'assessment', 'distortions', 'emotions', 'frameworks',
     'phases/phase-1', 'phases/phase-2', 'phases/phase-3', 'phases/phase-4', 'phases/phase-5', 'phases/phase-6',
-    'safety', 'sources', 'ui',
+    'plans', 'prompts', 'safety', 'sos', 'sources', 'ui', 'values',
   ]);
   assert.equal(c.regionInfo.lines[0].phone.dial, '14416');
 });

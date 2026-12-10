@@ -12,16 +12,32 @@ import { VERSION, SCHEMA_VERSION } from './core/version.js';
 import { flattenDays, journeyState, isComplete } from './core/journey.js';
 import { computeStreak, awaySummary } from './core/streaks.js';
 import { compilePatterns, checkTexts, checkMood, higherLevel, supportCheck } from './core/safety.js';
+import {
+  ASK_OUTCOMES,
+  score0to10,
+  score0to100,
+  cleanLine,
+  cleanBlock,
+  cleanPlanData,
+  planHasContent,
+  planTexts,
+} from './core/tools.js';
 
 export const DEFAULT_RHYTHM = { morning: '08:00', evening: '21:00' };
 export const LEVELS = ['easy', 'medium', 'hard'];
 export const DID_IT = ['yes', 'partly', 'no'];
+export const SOS_TOOLS = ['breathe', 'ground', 'unhook'];
+// Multi-step tools whose answers are kept as a draft until saved.
+export const DRAFT_TOOLS = ['decoder', 'thought'];
 const MAX_TEXT = 500;
 const MAX_NOTE = 2000;
 const MAX_JOURNAL = 20000;
 const DAY_MS = 86400000;
 
 const byTakenAt = (a, b) => String(a.takenAt).localeCompare(String(b.takenAt));
+// Leaves out empty answers, so records only hold what was written or chosen.
+const dropEmpty = (obj) =>
+  Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== '' && v != null && !(Array.isArray(v) && !v.length)));
 const cleanText = (s, max = MAX_TEXT) => String(s ?? '').trim().slice(0, max);
 
 export class Controller extends EventTarget {
@@ -50,6 +66,14 @@ export class Controller extends EventTarget {
       streakSeen: null, // the last past date the person has been told about
       clockOffset: 0, // the test switch that simulates later days
       retest: null, // the Day 30 / Day 60 retest in progress
+      decodes: [],
+      asks: [],
+      thoughtRecords: [],
+      plans: [], // plan cards, and the Discomfort Ladder (kind 'ladder')
+      sosSessions: [],
+      toolDrafts: {}, // 'decoder' | 'thought' → { data, reached, … }
+      journalDrafts: {}, // where you were writing → { body, prompt, kind, updatedAt }
+      sosPrefs: {}, // { pattern, duration, vibrate }
       alert: null, // { level, source, eventId } while the support message is showing
     };
     this._days = [];
@@ -69,8 +93,25 @@ export class Controller extends EventTarget {
         this.db = await openStorage({ adapter: this.opts.storage, idb: this.opts.idb });
         this.state.storageKind = this.db.kind;
       }
-      const [loaded, profile, draft, assessments, progress, checkIns, journal, events, streakSeen, clock, retest] =
-        await Promise.all([
+      const [
+        loaded,
+        profile,
+        draft,
+        assessments,
+        progress,
+        checkIns,
+        journal,
+        events,
+        streakSeen,
+        clock,
+        retest,
+        decodes,
+        asks,
+        thoughtRecords,
+        plans,
+        sosSessions,
+        meta,
+      ] = await Promise.all([
           loadContent({ baseUrl: this.opts.contentUrl, fetchImpl: this.opts.fetchImpl }),
           this.db.get('profile', 'me'),
           this.db.get('meta', 'onboarding'),
@@ -82,6 +123,12 @@ export class Controller extends EventTarget {
           this.db.get('meta', 'streakSeen'),
           this.db.get('meta', 'devClock'),
           this.db.get('meta', 'retest'),
+          this.db.getAll('decodes'),
+          this.db.getAll('asks'),
+          this.db.getAll('thoughtRecords'),
+          this.db.getAll('plans'),
+          this.db.getAll('sos'),
+          this.db.getAll('meta'),
         ]);
       this.state.content = loaded.content;
       this.state.missing = loaded.missing;
@@ -97,6 +144,15 @@ export class Controller extends EventTarget {
       this.state.safetyEvents = events || [];
       this.state.streakSeen = streakSeen?.through || null;
       this.state.retest = retest || null;
+      this.state.decodes = decodes || [];
+      this.state.asks = asks || [];
+      this.state.thoughtRecords = thoughtRecords || [];
+      this.state.plans = plans || [];
+      this.state.sosSessions = sosSessions || [];
+      const metaByKey = Object.fromEntries((meta || []).map((m) => [m.key, m]));
+      this.state.toolDrafts = Object.fromEntries(DRAFT_TOOLS.map((k) => [k, metaByKey[`draft-${k}`] || null]).filter(([, v]) => v));
+      this.state.journalDrafts = metaByKey.journalDrafts?.drafts || {};
+      this.state.sosPrefs = metaByKey.sosPrefs?.prefs || {};
       this.state.clockOffset = Number(clock?.offsetMs) || 0;
       setClockOffset(this.state.clockOffset);
       this.state.region = this._pickRegion();
@@ -311,6 +367,14 @@ export class Controller extends EventTarget {
     this.state.safetyEvents = [];
     this.state.streakSeen = null;
     this.state.retest = null;
+    this.state.decodes = [];
+    this.state.asks = [];
+    this.state.thoughtRecords = [];
+    this.state.plans = [];
+    this.state.sosSessions = [];
+    this.state.toolDrafts = {};
+    this.state.journalDrafts = {};
+    this.state.sosPrefs = {};
     this.state.alert = null;
     this.state.clockOffset = 0;
     setClockOffset(0);
@@ -562,7 +626,7 @@ export class Controller extends EventTarget {
   }
 
   /** Saves a journal entry you wrote (not a reflection). Returns { entry, level }. */
-  async saveJournalEntry({ id, kind = 'free', body, prompt, day } = {}) {
+  async saveJournalEntry({ id, kind = 'free', body, prompt, day, draftKey } = {}) {
     const text = cleanText(body, MAX_JOURNAL);
     if (!text) return { entry: null, level: null };
     const prev = id ? this.state.journal.find((e) => e.id === id) : null;
@@ -572,6 +636,7 @@ export class Controller extends EventTarget {
       ...(Number.isInteger(day) ? { day } : {}),
       body: text,
     });
+    if (draftKey) await this.clearJournalDraft(draftKey);
     this.emit();
     const level = await this._check([text], null, 'journal');
     return { entry, level };
@@ -650,7 +715,429 @@ export class Controller extends EventTarget {
     return this.state.assessments.find((x) => x.kind === kind) || null;
   }
 
+  // ---------- journal drafts (your text saves as you type) ----------
+
+  journalDraft(key) {
+    return (key && this.state.journalDrafts[key]) || null;
+  }
+
+  /** Keeps unsaved writing, so leaving the screen or closing the app doesn't lose it. */
+  async saveJournalDraft(key, { body, prompt, kind } = {}) {
+    if (!key) return;
+    const text = String(body ?? '').slice(0, MAX_JOURNAL);
+    const drafts = { ...this.state.journalDrafts };
+    if (text.trim()) drafts[key] = { body: text, prompt: prompt || '', kind: kind || 'free', updatedAt: nowIso() };
+    else delete drafts[key];
+    await this._putJournalDrafts(drafts);
+  }
+
+  async clearJournalDraft(key) {
+    if (!key || !this.state.journalDrafts[key]) return;
+    const { [key]: _gone, ...rest } = this.state.journalDrafts;
+    await this._putJournalDrafts(rest);
+  }
+
+  async _putJournalDrafts(drafts) {
+    this.state.journalDrafts = drafts;
+    if (Object.keys(drafts).length) await this.db.put('meta', { key: 'journalDrafts', drafts });
+    else await this.db.delete('meta', 'journalDrafts');
+    this.emit();
+  }
+
+  // ---------- drafts for the step-by-step tools (Criticism Decoder, Thought Record) ----------
+
+  toolDraft(tool) {
+    return this.state.toolDrafts[tool] || null;
+  }
+
+  /** Merges answers into the draft. `reached` is the furthest step opened so far. */
+  async updateToolDraft(tool, { data = {}, reached } = {}) {
+    if (!DRAFT_TOOLS.includes(tool)) throw new Error(`Unknown tool ${tool}`);
+    const prev = this.state.toolDrafts[tool] || { key: `draft-${tool}`, tool, startedAt: nowIso(), data: {}, reached: 1 };
+    const rec = {
+      ...prev,
+      data: { ...prev.data, ...data },
+      reached: Math.max(prev.reached || 1, Number(reached) || 1),
+      updatedAt: nowIso(),
+    };
+    // State first, so quick successive saves (a field's change, then Next) build on each other.
+    this.state.toolDrafts = { ...this.state.toolDrafts, [tool]: rec };
+    this.emit();
+    await this.db.put('meta', rec);
+    return rec;
+  }
+
+  async discardToolDraft(tool) {
+    if (!this.state.toolDrafts[tool]) return;
+    await this.db.delete('meta', `draft-${tool}`);
+    const { [tool]: _gone, ...rest } = this.state.toolDrafts;
+    this.state.toolDrafts = rest;
+    this.emit();
+  }
+
+  /** Puts a record in a store and in the matching state list. */
+  // State changes first and storage follows, so quick successive changes (ticking several days,
+  // editing a ladder) each build on the one before. Storage applies writes in the order made.
+  async _putRecord(store, listName, rec) {
+    this.state[listName] = [...this.state[listName].filter((x) => x.id !== rec.id), rec];
+    this.emit();
+    await this.db.put(store, rec);
+    return rec;
+  }
+
+  async _deleteRecord(store, listName, id) {
+    this.state[listName] = this.state[listName].filter((x) => x.id !== id);
+    this.emit();
+    await this.db.delete(store, id);
+  }
+
+  // ---------- Criticism Decoder ----------
+
+  /** Saves the decoder draft as an entry. Returns { record, level }. */
+  async completeDecode() {
+    const x = this.toolDraft('decoder')?.data || {};
+    const feedback = cleanBlock(x.feedback, MAX_NOTE);
+    if (!feedback) throw new Error('Write down the feedback first');
+    const now = nowIso();
+    const record = dropEmpty({
+      id: newId('dc'),
+      createdAt: now,
+      updatedAt: now,
+      date: this.today(),
+      feedback,
+      from: cleanLine(x.from, 60),
+      stingBefore: score0to10(x.stingBefore),
+      stingAfter: score0to10(x.stingAfter),
+      truePart: cleanBlock(x.truePart, MAX_NOTE),
+      useful: cleanBlock(x.useful, MAX_NOTE),
+      theirs: cleanBlock(x.theirs, MAX_NOTE),
+      mine: cleanBlock(x.mine, MAX_NOTE),
+      action: cleanBlock(x.action, MAX_NOTE),
+      ifThen: cleanLine(x.ifThen, 300),
+    });
+    await this._putRecord('decodes', 'decodes', record);
+    await this.discardToolDraft('decoder');
+    const { feedback: f, truePart, useful, theirs, mine, action, ifThen } = record;
+    const level = await this._check([f, truePart, useful, theirs, mine, action, ifThen], null, 'decoder');
+    return { record, level };
+  }
+
+  deleteDecode(id) {
+    return this._deleteRecord('decodes', 'decodes', id);
+  }
+
+  // ---------- Thought Record ----------
+
+  /** Saves the thought record draft as an entry. Returns { record, level }. */
+  async completeThoughtRecord() {
+    const x = this.toolDraft('thought')?.data || {};
+    const situation = cleanBlock(x.situation, MAX_NOTE);
+    const thought = cleanBlock(x.thought, MAX_NOTE);
+    if (!situation || !thought) throw new Error('Describe the situation and the thought first');
+    const trapIds = new Set((this.content.distortions?.traps || []).map((tr) => tr.id));
+    const feelings = (Array.isArray(x.feelings) ? x.feelings : [])
+      .map((f) => dropEmpty({ word: cleanLine(f?.word, 40), before: score0to100(f?.before), after: score0to100(f?.after) }))
+      .filter((f) => f.word)
+      .slice(0, 5);
+    const now = nowIso();
+    const record = dropEmpty({
+      id: newId('tr'),
+      createdAt: now,
+      updatedAt: now,
+      date: this.today(),
+      situation,
+      feelings,
+      thought,
+      beliefBefore: score0to100(x.beliefBefore),
+      beliefAfter: score0to100(x.beliefAfter),
+      trapIds: [...new Set((x.trapIds || []).filter((id) => trapIds.has(id)))],
+      evidenceFor: cleanBlock(x.evidenceFor, MAX_NOTE),
+      evidenceAgainst: cleanBlock(x.evidenceAgainst, MAX_NOTE),
+      balancedThought: cleanBlock(x.balancedThought, MAX_NOTE),
+      nextStep: cleanLine(x.nextStep, 300),
+    });
+    await this._putRecord('thoughtRecords', 'thoughtRecords', record);
+    await this.discardToolDraft('thought');
+    const r = record;
+    const level = await this._check([r.situation, r.thought, r.evidenceFor, r.evidenceAgainst, r.balancedThought, r.nextStep], null, 'thought-record');
+    return { record, level };
+  }
+
+  deleteThoughtRecord(id) {
+    return this._deleteRecord('thoughtRecords', 'thoughtRecords', id);
+  }
+
+  // ---------- Rejection Challenge ----------
+
+  /**
+   * Logs a new ask, or updates one (for example once you know how it went). Returns { record, level },
+   * or { errors } listing the fields that need an answer.
+   */
+  async saveAsk({ id, ask, area, boldness, fearBefore, outcome, feltAfter, learned } = {}) {
+    const areas = (this.content.asks?.areas || []).map((a) => a.id);
+    const text = cleanLine(ask, 300);
+    const bold = Number(boldness);
+    const fear = score0to10(fearBefore);
+    const errors = [];
+    if (!text) errors.push('ask');
+    if (!(Number.isInteger(bold) && bold >= 1 && bold <= 5)) errors.push('boldness');
+    if (fear == null) errors.push('fearBefore');
+    if (!ASK_OUTCOMES.includes(outcome)) errors.push('outcome');
+    if (errors.length) return { errors };
+    const prev = id ? this.state.asks.find((a) => a.id === id) : null;
+    const now = nowIso();
+    const record = dropEmpty({
+      id: prev?.id || newId('ak'),
+      createdAt: prev?.createdAt || now,
+      updatedAt: now,
+      date: prev?.date || this.today(),
+      ask: text,
+      area: areas.includes(area) ? area : 'other',
+      boldness: bold,
+      fearBefore: fear,
+      outcome,
+      feltAfter: score0to10(feltAfter),
+      learned: cleanBlock(learned, MAX_NOTE),
+    });
+    await this._putRecord('asks', 'asks', record);
+    const level = await this._check([record.ask, record.learned], null, 'ask');
+    return { record, level };
+  }
+
+  deleteAsk(id) {
+    return this._deleteRecord('asks', 'asks', id);
+  }
+
+  // ---------- plan cards ----------
+
+  planKind(kind) {
+    return this.content.plans?.kinds?.[kind] || null;
+  }
+
+  planById(id) {
+    return this.state.plans.find((p) => p.id === id) || null;
+  }
+
+  plansOfKind(kind) {
+    return this.state.plans.filter((p) => p.kind === kind);
+  }
+
+  /** The card a day's challenge opens: the one card of a single kind, or the one made on that day. */
+  planFor(kind, day) {
+    const def = this.planKind(kind);
+    if (!def) return null;
+    const list = this.plansOfKind(kind);
+    if (def.single) return list[0] || null;
+    return list.find((p) => p.day === Number(day)) || null;
+  }
+
+  _planOpts() {
+    return {
+      patternIds: (this.content.sos?.breathe?.patterns || []).map((p) => p.id),
+      valueIds: (this.content.values?.values || []).map((v) => v.id),
+    };
+  }
+
+  /** Saves a plan card. Returns { plan, level }, or { error: 'empty' } if nothing is written. */
+  async savePlan({ id, kind, day, data } = {}) {
+    const def = this.planKind(kind);
+    if (!def || kind === 'ladder') throw new Error(`Unknown plan kind ${kind}`);
+    const clean = cleanPlanData(def, data, this._planOpts());
+    if (!planHasContent(def, clean)) return { error: 'empty' };
+    const prev = (id && this.planById(id)) || (def.single ? this.plansOfKind(kind)[0] : null);
+    const now = nowIso();
+    const plan = {
+      id: prev?.id || newId('pl'),
+      kind,
+      ...(prev?.day ? { day: prev.day } : Number.isInteger(Number(day)) && Number(day) > 0 ? { day: Number(day) } : {}),
+      createdAt: prev?.createdAt || now,
+      createdOn: prev?.createdOn || this.today(),
+      updatedAt: now,
+      data: clean,
+    };
+    await this._putRecord('plans', 'plans', plan);
+    const level = await this._check(planTexts(def, clean), null, 'plan');
+    return { plan, level };
+  }
+
+  deletePlan(id) {
+    return this._deleteRecord('plans', 'plans', id);
+  }
+
+  /** Ticks or unticks a day on a promise card's tracker. */
+  async setPlanDay(id, field, date, kept) {
+    const plan = this.planById(id);
+    if (!plan || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    const days = new Set(plan.data[field] || []);
+    if (kept) days.add(date);
+    else days.delete(date);
+    await this._putRecord('plans', 'plans', { ...plan, updatedAt: nowIso(), data: { ...plan.data, [field]: [...days].sort() } });
+  }
+
+  // ---------- Discomfort Ladder (kept as one record of kind 'ladder') ----------
+
+  ladder() {
+    return this.plansOfKind('ladder')[0] || null;
+  }
+
+  rung(id) {
+    return this.ladder()?.data.rungs.find((r) => r.id === id) || null;
+  }
+
+  async _putLadder(rungs) {
+    const prev = this.ladder();
+    const now = nowIso();
+    return this._putRecord('plans', 'plans', {
+      id: prev?.id || newId('ld'),
+      kind: 'ladder',
+      createdAt: prev?.createdAt || now,
+      updatedAt: now,
+      data: { rungs },
+    });
+  }
+
+  _withRung(id, fn) {
+    const rungs = (this.ladder()?.data.rungs || []).map((r) => (r.id === id ? fn(r) : r));
+    return this._putLadder(rungs);
+  }
+
+  /** Adds or edits a rung. Returns { rung, level }, or { errors }. */
+  async saveRung({ id, text, expected } = {}) {
+    const line = cleanLine(text, 200);
+    const exp = score0to10(expected);
+    const errors = [];
+    if (!line) errors.push('text');
+    if (exp == null) errors.push('expected');
+    if (errors.length) return { errors };
+    let rung;
+    if (id && this.rung(id)) {
+      await this._withRung(id, (r) => (rung = { ...r, text: line, expected: exp }));
+    } else {
+      rung = { id: newId('rg'), text: line, expected: exp, addedAt: nowIso(), climbs: [] };
+      await this._putLadder([...(this.ladder()?.data.rungs || []), rung]);
+    }
+    const level = await this._check([line], null, 'ladder');
+    return { rung, level };
+  }
+
+  async deleteRung(id) {
+    await this._putLadder((this.ladder()?.data.rungs || []).filter((r) => r.id !== id));
+  }
+
+  /** Before a climb: what you fear will happen. */
+  async startClimb(id, { fear } = {}) {
+    const text = cleanBlock(fear, MAX_NOTE);
+    if (!text || !this.rung(id)) return { errors: ['fear'] };
+    await this._withRung(id, (r) => ({ ...r, pending: { id: newId('cl'), startedAt: nowIso(), fear: text } }));
+    const level = await this._check([text], null, 'ladder');
+    return { level };
+  }
+
+  /** After a climb: what actually happened, and how uncomfortable it really was. */
+  async finishClimb(id, { outcome, actual } = {}) {
+    const r = this.rung(id);
+    const text = cleanBlock(outcome, MAX_NOTE);
+    const score = score0to10(actual);
+    const errors = [];
+    if (!text) errors.push('outcome');
+    if (score == null) errors.push('actual');
+    if (!r?.pending) errors.push('fear');
+    if (errors.length) return { errors };
+    const climb = { ...r.pending, outcome: text, actual: score, doneOn: this.today(), doneAt: nowIso() };
+    await this._withRung(id, ({ pending: _p, ...rest }) => ({ ...rest, climbs: [...(rest.climbs || []), climb] }));
+    const level = await this._check([text], null, 'ladder');
+    return { climb, level };
+  }
+
+  async cancelClimb(id) {
+    await this._withRung(id, ({ pending: _p, ...rest }) => rest);
+  }
+
+  // ---------- SOS ----------
+
+  async setSosPrefs(patch) {
+    const prefs = { ...this.state.sosPrefs, ...patch };
+    this.state.sosPrefs = prefs;
+    await this.db.put('meta', { key: 'sosPrefs', prefs });
+    this.emit();
+  }
+
+  /** Notes that an SOS exercise was used: never what you wrote, only which tool and for how long. */
+  async logSos({ tool, seconds, before, after } = {}) {
+    if (!SOS_TOOLS.includes(tool)) throw new Error(`Unknown SOS tool ${tool}`);
+    const rec = dropEmpty({
+      id: newId('so'),
+      at: nowIso(),
+      date: this.today(),
+      tool,
+      seconds: Math.max(0, Math.round(Number(seconds) || 0)),
+      before: score0to10(before),
+      after: score0to10(after),
+    });
+    return this._putRecord('sos', 'sosSessions', rec);
+  }
+
+  async rateSosAfter(id, after) {
+    const rec = this.state.sosSessions.find((x) => x.id === id);
+    const score = score0to10(after);
+    if (!rec || score == null) return;
+    await this._putRecord('sos', 'sosSessions', { ...rec, after: score });
+  }
+
+  /** Checks words typed into an SOS exercise, which are never stored. */
+  checkSosText(texts) {
+    return this._check(texts, null, 'sos');
+  }
+
   // ---------- test switch ----------
+
+  /**
+   * For trying later days: marks every day before Day n as done, one a day with sample
+   * check-ins, then moves the test clock so Day n opens today.
+   */
+  async fillDaysUntil(target) {
+    const n = Math.min(this._days.length, Math.floor(Number(target)));
+    const first = this._days.findIndex((d) => !isComplete(this.state.progress[d.id])) + 1;
+    if (!first || !(n > first)) return false;
+    const doneDates = Object.values(this.state.progress)
+      .filter(isComplete)
+      .map((r) => r.completedOn)
+      .sort();
+    const last = doneDates[doneDates.length - 1];
+    let date = last && addDays(last, 1) > this.today() ? addDays(last, 1) : this.today();
+    const level = this.state.profile?.defaultLevel || 'medium';
+    for (let k = first; k < n; k += 1) {
+      const day = this._days[k - 1];
+      const now = nowIso();
+      // A gentle, slightly uneven rise, so later charts have something to show.
+      const mood = Math.max(4, Math.min(9, Math.round(5 + k / 25 + Math.sin(k * 1.7))));
+      const confidence = Math.max(4, Math.min(9, Math.round(5 + k / 20 + Math.cos(k * 1.3))));
+      const ci = { id: newId('ci'), date, day: day.day, dayId: day.id, didIt: 'yes', mood, confidence, feelings: [], sample: true, createdAt: now, updatedAt: now };
+      await this.db.put('checkIns', ci);
+      this.state.checkIns = [...this.state.checkIns, ci];
+      const rec = {
+        ...(this.state.progress[day.id] || { dayId: day.id, day: day.day }),
+        unlockedOn: this.state.progress[day.id]?.unlockedOn || date,
+        learnedAt: now,
+        reflectedAt: now,
+        level: this.state.progress[day.id]?.level || level,
+        committedAt: now,
+        checkInId: ci.id,
+        completedAt: now,
+        completedOn: date,
+        sample: true,
+        updatedAt: now,
+      };
+      await this.db.put('dayProgress', rec);
+      this.state.progress = { ...this.state.progress, [day.id]: rec };
+      date = addDays(date, 1);
+    }
+    // Move the clock so the day after the last filled day is "today", and mark the past as seen.
+    const ahead = Math.round((Date.parse(date) - Date.parse(this.today())) / DAY_MS);
+    await this._setClock(this.state.clockOffset + ahead * DAY_MS);
+    await this.acknowledgeAway();
+    return true;
+  }
 
   /** Moves the app's clock forward a day, to try the journey without waiting. */
   async simulateNextDay() {

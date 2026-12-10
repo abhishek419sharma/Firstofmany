@@ -136,6 +136,7 @@
         },
         "ifThenIdea": "If I’m about to join a difficult call, then I’ll do 3 cyclic sighs first.",
         "tool": "sos",
+        "exercise": "breathe",
         "safety": "Breathe gently, never forcefully. If you feel dizzy or light-headed, stop and breathe normally."
       },
       "checkinQuestion": "How did your body feel after the breathing, compared with before?"
@@ -271,7 +272,8 @@
           "hard": "Name your three most common stories, such as “the ‘not enough’ story”, and greet each one by name when it shows up."
         },
         "ifThenIdea": "If I hear “I’m not good enough” in my head, then I’ll add “I’m having the thought that…” in front of it.",
-        "tool": "sos"
+        "tool": "sos",
+        "exercise": "unhook"
       },
       "checkinQuestion": "How believable did your sticky thought feel after you unhooked from it, compared with before?"
     },

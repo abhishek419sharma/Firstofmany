@@ -3,6 +3,7 @@ import { regionSelect, disclaimerNote } from '../ui/parts.js';
 import { VERSION } from '../core/version.js';
 import { formatDate } from '../core/dates.js';
 import { LEVELS } from '../controller.js';
+import { isComplete } from '../core/journey.js';
 
 const DAY_MS = 86400000;
 
@@ -43,7 +44,37 @@ function testTools(ctx) {
       ${days ? html`<button class="btn btn-quiet" @click=${() => c.resetClock()}>${t('settings.testReset')}</button>` : ''}
     </div>
     <p class="hint">${t('settings.testNote')}</p>
+    ${fillDaysForm(ctx)}
   </details>`;
+}
+
+/** Testing only: marks earlier days as done with sample check-ins, so later days can be tried. */
+function fillDaysForm(ctx) {
+  const { t, c } = ctx;
+  const current = c.days.findIndex((d) => !isComplete(c.state.progress[d.id])) + 1;
+  if (!current || current >= c.days.length) return '';
+  const fill = async (e) => {
+    e.preventDefault();
+    if (ctx.ui.filling) return;
+    const n = Math.floor(Number(new FormData(e.target).get('fillTo')));
+    ctx.setUi({ filling: true });
+    try {
+      const ok = n > current && n <= c.days.length && (await c.fillDaysUntil(n));
+      ctx.setUi({ fillStatus: ok ? t('settings.fillDone', { n }) : t('settings.fillNothing', { n: current }) });
+    } finally {
+      ctx.setUi({ filling: false });
+    }
+  };
+  return html`<form class="section" @submit=${fill} novalidate>
+    <div class="field">
+      <label for="fill-to">${t('settings.fillLabel')}</label>
+      <input id="fill-to" name="fillTo" type="number" inputmode="numeric" min=${current + 1} max=${c.days.length}
+        .value=${String(Math.min(c.days.length, current + 10))} aria-describedby="fill-hint" />
+      <p class="hint" id="fill-hint">${t('settings.fillHint', { n: current })}</p>
+    </div>
+    <button class="btn btn-secondary" type="submit" ?disabled=${!!ctx.ui.filling}>${t('settings.fillButton')}</button>
+    <p class="small" role="status">${ctx.ui.fillStatus || ''}</p>
+  </form>`;
 }
 
 function rhythmForm(ctx) {

@@ -4,7 +4,9 @@ import { usableHelplines } from './helplines.js';
 
 export const PHASE_COUNT = 6;
 const PHASE_FILES = Array.from({ length: PHASE_COUNT }, (_, i) => `phases/phase-${i + 1}`);
-export const CONTENT_FILES = ['ui', 'assessment', 'helplines', 'safety', 'frameworks', 'sources', 'emotions', ...PHASE_FILES];
+// The tools' content (sos, asks, distortions, values, prompts, plans) arrived in Phase 3.
+const TOOL_FILES = ['sos', 'asks', 'distortions', 'values', 'prompts', 'plans'];
+export const CONTENT_FILES = ['ui', 'assessment', 'helplines', 'safety', 'frameworks', 'sources', 'emotions', ...TOOL_FILES, ...PHASE_FILES];
 
 export function defaultContentUrl() {
   return new URL('../../content/en/', import.meta.url).href;
@@ -21,6 +23,12 @@ const VALIDATORS = {
   frameworks: (d) => d && Array.isArray(d.frameworks),
   sources: (d) => d && Array.isArray(d.sources),
   emotions: (d) => d && Array.isArray(d.families),
+  sos: (d) => d && Array.isArray(d.breathe?.patterns) && Array.isArray(d.ground?.steps) && Array.isArray(d.unhook?.steps),
+  asks: (d) => d && Array.isArray(d.ideas) && Array.isArray(d.areas),
+  distortions: (d) => d && Array.isArray(d.traps),
+  values: (d) => d && Array.isArray(d.values),
+  prompts: (d) => d && Array.isArray(d.prompts),
+  plans: (d) => d && d.kinds && typeof d.kinds === 'object' && Array.isArray(d.order),
   ...Object.fromEntries(PHASE_FILES.map((name, i) => [name, isPhase(i + 1)])),
 };
 
@@ -57,6 +65,7 @@ export async function loadContent({ baseUrl, fetchImpl = globalThis.fetch?.bind(
     frameworks: byName.frameworks,
     sources: byName.sources,
     emotions: byName.emotions,
+    ...Object.fromEntries(TOOL_FILES.map((name) => [name, byName[name]])),
     phases: PHASE_FILES.map((name) => byName[name]),
   };
   return { content, missing };

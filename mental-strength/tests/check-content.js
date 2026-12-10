@@ -7,7 +7,7 @@ import path from 'node:path';
 import { FALLBACK_HELPLINES } from '../src/core/helplines.js';
 import { FALLBACK_UI } from '../src/core/i18n.js';
 import { VERSION } from '../src/core/version.js';
-import { checkPhase } from './lib/lessons.js';
+import { checkPhase, PLAN_KINDS } from './lib/lessons.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const problems = [];
@@ -181,6 +181,126 @@ if (em) {
   for (const w of em.common || []) if (!words.has(w)) fail(`emotions: common word "${w}" isn't in any family`);
 }
 
+// ---------- tools: sos, asks, distortions, values, prompts and plans ----------
+const frameworkIds = new Set((fw?.frameworks || []).map((f) => f.id));
+const needFramework = (file, id) => {
+  if (id !== undefined && !frameworkIds.has(id)) fail(`${file}: frameworkId ${id} isn't in frameworks.json`);
+};
+// The same house style as the lessons: typographic quotes, no exclamation marks.
+const styleCheck = (file, data) => {
+  const walkStrings = (v, p) =>
+    typeof v === 'string'
+      ? [[p, v]]
+      : Array.isArray(v)
+        ? v.flatMap((x, i) => walkStrings(x, `${p}[${i}]`))
+        : v && typeof v === 'object'
+          ? Object.entries(v).flatMap(([k, x]) => walkStrings(x, p ? `${p}.${k}` : k))
+          : [];
+  for (const [p, value] of walkStrings(data, '')) {
+    if (p === 'note') continue;
+    if (value.includes("'")) fail(`${file}: ${p}: use ’ instead of '`);
+    if (value.includes('"')) fail(`${file}: ${p}: use “ ” instead of "`);
+    if (value.includes('!')) fail(`${file}: ${p}: avoid exclamation marks`);
+    if (/ - /.test(value)) fail(`${file}: ${p}: use – or a comma instead of a spaced hyphen`);
+  }
+};
+const uniqueIds = (file, list) => {
+  const seen = new Set();
+  for (const x of list || []) {
+    if (!x?.id) fail(`${file}: an entry has no id`);
+    else if (seen.has(x.id)) fail(`${file}: id ${x.id} appears twice`);
+    seen.add(x?.id);
+  }
+  return seen;
+};
+
+const sos = await json('content/en/sos.json');
+if (sos) {
+  styleCheck('sos', sos);
+  const b = sos.breathe || {};
+  needFramework('sos', b.frameworkId);
+  needFramework('sos', sos.unhook?.frameworkId);
+  if (!(b.patterns || []).length) fail('sos: breathe needs patterns');
+  uniqueIds('sos breathe', b.patterns);
+  for (const p of b.patterns || []) {
+    if (!p.name || !p.about || !(p.steps || []).length) fail(`sos: pattern ${p.id} needs a name, about and steps`);
+    for (const st of p.steps || []) {
+      if (!['in', 'top', 'out', 'hold'].includes(st.type)) fail(`sos: pattern ${p.id} step type ${st.type} is unknown`);
+      if (!(st.seconds > 0 && st.seconds <= 10) || !st.cue) fail(`sos: pattern ${p.id} steps need a cue and 0–10 seconds`);
+    }
+  }
+  if (!(b.durations || []).includes(b.defaultDuration)) fail('sos: defaultDuration must be one of durations');
+  if ((sos.ground?.steps || []).length !== 5) fail('sos: ground needs the 5 senses steps');
+  const unhook = sos.unhook?.steps || [];
+  if (unhook.length !== 4) fail('sos: unhook needs 4 steps');
+  for (const st of unhook) if (st.frame && !st.frame.includes('{thought}')) fail(`sos: unhook step ${st.id} frame needs {thought}`);
+}
+
+const asks = await json('content/en/asks.json');
+if (asks) {
+  styleCheck('asks', asks);
+  needFramework('asks', asks.frameworkId);
+  const areas = uniqueIds('asks areas', asks.areas);
+  const levels = (asks.boldness || []).map((x) => x.value);
+  if (levels.join() !== '1,2,3,4,5') fail('asks: boldness must list 1 to 5');
+  uniqueIds('asks ideas', asks.ideas);
+  for (const i of asks.ideas || []) {
+    if (!levels.includes(i.boldness) || !areas.has(i.area) || !i.text) fail(`asks: idea ${i.id} needs text, an area and boldness 1–5`);
+  }
+  for (const lv of levels) if (!(asks.ideas || []).some((i) => i.boldness === lv)) fail(`asks: no ideas at boldness ${lv}`);
+}
+
+const traps = await json('content/en/distortions.json');
+if (traps) {
+  styleCheck('distortions', traps);
+  needFramework('distortions', traps.frameworkId);
+  for (const id of traps.sourceIds || []) if (!sourceIds.has(id)) fail(`distortions: source ${id} isn't in sources.json`);
+  uniqueIds('distortions', traps.traps);
+  for (const x of traps.traps || []) if (!x.name || !x.about || !x.example) fail(`distortions: ${x.id} needs a name, about and example`);
+}
+
+const values = await json('content/en/values.json');
+if (values) {
+  styleCheck('values', values);
+  uniqueIds('values', values.values);
+  if ((values.values || []).length < 12) fail('values: offer at least 12 values to choose from');
+  for (const v of values.values || []) if (!v.name || !v.about) fail(`values: ${v.id} needs a name and about`);
+}
+
+const prompts = await json('content/en/prompts.json');
+if (prompts) {
+  styleCheck('prompts', prompts);
+  uniqueIds('prompts', prompts.prompts);
+  for (const p of prompts.prompts || []) {
+    if (!['free', 'expressive'].includes(p.kind) || !p.text) fail(`prompts: ${p.id} needs text and kind free or expressive`);
+    if (p.kind === 'expressive' && !p.note) fail(`prompts: ${p.id} is expressive writing, so it needs its safety note`);
+  }
+}
+
+const plans = await json('content/en/plans.json');
+if (plans) {
+  styleCheck('plans', plans);
+  const kinds = plans.kinds || {};
+  const FIELD_TYPES = ['text', 'textarea', 'list', 'pairs', 'pattern', 'values', 'tracker'];
+  for (const k of PLAN_KINDS) if (!kinds[k]) fail(`plans: lessons use plan kind ${k}, which plans.json doesn't define`);
+  if (JSON.stringify([...(plans.order || [])].sort()) !== JSON.stringify(Object.keys(kinds).sort())) {
+    fail('plans: order must list every kind once');
+  }
+  for (const [id, k] of Object.entries(kinds)) {
+    if (!k.name || !k.about || !(k.fields || []).length) fail(`plans: ${id} needs a name, about and fields`);
+    needFramework(`plans ${id}`, k.frameworkId);
+    const fieldIds = uniqueIds(`plans ${id} fields`, k.fields);
+    if (k.titleField && !fieldIds.has(k.titleField)) fail(`plans: ${id} titleField ${k.titleField} isn't one of its fields`);
+    if (!k.single && !k.titleField) fail(`plans: ${id} can have several cards, so it needs a titleField`);
+    for (const f of k.fields || []) {
+      if (!FIELD_TYPES.includes(f.type)) fail(`plans: ${id}.${f.id} has unknown type ${f.type}`);
+      if (!f.label) fail(`plans: ${id}.${f.id} needs a label`);
+      if (f.type === 'pairs' && (!f.a || !f.b)) fail(`plans: ${id}.${f.id} pairs need a and b labels`);
+      if (['list', 'pairs'].includes(f.type) && !(f.min >= 1 && f.max >= f.min && f.max <= 10)) fail(`plans: ${id}.${f.id} needs 1 ≤ min ≤ max ≤ 10`);
+    }
+  }
+}
+
 // ---------- lessons (phases/phase-1.json … phase-6.json) ----------
 if (src && fw) {
   const seenIds = new Set();
@@ -219,7 +339,12 @@ if (ui) {
     'library.status': ['done', 'current', 'locked'],
     'library.seg': ['lessons', 'research', 'feelings'],
     'library.group': ['foundation', 'supporting'],
-    tabs: ['today', 'journal', 'library'],
+    tabs: ['today', 'journal', 'tools', 'library'],
+    'act.tools.sos': ['menu', 'breathe', 'ground', 'unhook'],
+    'tools.items': ['decoder', 'rejections', 'thought', 'ladder', 'plans'],
+    'tools.errors': ['feedback', 'sting', 'situation', 'feelings', 'thought'],
+    'asks.outcomes': ['yes', 'no', 'partly', 'no-reply', 'pending'],
+    'asks.errors': ['ask', 'boldness', 'fearBefore', 'outcome'],
   };
   for (const [prefix, keys] of Object.entries(dynamic)) {
     for (const k of keys) if (lookup(ui, `${prefix}.${k}`) === undefined) fail(`ui: missing key ${prefix}.${k}`);
@@ -267,4 +392,6 @@ if (problems.length) {
   console.error(`Content check failed (${problems.length}):\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log('Content check passed: assessment, helplines, safety, sources, frameworks, emotions, lessons, ui, service worker precache, privacy.');
+console.log(
+  'Content check passed: assessment, helplines, safety, sources, frameworks, emotions, sos, asks, distortions, values, prompts, plans, lessons, ui, service worker precache, privacy.',
+);

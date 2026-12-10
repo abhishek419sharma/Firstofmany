@@ -3,7 +3,7 @@
 // when offline or when the network is slow. Bump VERSION with each release.
 // tests/check-content.js fails if an app file is missing from PRECACHE.
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const CACHE = `mental-strength-${VERSION}`;
 const TIMEOUT_MS = 4000;
 
@@ -29,28 +29,43 @@ const PRECACHE = [
   'src/core/safety.js',
   'src/core/scoring.js',
   'src/core/streaks.js',
+  'src/core/tools.js',
   'src/core/version.js',
   'src/screens/crisis.js',
   'src/screens/day.js',
+  'src/screens/decoder.js',
   'src/screens/help.js',
   'src/screens/journal.js',
+  'src/screens/ladder.js',
   'src/screens/library.js',
   'src/screens/onboarding.js',
+  'src/screens/plans.js',
+  'src/screens/rejections.js',
   'src/screens/results.js',
   'src/screens/retest.js',
   'src/screens/settings.js',
+  'src/screens/sos.js',
+  'src/screens/steps.js',
+  'src/screens/thought.js',
   'src/screens/today.js',
+  'src/screens/tools.js',
   'src/ui/icons.js',
   'src/ui/markdown.js',
   'src/ui/parts.js',
   'src/ui/styles.js',
+  'content/en/asks.json',
   'content/en/assessment.json',
+  'content/en/distortions.json',
   'content/en/emotions.json',
   'content/en/frameworks.json',
   'content/en/helplines.json',
+  'content/en/plans.json',
+  'content/en/prompts.json',
   'content/en/safety.json',
+  'content/en/sos.json',
   'content/en/sources.json',
   'content/en/ui.json',
+  'content/en/values.json',
   'content/en/phases/phase-1.json',
   'content/en/phases/phase-2.json',
   'content/en/phases/phase-3.json',

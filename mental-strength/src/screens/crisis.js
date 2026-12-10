@@ -29,6 +29,11 @@ export function crisisOverlay(ctx) {
     await c.dismissAlert('viewed-help');
     ctx.nav('/help');
   };
+  const breathe = async (e) => {
+    e.preventDefault();
+    await c.dismissAlert('opened-sos');
+    ctx.nav('/sos/breathe');
+  };
   return html`<div class="overlay crisis" role="dialog" aria-modal="true" aria-labelledby="crisis-title" @click=${onClick}>
     <div class="overlay-inner">
       <h1 id="crisis-title" tabindex="-1">${title}</h1>
@@ -50,6 +55,7 @@ export function crisisOverlay(ctx) {
           </div>`
         : ''}
       <p class="section link-row"><a href=${ctx.href('/help')} @click=${moreHelp}>${t('crisis.moreHelp')}</a></p>
+      <p class="link-row"><a href=${ctx.href('/sos/breathe')} @click=${breathe}>${t('crisis.breathe')}</a></p>
       <div class="actions">
         <button class="btn btn-primary" @click=${() => c.dismissAlert('continued')}>${t('crisis.continue')}</button>
       </div>

@@ -328,7 +328,7 @@
         },
         "ifThenIdea": "If they raise their voice, then I’ll slow down, keep mine low and say, “I want to sort this out with you.”",
         "tool": "plan",
-        "planKind": "if-then",
+        "planKind": "conversation",
         "safety": "Not with anyone who has been abusive or threatening; get support for that instead, from someone you trust or a professional. The SOS button shows you who to call."
       },
       "checkinQuestion": "How did preparing change the way you feel about the conversation?"

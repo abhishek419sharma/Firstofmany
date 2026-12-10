@@ -13,7 +13,8 @@
     "loadError": "The app couldn’t load. Check your connection and try again.",
     "retry": "Try again",
     "notFound": "That page doesn’t exist.",
-    "goHome": "Go to the start"
+    "goHome": "Go to the start",
+    "sosToolsLabel": "SOS: calming tools and help"
   },
   "disclaimer": {
     "short": "An educational tool, not therapy or medical advice. If you’re in danger, call {emergency} or your local emergency number.",
@@ -134,6 +135,7 @@
     "label": "Main",
     "today": "Today",
     "journal": "Journal",
+    "tools": "Tools",
     "library": "Library"
   },
   "today": {
@@ -265,7 +267,19 @@
       "results": "See your starting point",
       "retest": "Take the check again",
       "review": "Look back at this phase",
-      "emotions": "Open the list of feeling words"
+      "emotions": "Open the list of feeling words",
+      "sos": {
+        "menu": "Open SOS",
+        "breathe": "Try the breathing exercise",
+        "ground": "Try grounding",
+        "unhook": "Try unhooking from a thought"
+      },
+      "decoder": "Open the Criticism Decoder",
+      "thought": "Open the Thought Record",
+      "rejections": "Open the Rejection Challenge",
+      "ladder": "Open your discomfort ladder",
+      "planNew": "Fill in: {name}",
+      "planEdit": "Update: {name}"
     }
   },
   "letter": {
@@ -416,7 +430,379 @@
     "bodyLabel": "Your entry",
     "emptyError": "Write something first.",
     "private": "Saved on this device only.",
-    "save": "Save"
+    "save": "Save",
+    "draftSaved": "Draft saved on this device.",
+    "needPrompt": "Need a prompt?",
+    "changePrompt": "Choose another prompt",
+    "noPrompt": "No prompt, just write",
+    "restored": "Your unsaved draft from {time} is back.",
+    "discardDraft": "Discard draft"
+  },
+  "tools": {
+    "title": "Tools",
+    "lead": "Everything you’ve met on the journey, ready whenever you need it.",
+    "progress": "Steps done",
+    "step": "Step {n} of {total}",
+    "next": "Next",
+    "save": "Save",
+    "continueDraft": "Carry on",
+    "startAgain": "Start again",
+    "inProgress": "In progress",
+    "basedOn": "Based on:",
+    "delete": "Delete",
+    "deleteTitle": "Delete this?",
+    "deleteBody": "It will be removed from this device. This can’t be undone.",
+    "deleteConfirm": "Delete",
+    "scaleLow": "Not at all",
+    "scaleHigh": "Extremely",
+    "notRated": "Not rated",
+    "sosTitle": "SOS",
+    "sosAbout": "Breathing, grounding and unhooking for hard moments, and help if you need it.",
+    "items": {
+      "decoder": {
+        "name": "Criticism Decoder",
+        "about": "Work through a comment that stung: keep what’s useful, leave the rest.",
+        "count": {
+          "one": "1 saved",
+          "other": "{n} saved"
+        }
+      },
+      "rejections": {
+        "name": "Rejection Challenge",
+        "about": "Ask for things on purpose, and get used to hearing no.",
+        "count": {
+          "one": "1 ask",
+          "other": "{n} asks"
+        }
+      },
+      "thought": {
+        "name": "Thought Record",
+        "about": "Slow down a harsh thought and find a fairer one.",
+        "count": {
+          "one": "1 saved",
+          "other": "{n} saved"
+        }
+      },
+      "ladder": {
+        "name": "Discomfort ladder",
+        "about": "Face what you avoid, one small step at a time.",
+        "count": {
+          "one": "1 rung",
+          "other": "{n} rungs"
+        }
+      },
+      "plans": {
+        "name": "Plan cards",
+        "about": "Your if-then plans, SOS plan, values and more.",
+        "count": {
+          "one": "1 card",
+          "other": "{n} cards"
+        }
+      }
+    },
+    "errors": {
+      "feedback": "Write down what was said first.",
+      "sting": "Choose a number from 0 to 10.",
+      "situation": "Write a few words about what happened.",
+      "feelings": "Name at least one feeling.",
+      "thought": "Write down the thought first."
+    }
+  },
+  "sos": {
+    "title": "SOS",
+    "lead": "Something to steady you right now. Each one takes a minute or two.",
+    "breathe": "Breathe",
+    "breatheAbout": "Slow your breathing for a minute or more.",
+    "ground": "Ground yourself",
+    "groundAbout": "Come back to the present through your senses: 5, 4, 3, 2, 1.",
+    "unhook": "Unhook from a thought",
+    "unhookAbout": "Step back from a painful thought, then choose your next step.",
+    "helpTitle": "Need to talk to someone now?",
+    "helpAbout": "If you might harm yourself, or it all feels like too much, call a helpline or someone you trust.",
+    "yourPlan": "Your SOS plan",
+    "planLine": "If {a}, then I’ll open SOS and {b}.",
+    "seePlan": "See or change your plan",
+    "breatheLead": "Follow the circle and the words. Breathe gently; there’s no need to force it.",
+    "patternLabel": "Pattern",
+    "durationLabel": "How long",
+    "minutes": {
+      "one": "1 minute",
+      "other": "{n} minutes"
+    },
+    "rateBefore": "Rate how you feel first (optional)",
+    "rateNow": "How distressed do you feel right now?",
+    "vibrate": "Vibrate gently when it’s time to change",
+    "start": "Start",
+    "stop": "Stop",
+    "breathOf": "Breath {n} of {total}",
+    "secondsLeft": {
+      "one": "1 second left",
+      "other": "{n} seconds left"
+    },
+    "doneTitle": "Done",
+    "doneLead": "Take a moment to notice how you feel now.",
+    "rateAfter": "How distressed do you feel now?",
+    "finish": "Finish",
+    "again": "Go again",
+    "stillStruggling": "Still struggling? Get help now",
+    "groundStep": "Step {n} of {total}",
+    "groundDoneTitle": "Done",
+    "unhookStep": "Step {n} of {total}",
+    "unhookDoneTitle": "Done",
+    "next": "Next",
+    "previous": "Back a step",
+    "done": "Done",
+    "yourNextStep": "Your next step"
+  },
+  "decoder": {
+    "title": "Criticism Decoder",
+    "lead": "When a comment stings, work through it in six short steps. Keep what’s useful, and leave the rest.",
+    "new": "Decode a comment",
+    "draft": "You’re partway through decoding “{text}”.",
+    "saved": "Saved",
+    "empty": "Nothing saved yet.",
+    "entryTitle": "Decoded comment",
+    "steps": [
+      {
+        "title": "What was said?",
+        "lead": "Write down the comment as it was said, without your reading of it."
+      },
+      {
+        "title": "Is any of it true?",
+        "lead": "Look at it the way a fair-minded friend would. Some feedback has a grain of truth, and some has none."
+      },
+      {
+        "title": "Is any of it useful?",
+        "lead": "Even clumsy or unfair feedback can hold something you can use."
+      },
+      {
+        "title": "Whose is it?",
+        "lead": "Some of it may be about them: their mood, their standards, their situation. Some may be yours to work on."
+      },
+      {
+        "title": "What will you do?",
+        "lead": "Choose one small step, or decide to let it go. Either is fine."
+      },
+      {
+        "title": "How does it feel now?",
+        "lead": "Rate the sting again. Any change is worth noticing."
+      }
+    ],
+    "feedbackLabel": "What was said, as close to the words as you can remember",
+    "fromLabel": "Who said it (optional)",
+    "fromHint": "A first name or a role is enough, like “my manager”.",
+    "stingLabel": "How much does it sting right now?",
+    "trueLabel": "Which part, if any, might be true?",
+    "trueHint": "It’s fine if the answer is “none of it”.",
+    "usefulLabel": "What could you learn or use from it?",
+    "theirsLabel": "What does it say about them?",
+    "mineLabel": "What’s yours to work on?",
+    "actionLabel": "One thing you’ll do",
+    "ifThenLabel": "Your if-then plan (optional)",
+    "ifThenPlaceholder": "If I see them on Monday, then I’ll ask for one example.",
+    "stingWas": "Before, it stung {n} out of 10.",
+    "stingNowLabel": "How much does it sting now?",
+    "stingBefore": "Stung {n} out of 10",
+    "stingChange": "Sting {before} → {after} out of 10"
+  },
+  "thought": {
+    "title": "Thought Record",
+    "lead": "When a thought hits hard, slow it down: what happened, what you felt and thought, and a fairer way to see it.",
+    "new": "Start a Thought Record",
+    "draft": "You’re partway through a record about “{text}”.",
+    "saved": "Saved",
+    "empty": "Nothing saved yet.",
+    "entryTitle": "Thought Record",
+    "steps": [
+      {
+        "title": "The situation",
+        "lead": "Where were you, and what happened? Stick to the facts, as a camera would see them."
+      },
+      {
+        "title": "Your feelings",
+        "lead": "Name what you felt, and how strong each feeling was."
+      },
+      {
+        "title": "The thought",
+        "lead": "What went through your mind? Write down the thought that hurt most."
+      },
+      {
+        "title": "Thinking traps",
+        "lead": "Does the thought fall into any of these common traps? Tick any that fit, or none."
+      },
+      {
+        "title": "The evidence",
+        "lead": "Look at the thought like a fair judge: what supports it, and what doesn’t?"
+      },
+      {
+        "title": "A balanced thought",
+        "lead": "Write a thought that takes in all the evidence. It doesn’t need to be positive, just fair."
+      },
+      {
+        "title": "Rate again",
+        "lead": "Now that you’ve looked at it closely, how strong are your feelings, and how much do you believe the first thought?"
+      }
+    ],
+    "situationLabel": "What happened?",
+    "feelingsLabel": "What did you feel?",
+    "feelingsHint": "Name up to 3 feelings, and how strong each one was.",
+    "feelingN": "Feeling {n}",
+    "howStrong": "How strong",
+    "thoughtLabel": "What went through your mind?",
+    "beliefLabel": "How much do you believe it?",
+    "trapsLabel": "Thinking traps",
+    "forLabel": "What supports the thought?",
+    "againstLabel": "What doesn’t fit with it?",
+    "againstHint": "What would you say to a friend who had this thought?",
+    "balancedPrompts": [
+      "What’s a fairer way to see this?",
+      "What would you tell a friend in the same spot?",
+      "What’s most likely to happen, rather than the worst?"
+    ],
+    "balancedLabel": "A more balanced thought",
+    "nextLabel": "One next step (optional)",
+    "feelingNow": "{word} now (before: {before})",
+    "beliefNow": "How much do you believe the first thought now? (Before: {before})",
+    "change": "{before} → {after}",
+    "beliefSummary": "Belief in the thought: {change}"
+  },
+  "asks": {
+    "title": "Rejection Challenge",
+    "lead": "Ask for things you might not get, on purpose. Each no is practice in hearing it and staying steady.",
+    "new": "Log an ask",
+    "newTitle": "Log an ask",
+    "editTitle": "Update your ask",
+    "formLead": "Log it before you ask and come back to say how it went, or log it afterwards.",
+    "askLabel": "What will you ask, or what did you ask?",
+    "areaLabel": "Area",
+    "boldnessLabel": "How bold does it feel?",
+    "fearLabel": "How nervous before asking?",
+    "outcomeLabel": "What happened?",
+    "outcomes": {
+      "yes": "Yes",
+      "no": "No",
+      "partly": "Partly",
+      "no-reply": "No reply",
+      "pending": "Not known yet"
+    },
+    "pendingHint": "Come back and update it once you know.",
+    "feltLabel": "How uncomfortable was it, looking back?",
+    "learnedLabel": "What did you notice or learn? (optional)",
+    "outOf10": "{n} out of 10",
+    "howItWent": "Say how it went",
+    "edit": "Edit",
+    "useIdea": "Use this",
+    "ideasTitle": "Ideas",
+    "statsTitle": "So far",
+    "statAsks": {
+      "one": "ask",
+      "other": "asks"
+    },
+    "statNos": {
+      "one": "time you heard no",
+      "other": "times you heard no"
+    },
+    "fearCompare": {
+      "one": "On the 1 ask you’ve rated, you were {before} out of 10 nervous before, and it felt {after} out of 10 uncomfortable afterwards.",
+      "other": "On the {n} asks you’ve rated, you were {before} out of 10 nervous before on average, and they felt {after} out of 10 uncomfortable afterwards."
+    },
+    "pending": {
+      "one": "1 ask is waiting to be updated.",
+      "other": "{n} asks are waiting to be updated."
+    },
+    "errors": {
+      "ask": "Write down the ask first.",
+      "boldness": "Choose how bold it feels.",
+      "fearBefore": "Choose how nervous you felt, from 0 to 10.",
+      "outcome": "Choose what happened, or “Not known yet”."
+    }
+  },
+  "ladder": {
+    "title": "Discomfort ladder",
+    "lead": "List things you avoid, from least to most uncomfortable. Climb one rung at a time, and compare what you feared with what happened.",
+    "add": "Add a rung",
+    "addTitle": "Add a rung",
+    "editTitle": "Edit rung",
+    "addLead": "Something you avoid or find uncomfortable, specific enough to try soon.",
+    "textLabel": "What will you do?",
+    "textPlaceholder": "For example: ask a question in a meeting",
+    "expectedLabel": "How uncomfortable do you expect it to be?",
+    "climbNext": "Climb your next rung",
+    "finishClimb": "Say how your climb went",
+    "climb": "Climb this rung",
+    "edit": "Edit",
+    "rungsTitle": "Your rungs",
+    "rungsHint": "From least to most uncomfortable, by what you expect.",
+    "expected": "Expected {n} out of 10",
+    "notYet": "Not tried yet",
+    "inProgress": "Climb in progress",
+    "climbed": {
+      "one": "Climbed once · felt {actual} out of 10",
+      "other": "Climbed {n} times · last felt {actual} out of 10"
+    },
+    "gapHint": "There’s a big jump between some rungs. You could add a step in between.",
+    "empty": "Your ladder is empty. Start with a few things you avoid.",
+    "goodRungs": [
+      "Start with something only a little uncomfortable.",
+      "Make each one specific: what you’ll do, where and with whom.",
+      "Choose things you can do soon, and repeat if you like."
+    ],
+    "reviewTitle": "What you feared, and what happened",
+    "reviewHint": "Look at the gap between the two. Noticing it is a key part of how this works.",
+    "feared": "What you feared",
+    "happened": "What happened",
+    "discomfort": "Expected {expected} out of 10 · actually {actual}",
+    "climbsTitle": "Your climbs",
+    "deleteBody": "This rung and its climbs will be removed from this device. This can’t be undone.",
+    "beforeEyebrow": "Before you climb",
+    "beforeLead": "Write down what you fear will happen. Afterwards, you’ll compare it with what actually happened.",
+    "fearLabel": "What do you fear will happen?",
+    "fearHint": "Be specific: what might people say or do, and how might you feel?",
+    "savePrediction": "Save, then go and do it",
+    "afterEyebrow": "After your climb",
+    "yourPrediction": "What you feared",
+    "afterLead": "How did it go?",
+    "outcomeLabel": "What actually happened?",
+    "actualLabel": "How uncomfortable was it really? You expected {n}.",
+    "cancelClimb": "I didn’t do it this time",
+    "safety": "Choose rungs that are uncomfortable, not dangerous. If one feels like too much, add a smaller step first. If fear is getting in the way of the life you want, a professional can help.",
+    "errors": {
+      "text": "Write what you’ll do.",
+      "expected": "Choose a number from 0 to 10.",
+      "fear": "Write what you fear will happen.",
+      "outcome": "Write what actually happened.",
+      "actual": "Choose a number from 0 to 10."
+    },
+    "doneTitle": "Climb saved",
+    "doneLead": "Here’s what you feared, next to what happened.",
+    "lower": "It was less uncomfortable than you expected. Noticing that gap is part of how this works.",
+    "higher": "It was harder than you expected, and you did it anyway. You could repeat this rung, or add a smaller step before it.",
+    "same": "It was about as uncomfortable as you expected. Repeating a rung is a good way to build on it.",
+    "done": "Done"
+  },
+  "plans": {
+    "title": "Plan cards",
+    "lead": "Plans you’ve made on the journey, and new ones whenever you need them.",
+    "new": "New card",
+    "empty": "No cards yet. Days on the journey will help you make them, or you can start one now.",
+    "chooseTitle": "Choose a card",
+    "chooseLead": "Each card helps with a different kind of moment.",
+    "haveOne": "You have one",
+    "fromDay": "From Day {n}",
+    "dayEyebrow": "Day {n} challenge",
+    "editTitle": "Edit: {name}",
+    "emptyError": "Fill in at least one part of the card first.",
+    "private": "Saved on this device only.",
+    "itemN": "{label}, {n}",
+    "addLine": "Add a line",
+    "addPair": "Add another",
+    "valuesChosen": "{n} of {max} chosen",
+    "valuesFull": "{max} of {max} chosen. To choose a different one, tap one of yours to remove it first.",
+    "valueWhy": "Why it matters to you",
+    "valueLived": "How well you’re living it now, from 1 to 10",
+    "livedSummary": "living it {n} out of 10",
+    "updated": "Last changed on {date}",
+    "edit": "Edit"
   },
   "library": {
     "title": "Library",
@@ -481,7 +867,8 @@
     "body": "You can talk to someone right now, for free.",
     "moreHelp": "More ways to get support",
     "continue": "I’m safe for now. Continue",
-    "privacy": "This appeared because of words you used or the mood you chose. What you wrote stays on this device."
+    "privacy": "This appeared because of words you used or the mood you chose. What you wrote stays on this device.",
+    "breathe": "Try a breathing exercise"
   },
   "help": {
     "title": "Get help now",
@@ -548,7 +935,12 @@
     "testReal": "The app is using the real date.",
     "testNext": "Move to the next day",
     "testReset": "Back to the real date",
-    "testNote": "Days you skip over count as missed, as if they really happened. When you’ve finished testing, use Delete all my data to start fresh."
+    "testNote": "Days you skip over count as missed, as if they really happened. When you’ve finished testing, use Delete all my data to start fresh.",
+    "fillLabel": "Fill in days up to Day…",
+    "fillHint": "Marks Day {n} and the days after it as done, with sample check-ins, up to the day you choose. That day then opens today.",
+    "fillButton": "Fill in days",
+    "fillDone": "Done. Day {n} is open.",
+    "fillNothing": "Choose a day after Day {n}."
   },
   "regions": {
     "label": "Country"

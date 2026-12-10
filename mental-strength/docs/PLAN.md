@@ -782,6 +782,13 @@ Each screen has one main action (shown after the arrow).
     → *Next*
 32. **Get help now:** helplines for your country (tap to call), the emergency number, your trusted contact, and "I'm safe for now". → *Call*
 
+*Built in Phase 3, with these changes:*
+- *My plans* is called *Plan cards*. New cards can be made from the Tools tab as well as from the journey, and a day that asks for a card links straight to it.
+- The SOS menu lists Breathe, Ground and Unhook, then a separate *Get help now* button. Before setup is finished, SOS goes straight to *Get help now*.
+- Breathe runs for 1, 3 or 5 minutes (1 by default). Vibration can be turned off. With reduced motion the circle stays still, and the words and count guide you.
+- The Decoder and Thought Record save a draft at every step, and the journal keeps unsaved writing if the page closes.
+- Until Progress arrives in Phase 4, the tab bar has four tabs.
+
 **Progress**
 
 33. **Progress:**
@@ -827,6 +834,8 @@ content/en/
   values.json        values for the card sort
   asks.json          Rejection Challenge idea bank, by boldness
   sos.json           breathing patterns, grounding and unhooking scripts
+  plans.json         every kind of plan card and its questions (added in Phase 3)
+  prompts.json       journal prompts (added in Phase 3)
   helplines.json     helplines by country, with a "last verified" date
   safety.json        crisis phrases, messages, professional-support rules
   ui.json            interface text (so Hindi can be added later)
@@ -886,7 +895,8 @@ interface Day {
     tool?: "decoder" | "rejections" | "thought-record" | "ladder" | "sos"
          | "emotions" | "values" | "plan" | "letter"
          | "journal" | "courage" | "retest" | "review" | "results";   // the last five added in Phase 2
-    planKind?: string;              // with tool "plan": if-then, sos, coping, woop, resilience, …
+    planKind?: string;              // with tool "plan" (or "review" on Day 10): a kind from plans.json
+    exercise?: "breathe" | "ground" | "unhook";   // with tool "sos": opens that exercise (added in Phase 3)
     safety?: string;                // shown before starting (e.g. cold water)
   };
   checkinQuestion?: string;         // the day's extra evening question
@@ -1049,21 +1059,24 @@ interface RejectionAsk {
 interface Plan {                            // cards made during the journey
   id: string; day?: number; createdAt: string; updatedAt: string;
   kind: "if-then" | "sos" | "pattern-profile" | "ladder" | "coping" | "woop"
-      | "resilience" | "values" | "opinions" | "code" | "routine";
-  data: object;   // e.g. ladder: { rungs: { text, expected, climbs: { on, fear, outcome, actual }[] }[] }
+      | "resilience" | "values" | "opinions" | "code" | "routine"
+      | "conversation" | "promise";          // the last two added in Phase 3 (Days 37 and 53)
+  data: object;   // e.g. ladder: { rungs: { text, expected, pending?, climbs: { fear, outcome, actual, doneOn }[] }[] }
+                  // promise: { promise, when, plans, days: string[] }   (the dates kept, for the 7-day tracker)
 }
 
 interface StreakDay { date: string; status: "done" | "frozen" | "missed" }
 interface FreezeBank { available: number; earnedTotal: number; usedTotal: number }
 
-interface SosSession {
-  id: string; at: string; tool: "breathe" | "ground" | "unhook";
+interface SosSession {                      // never stores what you typed in Unhook
+  id: string; at: string; date: string; tool: "breathe" | "ground" | "unhook";
   seconds: number; before?: number; after?: number;   // distress 0–10, optional
 }
 
 interface SafetyEvent {                     // never stores what you wrote
   id: string; at: string;
-  source: "journal" | "check-in" | "decoder" | "thought-record" | "ask" | "mood";
+  source: "journal" | "check-in" | "decoder" | "thought-record" | "ask" | "mood"
+        | "plan" | "ladder" | "sos";      // the last three added in Phase 3
   level: "crisis" | "distress";
   response?: "called" | "viewed-help" | "opened-sos" | "continued";
 }
@@ -1073,7 +1086,7 @@ The IndexedDB database `mental-strength` has these stores:
 - `profile`, `assessments`, `dayProgress`, `checkIns`, `journal`
 - `thoughtRecords`, `decodes`, `asks`, `plans`
 - `streak`, `sos`, `safety`
-- `meta`, which holds the schema version and the date of the last export
+- `meta`, which holds the schema version and the date of the last export, plus (from Phase 3) unfinished Decoder and Thought Record drafts, unsaved journal writing and SOS preferences
 
 ### 5.3 Rules and calculations
 - **Day complete:** the evening check-in is saved, even if the answer is "Not today".

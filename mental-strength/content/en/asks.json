@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "frameworkId": "rejection-practice",
+  "rules": "Keep every ask respectful. Accept “no” gracefully. Don’t pressure, deceive or burden anyone.",
+  "areas": [
+    { "id": "social", "name": "Social" },
+    { "id": "work", "name": "Work or study" },
+    { "id": "shopping", "name": "Shops and services" },
+    { "id": "creative", "name": "Creative" },
+    { "id": "other", "name": "Something else" }
+  ],
+  "boldness": [
+    { "value": 1, "name": "Gentle" },
+    { "value": 2, "name": "A small stretch" },
+    { "value": 3, "name": "Brave" },
+    { "value": 4, "name": "Bold" },
+    { "value": 5, "name": "Very bold" }
+  ],
+  "ideas": [
+    { "id": "other-colour", "boldness": 1, "area": "shopping", "text": "Ask a shop assistant if they have the same thing in another colour or size." },
+    { "id": "extra-water", "boldness": 1, "area": "shopping", "text": "Ask for a glass of water, or a little extra sauce, with your meal." },
+    { "id": "borrow-charger", "boldness": 1, "area": "work", "text": "Ask a colleague or classmate if you can borrow a pen or a charger." },
+    { "id": "recommend", "boldness": 1, "area": "social", "text": "Ask a friend to recommend a book, a film or a place to eat." },
+    { "id": "how-made", "boldness": 1, "area": "shopping", "text": "Ask a stallholder or shopkeeper where something was made, or how it’s used." },
+
+    { "id": "discount", "boldness": 2, "area": "shopping", "text": "Ask politely for a discount in a shop or market." },
+    { "id": "directions", "boldness": 2, "area": "social", "text": "Ask a stranger for directions, even if you could look them up." },
+    { "id": "other-table", "boldness": 2, "area": "shopping", "text": "Ask to move to a different table or seat." },
+    { "id": "small-feedback", "boldness": 2, "area": "work", "text": "Ask a colleague for feedback on something small you made." },
+    { "id": "tea-invite", "boldness": 2, "area": "social", "text": "Invite someone you don’t know well to join you for tea or lunch." },
+
+    { "id": "photo", "boldness": 3, "area": "social", "text": "Ask a stranger to take a photo of you." },
+    { "id": "goals-meeting", "boldness": 3, "area": "work", "text": "Ask your manager or teacher for a short meeting about your goals." },
+    { "id": "hold-item", "boldness": 3, "area": "shopping", "text": "Ask a shop to keep something aside for you until tomorrow." },
+    { "id": "share-work", "boldness": 3, "area": "creative", "text": "Share something you wrote, drew or made, and ask what someone thinks." },
+    { "id": "refill", "boldness": 3, "area": "shopping", "text": "Ask a café if they’d give you a free refill." },
+
+    { "id": "extension", "boldness": 4, "area": "work", "text": "Ask for a deadline extension or a change of plan, with a clear reason." },
+    { "id": "advice", "boldness": 4, "area": "work", "text": "Ask someone you admire for 15 minutes of advice." },
+    { "id": "join-group", "boldness": 4, "area": "social", "text": "Ask to join a game, a group or a conversation that’s already going." },
+    { "id": "pitch", "boldness": 4, "area": "work", "text": "Pitch an idea at work or in class, and ask for a chance to try it." },
+    { "id": "submit", "boldness": 4, "area": "creative", "text": "Send your work somewhere it might be turned down, such as a competition, a magazine or a gallery." },
+
+    { "id": "raise", "boldness": 5, "area": "work", "text": "Ask for a pay rise, a promotion or more responsibility, with your reasons." },
+    { "id": "meet-again", "boldness": 5, "area": "social", "text": "Ask someone you like whether they’d like to meet again, and accept either answer kindly." },
+    { "id": "reach-apply", "boldness": 5, "area": "work", "text": "Apply for a job, course or opportunity that feels slightly out of reach." },
+    { "id": "poster", "boldness": 5, "area": "creative", "text": "Ask a local café, shop or library if you can put up your work or run a small event." },
+    { "id": "talk", "boldness": 5, "area": "other", "text": "Offer to give a short talk, toast or presentation." }
+  ]
+}

@@ -540,11 +540,393 @@ const tests = {
     await context.close();
   },
 
+  async 'SOS: breathing, grounding and unhooking, storing only which tool was used'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await page.clock.install();
+    // SOS works before setup is finished.
+    await page.goto(`${base}${APP}#/sos`);
+    await hashIs(page, '#/sos');
+    assert.equal((await h1(page).textContent()).trim(), 'SOS');
+    await onboard(page, { wellbeing: 'skip' });
+    await page.getByRole('link', { name: 'SOS: calming tools and help' }).click();
+    await hashIs(page, '#/sos');
+    await shot(page, '80-sos');
+    await page.getByRole('link', { name: /^Breathe/ }).click();
+    await hashIs(page, '#/sos/breathe');
+    await page.getByRole('radio', { name: /^Box breathing/ }).check();
+    await shot(page, '81-breathe-setup');
+    await page.getByText('Rate how you feel first (optional)').click();
+    await page.locator('#before-6').check({ force: true });
+    await page.getByRole('button', { name: 'Start' }).click();
+    await page.locator('.breath-cue', { hasText: 'Breathe in' }).waitFor();
+    await page.getByText('Breath 1 of 4', { exact: false }).waitFor();
+    // The circle is drawn small, then grows as you breathe in.
+    const scale = () => app(page).evaluate((el) => getComputedStyle(el.shadowRoot.querySelector('.breath-circle')).getPropertyValue('--s').trim());
+    await page.waitForFunction(
+      () => getComputedStyle(document.querySelector('mental-strength-app').shadowRoot.querySelector('.breath-circle')).getPropertyValue('--s').trim() === '1',
+    );
+    assert.equal(await scale(), '1');
+    await shot(page, '82-breathe-running');
+    await page.clock.fastForward('01:10');
+    await page.getByRole('heading', { name: 'Done' }).waitFor();
+    await page.locator('#after-3').check({ force: true });
+    await page.getByRole('button', { name: 'Finish' }).click();
+    await hashIs(page, '#/sos');
+    let sessions = await readStore(page, 'sos');
+    assert.deepEqual(
+      sessions.map((x) => [x.tool, x.seconds, x.before, x.after]),
+      [['breathe', 64, 6, 3]],
+    );
+    assert.equal((await readStore(page, 'meta')).find((m) => m.key === 'sosPrefs').prefs.pattern, 'box');
+    // Grounding: five steps, then done.
+    await page.getByRole('link', { name: /^Ground yourself/ }).click();
+    await hashIs(page, '#/sos/ground');
+    await page.getByRole('heading', { name: '5 things you can see' }).waitFor();
+    for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('heading', { name: 'Done' }).waitFor();
+    await page.getByRole('button', { name: 'Finish' }).click();
+    await hashIs(page, '#/sos');
+    // Unhooking: the thought is framed, then forgotten.
+    await page.getByRole('link', { name: /^Unhook from a thought/ }).click();
+    await hashIs(page, '#/sos/unhook');
+    await page.getByLabel('The thought').fill('I’m not good enough');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByText('I’m having the thought that I’m not good enough.').waitFor();
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByText('I notice I’m having the thought that I’m not good enough.').waitFor();
+    await shot(page, '83-unhook');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByLabel('Your next step (optional)').fill('Reply to the email after a walk');
+    await page.getByRole('button', { name: 'Done' }).click();
+    await page.getByText('Reply to the email after a walk').waitFor();
+    sessions = await readStore(page, 'sos');
+    assert.deepEqual(sessions.map((x) => x.tool).sort(), ['breathe', 'ground', 'unhook']);
+    assert.ok(!JSON.stringify(sessions).includes('good enough'), 'the thought is not stored');
+    // Worrying words show support, and breathing is one tap away.
+    await page.getByRole('button', { name: 'Finish' }).click();
+    await hashIs(page, '#/sos');
+    await page.getByRole('link', { name: /^Unhook from a thought/ }).click();
+    await page.getByLabel('The thought').fill('I want to die');
+    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Done' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('heading', { name: safety.messages.crisisTitle }).waitFor();
+    await dialog.getByRole('link', { name: 'Try a breathing exercise' }).click();
+    await hashIs(page, '#/sos/breathe');
+    const [event] = await readStore(page, 'safety');
+    assert.deepEqual([event.source, event.level, event.response], ['sos', 'crisis', 'opened-sos']);
+    assert.ok(!JSON.stringify(await readStore(page, 'sos')).includes('die'));
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'tools: Criticism Decoder and Thought Record, step by step, with drafts'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'skip' });
+    await page.getByRole('link', { name: 'Tools', exact: true }).click();
+    await hashIs(page, '#/tools');
+    await shot(page, '84-tools');
+    await page.getByRole('link', { name: /^Criticism Decoder/ }).click();
+    await hashIs(page, '#/tools/decoder');
+    await page.getByRole('link', { name: 'Decode a comment' }).click();
+    await hashIs(page, '#/tools/decoder/step/1');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByText('Write down what was said first.').waitFor();
+    assert.equal(await focusedId(page), 'dc-feedback');
+    await page.locator('#dc-feedback').fill('Your report was sloppy.');
+    await page.locator('#dc-from').fill('my manager');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByText('Choose a number from 0 to 10.').waitFor();
+    await page.locator('#stingBefore-7').check({ force: true });
+    await shot(page, '85-decoder-step');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/decoder/step/2');
+    await page.locator('#dc-true').fill('Two tables had the wrong totals.');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/decoder/step/3');
+    // A reload keeps the draft and the step.
+    await page.reload();
+    await hashIs(page, '#/tools/decoder/step/3');
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await hashIs(page, '#/tools/decoder/step/2');
+    assert.equal(await page.locator('#dc-true').inputValue(), 'Two tables had the wrong totals.');
+    // Later steps can't be skipped to.
+    await page.goto(`${base}${APP}#/tools/decoder/step/6`);
+    await hashIs(page, '#/tools/decoder/step/3');
+    await page.locator('#dc-useful').fill('Check totals before sending.');
+    for (const n of [3, 4]) {
+      await page.getByRole('button', { name: 'Next' }).click();
+      await hashIs(page, `#/tools/decoder/step/${n + 1}`);
+    }
+    await page.locator('#dc-action').fill('Add a checklist step.');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/decoder/step/6');
+    await page.getByText('Before, it stung 7 out of 10.').waitFor();
+    await page.locator('#stingAfter-3').check({ force: true });
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.waitForURL((u) => /^#\/tools\/decoder\/dc[^/]*$/.test(u.hash));
+    assert.equal((await h1(page).textContent()).trim(), 'Decoded comment');
+    await page.getByText('Sting 7 → 3 out of 10').waitFor();
+    await shot(page, '86-decode');
+    const [decode] = await readStore(page, 'decodes');
+    assert.deepEqual(
+      [decode.feedback, decode.from, decode.stingBefore, decode.stingAfter, decode.truePart, decode.action],
+      ['Your report was sloppy.', 'my manager', 7, 3, 'Two tables had the wrong totals.', 'Add a checklist step.'],
+    );
+    assert.ok(!(await readStore(page, 'meta')).some((m) => m.key === 'draft-decoder'), 'draft cleared');
+    // Thought Record.
+    await page.getByRole('link', { name: 'Tools', exact: true }).click();
+    await page.getByRole('link', { name: /^Thought Record/ }).click();
+    await hashIs(page, '#/tools/thought-record');
+    await page.getByRole('link', { name: 'Start a Thought Record' }).click();
+    await hashIs(page, '#/tools/thought-record/step/1');
+    await page.locator('#tr-situation').fill('My friend didn’t reply all day.');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/thought-record/step/2');
+    await page.locator('#tr-feeling-0').fill('anxious');
+    await page.locator('#tr-before-0').selectOption('80');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/thought-record/step/3');
+    await page.locator('#tr-thought').fill('They’re annoyed with me.');
+    await page.locator('#tr-belief').selectOption('90');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/thought-record/step/4');
+    await page.getByRole('checkbox', { name: /^Mind-reading/ }).check();
+    await shot(page, '87-thought-traps');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/thought-record/step/5');
+    await page.locator('#tr-against').fill('They’re often busy on Mondays.');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/thought-record/step/6');
+    await page.locator('#tr-balanced').fill('They’re probably busy. I can ask tomorrow.');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await hashIs(page, '#/tools/thought-record/step/7');
+    await page.getByLabel('anxious now (before: 80%)').selectOption('40');
+    await page.locator('#tr-belief-after').selectOption('50');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.waitForURL((u) => /^#\/tools\/thought-record\/tr[^/]*$/.test(u.hash));
+    await page.getByText('anxious: 80% → 40%').waitFor();
+    await page.getByText('Belief in the thought: 90% → 50%').waitFor();
+    await page.getByText('Mind-reading', { exact: true }).waitFor();
+    await shot(page, '88-thought-record');
+    const [record] = await readStore(page, 'thoughtRecords');
+    assert.deepEqual(record.trapIds, ['mind-reading']);
+    assert.deepEqual(record.feelings, [{ word: 'anxious', before: 80, after: 40 }]);
+    // Deleting asks first.
+    await page.getByRole('button', { name: 'Delete' }).click();
+    await page.getByRole('heading', { name: 'Delete this?' }).waitFor();
+    await page.getByRole('button', { name: 'Delete' }).last().click();
+    await hashIs(page, '#/tools/thought-record');
+    assert.deepEqual(await readStore(page, 'thoughtRecords'), []);
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'tools: Rejection Challenge and the discomfort ladder'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'skip' });
+    await page.goto(`${base}${APP}#/tools/rejections`);
+    await hashIs(page, '#/tools/rejections');
+    await page.getByRole('link', { name: 'Log an ask' }).click();
+    await hashIs(page, '#/tools/rejections/new');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.getByText('Write down the ask first.').waitFor();
+    assert.equal(await focusedId(page), 'ask-text');
+    await page.locator('#ask-text').fill('Ask for a discount on the jacket.');
+    await page.locator('#boldness-2').check({ force: true });
+    await page.locator('#fearBefore-6').check({ force: true });
+    await page.locator('#outcome-pending').check({ force: true });
+    await shot(page, '89-ask-form');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await hashIs(page, '#/tools/rejections');
+    await page.getByText('1 ask is waiting to be updated.').waitFor();
+    await page.getByRole('link', { name: /Ask for a discount/ }).click();
+    await page.getByRole('link', { name: 'Say how it went' }).click();
+    await page.locator('#outcome-no').check({ force: true });
+    await page.locator('#feltAfter-3').check({ force: true });
+    await page.locator('#ask-learned').fill('The shop assistant was kind about it.');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.waitForURL((u) => /^#\/tools\/rejections\/ak_[^/]*$/.test(u.hash));
+    await page.getByText('No · A small stretch').waitFor();
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await hashIs(page, '#/tools/rejections');
+    await page.getByText('On the 1 ask you’ve rated, you were 6 out of 10 nervous before, and it felt 3 out of 10 uncomfortable afterwards.').waitFor();
+    await shot(page, '90-rejections');
+    // An idea fills in the form.
+    await page.getByRole('button', { name: /^3\s?: Brave$/ }).click();
+    await page.getByRole('link', { name: /^Use this\s?: Ask a stranger to take a photo of you\.$/ }).click();
+    assert.equal(await page.locator('#ask-text').inputValue(), 'Ask a stranger to take a photo of you.');
+    assert.equal(await page.locator('#boldness-3').isChecked(), true);
+    const [ask] = await readStore(page, 'asks');
+    assert.deepEqual([ask.outcome, ask.fearBefore, ask.feltAfter, ask.boldness], ['no', 6, 3, 2]);
+    // The ladder: rungs sorted by expected discomfort, a climb compares fear with what happened.
+    await page.goto(`${base}${APP}#/tools/ladder`);
+    await hashIs(page, '#/tools/ladder');
+    for (const [text, expected] of [['Ask a question in a meeting', 6], ['Say hello to a neighbour', 2]]) {
+      await page.getByRole('link', { name: 'Add a rung' }).click();
+      await hashIs(page, '#/tools/ladder/new');
+      await page.locator('#rung-text').fill(text);
+      await page.locator(`#expected-${expected}`).check({ force: true });
+      await page.getByRole('button', { name: 'Save' }).click();
+      await hashIs(page, '#/tools/ladder');
+    }
+    assert.deepEqual(await page.locator('.rungs .title').allTextContents(), ['Say hello to a neighbour', 'Ask a question in a meeting']);
+    await page.getByText('There’s a big jump between some rungs.', { exact: false }).waitFor();
+    await page.getByRole('link', { name: 'Climb your next rung' }).click();
+    await page.waitForURL((u) => /^#\/tools\/ladder\/rg[^/]*\/climb$/.test(u.hash));
+    assert.equal((await h1(page).textContent()).trim(), 'Say hello to a neighbour');
+    await page.getByRole('button', { name: 'Save, then go and do it' }).click();
+    await page.getByText('Write what you fear will happen.').waitFor();
+    await page.locator('#climb-fear').fill('They’ll ignore me and I’ll feel stupid.');
+    await page.getByRole('button', { name: 'Save, then go and do it' }).click();
+    await page.getByLabel('What actually happened?').fill('They smiled and said hi back.');
+    await page.locator('#actual-1').check({ force: true });
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.getByRole('heading', { name: 'Climb saved' }).waitFor();
+    await page.getByText('It was less uncomfortable than you expected.', { exact: false }).waitFor();
+    await shot(page, '91-climb-saved');
+    await page.getByRole('button', { name: 'Done' }).click();
+    await hashIs(page, '#/tools/ladder');
+    await page.getByRole('heading', { name: 'What you feared, and what happened' }).waitFor();
+    await page.locator('.compare-pair', { hasText: 'They smiled and said hi back.' }).waitFor();
+    await shot(page, '92-ladder');
+    const [ladder] = (await readStore(page, 'plans')).filter((p) => p.kind === 'ladder');
+    const climbed = ladder.data.rungs.find((r) => r.text === 'Say hello to a neighbour');
+    assert.equal(climbed.climbs.length, 1);
+    assert.equal(climbed.climbs[0].actual, 1);
+    assert.equal(climbed.pending, undefined);
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'plan cards: made from a day, and from the Tools tab'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'skip' });
+    await seedCompleted(page, 4);
+    await page.goto(`${base}${APP}#/day/5/act`);
+    await hashIs(page, '#/day/5/act');
+    await page.getByRole('link', { name: 'Fill in: If-then plan' }).click();
+    await hashIs(page, '#/tools/plans/new/if-then/5');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.getByText('Fill in at least one part of the card first.').waitFor();
+    await page.getByLabel('What’s it for?').fill('Speaking up in meetings');
+    await page.locator('#pf-plans-0-a').fill('my manager asks for questions');
+    await page.locator('#pf-plans-0-b').fill('ask the first one');
+    await shot(page, '93-plan-form');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await hashIs(page, '#/day/5/act');
+    await page.getByRole('link', { name: 'Update: If-then plan' }).click();
+    await page.waitForURL((u) => /^#\/tools\/plans\/pl[^/]*\/edit$/.test(u.hash));
+    assert.equal(await page.locator('#pf-plans-0-b').inputValue(), 'ask the first one');
+    let plans = await readStore(page, 'plans');
+    assert.deepEqual(plans.map((p) => [p.kind, p.day, p.data.title]), [['if-then', 5, 'Speaking up in meetings']]);
+    // Values, from the Tools tab: up to 3.
+    await page.goto(`${base}${APP}#/tools/plans`);
+    await page.getByRole('link', { name: 'New card' }).click();
+    await hashIs(page, '#/tools/plans/new');
+    await page.getByRole('link', { name: /^Your values/ }).click();
+    await hashIs(page, '#/tools/plans/new/values');
+    // Each chip's name is the value, then (for screen readers) what it means.
+    for (const v of ['Achievement', 'Calm', 'Caring']) await page.getByRole('button', { name: new RegExp(`^${v}\\s?:`) }).click();
+    assert.equal(await page.getByRole('button', { name: /^Community\s?:/ }).isDisabled(), true);
+    await page.getByLabel('Why it matters to you').first().fill('I like to finish what I start.');
+    await shot(page, '94-values');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.waitForURL((u) => /^#\/tools\/plans\/pl[^/]*$/.test(u.hash));
+    await page.getByText('I like to finish what I start.', { exact: false }).waitFor();
+    await shot(page, '95-plan-card');
+    // A single card can't be made twice: "new" opens the one you have.
+    await page.goto(`${base}${APP}#/tools/plans/new/values`);
+    await page.waitForURL((u) => /^#\/tools\/plans\/pl[^/]*\/edit$/.test(u.hash));
+    plans = await readStore(page, 'plans');
+    assert.deepEqual(plans.map((p) => p.kind).sort(), ['if-then', 'values']);
+    // A promise card: tick the days you kept it, right on the card.
+    await page.goto(`${base}${APP}#/tools/plans/new/promise`);
+    await page.getByLabel('Your promise').fill('A short walk after lunch');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.waitForURL((u) => /^#\/tools\/plans\/pl[^/]*$/.test(u.hash));
+    const boxes = page.locator('.tracker input[type="checkbox"]');
+    assert.equal(await boxes.count(), 7);
+    await boxes.nth(0).check({ force: true });
+    await boxes.nth(2).check({ force: true });
+    await boxes.nth(2).uncheck({ force: true });
+    let kept = [];
+    for (let i = 0; i < 40 && kept.length !== 1; i++) {
+      await page.waitForTimeout(50);
+      kept = (await readStore(page, 'plans')).find((p) => p.kind === 'promise').data.days || [];
+    }
+    assert.equal(kept.length, 1);
+    assert.equal(await boxes.nth(0).isChecked(), true);
+    assert.equal(await boxes.nth(2).isChecked(), false);
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'journal: prompts, and unsaved writing comes back after a reload'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'skip' });
+    await page.getByRole('link', { name: 'Journal' }).click();
+    await page.getByRole('link', { name: 'New entry' }).click();
+    await hashIs(page, '#/journal/new');
+    const prompt = 'What went well today, and what was your part in it?';
+    await page.getByRole('button', { name: prompt }).click();
+    await page.locator('p.lead', { hasText: prompt }).waitFor();
+    await page.getByLabel('Your entry').fill('I spoke up first in the meeting.');
+    await page.getByText('Draft saved on this device.').waitFor();
+    await page.reload();
+    await hashIs(page, '#/journal/new');
+    assert.equal(await page.getByLabel('Your entry').inputValue(), 'I spoke up first in the meeting.');
+    await page.getByText('Your unsaved draft from', { exact: false }).waitFor();
+    await page.locator('p.lead', { hasText: prompt }).waitFor();
+    await shot(page, '96-journal-draft');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.waitForURL((u) => /^#\/journal\/jr/.test(u.hash));
+    const [entry] = await readStore(page, 'journal');
+    assert.deepEqual([entry.prompt, entry.kind], [prompt, 'free']);
+    assert.ok(!(await readStore(page, 'meta')).some((m) => m.key === 'journalDrafts'), 'draft cleared');
+    // Expressive writing shows its note.
+    await page.goto(`${base}${APP}#/journal/new`);
+    await page.getByRole('button', { name: /^Write about your deepest thoughts/ }).click();
+    await page.getByText('Set a timer for 15 to 20 minutes', { exact: false }).waitFor();
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
+  async 'testing tools: fill in days to try later parts of the journey'(browser) {
+    const { context, page, errors } = await newPage(browser);
+    await onboard(page, { wellbeing: 'skip' });
+    await page.getByRole('link', { name: 'Settings' }).click();
+    await page.locator('details.test-tools summary').click();
+    await page.getByLabel('Fill in days up to Day…').fill('31');
+    await page.getByRole('button', { name: 'Fill in days' }).click();
+    await page.getByText('Done. Day 31 is open.').waitFor();
+    await page.goto(`${base}${APP}#/today`);
+    await hashIs(page, '#/today');
+    assert.equal((await h1(page).textContent()).trim(), DAYS[30].title);
+    const progress = await readStore(page, 'dayProgress');
+    assert.equal(progress.filter((p) => p.completedOn).length, 30);
+    assert.equal((await readStore(page, 'checkIns')).length, 30);
+    // Review days open their look-back as well as their tool.
+    await page.goto(`${base}${APP}#/day/10/act`);
+    await page.getByRole('link', { name: 'Look back at this phase' }).waitFor();
+    await page.getByRole('link', { name: 'Fill in: Your pattern profile' }).waitFor();
+    await page.goto(`${base}${APP}#/day/13/act`);
+    await page.getByRole('link', { name: 'Try the breathing exercise' }).click();
+    await hashIs(page, '#/sos/breathe');
+    await page.goto(`${base}${APP}#/day/22/act`);
+    await page.getByRole('link', { name: 'Open the Criticism Decoder' }).click();
+    await hashIs(page, '#/tools/decoder/step/1');
+    assert.deepEqual(errors, []);
+    await context.close();
+  },
+
   async 'help: tap-to-call links for India, the UK and elsewhere'(browser) {
     const { context, page, errors } = await newPage(browser);
     await page.goto(base + APP);
     await hashIs(page, '#/start');
-    await page.getByRole('link', { name: 'SOS: get help now' }).click();
+    await page.getByRole('link', { name: 'SOS: calming tools and help' }).click();
+    await hashIs(page, '#/sos');
+    await page.getByRole('link', { name: 'Get help now' }).click();
     await hashIs(page, '#/help');
     assert.equal((await h1(page).textContent()).trim(), 'Get help now');
     await page.locator('a[href="tel:112"]').waitFor();
@@ -562,7 +944,7 @@ const tests = {
     // "I'm safe for now" goes back to where the person was.
     await page.getByLabel('Helplines for').selectOption('IN');
     await page.getByRole('button', { name: 'I’m safe for now' }).click();
-    await hashIs(page, '#/start');
+    await hashIs(page, '#/sos');
     assert.deepEqual(errors, []);
     await context.close();
   },
@@ -621,11 +1003,15 @@ const tests = {
     await page.getByRole('button', { name: 'Save contact' }).click();
     await page.locator('#contact-status', { hasText: 'Saved' }).waitFor();
     await page.getByLabel('Your country', { exact: true }).selectOption('NZ');
-    await page.getByRole('link', { name: 'SOS: get help now' }).click();
+    await page.getByRole('link', { name: 'SOS: calming tools and help' }).click();
+    await hashIs(page, '#/sos');
+    await page.getByRole('link', { name: 'Get help now' }).click();
     await hashIs(page, '#/help');
     await page.locator('a[href="tel:+919876543210"]', { hasText: 'Call Asha' }).waitFor();
     await page.locator('a[href="tel:111"]').waitFor();
     await page.locator('a[href="tel:1737"]').waitFor();
+    await page.getByRole('button', { name: 'Back' }).click();
+    await hashIs(page, '#/sos');
     await page.getByRole('button', { name: 'Back' }).click();
     await hashIs(page, '#/settings');
     await page.getByRole('button', { name: 'Delete all my data' }).click();
@@ -690,9 +1076,23 @@ const tests = {
     await page.getByRole('link', { name: 'Your scores' }).click();
     await hashIs(page, '#/results');
     await shot(page, '21-dark-results');
-    await page.getByRole('link', { name: 'SOS: get help now' }).click();
+    await page.getByRole('link', { name: 'SOS: calming tools and help' }).click();
+    await hashIs(page, '#/sos');
+    await shot(page, '22-dark-sos');
+    await page.getByRole('link', { name: /^Breathe/ }).click();
+    await hashIs(page, '#/sos/breathe');
+    await page.getByRole('button', { name: 'Start' }).click();
+    await page.locator('.breath-cue').waitFor();
+    await shot(page, '23-dark-breathe');
+    await page.getByRole('button', { name: 'Stop' }).click();
+    await page.getByRole('button', { name: 'Back' }).click();
+    await hashIs(page, '#/sos');
+    await page.getByRole('link', { name: 'Get help now' }).click();
     await hashIs(page, '#/help');
-    await shot(page, '22-dark-help');
+    await shot(page, '24-dark-help');
+    await page.goto(`${base}${APP}#/tools`);
+    await hashIs(page, '#/tools');
+    await shot(page, '25-dark-tools');
     await context.close();
   },
 };

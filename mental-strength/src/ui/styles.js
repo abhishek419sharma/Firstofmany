@@ -873,10 +873,16 @@ export const styles = css`
     color: var(--_muted);
     font-size: 14px;
   }
+  .scale-row.scale-11 {
+    grid-template-columns: repeat(6, 1fr);
+  }
   @media (min-width: 480px) {
     .scale-row {
       grid-template-columns: repeat(10, 1fr);
       gap: 6px;
+    }
+    .scale-row.scale-11 {
+      grid-template-columns: repeat(11, 1fr);
     }
   }
   .chips {
@@ -1216,6 +1222,366 @@ export const styles = css`
     cursor: pointer;
   }
 
+  /* ---------- tools ---------- */
+  .tool-list .meta {
+    margin-top: 6px;
+  }
+  .link-row.tool-links {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+  }
+  .research-line {
+    margin-top: 28px;
+    color: var(--_muted);
+  }
+  .center {
+    text-align: center;
+  }
+  blockquote.frame {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border-left: 4px solid var(--_accent);
+    border-radius: 0 12px 12px 0;
+    background: var(--_surface);
+    font-family: var(--_font-display);
+    font-size: 19px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .answers {
+    display: grid;
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .answer h2 {
+    margin: 0 0 4px;
+    color: var(--_muted);
+    font-family: var(--_font);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .answer > p,
+  .answer > .points {
+    margin: 0;
+  }
+  .btn.btn-small {
+    width: auto;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--_accent);
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .check-row input {
+    width: 22px;
+    height: 22px;
+    min-height: 0;
+    margin: 0;
+    flex: none;
+    accent-color: var(--_accent);
+  }
+  .field.compact {
+    margin-top: 10px;
+  }
+  .feeling-row {
+    display: grid;
+    gap: 0 12px;
+    padding-bottom: 6px;
+  }
+  @media (min-width: 420px) {
+    .feeling-row {
+      grid-template-columns: 1fr 9em;
+      align-items: end;
+    }
+  }
+  .pair {
+    padding: 2px 0 14px;
+    border-bottom: 1px solid var(--_line);
+  }
+  .pair + .pair {
+    margin-top: 6px;
+  }
+  .stat-row + .small {
+    margin-top: 12px;
+  }
+  .answers + .small,
+  .rungs + .hint {
+    margin-top: 14px;
+  }
+
+  /* Rejection Challenge ideas */
+  .idea-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+  .idea-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--_line);
+  }
+  .idea-list li:last-child {
+    border-bottom: 1px solid var(--_line);
+  }
+  .idea-list .btn {
+    flex: none;
+  }
+
+  /* Discomfort ladder */
+  .rungs {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .rungs a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--_line);
+    border-radius: 14px;
+    background: var(--_surface);
+    color: var(--_text);
+    text-decoration: none;
+  }
+  .rungs a:hover {
+    border-color: var(--_accent);
+  }
+  .rungs .title {
+    display: block;
+    font-weight: 700;
+  }
+  .rungs .meta {
+    display: block;
+    color: var(--_muted);
+    font-size: 14px;
+  }
+  .rung-score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--_accent-soft);
+    color: var(--_accent-strong);
+    font-weight: 700;
+  }
+  .compare-pair {
+    display: grid;
+    gap: 2px 16px;
+    margin: 8px 0 12px;
+  }
+  .compare-pair dt {
+    color: var(--_muted);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .compare-pair dd {
+    margin: 0 0 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 480px) {
+    .compare-pair {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      grid-auto-flow: column;
+    }
+  }
+
+  /* Plan cards */
+  .chip-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1.5px solid var(--_line);
+    border-radius: 999px;
+    background: var(--_surface);
+    color: var(--_text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .chip-btn[aria-pressed='true'] {
+    border-color: var(--_accent);
+    background: var(--_accent-soft);
+    font-weight: 700;
+  }
+  .chip-btn[disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .value-chips {
+    margin-top: 8px;
+  }
+  .value-card {
+    margin-top: 12px;
+  }
+  .value-card h2 {
+    margin: 0 0 2px;
+    font-size: 18px;
+  }
+  .tracker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Journal prompts */
+  .prompt-list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+  .prompt-list li + li {
+    border-top: 1px solid var(--_line);
+  }
+  .prompt-list .link-btn {
+    display: flex;
+    width: 100%;
+    padding: 10px 2px;
+    color: var(--_text);
+    text-decoration: none;
+  }
+  .prompt-list .link-btn[aria-pressed='true'] {
+    color: var(--_accent-strong);
+    font-weight: 700;
+  }
+
+  /* ---------- SOS ---------- */
+  .sos-menu {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .sos-option,
+  .sos-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    padding: 14px 16px;
+    border: 1px solid var(--_line);
+    border-radius: 14px;
+    background: var(--_surface);
+    color: var(--_text);
+    text-decoration: none;
+  }
+  .sos-option:hover,
+  .sos-link:hover {
+    border-color: var(--_accent);
+  }
+  .sos-option .title,
+  .sos-link .title {
+    display: block;
+    font-weight: 700;
+  }
+  .sos-option .preview,
+  .sos-link .preview {
+    display: block;
+    color: var(--_muted);
+    font-size: 15px;
+  }
+  .sos-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--_accent-soft);
+    color: var(--_accent-strong);
+  }
+  .sos-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  /* The breathing circle grows as you breathe in and shrinks as you breathe out. */
+  .breathe-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: min(80vw, 340px);
+    margin: 20px 0 12px;
+  }
+  .breath-circle {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(76vw, 320px);
+    height: min(76vw, 320px);
+    border-radius: 50%;
+    background: var(--_accent-soft);
+    box-shadow: inset 0 0 0 2px var(--_accent);
+    transform: scale(var(--s, 0.55));
+    transition: transform var(--d, 4s) ease-in-out;
+  }
+  .breath-circle.still {
+    transform: none;
+    transition: none;
+  }
+  .breath-cue {
+    position: relative;
+    max-width: 12em;
+    margin: 0;
+    font-family: var(--_font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .breath-count {
+    position: relative;
+    margin: 0;
+    color: var(--_accent-strong);
+    font-size: 28px;
+    font-weight: 600;
+  }
+  .ground-step {
+    margin-top: 12px;
+    text-align: center;
+  }
+  .ground-count {
+    margin: 12px 0 0;
+    color: var(--_accent);
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
   :focus-visible {
     outline: 3px solid var(--_accent);
     outline-offset: 2px;
@@ -1238,6 +1604,9 @@ export const styles = css`
     .card {
       border: 1px solid ButtonText;
     }
+    .breath-circle {
+      border: 2px solid CanvasText;
+    }
     .bar {
       border: 1px solid CanvasText;
     }
@@ -1250,6 +1619,7 @@ export const styles = css`
     .seg a[aria-current='page'],
     .scale-opt input:checked + span,
     .chip input:checked + span,
+    .chip-btn[aria-pressed='true'],
     .choice:has(input:checked) {
       forced-color-adjust: none;
       background: Highlight;

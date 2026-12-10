@@ -82,6 +82,7 @@ export function pillarNames(ctx, ids) {
 export const TABS = [
   { id: 'today', path: '/today', icon: 'today' },
   { id: 'journal', path: '/journal', icon: 'journal' },
+  { id: 'tools', path: '/tools', icon: 'tools' },
   { id: 'library', path: '/library', icon: 'library' },
 ];
 
@@ -148,7 +149,7 @@ export function scaleRadios(ctx, { name, legend, value, min = 1, max = 10, lowLa
   for (let n = min; n <= max; n += 1) options.push(n);
   return html`<fieldset class="scale" aria-describedby=${ifDefined(describedBy)}>
     <legend class="label">${legend}<span class="sr-only"> (${min} ${lowLabel}, ${max} ${highLabel})</span></legend>
-    <div class="scale-row">
+    <div class="scale-row ${options.length === 11 ? 'scale-11' : ''}">
       ${options.map(
         (n) => html`<label class="scale-opt">
           <input type="radio" id="${name}-${n}" name=${name} value=${n} .checked=${live(value === n)} @change=${() => onChange(n)} />
@@ -158,4 +159,69 @@ export function scaleRadios(ctx, { name, legend, value, min = 1, max = 10, lowLa
     </div>
     <div class="scale-ends" aria-hidden="true"><span>${lowLabel}</span><span>${highLabel}</span></div>
   </fieldset>`;
+}
+
+/** "Based on: CBT skills · Strong evidence", linking to the research entry. */
+export function researchLine(ctx, frameworkId) {
+  const f = ctx.c.content.frameworks?.frameworks.find((x) => x.id === frameworkId);
+  if (!f) return '';
+  const path = `/library/research/${f.id}`;
+  return html`<p class="small research-line">
+    ${ctx.t('tools.basedOn')} <a href=${ctx.href(path)} @click=${ctx.link(path)}>${f.name}</a> · ${ctx.t(`evidence.${f.evidence}`)}
+  </p>`;
+}
+
+/**
+ * A Delete button that asks first. `onConfirm` deletes and moves on.
+ * The question appears in place, with focus moved to it.
+ */
+export function deleteControl(ctx, { onConfirm, label, title, body }) {
+  const { t } = ctx;
+  if (!ctx.ui.confirmDelete) {
+    return html`<button class="btn btn-quiet" @click=${() => ctx.setUi({ confirmDelete: true, focus: '#confirm-delete' })}>
+      ${label || t('tools.delete')}
+    </button>`;
+  }
+  return html`<div class="card" role="group" aria-labelledby="confirm-delete">
+    <h2 id="confirm-delete" tabindex="-1">${title || t('tools.deleteTitle')}</h2>
+    <p>${body || t('tools.deleteBody')}</p>
+    <div class="btn-row">
+      <button class="btn btn-danger" @click=${onConfirm}>${t('tools.deleteConfirm')}</button>
+      <button class="btn btn-secondary" @click=${() => ctx.setUi({ confirmDelete: false })}>${t('settings.deleteCancel')}</button>
+    </div>
+  </div>`;
+}
+
+/** A 0–10 rating as radio buttons, e.g. how much a comment stings. */
+export function zeroToTen(ctx, { name, legend, value, onChange, lowLabel, highLabel, describedBy }) {
+  return scaleRadios(ctx, {
+    name,
+    legend,
+    value,
+    min: 0,
+    max: 10,
+    lowLabel: lowLabel || ctx.t('tools.scaleLow'),
+    highLabel: highLabel || ctx.t('tools.scaleHigh'),
+    onChange,
+    describedBy,
+  });
+}
+
+/** A 0–100 rating as a select, in steps of 10. Empty means not rated. */
+export function percentSelect(ctx, { id, name, label, value, onChange, hint }) {
+  const options = Array.from({ length: 11 }, (_, i) => i * 10);
+  return html`<div class="field">
+    <label for=${id}>${label}</label>
+    <select id=${id} name=${name} .value=${live(value == null ? '' : String(value))} @change=${(e) => onChange?.(e.target.value === '' ? null : Number(e.target.value))}>
+      <option value="">${ctx.t('tools.notRated')}</option>
+      ${options.map((n) => html`<option value=${n} ?selected=${value === n}>${n}%</option>`)}
+    </select>
+    ${hint ? html`<p class="hint">${hint}</p>` : ''}
+  </div>`;
+}
+
+/** Labelled read-only answer, skipped if empty. */
+export function answer(label, value) {
+  if (value == null || value === '' || (Array.isArray(value) && !value.length)) return '';
+  return html`<div class="answer"><h2>${label}</h2><p class="entry-body">${value}</p></div>`;
 }

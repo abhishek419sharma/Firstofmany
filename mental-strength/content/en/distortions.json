@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "frameworkId": "cbt",
+  "sourceIds": ["beck-1976", "burns-1980"],
+  "note": "Thinking traps for the Thought Record. The first five match the names used in the Day 7 lesson.",
+  "traps": [
+    { "id": "mind-reading", "name": "Mind-reading", "about": "Assuming you know what others think.", "example": "They think I’m useless." },
+    { "id": "catastrophising", "name": "Catastrophising", "about": "Jumping to the worst possible outcome.", "example": "This mistake will ruin everything." },
+    { "id": "all-or-nothing", "name": "All-or-nothing thinking", "about": "Seeing things as total success or total failure.", "example": "If it isn’t perfect, it’s a disaster." },
+    { "id": "personalising", "name": "Taking things personally", "about": "Assuming other people’s moods or actions are about you.", "example": "She didn’t smile, so I must have upset her." },
+    { "id": "shoulds", "name": "“Should” statements", "about": "Rigid rules for yourself or others.", "example": "I should never feel nervous." },
+    { "id": "fortune-telling", "name": "Fortune-telling", "about": "Predicting that things will go badly, as if it were a fact.", "example": "I’ll mess up the interview." },
+    { "id": "overgeneralising", "name": "Overgeneralising", "about": "Treating one event as a pattern that never ends.", "example": "I always get turned down." },
+    { "id": "mental-filter", "name": "Mental filter", "about": "Focusing on one negative detail and missing the rest.", "example": "One person frowned, so the whole talk went badly." },
+    { "id": "discounting-positive", "name": "Discounting the positive", "about": "Telling yourself that the good things don’t count.", "example": "They only said it to be nice." },
+    { "id": "emotional-reasoning", "name": "Emotional reasoning", "about": "Treating a feeling as proof.", "example": "I feel stupid, so I must be stupid." },
+    { "id": "labelling", "name": "Labelling", "about": "Calling yourself or others a name, instead of describing what happened.", "example": "I’m such a failure." }
+  ]
+}

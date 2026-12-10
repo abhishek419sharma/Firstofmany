@@ -140,30 +140,93 @@ function deleteControl(ctx, e) {
 
 // ---------- write and edit ----------
 
+const AUTOSAVE_MS = 800;
+
+/** Where you were writing, so each place keeps its own unsaved draft. */
+function draftKeyFor({ entry, day }) {
+  if (entry) return `edit-${entry.id}`;
+  return day ? `day-${day.day}` : 'new';
+}
+
+function timeOf(iso, locale) {
+  try {
+    return new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+  } catch {
+    return '';
+  }
+}
+
 /**
  * A new entry, or one tied to a day's challenge (/journal/new/:n), or an edit of an existing entry.
- * Saving runs the same on-device check as everything else you write.
+ * Unsaved writing is kept as a draft as you type. Saving runs the same on-device check as
+ * everything else you write.
  */
 export function journalWriteScreen(ctx, { entry = null, day = null } = {}) {
   const { t, c } = ctx;
+  const ui = ctx.ui;
+  const key = draftKeyFor({ entry, day });
+  const prompts = c.content.prompts?.prompts || [];
+  // Worked out once per visit, so autosaving never resets what's in the box.
+  if (ui.initial === undefined) {
+    const draft = c.journalDraft(key);
+    ui.initial = draft?.body ?? entry?.body ?? '';
+    ui.restored = draft ? draft.updatedAt : null;
+    if (draft?.prompt && !entry && !day) {
+      ui.prompt = prompts.find((x) => x.text === draft.prompt) || { text: draft.prompt, kind: draft.kind || 'free' };
+    }
+  }
   const rec = day ? c.progressFor(day) : null;
-  const prompt = entry?.prompt || (day ? day.act.title : '');
+  const picked = !entry && !day ? ui.prompt || null : null;
+  const prompt = entry?.prompt || (day ? day.act.title : picked?.text || '');
+  const kind = entry?.kind || picked?.kind || 'free';
   const hint = day ? day.act.levels[rec?.level || c.state.profile?.defaultLevel || 'medium'] : '';
+
+  const flush = async () => {
+    clearTimeout(ui.timer);
+    if (ui.pending == null) return;
+    const body = ui.pending;
+    ui.pending = null;
+    await c.saveJournalDraft(key, { body, prompt: entry ? '' : prompt, kind });
+    ctx.setUi({ draftSaved: true });
+  };
+  const onInput = (e) => {
+    ui.pending = e.target.value;
+    if (ui.writeError) ctx.setUi({ writeError: false });
+    clearTimeout(ui.timer);
+    ui.timer = setTimeout(flush, AUTOSAVE_MS);
+    // Leaving the screen saves straight away.
+    ui.cleanup = flush;
+  };
+  const choose = (p) => {
+    ctx.setUi({ prompt: p, focus: '#journal-body' });
+    const body = ctx.host.renderRoot?.querySelector('#journal-body')?.value ?? ui.initial;
+    c.saveJournalDraft(key, { body, prompt: p?.text || '', kind: p?.kind || 'free' });
+  };
+  const discard = async () => {
+    clearTimeout(ui.timer);
+    ui.pending = null;
+    await c.clearJournalDraft(key);
+    ctx.setUi({ initial: entry?.body ?? '', restored: null, prompt: null, draftSaved: false, focus: '#journal-body' });
+  };
   const submit = async (ev) => {
     ev.preventDefault();
-    if (ctx.ui.saving) return;
+    if (ui.saving) return;
     const body = new FormData(ev.target).get('body');
     if (!String(body || '').trim()) {
       ctx.setUi({ writeError: true, focus: '#journal-body' });
       return;
     }
+    clearTimeout(ui.timer);
+    ui.pending = null;
     ctx.setUi({ saving: true });
     try {
       const { entry: saved } = await c.saveJournalEntry({
         id: entry?.id,
         body,
+        kind,
         prompt: entry ? undefined : prompt || undefined,
         day: entry ? undefined : day?.day,
+        draftKey: key,
       });
       if (entry) ctx.nav(`/journal/${entry.id}`, { replace: true });
       else if (day) ctx.back(`/day/${day.day}/act`);
@@ -173,21 +236,40 @@ export function journalWriteScreen(ctx, { entry = null, day = null } = {}) {
     }
   };
   const title = entry ? t('journal.editTitle') : day ? t('journal.dayTitle', { n: day.day }) : t('journal.newTitle');
+  const status = ui.writeError ? t('journal.emptyError') : ui.draftSaved ? t('journal.draftSaved') : t('journal.private');
   return html`
     <h1 tabindex="-1">${title}</h1>
     ${prompt ? html`<p class="lead">${prompt}</p>` : html`<p class="lead">${t('journal.newLead')}</p>`}
     ${hint && !entry ? html`<p class="hint">${hint}</p>` : ''}
+    ${picked?.note ? html`<div class="notice" role="note"><p>${picked.note}</p></div>` : ''}
+    ${!entry && !day
+      ? html`<details class="more prompts" ?open=${!picked && !ui.initial}>
+          <summary>${picked ? t('journal.changePrompt') : t('journal.needPrompt')}</summary>
+          <ul class="prompt-list">
+            ${prompts.map(
+              (p) => html`<li>
+                <button type="button" class="link-btn" aria-pressed=${String(picked?.text === p.text)} @click=${() => choose(p)}>${p.text}</button>
+              </li>`,
+            )}
+            ${picked ? html`<li><button type="button" class="link-btn" @click=${() => choose(null)}>${t('journal.noPrompt')}</button></li>` : ''}
+          </ul>
+        </details>`
+      : ''}
+    ${ui.restored
+      ? html`<p class="small muted">
+          ${t('journal.restored', { time: timeOf(ui.restored, ctx.locale) })}
+          <button type="button" class="link-btn" @click=${discard}>${t('journal.discardDraft')}</button>
+        </p>`
+      : ''}
     <form @submit=${submit} novalidate>
       <div class="field">
         <label for="journal-body">${t('journal.bodyLabel')}</label>
-        <textarea id="journal-body" name="body" rows="12" maxlength=${MAX_JOURNAL} .value=${entry?.body || ''}
-          aria-invalid=${ctx.ui.writeError ? 'true' : 'false'} aria-describedby="journal-status"></textarea>
-        <p class=${ctx.ui.writeError ? 'error-text' : 'hint'} id="journal-status">
-          ${ctx.ui.writeError ? t('journal.emptyError') : t('journal.private')}
-        </p>
+        <textarea id="journal-body" name="body" rows="12" maxlength=${MAX_JOURNAL} .value=${ui.initial}
+          aria-invalid=${ui.writeError ? 'true' : 'false'} aria-describedby="journal-status" @input=${onInput} @blur=${flush}></textarea>
+        <p class=${ui.writeError ? 'error-text' : 'hint'} id="journal-status">${status}</p>
       </div>
       <div class="actions">
-        <button class="btn btn-primary" type="submit" ?disabled=${!!ctx.ui.saving}>${t('journal.save')}</button>
+        <button class="btn btn-primary" type="submit" ?disabled=${!!ui.saving}>${t('journal.save')}</button>
       </div>
     </form>
   `;

@@ -27,6 +27,11 @@ export const icons = {
   search: () => icon(svg`<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>`),
   plus: () => icon(svg`<path d="M12 5v14M5 12h14"/>`),
   letter: () => icon(svg`<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/>`),
+  tools: () => icon(svg`<rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M3.5 13h17M10.5 13v1.5h3V13"/>`),
+  breathe: () => icon(svg`<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h6"/>`),
+  ground: () => icon(svg`<path d="M12 3v10M8.5 6.5L12 3l3.5 3.5M5 17c2-1.5 4.5-1.5 7 0s5 1.5 7 0M5 21c2-1.5 4.5-1.5 7 0s5 1.5 7 0"/>`),
+  unhook: () => icon(svg`<circle cx="12" cy="11" r="7.5"/><path d="M8.5 11h7M9 7.5c1.8 1.2 4.2 1.2 6 0"/>`),
+  trash: () => icon(svg`<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>`),
   // The app mark: three balanced stones.
   mark: () =>
     html`<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">

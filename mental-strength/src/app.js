@@ -47,10 +47,22 @@ import { libraryScreen, libraryDayScreen, researchListScreen, researchScreen, fe
 import { crisisOverlay } from './screens/crisis.js';
 import { helpScreen } from './screens/help.js';
 import { settingsScreen } from './screens/settings.js';
+import { toolsScreen } from './screens/tools.js';
+import { sosScreen, breatheScreen, groundScreen, unhookScreen } from './screens/sos.js';
+import { WIZARDS, stepAllowed, resumeStep, previousStep as previousToolStep, stepProgress } from './screens/steps.js';
+import { decoderScreen, decoderStepScreen, decodeScreen } from './screens/decoder.js';
+import { thoughtListScreen, thoughtStepScreen, thoughtRecordScreen } from './screens/thought.js';
+import { rejectionsScreen, askFormScreen, askScreen } from './screens/rejections.js';
+import { ladderScreen, rungScreen, rungFormScreen, climbScreen } from './screens/ladder.js';
+import { plansScreen, planKindsScreen, planFormScreen, planScreen } from './screens/plans.js';
 
 // Screens that belong to a day of the journey (/day/:n/...).
 const DAY_ROUTES = new Set(['day', 'dayIntro', 'learn', 'reflect', 'act', 'letter', 'checkIn', 'dayDone', 'lookBack']);
 const RETEST_STEPS = new Set(['retestItem', 'retestWellbeing', 'retestWellbeingItem']);
+// The step-by-step tools: one route per step.
+const TOOL_STEPS = { decoderStep: WIZARDS.decoder, thoughtStep: WIZARDS.thought };
+// SOS works from the very first screen, before setup is finished.
+const SOS_ROUTES = new Set(['sos', 'sosBreathe', 'sosGround', 'sosUnhook']);
 // Screens that show the bottom tabs, and which tab they belong to.
 const TAB_OF = {
   today: 'today',
@@ -63,9 +75,20 @@ const TAB_OF = {
   researchEntry: 'library',
   libraryDay: 'library',
   feelings: 'library',
+  tools: 'tools',
+  decoder: 'tools',
+  decodeEntry: 'tools',
+  thoughtList: 'tools',
+  thoughtEntry: 'tools',
+  rejections: 'tools',
+  askEntry: 'tools',
+  ladder: 'tools',
+  rung: 'tools',
+  plans: 'tools',
+  planEntry: 'tools',
 };
 // Top-level screens show the app name instead of a Back button.
-const TOP_LEVEL = new Set(['today', 'journal', 'library', 'research', 'feelings', 'away', 'dayDone']);
+const TOP_LEVEL = new Set(['today', 'journal', 'tools', 'library', 'research', 'feelings', 'away', 'dayDone']);
 
 /**
  * <mental-strength-app base-path="#/mind" region="IN">
@@ -119,6 +142,7 @@ export class MentalStrengthApp extends LitElement {
   disconnectedCallback() {
     super.disconnectedCallback();
     this._router?.stop();
+    this._cleanup();
   }
 
   /** Load (or reload, after an error) storage and content, then apply routing rules. */
@@ -145,7 +169,7 @@ export class MentalStrengthApp extends LitElement {
 
   _guard(route) {
     const c = this._controller;
-    if (route.name === 'help' || route.name === 'notFound') return null;
+    if (route.name === 'help' || route.name === 'notFound' || SOS_ROUTES.has(route.name)) return null;
     const a = c.assessment;
     if (!c.onboarded) {
       const resume = resumePath(a, c.state.draft);
@@ -199,6 +223,42 @@ export class MentalStrengthApp extends LitElement {
       if (!r || r.kind !== kind) return '/retest';
       if (!retestStepAllowed(route.path, c.assessment, r)) return retestResume(c.assessment, r) || '/retest';
     }
+    return this._toolGuard(route);
+  }
+
+  /** Tool screens for records that exist, and steps you've reached. */
+  _toolGuard(route) {
+    const c = this._controller;
+    const { name, params } = route;
+    const wizard = TOOL_STEPS[name];
+    if (wizard) {
+      const n = Number(params.n);
+      return String(n) === params.n && stepAllowed(c, wizard, n) ? null : resumeStep(c, wizard);
+    }
+    const has = (list) => list.some((x) => x.id === params.id);
+    if (name === 'decodeEntry') return has(c.state.decodes) ? null : '/tools/decoder';
+    if (name === 'thoughtEntry') return has(c.state.thoughtRecords) ? null : '/tools/thought-record';
+    if (name === 'askEntry' || name === 'askEdit') return has(c.state.asks) ? null : '/tools/rejections';
+    if (name === 'askNewIdea') return c.content.asks.ideas.some((i) => i.id === params.idea) ? null : '/tools/rejections/new';
+    if (name === 'rung' || name === 'rungEdit' || name === 'climb') return c.rung(params.id) ? null : '/tools/ladder';
+    if (name === 'planNew' || name === 'planNewDay') {
+      const kind = params.kind !== 'ladder' && c.planKind(params.kind);
+      if (!kind) return '/tools/plans/new';
+      let dayNumber = null;
+      if (name === 'planNewDay') {
+        const day = c.dayByNumber(params.n);
+        const reached = day && String(day.day) === params.n && dayStatus(day, c.journey(), c.state.progress) !== 'locked';
+        if (!reached) return `/tools/plans/new/${params.kind}`;
+        dayNumber = day.day;
+      }
+      // One card per day for most kinds; a single card overall for the rest. Open what's there.
+      const existing = dayNumber ? c.planFor(params.kind, dayNumber) : kind.single ? c.plansOfKind(params.kind)[0] : null;
+      return existing ? `/tools/plans/${existing.id}/edit` : null;
+    }
+    if (name === 'planEntry' || name === 'planEdit') {
+      const p = c.planById(params.id);
+      return p && p.kind !== 'ladder' && c.planKind(p.kind) ? null : '/tools/plans';
+    }
     return null;
   }
 
@@ -215,12 +275,24 @@ export class MentalStrengthApp extends LitElement {
     const changed = this._route.path !== route.path;
     this._route = route;
     if (changed || force) {
+      this._cleanup();
       this._ui = {};
       // Move focus to the new heading after real navigation, not on first load (hosts keep their focus).
       this._routeChanged = this.hasUpdated && !this._initializing;
       if (changed) this._emit('ms:navigate', { path: route.path });
     }
     this.requestUpdate();
+  }
+
+  /** Stops a screen's timers (and saves its unsaved writing) as you leave it. */
+  _cleanup() {
+    const done = this._ui.cleanup;
+    this._ui.cleanup = null;
+    try {
+      done?.();
+    } catch {
+      /* leaving the screen must always work */
+    }
   }
 
   homePath() {
@@ -266,16 +338,18 @@ export class MentalStrengthApp extends LitElement {
 
   _context() {
     const c = this._controller;
+    const ui = this._ui;
     const ctx = {
       c,
       t: c.t,
       host: this,
       route: this._route,
-      ui: this._ui,
+      ui,
       locale: globalThis.navigator?.language,
+      // A screen's late callbacks (a save finishing after you've moved on) only touch its own state.
       setUi: (patch) => {
-        Object.assign(this._ui, patch);
-        this.requestUpdate();
+        Object.assign(ui, patch);
+        if (ui === this._ui) this.requestUpdate();
       },
       nav: (path, opts) => this._router.navigate(path, opts),
       back: (fallback) => this._router.back(fallback),
@@ -328,6 +402,10 @@ export class MentalStrengthApp extends LitElement {
 
   _entry(id) {
     return this._controller.state.journal.find((e) => e.id === id);
+  }
+
+  _find(list, id) {
+    return this._controller.state[list].find((x) => x.id === id);
   }
 
   _dayScreen(ctx, name, day) {
@@ -414,6 +492,62 @@ export class MentalStrengthApp extends LitElement {
         return libraryDayScreen(ctx, ctx.c.dayByNumber(n));
       case 'feelings':
         return feelingsScreen(ctx);
+      case 'tools':
+        return toolsScreen(ctx);
+      case 'decoder':
+        return decoderScreen(ctx);
+      case 'decoderStep':
+        return decoderStepScreen(ctx, n);
+      case 'decodeEntry':
+        return decodeScreen(ctx, this._find('decodes', params.id));
+      case 'thoughtList':
+        return thoughtListScreen(ctx);
+      case 'thoughtStep':
+        return thoughtStepScreen(ctx, n);
+      case 'thoughtEntry':
+        return thoughtRecordScreen(ctx, this._find('thoughtRecords', params.id));
+      case 'rejections':
+        return rejectionsScreen(ctx);
+      case 'askNew':
+        return askFormScreen(ctx);
+      case 'askNewIdea':
+        return askFormScreen(ctx, { idea: ctx.c.content.asks.ideas.find((i) => i.id === params.idea) });
+      case 'askEntry':
+        return askScreen(ctx, this._find('asks', params.id));
+      case 'askEdit':
+        return askFormScreen(ctx, { ask: this._find('asks', params.id) });
+      case 'ladder':
+        return ladderScreen(ctx);
+      case 'rungNew':
+        return rungFormScreen(ctx);
+      case 'rung':
+        return rungScreen(ctx, ctx.c.rung(params.id));
+      case 'rungEdit':
+        return rungFormScreen(ctx, ctx.c.rung(params.id));
+      case 'climb':
+        return climbScreen(ctx, ctx.c.rung(params.id));
+      case 'plans':
+        return plansScreen(ctx);
+      case 'planKinds':
+        return planKindsScreen(ctx);
+      case 'planNew':
+        return planFormScreen(ctx, { kindId: params.kind });
+      case 'planNewDay':
+        return planFormScreen(ctx, { kindId: params.kind, day: ctx.c.dayByNumber(n) });
+      case 'planEntry':
+        return planScreen(ctx, ctx.c.planById(params.id));
+      case 'planEdit': {
+        const plan = ctx.c.planById(params.id);
+        return planFormScreen(ctx, { kindId: plan.kind, plan });
+      }
+      case 'sos':
+        return sosScreen(ctx);
+      case 'sosBreathe':
+        return breatheScreen(ctx);
+      case 'sosGround':
+        return groundScreen(ctx);
+      case 'sosUnhook':
+        return unhookScreen(ctx);
       case 'results':
         return resultsScreen(ctx, { onboarding: false });
       case 'help':
@@ -447,8 +581,14 @@ export class MentalStrengthApp extends LitElement {
     const ready = c.state.status === 'ready';
     const onboarding = ready && route.path.startsWith('/start');
     const retesting = ready && RETEST_STEPS.has(route.name) && c.state.retest;
+    const wizard = ready && c.onboarded ? TOOL_STEPS[route.name] : null;
+    const step = Number(route.params.n);
     let left;
-    if (onboarding) {
+    if (wizard) {
+      // Back goes to the previous step, or out of the tool from the first one.
+      const prev = previousToolStep(wizard, step);
+      left = this._backButton(ctx, () => (prev ? ctx.nav(prev, { replace: true }) : ctx.back(this._backFallback(route))));
+    } else if (onboarding) {
       const prev = previousStep(route.path, c.assessment, c.state.draft);
       left = prev ? this._backButton(ctx, () => ctx.nav(prev, { replace: true })) : this._brand(ctx, false);
     } else if (retesting) {
@@ -462,14 +602,22 @@ export class MentalStrengthApp extends LitElement {
     }
     const showGear = ready && c.onboarded && route.name !== 'settings';
     let progress = null;
+    let progressLabel = t('app.progress');
     if (onboarding && route.name !== 'welcome') progress = progressOf(route.path, c.assessment, c.state.draft);
     else if (retesting) progress = retestProgress(route.path, c.assessment, c.state.retest);
+    else if (wizard) {
+      progress = stepProgress(wizard, step);
+      progressLabel = t('tools.progress');
+    }
+    // SOS opens the calming tools (with Get help now among them); help itself works even if loading failed.
+    const sosPath = ready ? '/sos' : '/help';
+    const showSos = route.name !== 'help' && route.name !== 'sos';
     return html`<header class="topbar">
       <div class="topbar-row">
         ${left}
         <span class="spacer"></span>
-        ${route.name !== 'help'
-          ? html`<a class="sos" href=${ctx.href('/help')} @click=${ctx.link('/help')} aria-label=${t('app.sosLabel')}
+        ${showSos
+          ? html`<a class="sos" href=${ctx.href(sosPath)} @click=${ctx.link(sosPath)} aria-label=${ready ? t('app.sosToolsLabel') : t('app.sosLabel')}
               >${t('app.sos')}</a
             >`
           : ''}
@@ -479,7 +627,7 @@ export class MentalStrengthApp extends LitElement {
             >`
           : ''}
       </div>
-      ${progress != null ? progressBar(progress, t('app.progress')) : ''}
+      ${progress != null ? progressBar(progress, progressLabel) : ''}
     </header>`;
   }
 
@@ -498,7 +646,35 @@ export class MentalStrengthApp extends LitElement {
     if (name === 'researchEntry') return '/library/research';
     if (name === 'libraryDay') return '/library';
     if (name.startsWith('retest') || name === 'journey') return '/today';
-    return this.homePath();
+    const id = params.id;
+    const tools = {
+      decoder: '/tools',
+      decoderStep: '/tools/decoder',
+      decodeEntry: '/tools/decoder',
+      thoughtList: '/tools',
+      thoughtStep: '/tools/thought-record',
+      thoughtEntry: '/tools/thought-record',
+      rejections: '/tools',
+      askNew: '/tools/rejections',
+      askNewIdea: '/tools/rejections',
+      askEntry: '/tools/rejections',
+      askEdit: `/tools/rejections/${id}`,
+      ladder: '/tools',
+      rungNew: '/tools/ladder',
+      rung: '/tools/ladder',
+      rungEdit: `/tools/ladder/${id}`,
+      climb: `/tools/ladder/${id}`,
+      plans: '/tools',
+      planKinds: '/tools/plans',
+      planNew: '/tools/plans/new',
+      planNewDay: `/day/${params.n}/act`,
+      planEntry: '/tools/plans',
+      planEdit: `/tools/plans/${id}`,
+      sosBreathe: '/sos',
+      sosGround: '/sos',
+      sosUnhook: '/sos',
+    };
+    return tools[name] || this.homePath();
   }
 
   _brand(ctx, link) {

@@ -8,8 +8,9 @@ export const TOOLS = [
   'ladder', 'plan', 'values', 'courage', 'retest', 'review', 'results',
 ];
 export const PLAN_KINDS = [
-  'if-then', 'sos', 'pattern-profile', 'coping', 'woop', 'resilience', 'opinions', 'code', 'routine', 'promise',
+  'if-then', 'sos', 'pattern-profile', 'coping', 'conversation', 'woop', 'resilience', 'opinions', 'code', 'routine', 'promise',
 ];
+export const SOS_EXERCISES = ['breathe', 'ground', 'unhook'];
 export const REVIEW_DAYS = [10, 20, 40, 50];
 export const RETEST_DAYS = [30, 60];
 
@@ -127,7 +128,12 @@ export function checkPhase(data, n, { sources, frameworks, seenIds = new Set() }
     if (a.ifThenIdea !== undefined && !/^If /.test(a.ifThenIdea)) bad('act.ifThenIdea should start with "If "');
     if (a.tool !== undefined && !TOOLS.includes(a.tool)) bad(`act.tool must be one of ${TOOLS.join(', ')}`);
     if (a.tool === 'plan' && !PLAN_KINDS.includes(a.planKind)) bad(`act.planKind must be one of ${PLAN_KINDS.join(', ')}`);
-    if (a.tool !== 'plan' && a.planKind !== undefined) bad('act.planKind is only for tool "plan"');
+    // A review day can also offer a plan card next to its look back (Day 10: the pattern profile).
+    if (a.tool === 'review' && a.planKind !== undefined && !PLAN_KINDS.includes(a.planKind)) bad(`act.planKind must be one of ${PLAN_KINDS.join(', ')}`);
+    if (!['plan', 'review'].includes(a.tool) && a.planKind !== undefined) bad('act.planKind is only for tool "plan" or "review"');
+    if (a.exercise !== undefined && (a.tool !== 'sos' || !SOS_EXERCISES.includes(a.exercise))) {
+      bad(`act.exercise goes with tool "sos" and is one of ${SOS_EXERCISES.join(', ')}`);
+    }
     if (a.safety !== undefined && (typeof a.safety !== 'string' || !a.safety.trim())) bad('act.safety must be text');
     if (d.checkinQuestion !== undefined && !/\?$/.test(d.checkinQuestion)) bad('checkinQuestion should be a question');
 

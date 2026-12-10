@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "note": "Scripts for the SOS exercises. Keep each step short: people use these when their thinking has narrowed. Timings are in seconds.",
+  "breathe": {
+    "frameworkId": "breathing",
+    "durations": [60, 180, 300],
+    "defaultDuration": 60,
+    "patterns": [
+      {
+        "id": "sigh",
+        "name": "Cyclic sighing",
+        "about": "Two breaths in through the nose, the second one shorter, then one long, slow breath out.",
+        "steps": [
+          { "type": "in", "cue": "Breathe in through your nose", "seconds": 2.5 },
+          { "type": "top", "cue": "A second, shorter breath in", "seconds": 1 },
+          { "type": "out", "cue": "Breathe out slowly through your mouth", "seconds": 5.5 }
+        ]
+      },
+      {
+        "id": "box",
+        "name": "Box breathing",
+        "about": "Breathe in for 4, hold for 4, breathe out for 4, hold for 4.",
+        "steps": [
+          { "type": "in", "cue": "Breathe in", "seconds": 4 },
+          { "type": "hold", "cue": "Hold", "seconds": 4 },
+          { "type": "out", "cue": "Breathe out", "seconds": 4 },
+          { "type": "hold", "cue": "Hold", "seconds": 4 }
+        ]
+      }
+    ],
+    "caution": "Breathe gently, at a pace that feels easy. If you feel dizzy or light-headed, stop and breathe normally."
+  },
+  "ground": {
+    "intro": "Come back to the present through your senses. Take your time with each step.",
+    "steps": [
+      { "count": 5, "title": "5 things you can see", "hint": "Look around slowly. Name each one in your head or out loud: a colour, a shape, the light." },
+      { "count": 4, "title": "4 things you can touch or feel", "hint": "Your feet on the floor, your back against the chair, the fabric of your clothes, the air on your skin." },
+      { "count": 3, "title": "3 things you can hear", "hint": "Near or far: traffic, a fan, voices, your own breathing." },
+      { "count": 2, "title": "2 things you can smell", "hint": "If you can’t smell anything right now, think of 2 smells you like." },
+      { "count": 1, "title": "1 thing you can taste", "hint": "Notice the taste in your mouth, or take a sip of water and notice that." }
+    ],
+    "end": "You’re here, in this moment. Take one slow breath before you go on."
+  },
+  "unhook": {
+    "frameworkId": "act",
+    "steps": [
+      {
+        "id": "notice",
+        "title": "Notice the thought",
+        "body": "What is your mind telling you? Write it in a few words, if you like. It isn’t saved.",
+        "field": "The thought",
+        "placeholder": "For example: I’m not good enough"
+      },
+      {
+        "id": "having",
+        "title": "Step back a little",
+        "body": "Say it to yourself again, with this in front:",
+        "frame": "I’m having the thought that {thought}"
+      },
+      {
+        "id": "noticing",
+        "title": "Step back a little more",
+        "body": "Now try this:",
+        "frame": "I notice I’m having the thought that {thought}"
+      },
+      {
+        "id": "choose",
+        "title": "Choose your next step",
+        "body": "The thought can come along. What matters to you right now, and what’s one small thing you can do next?",
+        "field": "Your next step (optional)",
+        "placeholder": "For example: reply to the message tomorrow, after a walk"
+      }
+    ],
+    "end": "Thoughts are words and pictures in your mind. You can notice them, and still choose what you do."
+  }
+}

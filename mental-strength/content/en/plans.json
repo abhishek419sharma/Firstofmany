@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "note": "Plan cards made during the journey. Field types: text (one line), textarea, list (several lines), pairs (two-part lines such as “If… then I’ll…”), pattern (a breathing pattern from sos.json), values (the Day 51 card sort) and tracker (7 days to tick). \"single\": true means you keep one card of that kind. \"titleField\" names the field used as the card’s title.",
+  "order": ["if-then", "sos", "coping", "conversation", "woop", "resilience", "values", "promise", "opinions", "routine", "code", "pattern-profile"],
+  "kinds": {
+    "if-then": {
+      "name": "If-then plan",
+      "about": "Link an action to a cue, so you don’t have to rely on remembering or willpower.",
+      "frameworkId": "if-then-plans",
+      "titleField": "title",
+      "fields": [
+        { "id": "title", "type": "text", "label": "What’s it for?", "placeholder": "For example: my daily practice", "max": 80 },
+        { "id": "plans", "type": "pairs", "label": "Your plans", "a": "If…", "b": "then I’ll…", "aPlaceholder": "I’ve finished my morning tea", "bPlaceholder": "open today’s lesson", "min": 1, "max": 5 }
+      ]
+    },
+    "sos": {
+      "name": "SOS plan",
+      "about": "Your go-to tools for hard moments, chosen while you’re calm.",
+      "frameworkId": "if-then-plans",
+      "single": true,
+      "fields": [
+        { "id": "breathe", "type": "pattern", "label": "Your breathing pattern" },
+        { "id": "ground", "type": "text", "label": "Your way to ground yourself", "placeholder": "5-4-3-2-1 with my senses", "max": 160 },
+        { "id": "unhook", "type": "text", "label": "Your way to unhook", "placeholder": "“I’m having the thought that…”", "max": 160 },
+        { "id": "plans", "type": "pairs", "label": "When you’ll use SOS", "a": "If…", "b": "then I’ll open SOS and…", "aPlaceholder": "my heart starts racing before a hard conversation", "bPlaceholder": "breathe for one minute", "min": 2, "max": 4 }
+      ]
+    },
+    "coping": {
+      "name": "Coping statements",
+      "about": "Short, believable words for before, during and after a stressful moment.",
+      "frameworkId": "stress-inoculation",
+      "titleField": "title",
+      "fields": [
+        { "id": "title", "type": "text", "label": "What are they for?", "placeholder": "For example: presentations", "max": 80 },
+        { "id": "before", "type": "text", "label": "Before", "placeholder": "I’ve prepared. Nerves mean I care.", "max": 200 },
+        { "id": "during", "type": "text", "label": "During", "placeholder": "Slow breath. One point at a time.", "max": 200 },
+        { "id": "after", "type": "text", "label": "After", "placeholder": "I did it, nerves and all.", "max": 200 }
+      ]
+    },
+    "conversation": {
+      "name": "Conversation plan",
+      "about": "Prepare a hard conversation, so you can stay steady when it gets bumpy.",
+      "frameworkId": "if-then-plans",
+      "titleField": "title",
+      "note": "This is for everyday hard conversations. It isn’t for anyone who has been abusive or threatening. If that’s your situation, get support instead.",
+      "fields": [
+        { "id": "title", "type": "text", "label": "Who is it with, and what is it about?", "max": 120 },
+        { "id": "goal", "type": "textarea", "label": "What would a good outcome be?", "hint": "Keep it to what you control: saying your piece clearly, not making them agree.", "max": 600 },
+        { "id": "opening", "type": "text", "label": "Your opening sentence", "placeholder": "There’s something I’d like to talk about. Is now a good time?", "max": 200 },
+        { "id": "reaction", "type": "textarea", "label": "How might they react?", "max": 600 },
+        { "id": "plans", "type": "pairs", "label": "Plans for the hardest moments", "a": "If…", "b": "then I’ll…", "aPlaceholder": "they get defensive", "bPlaceholder": "say, “I’m not blaming you. I’d like us to sort this out.”", "min": 2, "max": 4 },
+        { "id": "when", "type": "text", "label": "When and where", "hint": "Somewhere private and unhurried.", "max": 120 }
+      ]
+    },
+    "woop": {
+      "name": "WOOP plan",
+      "about": "Wish, Outcome, Obstacle, Plan: picture the goal, then plan for what could get in the way.",
+      "frameworkId": "woop",
+      "titleField": "wish",
+      "fields": [
+        { "id": "wish", "type": "text", "label": "Wish", "hint": "A goal that’s challenging but doable.", "max": 120 },
+        { "id": "outcome", "type": "textarea", "label": "Outcome", "hint": "Picture the best result, as vividly as you can.", "max": 600 },
+        { "id": "plans", "type": "pairs", "label": "Obstacle and plan", "hint": "Name the main thing inside you that could get in the way, and what you’ll do.", "a": "If… (the obstacle)", "b": "then I’ll… (your plan)", "min": 1, "max": 3 }
+      ]
+    },
+    "resilience": {
+      "name": "Resilience plan",
+      "about": "What to do when things go wrong, written for the version of you who will need it most.",
+      "frameworkId": "ordinary-resilience",
+      "single": true,
+      "fields": [
+        { "id": "signs", "type": "list", "label": "Your warning signs", "placeholder": "For example: I stop replying to friends", "min": 2, "max": 6 },
+        { "id": "helps", "type": "list", "label": "Things that help", "placeholder": "For example: a walk after work", "min": 2, "max": 6 },
+        { "id": "people", "type": "list", "label": "People to contact", "min": 2, "max": 5 },
+        { "id": "plans", "type": "pairs", "label": "Your plans", "a": "If…", "b": "then I’ll…", "min": 2, "max": 4 },
+        { "id": "professional", "type": "textarea", "label": "Where you’d go for professional help", "hint": "For example, your doctor or a counsellor. Helplines for your country are always in SOS, under Get help now.", "max": 400 }
+      ]
+    },
+    "values": {
+      "name": "Your values",
+      "about": "Your top values: a direction for your next step.",
+      "frameworkId": "act",
+      "single": true,
+      "fields": [
+        { "id": "values", "type": "values", "label": "Your top values", "max": 3 },
+        { "id": "action", "type": "text", "label": "One small action for the value you rated lowest", "max": 200 }
+      ]
+    },
+    "promise": {
+      "name": "Promise to yourself",
+      "about": "A small promise you keep. Self-trust is built one kept promise at a time.",
+      "frameworkId": "self-efficacy",
+      "titleField": "promise",
+      "fields": [
+        { "id": "promise", "type": "text", "label": "Your promise", "placeholder": "For example: a 10-minute walk after lunch", "max": 160 },
+        { "id": "when", "type": "text", "label": "When and where", "max": 120 },
+        { "id": "plans", "type": "pairs", "label": "Your if-then plan", "a": "If…", "b": "then I’ll…", "min": 1, "max": 1 },
+        { "id": "days", "type": "tracker", "label": "Days kept", "days": 7 }
+      ]
+    },
+    "opinions": {
+      "name": "Opinions that count",
+      "about": "Whose feedback you’ll weigh, and on what. You’re not shutting the world out. You’re choosing who gets a say.",
+      "single": true,
+      "fields": [
+        { "id": "work", "type": "textarea", "label": "Work or study", "hint": "Whose opinion will you weigh, and on what?", "max": 600 },
+        { "id": "relationships", "type": "textarea", "label": "Relationships", "max": 600 },
+        { "id": "life", "type": "textarea", "label": "Life choices", "max": 600 }
+      ]
+    },
+    "routine": {
+      "name": "Your routine after Day 60",
+      "about": "Small practices you’ll keep, and how you’ll come back after a missed day.",
+      "frameworkId": "if-then-plans",
+      "single": true,
+      "fields": [
+        { "id": "plans", "type": "pairs", "label": "Your practices", "hint": "Small enough to do on your worst day.", "a": "If… (a daily cue)", "b": "then I’ll… (the practice)", "min": 1, "max": 3 },
+        { "id": "restart", "type": "text", "label": "How you’ll restart after a missed day", "max": 200 },
+        { "id": "review", "type": "text", "label": "Your weekly review: when, and what you’ll do", "max": 200 }
+      ]
+    },
+    "code": {
+      "name": "Your personal code",
+      "about": "How you choose to act in the moments that test you. Revise it whenever you learn something new about yourself.",
+      "single": true,
+      "fields": [
+        { "id": "lines", "type": "pairs", "label": "Your code", "hint": "Criticism, rejection, setbacks, anger, fear: whatever knocks you off balance most.", "a": "When…", "b": "I…", "aPlaceholder": "someone criticises me", "bPlaceholder": "listen first, then decide what’s useful", "min": 3, "max": 7 }
+      ]
+    },
+    "pattern-profile": {
+      "name": "Your pattern profile",
+      "about": "What you’ve noticed about your reactions so far, and the pattern you most want to change.",
+      "single": true,
+      "fields": [
+        { "id": "learned", "type": "textarea", "label": "One thing you’ve learned about yourself so far", "max": 600 },
+        { "id": "insight", "type": "textarea", "label": "One insight from your look back", "max": 600 },
+        { "id": "pattern", "type": "textarea", "label": "The pattern you most want to change, and why", "max": 600 },
+        { "id": "plans", "type": "pairs", "label": "Your plan for next time", "a": "If…", "b": "then I’ll…", "min": 1, "max": 2 }
+      ]
+    }
+  }
+}

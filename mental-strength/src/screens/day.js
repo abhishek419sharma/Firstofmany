@@ -6,6 +6,7 @@ import { isLastOfPhase, isComplete, phaseSummary } from '../core/journey.js';
 import { formatDate } from '../core/dates.js';
 import { LEVELS, DID_IT } from '../controller.js';
 import { dayStepList, continuePath } from './today.js';
+import { WIZARDS, stepPath, resumeStep } from './steps.js';
 
 const MAX_FEELINGS = 12;
 // Sleep and movement join the check-in once the lesson on the body's basics has introduced them.
@@ -186,35 +187,73 @@ export function reflectScreen(ctx, day) {
 
 // ---------- act ----------
 
-/** Tools that exist in this version. Others are added as they're built. */
-function toolLink(ctx, day) {
+/** The plan card a day opens: the one already made for it, or a new one tied to the day. */
+function planLink(ctx, day, kindId) {
   const { t, c } = ctx;
-  const tool = day.act.tool;
-  let path = null;
-  let label = null;
-  if (tool === 'letter') {
-    path = `/day/${day.day}/letter`;
-    label = c.letter() ? t('act.tools.letterSealed') : t('act.tools.letter');
-  } else if (tool === 'journal') {
-    path = `/journal/new/${day.day}`;
-    label = t('act.tools.journal');
-  } else if (tool === 'results') {
-    path = '/results';
-    label = t('act.tools.results');
-  } else if (tool === 'retest') {
-    path = '/retest';
-    label = t('act.tools.retest');
-  } else if (tool === 'review') {
-    path = `/day/${day.day}/look-back`;
-    label = t('act.tools.review');
-  } else if (tool === 'emotions') {
-    path = '/library/feelings';
-    label = t('act.tools.emotions');
+  const kind = c.planKind(kindId);
+  if (!kind) return null;
+  const existing = c.planFor(kindId, day.day);
+  return existing
+    ? { path: `/tools/plans/${existing.id}/edit`, label: t('act.tools.planEdit', { name: kind.name }) }
+    : { path: `/tools/plans/new/${kindId}/${day.day}`, label: t('act.tools.planNew', { name: kind.name }) };
+}
+
+/** Buttons that open the tools a day's challenge uses. Tools still to come (Phase 4) show nothing. */
+function toolLinks(ctx, day) {
+  const { t, c } = ctx;
+  const act = day.act;
+  const links = [];
+  const add = (path, label) => links.push({ path, label });
+  const wizard = (w, label) => add(c.toolDraft(w.tool) ? resumeStep(c, w) : stepPath(w, 1), label);
+  switch (act.tool) {
+    case 'letter':
+      add(`/day/${day.day}/letter`, c.letter() ? t('act.tools.letterSealed') : t('act.tools.letter'));
+      break;
+    case 'journal':
+      add(`/journal/new/${day.day}`, t('act.tools.journal'));
+      break;
+    case 'results':
+      add('/results', t('act.tools.results'));
+      break;
+    case 'retest':
+      add('/retest', t('act.tools.retest'));
+      break;
+    case 'review':
+      add(`/day/${day.day}/look-back`, t('act.tools.review'));
+      break;
+    case 'emotions':
+      add('/library/feelings', t('act.tools.emotions'));
+      break;
+    case 'sos':
+      add(act.exercise ? `/sos/${act.exercise}` : '/sos', t(`act.tools.sos.${act.exercise || 'menu'}`));
+      break;
+    case 'decoder':
+      wizard(WIZARDS.decoder, t('act.tools.decoder'));
+      break;
+    case 'thought-record':
+      wizard(WIZARDS.thought, t('act.tools.thought'));
+      break;
+    case 'rejections':
+      add('/tools/rejections', t('act.tools.rejections'));
+      break;
+    case 'ladder':
+      add('/tools/ladder', t('act.tools.ladder'));
+      break;
+    default:
+      break;
   }
-  if (!path) return '';
-  return html`<p class="link-row">
-    <a class="btn btn-secondary" href=${ctx.href(path)} @click=${ctx.link(path)}>${label}</a>
-  </p>`;
+  // A plan card: the day's main tool, or alongside it (Day 10 looks back, then fills in a profile).
+  const kindId = act.tool === 'values' ? 'values' : act.planKind;
+  if (kindId) {
+    const link = planLink(ctx, day, kindId);
+    if (link) links.push(link);
+  }
+  // Every review day can open its look-back, whatever else the day uses.
+  if (day.kind === 'review' && act.tool !== 'review') add(`/day/${day.day}/look-back`, t('act.tools.review'));
+  if (!links.length) return '';
+  return html`<div class="link-row tool-links">
+    ${links.map((l) => html`<a class="btn btn-secondary" href=${ctx.href(l.path)} @click=${ctx.link(l.path)}>${l.label}</a>`)}
+  </div>`;
 }
 
 export function actScreen(ctx, day) {
@@ -256,7 +295,7 @@ export function actScreen(ctx, day) {
           )}
         </div>
       </fieldset>
-      ${toolLink(ctx, day)}
+      ${toolLinks(ctx, day)}
       <div class="field">
         <label for="act-ifthen">${t('act.ifThenLabel')}</label>
         <input id="act-ifthen" name="ifThen" type="text" maxlength="300" autocomplete="off"

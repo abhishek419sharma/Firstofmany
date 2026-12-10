@@ -2,35 +2,38 @@
 //
 // House rules built into every dish:
 //   - Gluten-free: no wheat, maida, daliya, sooji or barley. Rotis use jowar,
-//     bajra, ragi, makki, besan or rajgira.
+//     bajra, ragi, makki, besan or rajgira. Oats are certified gluten-free.
 //   - No fried food: dishes are roasted, steamed, grilled, pressure-cooked or
-//     given a light tadka.
+//     given a light tadka. Cooking oil is counted per dish (see OIL below).
 //   - No added sugar, honey or jaggery. Whole fruit only.
 //   - No red chilli: masalas are red-chilli-free (black pepper, ajwain, garam
 //     masala, dhania-jeera). Fresh green chilli is small and optional.
 //   - No soya anywhere.
+//   - Heart-friendly: low-fat dairy, little saturated fat, soluble fibre every
+//     day (oats, isabgol), omega-3 (fish, flax, walnuts, seeds).
 //   - Lunch always has buttermilk (chaas) with ground flax.
-//   - Breakfast always has 4 egg whites + 1 yolk and a collagen protein shake.
-//   - Chicken and fish only ever appear as a GRILLED side at lunch and dinner,
-//     never in gravy or as the main course. No eggs at lunch or dinner, because
-//     eggs are at breakfast.
-//   - Dinner is lighter: no dal or legumes, a smaller roti, and rich or heavy
-//     dishes are avoided.
+//   - Breakfast always has 4 egg whites + 1 yolk and a collagen-oats shake.
+//   - Chicken and fish only ever appear as a GRILLED side, never in gravy or as
+//     the main course. By default only at lunch. No eggs at lunch or dinner.
+//   - Dinner is light: no dal or legumes, a smaller roti or sweet potato, a big
+//     avocado salad, and rich or heavy dishes are avoided.
 //
 // A day is built like this:
 //   On waking = digestive drink + soaked almonds, walnuts & anjeer (fixed)
-//   Breakfast = egg dish + gluten-free side + collagen shake + fruit
-//   Lunch  = dal + sabzi + saag + salad + dahi + chutney + roti/rice
-//            (+ grilled chicken or fish side) + chaas with flax + haldi-nimbu tea
+//   Breakfast = egg dish + collagen-oats-flax shake + fruit
+//   Lunch  = dal + sabzi + saag + salad with seeds + dahi + chutney + roti/rice
+//            + grilled chicken or fish side + chaas with flax + haldi-nimbu tea
+//            + omega-3 capsule
 //   Evening snack = snack + fruit
-//   Dinner = sabzi + saag + salad + dahi + chutney + a smaller roti/rice
-//            (+ grilled chicken or fish side) + tea. No dal or legumes at dinner.
+//   Dinner = isabgol 30 min before, then sabzi + saag + big avocado salad +
+//            dahi + chutney + a smaller roti / rice / sweet potato
+//   Bedtime = relaxing tea + magnesium
 //
 // Quantities are PER PERSON and get multiplied by the number of people.
 // Nutrition is calculated from the ingredients using NUTRITION below
 // (values per 100 g of raw / dry weight, from standard food tables —
-// estimates, not lab values). Cooking oil, ghee, salt and dry spices
-// are not counted.
+// estimates, not lab values). Salt and dry spices are not counted. Cooking
+// oil is added per dish from OIL_TSP below.
 //
 // diet: "veg" | "egg" | "nonveg"
 
@@ -43,6 +46,7 @@ const CATEGORIES = [
   "Grains & Flour",
   "Nuts, Seeds & Dry Fruits",
   "Spices & Masala",
+  "Supplements",
   "Other",
 ];
 
@@ -65,9 +69,9 @@ const NUTRITION = {
   "Besan":              ["Grains & Flour", 22, 10.8, 6.7, 387],
   // Dairy
   "Paneer":             ["Dairy", 18, 0, 20, 265],
-  "Dahi (curd)":        ["Dairy", 3.5, 0, 4, 61],
-  "Hung curd (chakka)": ["Dairy", 10, 0, 4, 100],
-  "Milk (toned)":       ["Dairy", 3.3, 0, 3, 58],
+  "Dahi (low-fat)":     ["Dairy", 3.5, 0, 1.5, 50],
+  "Hung curd (chakka)": ["Dairy", 10, 0, 2.5, 85],
+  "Milk (double-toned)": ["Dairy", 3.4, 0, 1.5, 46],
   // Meat, fish & eggs
   "Eggs":               ["Meat, Fish & Eggs", 12.6, 0, 9.5, 143, false, 50],
   "Egg whites":         ["Meat, Fish & Eggs", 10.9, 0, 0.2, 52, false, 33],
@@ -76,7 +80,7 @@ const NUTRITION = {
   "Chicken (curry cut, skinless)": ["Meat, Fish & Eggs", 20, 0, 5, 140],
   "Chicken mince (keema)": ["Meat, Fish & Eggs", 20, 0, 6, 143],
   "Fish (rohu / basa)": ["Meat, Fish & Eggs", 19, 0, 3, 110, true],
-  "Collagen protein powder": ["Other", 90, 0, 0, 360, false, 25],
+  "Collagen protein powder": ["Supplements", 90, 0, 0, 360, false, 25],
   // Gluten-free grains and flours
   "Jowar atta":         ["Grains & Flour", 10.4, 9.7, 1.9, 349],
   "Bajra atta":         ["Grains & Flour", 11.6, 11.3, 5, 361],
@@ -179,6 +183,14 @@ const NUTRITION = {
   "Dalchini (cinnamon)": ["Spices & Masala", 0, 0, 0, 0],
   "Laung (cloves)": ["Spices & Masala", 0, 0, 0, 0],
   "Elaichi (green cardamom)": ["Spices & Masala", 0, 0, 0, 0],
+  // Added for the heart-friendly menu
+  "Oats (certified gluten-free)": ["Grains & Flour", 13.2, 10.1, 6.5, 379],
+  "Avocado":            ["Fruits", 2, 6.7, 14.7, 160, true],
+  "Isabgol (psyllium husk)": ["Supplements", 0, 80, 0, 300],
+  "Omega-3 capsule (fish oil, 1 g)": ["Supplements", 0, 0, 100, 900, true, 1],
+  "Magnesium tablet":   ["Supplements", 0, 0, 0, 0],
+  "Chamomile (dried flowers)": ["Spices & Masala", 0, 0, 0, 0],
+  "Amla powder (dried)": ["Spices & Masala", 0, 0, 0, 0],
   // Red-chilli-free masalas and spices (bought as packs, nutrition negligible)
   "Garam masala (red-chilli-free)": ["Spices & Masala", 0, 0, 0, 0],
   "Dhania-jeera powder": ["Spices & Masala", 0, 0, 0, 0],
@@ -201,6 +213,9 @@ function i(name, qty, unit = "g", buy) {
 
 // Common bits
 const herbs = () => [i("Coriander", 0.25, "bunch"), i("Green chilli", 1, "pcs")];
+// A tablespoon of mixed seeds for salads: pumpkin, sunflower, flax, chia and sesame.
+const seeds = () => [i("Pumpkin seeds", 3), i("Sunflower seeds", 3), i("Flax seeds (alsi)", 2),
+  i("Chia seeds", 1), i("Sesame seeds (til)", 1)];
 const tadka = () => [i("Garlic", 5), i("Coriander", 0.25, "bunch")];
 const tandoori = () => [i("Kali mirch (black pepper)", 1, "pack"), i("Ajwain (carom seeds)", 1, "pack"),
   i("Garam masala (red-chilli-free)", 1, "pack")];
@@ -224,6 +239,8 @@ const RECIPES = {
       i("Amla (Indian gooseberry)", 40), i("Ginger", 5)] },
     { id: "haldi-water", name: "Haldi-Kali Mirch Warm Water", diet: "veg", ingredients: [
       i("Haldi (turmeric powder)", 1, "pack"), i("Kali mirch (black pepper)", 1, "pack"), i("Lemon", 0.5, "pcs")] },
+    { id: "amla-powder-water", name: "Amla Powder Water (warm, with lemon)", diet: "veg", ingredients: [
+      i("Amla powder (dried)", 1, "pack"), i("Lemon", 0.5, "pcs")] },
     { id: "chia-water", name: "Chia-Lemon Water", diet: "veg", ingredients: [
       i("Chia seeds", 10), i("Lemon", 0.5, "pcs")] },
     { id: "ccf-water", name: "Cumin-Coriander-Fennel Water", diet: "veg", ingredients: [
@@ -289,6 +306,8 @@ const RECIPES = {
     { id: "egg-thoran", name: "Kerala Egg Thoran with Coconut (4 whites + 1 yolk)", diet: "egg", ingredients: [
       ...eggBreakfast(), i("Coconut (fresh)", 10), i("Onion", 30), i("Curry leaves", 0.25, "bunch"),
       i("Rai (mustard seeds)", 1, "pack")] },
+    { id: "egg-avocado-bhurji", name: "Egg Bhurji with Avocado (4 whites + 1 yolk)", diet: "egg", ingredients: [
+      ...eggBreakfast(), i("Avocado", 40), i("Onion", 20), i("Tomato", 30), i("Coriander", 0.25, "bunch")] },
   ],
 
   bside: [
@@ -355,11 +374,17 @@ const RECIPES = {
       i("Curry leaves", 0.25, "bunch")] },
   ],
 
-  collagen: [
-    { id: "collagen-water", name: "Collagen Protein Shake (1 scoop, in water)", diet: "veg", ingredients: [
-      i("Collagen protein powder", 1, "scoop")] },
-    { id: "collagen-milk", name: "Collagen Protein Shake (1 scoop, in warm milk)", diet: "veg", ingredients: [
-      i("Collagen protein powder", 1, "scoop"), i("Milk (toned)", 200, "ml")] },
+  // Breakfast protein shake: collagen + certified gluten-free oats + ground flax.
+  shake: [
+    { id: "shake-milk", name: "Collagen-Oats Shake with Flax (in milk)", diet: "veg", ingredients: [
+      i("Collagen protein powder", 1, "scoop"), i("Oats (certified gluten-free)", 40), i("Flax seeds (alsi)", 10),
+      i("Milk (double-toned)", 250, "ml"), i("Dalchini (cinnamon)", 1, "pack")] },
+    { id: "shake-water", name: "Collagen-Oats Shake with Flax (in water)", diet: "veg", ingredients: [
+      i("Collagen protein powder", 1, "scoop"), i("Oats (certified gluten-free)", 40), i("Flax seeds (alsi)", 10),
+      i("Dalchini (cinnamon)", 1, "pack")] },
+    { id: "shake-chia", name: "Collagen-Oats Shake with Flax & Chia (half milk)", diet: "veg", ingredients: [
+      i("Collagen protein powder", 1, "scoop"), i("Oats (certified gluten-free)", 40), i("Flax seeds (alsi)", 5),
+      i("Chia seeds", 5), i("Milk (double-toned)", 125, "ml"), i("Dalchini (cinnamon)", 1, "pack")] },
   ],
 
   fruit: [
@@ -394,7 +419,7 @@ const RECIPES = {
     { id: "chana-lassi", name: "Roasted Chana, Almonds & Thick Salted Lassi", diet: "veg", ingredients: [
       i("Roasted chana", 40), i("Almonds", 10), i("Hung curd (chakka)", 150)] },
     { id: "sattu-drink", name: "Sattu Drink with Milk & Peanuts (unsweetened)", diet: "veg", ingredients: [
-      i("Sattu (chana)", 40), i("Milk (toned)", 250, "ml"), i("Peanuts", 15), i("Roasted jeera powder", 1, "pack")] },
+      i("Sattu (chana)", 40), i("Milk (double-toned)", 250, "ml"), i("Peanuts", 15), i("Roasted jeera powder", 1, "pack")] },
     { id: "paneer-tikka", name: "Paneer Tikka (grilled) with Pudina Chutney", diet: "veg", ingredients: [
       i("Paneer", 120), i("Hung curd (chakka)", 40), i("Capsicum", 60), i("Onion", 30),
       i("Mint (pudina)", 0.25, "bunch"), ...tandoori()] },
@@ -406,7 +431,7 @@ const RECIPES = {
       i("Makhana (fox nuts)", 30), i("Roasted chana", 40), i("Peanuts", 10), i("Onion", 20),
       i("Tomato", 30), i("Lemon", 0.5, "pcs"), i("Roasted jeera powder", 1, "pack")] },
     { id: "chana-seeds-chaas", name: "Roasted Chana, Pumpkin Seeds & Masala Chaas", diet: "veg", ingredients: [
-      i("Roasted chana", 40), i("Pumpkin seeds", 10), i("Dahi (curd)", 150),
+      i("Roasted chana", 40), i("Pumpkin seeds", 10), i("Dahi (low-fat)", 150),
       i("Roasted jeera powder", 1, "pack"), i("Kali mirch (black pepper)", 1, "pack")] },
     { id: "egg-chaat", name: "Boiled Egg Chaat (2 eggs) & Guava", diet: "egg", ingredients: [
       i("Eggs", 2, "pcs"), i("Guava", 150), i("Onion", 20), i("Roasted jeera powder", 1, "pack"),
@@ -416,7 +441,7 @@ const RECIPES = {
       i("Coconut (fresh)", 10), i("Rai (mustard seeds)", 1, "pack"),
       i("Jeera (cumin seeds)", 1, "pack"), i("Green chilli", 1, "pcs")] },
     { id: "besan-dhokla", name: "Besan Dhokla (steamed, no sugar)", diet: "veg", ingredients: [
-      i("Besan", 50), i("Dahi (curd)", 40), i("Lemon", 0.5, "pcs"), i("Ginger", 5),
+      i("Besan", 50), i("Dahi (low-fat)", 40), i("Lemon", 0.5, "pcs"), i("Ginger", 5),
       i("Green chilli", 1, "pcs"), i("Rai (mustard seeds)", 1, "pack")] },
     { id: "peanut-chaat", name: "Boiled Peanut Chaat", diet: "veg", ingredients: [
       i("Peanuts", 40), i("Onion", 30), i("Tomato", 40), i("Cucumber", 40), i("Lemon", 0.5, "pcs"),
@@ -431,7 +456,7 @@ const RECIPES = {
       i("Makhana (fox nuts)", 30), i("Kali mirch (black pepper)", 1, "pack"),
       i("Roasted jeera powder", 1, "pack")] },
     { id: "makhana-chaas", name: "Makhana & Masala Chaas", diet: "veg", ingredients: [
-      i("Makhana (fox nuts)", 25), i("Dahi (curd)", 200), i("Roasted jeera powder", 1, "pack"),
+      i("Makhana (fox nuts)", 25), i("Dahi (low-fat)", 200), i("Roasted jeera powder", 1, "pack"),
       i("Mint (pudina)", 0.25, "bunch")] },
     { id: "paneer-cucumber-skewers", name: "Paneer & Cucumber Skewers (grilled)", diet: "veg", ingredients: [
       i("Paneer", 100), i("Cucumber", 60), i("Capsicum", 40), i("Hung curd (chakka)", 30),
@@ -439,6 +464,12 @@ const RECIPES = {
       i("Garam masala (red-chilli-free)", 1, "pack")] },
     { id: "besan-paneer-cheela", name: "Besan-Paneer Cheela (griddle)", diet: "veg", ingredients: [
       i("Besan", 40), i("Paneer", 50), i("Onion", 20), i("Coriander", 0.25, "bunch")] },
+    { id: "sweet-potato-chaat", name: "Roasted Sweet Potato Chaat (lemon, no oil)", diet: "veg", ingredients: [
+      i("Sweet potato (shakarkandi)", 150), i("Pomegranate", 20), i("Onion", 20), i("Lemon", 0.5, "pcs"),
+      i("Coriander", 0.25, "bunch"), i("Roasted jeera powder", 1, "pack")] },
+    { id: "avocado-chana-chaat", name: "Avocado & Chana Chaat", diet: "veg", ingredients: [
+      i("Avocado", 50), i("Kabuli chana", 30), i("Onion", 20), i("Tomato", 30), i("Cucumber", 40),
+      i("Lemon", 0.5, "pcs"), i("Roasted jeera powder", 1, "pack")] },
   ],
 
   // ---- Lunch / dinner parts ----
@@ -496,7 +527,7 @@ const RECIPES = {
       i("Chana dal", 45), i("Cabbage", 100), i("Tomato", 30), i("Ginger", 5),
       i("Haldi (turmeric powder)", 1, "pack")] },
     { id: "punjabi-kadhi", name: "Punjabi Kadhi (no pakora)", diet: "veg", ingredients: [
-      i("Besan", 25), i("Dahi (curd)", 150), i("Methi seeds", 1, "pack"),
+      i("Besan", 25), i("Dahi (low-fat)", 150), i("Methi seeds", 1, "pack"),
       i("Haldi (turmeric powder)", 1, "pack"), i("Ginger", 5), i("Curry leaves", 0.25, "bunch")] },
   ],
 
@@ -546,7 +577,7 @@ const RECIPES = {
       i("Rai (mustard seeds)", 1, "pack"), i("Green chilli", 1, "pcs")] },
     { id: "avial", name: "Avial (mixed veg in coconut and curd)", diet: "veg", ingredients: [
       i("Carrot", 40), i("French beans", 40), i("Ash gourd (petha)", 60),
-      i("Drumstick pods (sahjan phali)", 40), i("Coconut (fresh)", 20), i("Dahi (curd)", 40),
+      i("Drumstick pods (sahjan phali)", 40), i("Coconut (fresh)", 20), i("Dahi (low-fat)", 40),
       i("Curry leaves", 0.25, "bunch"), i("Jeera (cumin seeds)", 1, "pack"), i("Green chilli", 1, "pcs")] },
     { id: "parwal", name: "Parwal Sabzi", diet: "veg", ingredients: [
       i("Parwal (pointed gourd)", 150), i("Onion", 30), i("Tomato", 30),
@@ -593,7 +624,7 @@ const RECIPES = {
       i("Kali mirch (black pepper)", 1, "pack")] },
     { id: "lau-shukto", name: "Lau Shukto (Bengali bottle gourd, mild)", diet: "veg", ingredients: [
       i("Bottle gourd (lauki)", 150), i("Potato", 30), i("Poppy seeds (khus khus)", 5),
-      i("Milk (toned)", 60, "ml"), i("Methi seeds", 1, "pack"), i("Haldi (turmeric powder)", 1, "pack")] },
+      i("Milk (double-toned)", 60, "ml"), i("Methi seeds", 1, "pack"), i("Haldi (turmeric powder)", 1, "pack")] },
     { id: "lau-ghonto", name: "Lau Ghonto (bottle gourd with panch phoron)", diet: "veg", ingredients: [
       i("Bottle gourd (lauki)", 200), i("Coconut (fresh)", 10), i("Ginger", 5),
       i("Panch phoron", 1, "pack"), i("Green chilli", 1, "pcs")] },
@@ -602,7 +633,7 @@ const RECIPES = {
       i("Kalonji (nigella seeds)", 1, "pack"), i("Green chilli", 1, "pcs")] },
     { id: "veg-stew", name: "Kerala Vegetable Stew (light)", diet: "veg", ingredients: [
       i("Carrot", 50), i("French beans", 50), i("Potato", 50), i("Green peas", 30),
-      i("Coconut (fresh)", 20), i("Milk (toned)", 80, "ml"), i("Dalchini (cinnamon)", 1, "pack"),
+      i("Coconut (fresh)", 20), i("Milk (double-toned)", 80, "ml"), i("Dalchini (cinnamon)", 1, "pack"),
       i("Laung (cloves)", 1, "pack"), i("Elaichi (green cardamom)", 1, "pack"),
       i("Kali mirch (black pepper)", 1, "pack")] },
     { id: "paneer-bhurji-sabzi", name: "Paneer Bhurji Sabzi", diet: "veg", ingredients: [
@@ -667,60 +698,76 @@ const RECIPES = {
   // and lemon, every time. The variants differ in how it is cut and which
   // vegetable leads, so lunch and dinner are not the same.
   salad: [
-    { id: "salad-chopped", name: "Simple Salad: chopped", diet: "veg", ingredients: [
+    { id: "salad-chopped", name: "Simple Salad with Seeds: chopped", diet: "veg", ingredients: [
       i("Carrot", 40), i("Tomato", 50), i("Cucumber", 80), i("Onion", 25), i("Beetroot", 40),
-      i("Lettuce", 40), i("Lemon", 0.5, "pcs")] },
-    { id: "salad-grated", name: "Simple Salad: grated carrot & beetroot", diet: "veg", ingredients: [
+      i("Lettuce", 40), i("Lemon", 0.5, "pcs"), ...seeds()] },
+    { id: "salad-grated", name: "Simple Salad with Seeds: grated carrot & beetroot", diet: "veg", ingredients: [
       i("Carrot", 60), i("Beetroot", 60), i("Tomato", 40), i("Cucumber", 50), i("Onion", 20),
-      i("Lettuce", 30), i("Lemon", 0.5, "pcs")] },
-    { id: "salad-lettuce", name: "Simple Salad: lettuce & kheera crunch", diet: "veg", ingredients: [
+      i("Lettuce", 30), i("Lemon", 0.5, "pcs"), ...seeds()] },
+    { id: "salad-lettuce", name: "Simple Salad with Seeds: lettuce & kheera crunch", diet: "veg", ingredients: [
       i("Lettuce", 70), i("Cucumber", 100), i("Tomato", 40), i("Carrot", 30), i("Onion", 20),
-      i("Beetroot", 30), i("Lemon", 0.5, "pcs")] },
-    { id: "salad-kachumber", name: "Simple Salad: kachumber style", diet: "veg", ingredients: [
+      i("Beetroot", 30), i("Lemon", 0.5, "pcs"), ...seeds()] },
+    { id: "salad-kachumber", name: "Simple Salad with Seeds: kachumber style", diet: "veg", ingredients: [
       i("Cucumber", 80), i("Tomato", 80), i("Onion", 40), i("Carrot", 30), i("Beetroot", 30),
-      i("Lettuce", 30), i("Lemon", 0.5, "pcs")] },
+      i("Lettuce", 30), i("Lemon", 0.5, "pcs"), ...seeds()] },
+  ],
+
+  // Dinner is light, so its salad is the big one, always with avocado and seeds.
+  saladDinner: [
+    { id: "avocado-salad-lettuce", name: "Big Avocado Salad with Seeds: lettuce-led", diet: "veg", ingredients: [
+      i("Lettuce", 80), i("Cucumber", 80), i("Tomato", 50), i("Carrot", 40), i("Beetroot", 30),
+      i("Onion", 20), i("Avocado", 50), i("Lemon", 0.5, "pcs"), ...seeds()] },
+    { id: "avocado-kachumber", name: "Avocado Kachumber Bowl with Seeds", diet: "veg", ingredients: [
+      i("Cucumber", 100), i("Tomato", 80), i("Onion", 30), i("Carrot", 30), i("Beetroot", 30),
+      i("Lettuce", 40), i("Avocado", 50), i("Lemon", 0.5, "pcs"), ...seeds()] },
+    { id: "avocado-beet-carrot", name: "Avocado, Beet & Carrot Salad with Seeds", diet: "veg", ingredients: [
+      i("Beetroot", 60), i("Carrot", 60), i("Lettuce", 50), i("Cucumber", 50), i("Tomato", 30),
+      i("Onion", 20), i("Avocado", 50), i("Lemon", 0.5, "pcs"), ...seeds()] },
+    { id: "sweet-potato-avocado-salad", name: "Roasted Sweet Potato & Avocado Salad with Seeds", diet: "veg", ingredients: [
+      i("Sweet potato (shakarkandi)", 70), i("Lettuce", 50), i("Cucumber", 50), i("Tomato", 30), i("Carrot", 30),
+      i("Beetroot", 30), i("Onion", 20), i("Avocado", 40), i("Lemon", 0.5, "pcs"), ...seeds()] },
   ],
 
   dahi: [
     { id: "plain-dahi", name: "Plain Dahi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150)] },
+      i("Dahi (low-fat)", 150)] },
     { id: "pudina-raita", name: "Pudina Raita (thick dahi)", diet: "veg", ingredients: [
       i("Hung curd (chakka)", 100), i("Mint (pudina)", 0.25, "bunch")] },
     { id: "cucumber-raita", name: "Cucumber Raita (thick dahi)", diet: "veg", ingredients: [
       i("Hung curd (chakka)", 100), i("Cucumber", 60)] },
     { id: "lauki-raita", name: "Lauki Raita", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150), i("Bottle gourd (lauki)", 60)] },
+      i("Dahi (low-fat)", 150), i("Bottle gourd (lauki)", 60)] },
     { id: "beet-raita", name: "Beetroot Raita", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150), i("Beetroot", 50)] },
+      i("Dahi (low-fat)", 150), i("Beetroot", 50)] },
     { id: "carrot-raita", name: "Carrot Raita (thick dahi)", diet: "veg", ingredients: [
       i("Hung curd (chakka)", 100), i("Carrot", 50)] },
     { id: "palak-raita", name: "Palak Raita (thick dahi)", diet: "veg", ingredients: [
       i("Hung curd (chakka)", 100), i("Spinach (palak)", 40)] },
     { id: "mixed-raita", name: "Mixed Veg Raita", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150), i("Cucumber", 40), i("Tomato", 30), i("Onion", 20), i("Carrot", 30)] },
+      i("Dahi (low-fat)", 150), i("Cucumber", 40), i("Tomato", 30), i("Onion", 20), i("Carrot", 30)] },
     { id: "walnut-raita", name: "Walnut Raita (thick dahi)", diet: "veg", ingredients: [
       i("Hung curd (chakka)", 100), i("Walnuts", 10), i("Cucumber", 40)] },
     { id: "onion-pachadi", name: "Vengaya Pachadi (onion raita)", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150), i("Onion", 30), i("Curry leaves", 0.25, "bunch"),
+      i("Dahi (low-fat)", 150), i("Onion", 30), i("Curry leaves", 0.25, "bunch"),
       i("Rai (mustard seeds)", 1, "pack"), i("Green chilli", 1, "pcs")] },
     { id: "tomato-pachadi", name: "Thakkali Pachadi (tomato)", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150), i("Tomato", 50), i("Curry leaves", 0.25, "bunch"),
+      i("Dahi (low-fat)", 150), i("Tomato", 50), i("Curry leaves", 0.25, "bunch"),
       i("Rai (mustard seeds)", 1, "pack")] },
     { id: "cucumber-pachadi", name: "Kerala Cucumber Pachadi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 120), i("Cucumber", 80), i("Coconut (fresh)", 15),
+      i("Dahi (low-fat)", 120), i("Cucumber", 80), i("Coconut (fresh)", 15),
       i("Rai (mustard seeds)", 1, "pack"), i("Curry leaves", 0.25, "bunch")] },
     { id: "pineapple-pachadi", name: "Pineapple Pachadi (no sugar)", diet: "veg", ingredients: [
-      i("Dahi (curd)", 120), i("Pineapple", 60), i("Coconut (fresh)", 10),
+      i("Dahi (low-fat)", 120), i("Pineapple", 60), i("Coconut (fresh)", 10),
       i("Rai (mustard seeds)", 1, "pack")] },
     { id: "pomegranate-raita", name: "Pomegranate Raita", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150), i("Pomegranate", 50), i("Roasted jeera powder", 1, "pack")] },
+      i("Dahi (low-fat)", 150), i("Pomegranate", 50), i("Roasted jeera powder", 1, "pack")] },
     { id: "jeera-raita", name: "Jeera Raita (roasted cumin & pepper)", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150), i("Roasted jeera powder", 1, "pack"),
+      i("Dahi (low-fat)", 150), i("Roasted jeera powder", 1, "pack"),
       i("Kali mirch (black pepper)", 1, "pack")] },
     { id: "carrot-coconut-raita", name: "Carrot-Coconut Raita (thick dahi)", diet: "veg", ingredients: [
       i("Hung curd (chakka)", 100), i("Carrot", 40), i("Coconut (fresh)", 10)] },
     { id: "burani-raita", name: "Burani Raita (garlic & mint)", diet: "veg", ingredients: [
-      i("Dahi (curd)", 150), i("Garlic", 3), i("Mint (pudina)", 0.25, "bunch"),
+      i("Dahi (low-fat)", 150), i("Garlic", 3), i("Mint (pudina)", 0.25, "bunch"),
       i("Green chilli", 1, "pcs")] },
   ],
 
@@ -765,7 +812,7 @@ const RECIPES = {
       i("Raw mango", 50), i("Mint (pudina)", 0.25, "bunch"), i("Coriander", 0.25, "bunch"),
       i("Green chilli", 1, "pcs"), i("Jeera (cumin seeds)", 1, "pack")] },
     { id: "coconut-curd-chutney", name: "Coconut-Curd Chutney (no salt)", diet: "veg", ingredients: [
-      i("Coconut (fresh)", 20), i("Dahi (curd)", 50), i("Green chilli", 1, "pcs"),
+      i("Coconut (fresh)", 20), i("Dahi (low-fat)", 50), i("Green chilli", 1, "pcs"),
       i("Curry leaves", 0.25, "bunch"), i("Rai (mustard seeds)", 1, "pack")] },
     { id: "peanut-chutney", name: "Roasted Peanut Chutney (no salt)", diet: "veg", ingredients: [
       i("Peanuts", 15), i("Tomato", 30), i("Garlic", 3), i("Lemon", 0.5, "pcs"),
@@ -776,32 +823,35 @@ const RECIPES = {
     { id: "adrak-chutney", name: "Ginger-Lemon Chutney (no salt)", diet: "veg", ingredients: [
       i("Ginger", 15), i("Lemon", 1, "pcs"), i("Coriander", 0.25, "bunch"), i("Green chilli", 1, "pcs")] },
     { id: "cucumber-mint-chutney", name: "Cucumber-Mint Chutney (no salt)", diet: "veg", ingredients: [
-      i("Mint (pudina)", 0.25, "bunch"), i("Cucumber", 60), i("Dahi (curd)", 30),
+      i("Mint (pudina)", 0.25, "bunch"), i("Cucumber", 60), i("Dahi (low-fat)", 30),
       i("Green chilli", 1, "pcs")] },
+    { id: "avocado-chutney", name: "Avocado-Coriander Chutney (no salt)", diet: "veg", ingredients: [
+      i("Avocado", 40), i("Coriander", 0.5, "bunch"), i("Green chilli", 1, "pcs"), i("Lemon", 0.5, "pcs"),
+      i("Jeera (cumin seeds)", 1, "pack")] },
   ],
 
   // Buttermilk with ground flax (alsi) at lunch, every day.
   chaas: [
     { id: "masala-chaas", name: "Masala Chaas with Ground Alsi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 100), i("Flax seeds (alsi)", 8), i("Roasted jeera powder", 1, "pack"),
+      i("Dahi (low-fat)", 100), i("Flax seeds (alsi)", 8), i("Roasted jeera powder", 1, "pack"),
       i("Kali mirch (black pepper)", 1, "pack"), i("Coriander", 0.25, "bunch")] },
     { id: "pudina-chaas", name: "Pudina Chaas with Ground Alsi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 100), i("Flax seeds (alsi)", 8), i("Mint (pudina)", 0.25, "bunch"),
+      i("Dahi (low-fat)", 100), i("Flax seeds (alsi)", 8), i("Mint (pudina)", 0.25, "bunch"),
       i("Roasted jeera powder", 1, "pack")] },
     { id: "ginger-chaas", name: "Ginger-Jeera Chaas with Ground Alsi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 100), i("Flax seeds (alsi)", 8), i("Ginger", 5), i("Jeera (cumin seeds)", 1, "pack")] },
+      i("Dahi (low-fat)", 100), i("Flax seeds (alsi)", 8), i("Ginger", 5), i("Jeera (cumin seeds)", 1, "pack")] },
     { id: "curry-leaf-chaas", name: "Curry Leaf-Ginger Chaas with Ground Alsi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 100), i("Flax seeds (alsi)", 8), i("Curry leaves", 0.25, "bunch"), i("Ginger", 5)] },
+      i("Dahi (low-fat)", 100), i("Flax seeds (alsi)", 8), i("Curry leaves", 0.25, "bunch"), i("Ginger", 5)] },
     { id: "cucumber-chaas", name: "Cucumber-Mint Chaas with Ground Alsi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 100), i("Flax seeds (alsi)", 8), i("Cucumber", 50), i("Mint (pudina)", 0.25, "bunch")] },
+      i("Dahi (low-fat)", 100), i("Flax seeds (alsi)", 8), i("Cucumber", 50), i("Mint (pudina)", 0.25, "bunch")] },
     { id: "ajwain-chaas", name: "Ajwain-Jeera Chaas with Ground Alsi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 100), i("Flax seeds (alsi)", 8), i("Ajwain (carom seeds)", 1, "pack"),
+      i("Dahi (low-fat)", 100), i("Flax seeds (alsi)", 8), i("Ajwain (carom seeds)", 1, "pack"),
       i("Jeera (cumin seeds)", 1, "pack")] },
     { id: "coriander-chaas", name: "Coriander-Green Chilli Chaas with Ground Alsi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 100), i("Flax seeds (alsi)", 8), i("Coriander", 0.5, "bunch"),
+      i("Dahi (low-fat)", 100), i("Flax seeds (alsi)", 8), i("Coriander", 0.5, "bunch"),
       i("Green chilli", 1, "pcs")] },
     { id: "pepper-ginger-chaas", name: "Black Pepper-Ginger Chaas with Ground Alsi", diet: "veg", ingredients: [
-      i("Dahi (curd)", 100), i("Flax seeds (alsi)", 8), i("Ginger", 5),
+      i("Dahi (low-fat)", 100), i("Flax seeds (alsi)", 8), i("Ginger", 5),
       i("Kali mirch (black pepper)", 1, "pack")] },
   ],
 
@@ -810,6 +860,35 @@ const RECIPES = {
     { id: "haldi-nimbu-tea", name: "Haldi-Nimbu-Ginger-Kali Mirch Tea", diet: "veg", ingredients: [
       i("Haldi (turmeric powder)", 1, "pack"), i("Lemon", 0.5, "pcs"), i("Ginger", 10),
       i("Kali mirch (black pepper)", 1, "pack")] },
+  ],
+
+  // Bedtime: caffeine-free relaxing teas, no sugar.
+  nightTea: [
+    { id: "chamomile-tea", name: "Chamomile Tea", diet: "veg", ingredients: [
+      i("Chamomile (dried flowers)", 1, "pack")] },
+    { id: "chamomile-saunf-tea", name: "Chamomile-Saunf Tea", diet: "veg", ingredients: [
+      i("Chamomile (dried flowers)", 1, "pack"), i("Saunf (fennel seeds)", 1, "pack")] },
+    { id: "tulsi-chamomile-tea", name: "Tulsi-Chamomile Tea", diet: "veg", ingredients: [
+      i("Tulsi leaves", 0.25, "bunch"), i("Chamomile (dried flowers)", 1, "pack")] },
+    { id: "saunf-elaichi-night", name: "Saunf-Elaichi Tea", diet: "veg", ingredients: [
+      i("Saunf (fennel seeds)", 1, "pack"), i("Elaichi (green cardamom)", 1, "pack")] },
+    { id: "haldi-doodh", name: "Haldi Doodh (low-fat milk, no sugar)", diet: "veg", ingredients: [
+      i("Milk (double-toned)", 150, "ml"), i("Haldi (turmeric powder)", 1, "pack"),
+      i("Kali mirch (black pepper)", 1, "pack"), i("Elaichi (green cardamom)", 1, "pack")] },
+  ],
+
+  // Supplements. Doses are typical; check them with your doctor.
+  omega: [
+    { id: "omega3", name: "Omega-3 Capsule (fish oil, 1 g)", diet: "veg", ingredients: [
+      i("Omega-3 capsule (fish oil, 1 g)", 1, "pcs")] },
+  ],
+  isabgol: [
+    { id: "isabgol", name: "Isabgol (2 tsp) in a large glass of water", diet: "veg", ingredients: [
+      i("Isabgol (psyllium husk)", 7)] },
+  ],
+  magnesium: [
+    { id: "magnesium", name: "Magnesium Tablet", diet: "veg", ingredients: [
+      i("Magnesium tablet", 1, "tablet")] },
   ],
 
   // Gluten-free rotis and rice. Lunch has 2 rotis; dinner has a smaller serving
@@ -849,7 +928,7 @@ const RECIPES = {
       i("Dalchini (cinnamon)", 1, "pack"), i("Laung (cloves)", 1, "pack"),
       i("Elaichi (green cardamom)", 1, "pack"), i("Jeera (cumin seeds)", 1, "pack")] },
     { id: "curd-rice", name: "Curd Rice (brown rice, tempered)", light: "Small Curd Rice (half portion)", diet: "veg", ingredients: [
-      i("Brown rice", 45), i("Dahi (curd)", 100), i("Curry leaves", 0.25, "bunch"),
+      i("Brown rice", 45), i("Dahi (low-fat)", 100), i("Curry leaves", 0.25, "bunch"),
       i("Rai (mustard seeds)", 1, "pack"), i("Ginger", 5), i("Coriander", 0.25, "bunch")] },
     { id: "idiyappam-staple", name: "Idiyappam (steamed rice noodles)", light: "Small Idiyappam (half portion)", diet: "veg", ingredients: [
       i("Rice flour", 55)] },
@@ -910,11 +989,18 @@ const RECIPES = {
   ],
 };
 
+// Breakfast now has the oats shake, so the old breakfast sides (chillas, dosas,
+// upmas...) become evening snack options.
+RECIPES.snack = RECIPES.snack.concat(RECIPES.bside);
+delete RECIPES.bside;
+
 // Dinner roti / rice: half the lunch serving, to keep dinner light.
 RECIPES.stapleLight = RECIPES.staple.map((r) => ({
   id: r.id + "-1", name: r.light, diet: "veg",
   ingredients: r.ingredients.map((ing) => Object.assign({}, ing, { qty: ing.qty / 2 })),
 }));
+RECIPES.stapleLight.push({ id: "roasted-sweet-potato", name: "Roasted Sweet Potato (instead of roti)", diet: "veg",
+  ingredients: [i("Sweet potato (shakarkandi)", 120), i("Roasted jeera powder", 1, "pack")] });
 
 // Dishes that are rich, gravy-heavy or slow to digest. The planner keeps them
 // away from dinner.
@@ -934,40 +1020,43 @@ Object.values(RECIPES).flat().forEach((r) => {
 // The day's slots, in serving order. "pool" says which list a slot picks
 // from; "group" is the meal it belongs to; "part" is its role in a thali.
 const MEAL_GROUPS = [
-  { key: "morning",   label: "On waking",      emoji: "🌅" },
-  { key: "breakfast", label: "Breakfast",      emoji: "🍳" },
-  { key: "lunch",     label: "Lunch",          emoji: "🍛" },
-  { key: "snack",     label: "Evening snack",  emoji: "🥤" },
-  { key: "dinner",    label: "Dinner (light)", emoji: "🍲" },
+  { key: "morning",   label: "On waking",      time: "6:30 am",  emoji: "🌅" },
+  { key: "breakfast", label: "Breakfast",      time: "8:30 am",  emoji: "🍳" },
+  { key: "lunch",     label: "Lunch",          time: "1:30 pm",  emoji: "🍛" },
+  { key: "snack",     label: "Evening snack",  time: "5:00 pm",  emoji: "🥤" },
+  { key: "dinner",    label: "Dinner (light)", time: "7:30 pm",  emoji: "🍲" },
+  { key: "bedtime",   label: "Bedtime",        time: "10:00 pm", emoji: "🌙" },
 ];
 
 const SLOTS = [
-  { key: "wakeDrink",      group: "morning",   part: "drink",   label: "Drink",                 pool: "wake" },
-  { key: "wakeNuts",       group: "morning",   part: "nuts",    label: "Nuts & dry fruit",    pool: "nuts" },
-  { key: "breakfastEgg",   group: "breakfast", part: "egg",     label: "Eggs",                  pool: "eggs" },
-  { key: "breakfastSide",  group: "breakfast", part: "bside",   label: "Gluten-free side",      pool: "bside" },
-  { key: "breakfastCollagen", group: "breakfast", part: "collagen", label: "Protein with collagen", pool: "collagen" },
-  { key: "breakfastFruit", group: "breakfast", part: "fruit",   label: "Fruit",                 pool: "fruit" },
-  { key: "lunchDal",       group: "lunch",     part: "dal",     label: "Dal",                   pool: "dal" },
-  { key: "lunchSabzi",     group: "lunch",     part: "sabzi",   label: "Sabzi",                 pool: "sabzi" },
-  { key: "lunchSaag",      group: "lunch",     part: "saag",    label: "Saag / greens",         pool: "saag" },
-  { key: "lunchSalad",     group: "lunch",     part: "salad",   label: "Salad",                 pool: "salad" },
-  { key: "lunchDahi",      group: "lunch",     part: "dahi",    label: "Dahi / raita",          pool: "dahi" },
-  { key: "lunchChutney",   group: "lunch",     part: "chutney", label: "Chutney",               pool: "chutney" },
-  { key: "lunchStaple",    group: "lunch",     part: "staple",  label: "Roti / rice",           pool: "staple" },
+  { key: "wakeDrink",      group: "morning",   part: "drink",   label: "Drink",                  pool: "wake" },
+  { key: "wakeNuts",       group: "morning",   part: "nuts",    label: "Nuts & dry fruit",       pool: "nuts" },
+  { key: "breakfastEgg",   group: "breakfast", part: "egg",     label: "Eggs",                   pool: "eggs" },
+  { key: "breakfastShake", group: "breakfast", part: "shake",   label: "Protein shake",          pool: "shake" },
+  { key: "breakfastFruit", group: "breakfast", part: "fruit",   label: "Fruit",                  pool: "fruit" },
+  { key: "lunchDal",       group: "lunch",     part: "dal",     label: "Dal",                    pool: "dal" },
+  { key: "lunchSabzi",     group: "lunch",     part: "sabzi",   label: "Sabzi",                  pool: "sabzi" },
+  { key: "lunchSaag",      group: "lunch",     part: "saag",    label: "Saag / greens",          pool: "saag" },
+  { key: "lunchSalad",     group: "lunch",     part: "salad",   label: "Salad",                  pool: "salad" },
+  { key: "lunchDahi",      group: "lunch",     part: "dahi",    label: "Dahi / raita",           pool: "dahi" },
+  { key: "lunchChutney",   group: "lunch",     part: "chutney", label: "Chutney",                pool: "chutney" },
+  { key: "lunchStaple",    group: "lunch",     part: "staple",  label: "Roti / rice",            pool: "staple" },
   { key: "lunchSide",      group: "lunch",     part: "side",    label: "Grilled chicken / fish", pool: "side" },
   { key: "lunchChaas",     group: "lunch",     part: "chaas",   label: "Buttermilk (chaas) with flax", pool: "chaas" },
-  { key: "lunchTea",       group: "lunch",     part: "tea",     label: "Tea",                   pool: "tea" },
-  { key: "snack",          group: "snack",     part: "main",    label: "Snack",                 pool: "snack" },
-  { key: "snackFruit",     group: "snack",     part: "fruit",   label: "Fruit",                 pool: "fruit" },
-  { key: "dinnerSabzi",    group: "dinner", noLegumes: true,    part: "sabzi",   label: "Sabzi",                 pool: "sabzi" },
-  { key: "dinnerSaag",     group: "dinner", noLegumes: true,    part: "saag",    label: "Saag / greens",         pool: "saag" },
-  { key: "dinnerSalad",    group: "dinner", noLegumes: true,    part: "salad",   label: "Salad",                 pool: "salad" },
-  { key: "dinnerDahi",     group: "dinner", noLegumes: true,    part: "dahi",    label: "Dahi / raita",          pool: "dahi" },
-  { key: "dinnerChutney",  group: "dinner", noLegumes: true,    part: "chutney", label: "Chutney",               pool: "chutney" },
-  { key: "dinnerStaple",   group: "dinner", noLegumes: true,    part: "staple",  label: "Roti / rice (smaller)", pool: "stapleLight" },
-  { key: "dinnerSide",     group: "dinner", noLegumes: true,    part: "side",    label: "Grilled chicken / fish", pool: "side" },
-  { key: "dinnerTea",      group: "dinner", noLegumes: true,    part: "tea",     label: "Tea",                   pool: "tea" },
+  { key: "lunchTea",       group: "lunch",     part: "tea",     label: "Tea",                    pool: "tea" },
+  { key: "lunchOmega",     group: "lunch",     part: "supp",    label: "With lunch",             pool: "omega" },
+  { key: "snack",          group: "snack",     part: "main",    label: "Snack",                  pool: "snack" },
+  { key: "snackFruit",     group: "snack",     part: "fruit",   label: "Fruit",                  pool: "fruit" },
+  { key: "dinnerIsabgol",  group: "dinner", noLegumes: true, part: "supp",    label: "Before dinner",          pool: "isabgol" },
+  { key: "dinnerSabzi",    group: "dinner", noLegumes: true, part: "sabzi",   label: "Sabzi",                  pool: "sabzi" },
+  { key: "dinnerSaag",     group: "dinner", noLegumes: true, part: "saag",    label: "Saag / greens",          pool: "saag" },
+  { key: "dinnerSalad",    group: "dinner", noLegumes: true, part: "salad",   label: "Big salad",              pool: "saladDinner" },
+  { key: "dinnerDahi",     group: "dinner", noLegumes: true, part: "dahi",    label: "Dahi / raita",           pool: "dahi" },
+  { key: "dinnerChutney",  group: "dinner", noLegumes: true, part: "chutney", label: "Chutney",                pool: "chutney" },
+  { key: "dinnerStaple",   group: "dinner", noLegumes: true, part: "staple",  label: "Roti / rice / sweet potato (smaller)", pool: "stapleLight" },
+  { key: "dinnerSide",     group: "dinner", noLegumes: true, part: "side",    label: "Grilled chicken / fish", pool: "side" },
+  { key: "nightTea",       group: "bedtime",   part: "tea",     label: "Relaxing tea",           pool: "nightTea" },
+  { key: "nightMagnesium", group: "bedtime",   part: "supp",    label: "Supplement",             pool: "magnesium" },
 ];
 
 // Used to stop one protein from showing up too often in a day.
@@ -977,9 +1066,21 @@ const PROTEIN_GROUP = {
   "Chicken mince (keema)": "Chicken", "Fish (rohu / basa)": "Fish",
 };
 
+// Saturated fat, g per 100 g, for the foods where it matters. Anything not
+// listed is counted as about 18% of its fat (true for most plant foods).
+const SAT_FAT = {
+  "Paneer": 13, "Coconut (fresh)": 29.7, "Eggs": 3.1, "Egg yolk": 9.6, "Egg whites": 0,
+  "Milk (double-toned)": 1.0, "Dahi (low-fat)": 1.0, "Hung curd (chakka)": 1.6,
+  "Chicken breast (boneless)": 0.6, "Chicken (curry cut, skinless)": 1.4, "Chicken mince (keema)": 1.8,
+  "Fish (rohu / basa)": 0.8, "Almonds": 3.8, "Walnuts": 6.1, "Peanuts": 6.8, "Pumpkin seeds": 8.7,
+  "Sunflower seeds": 4.5, "Flax seeds (alsi)": 3.7, "Chia seeds": 3.3, "Sesame seeds (til)": 7.0,
+  "Cashews": 7.8, "Poppy seeds (khus khus)": 4.5, "Avocado": 2.1, "Oats (certified gluten-free)": 1.2,
+  "Omega-3 capsule (fish oil, 1 g)": 25, "Collagen protein powder": 0,
+};
+
 // Work out nutrition per serving for every dish once.
 Object.values(RECIPES).flat().forEach((r) => {
-  const n = { protein: 0, fibre: 0, fat: 0, goodFat: 0, kcal: 0 };
+  const n = { protein: 0, fibre: 0, fat: 0, goodFat: 0, kcal: 0, sat: 0 };
   r.ingredients.forEach((ing) => {
     const [, p, fi, fat, kcal, good, pieceG] = NUTRITION[ing.name];
     let grams = 0;
@@ -990,6 +1091,7 @@ Object.values(RECIPES).flat().forEach((r) => {
     n.fibre += fi * f;
     n.fat += fat * f;
     n.kcal += kcal * f;
+    n.sat += (SAT_FAT[ing.name] !== undefined ? SAT_FAT[ing.name] : fat * 0.18) * f;
     if (good) n.goodFat += fat * f;
   });
   r.nutrition = n;
@@ -998,9 +1100,40 @@ Object.values(RECIPES).flat().forEach((r) => {
     r.ingredients.map((ing) => PROTEIN_GROUP[ing.name]).filter(Boolean)));
 });
 
-// Rich sabzis, saags and sides (over 230 kcal) stay away from dinner too.
+// Cooking oil per dish, in teaspoons (1 tsp = 5 g), for low-oil home cooking:
+// a light tadka for dals and sabzis, a brush of oil for grilling, none for
+// salads, rotis, chutneys and drinks. It is added to calories, fat and
+// saturated fat (about 15% of most cooking oils).
+const OIL_TSP_BY_POOL = { dal: 0.75, sabzi: 0.75, saag: 0.5, eggs: 0.5, side: 0.5 };
+function oilFor(pool, r) {
+  const n = r.name;
+  if (r.id === "none") return 0;
+  if (pool === "snack") {
+    if (/Chilla|Cheela|Dosa|Pesarattu|Thepla|Thalipeeth|Paratha|Upma|Poha|Pongal|Rotti|Tikka|Skewers/.test(n)) return 0.5;
+    if (/Dhokla|Muthia|Millet/.test(n)) return 0.25;
+    return 0;
+  }
+  if (pool === "eggs") return /Boiled/.test(n) ? 0 : 0.5;
+  if (pool === "staple" || pool === "stapleLight") {
+    const base = /Pulao|Lemon|Curd Rice/.test(n) ? 0.5 : 0;
+    return pool === "stapleLight" ? base / 2 : base;
+  }
+  if (pool === "dahi") return /Pachadi/.test(n) ? 0.25 : 0;
+  if (pool === "chutney") return /Onion-Tomato|Coconut-Curd|Curry Leaf/.test(n) ? 0.25 : 0;
+  if (pool === "sabzi" && /Stew|Shukto|roasted|Bharwa/.test(n)) return 0.5;
+  return OIL_TSP_BY_POOL[pool] || 0;
+}
+Object.entries(RECIPES).forEach(([pool, list]) => list.forEach((r) => {
+  r.oilTsp = oilFor(pool, r);
+  const g = r.oilTsp * 5;
+  r.nutrition.fat += g;
+  r.nutrition.kcal += g * 9;
+  r.nutrition.sat += g * 0.15;
+}));
+
+// Rich sabzis, saags and sides stay away from dinner too.
 ["sabzi", "saag", "side"].forEach((pool) => RECIPES[pool].forEach((r) => {
-  if (r.nutrition.kcal > 230) r.heavy = true;
+  if (r.nutrition.kcal > 265) r.heavy = true;
 }));
 
 // Months (1-12) when a fresh, seasonal food is at its best in India. A dish with

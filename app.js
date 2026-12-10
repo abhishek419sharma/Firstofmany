@@ -1,11 +1,27 @@
-// Daily Meal Planner — Indian thali menus that hit protein, fibre and good-fat
-// targets, a shopping list and WhatsApp sharing.
+// Daily Meal Planner — a visual day of heart-friendly Indian meals that hit
+// protein, fibre and good-fat targets with little oil, plus a shopping list
+// and WhatsApp sharing.
 // Everything runs in the browser; choices are kept in localStorage.
 
 const STORAGE_KEY = "meal-planner:v6";
+const SETTINGS_VERSION = 7;
 const DEFAULT_KCAL = 2800;
 const DEFAULT_DINNER_KCAL = 650; // keep dinner light
-const GOOD_FAT_TARGET = 20; // grams per person per day from nuts, seeds and fish
+// Extra dinner calories allowed for a grilled side, when chicken or fish is
+// chosen for dinner too.
+const DINNER_SIDE_KCAL = 250;
+const DEFAULT_OIL_TSP = 5; // cooking oil per person per day, in teaspoons
+const GOOD_FAT_TARGET = 20; // grams per person per day from nuts, seeds, avocado and fish
+// Saturated fat limit as a share of the calorie limit. 5–6% is the level
+// advised for lowering LDL cholesterol.
+const SAT_FAT_PCT = 6;
+// Above this the planner gently prefers lower-fibre swaps. Food-table fibre
+// for raw weights runs high, and a big jump in fibre can cause bloating.
+const FIBRE_SOFT_MAX = 82;
+const WATER_GLASSES = 10; // 250 ml glasses of plain water a day
+const GLASS_ML = 250;
+// Fish is preferred on these days (0 = Sunday), chicken on the others.
+const FISH_DAYS = [1, 3, 5];
 
 // How many dishes in one day may use the same main protein before the
 // planner starts to avoid it.
@@ -13,7 +29,9 @@ const PROTEIN_LIMIT = { Paneer: 3, Eggs: 4, Chicken: 1, Fish: 1 };
 
 // ---------- storage ----------
 
-const DIETS = ["egg", "nonveg"];
+// Grilled chicken or fish: at lunch only (default, keeps dinner light), at
+// lunch and dinner, or not at all.
+const NONVEG = ["lunch", "both", "none"];
 const SEND_MODES = ["choose", "number", "group"];
 
 function clampInt(v, fallback, lo, hi) {
@@ -27,8 +45,10 @@ function sanitizeSettings(raw) {
   const s = raw && typeof raw === "object" ? raw : {};
   const phone = typeof s.phone === "string" ? s.phone : "";
   return {
+    v: SETTINGS_VERSION,
     people: clampInt(s.people, 1, 1, 30),
-    diet: s.diet === "veg" ? "egg" : DIETS.includes(s.diet) ? s.diet : "nonveg", // breakfast always has eggs
+    // Older versions had a "diet" setting; vegetarian lunch and dinner maps to "none".
+    nonveg: NONVEG.includes(s.nonveg) ? s.nonveg : (s.diet === "egg" || s.diet === "veg") ? "none" : "lunch",
     phone,
     groupLink: typeof s.groupLink === "string" ? s.groupLink : "",
     sendMode: SEND_MODES.includes(s.sendMode) ? s.sendMode
@@ -38,6 +58,7 @@ function sanitizeSettings(raw) {
     fibre: clampInt(s.fibre, 30, 10, 80),
     kcal: clampInt(s.kcal, DEFAULT_KCAL, 1000, 5000),
     dinnerKcal: clampInt(s.dinnerKcal, DEFAULT_DINNER_KCAL, 300, 2000),
+    oilTsp: clampInt(s.oilTsp, DEFAULT_OIL_TSP, 2, 10),
   };
 }
 
@@ -121,12 +142,6 @@ function rng(seed) {
   };
 }
 
-function allowedDiets(diet) {
-  if (diet === "veg") return ["veg"];
-  if (diet === "egg") return ["veg", "egg"];
-  return ["veg", "egg", "nonveg"];
-}
-
 // Seasonal dishes only appear in their months. This follows the date being planned
 // or viewed: getDay() and planDay() set it first.
 let planMonth = new Date().getMonth() + 1;
@@ -135,14 +150,23 @@ function setViewDate(date) {
   if (m >= 1 && m <= 12) planMonth = m;
 }
 
-// Dishes a slot may use: its pool, for the chosen diet, in season, and no legumes at dinner.
+// Is a grilled chicken or fish side wanted at this meal?
+function sideAllowed(slot) {
+  const nv = state.settings.nonveg;
+  return nv === "both" || (nv === "lunch" && slot.group === "lunch");
+}
+
+// Dishes a slot may use: its pool, in season, no legumes at dinner, and a
+// grilled side only at the meals chosen in the settings.
 function slotCandidates(slot) {
-  return candidates(slot.pool).filter((r) => !(slot.noLegumes && r.legume));
+  let list = candidates(slot.pool);
+  if (slot.noLegumes) list = list.filter((r) => !r.legume);
+  if (slot.part === "side" && !sideAllowed(slot)) list = list.filter((r) => r.id === "none");
+  return list;
 }
 
 function candidates(pool) {
-  const ok = allowedDiets(state.settings.diet);
-  return RECIPES[pool].filter((r) => ok.includes(r.diet) && (!r.months || r.months.includes(planMonth)));
+  return RECIPES[pool].filter((r) => !r.months || r.months.includes(planMonth));
 }
 
 function findRecipe(pool, id) {
@@ -154,7 +178,7 @@ function slotRecipe(day, slot) {
 }
 
 // A slot is shown unless it only offers "No side". A slot with a single dish
-// (the haldi-nimbu tea) is shown as fixed.
+// (the nuts, the haldi-nimbu tea, the supplements) is shown as fixed.
 function slotVisible(slot) {
   const c = slotCandidates(slot);
   return c.length > 1 || (c.length === 1 && c[0].id !== "none");
@@ -182,12 +206,34 @@ for (let i = PAIRS.length - 1; i >= 0; i--) {
 // ---------- nutrition & planning ----------
 
 function totals(recipes) {
-  const t = { protein: 0, fibre: 0, fat: 0, goodFat: 0, kcal: 0 };
+  const t = { protein: 0, fibre: 0, fat: 0, goodFat: 0, kcal: 0, sat: 0, oil: 0 };
   recipes.forEach((r) => {
     if (!r) return;
-    Object.keys(t).forEach((k) => (t[k] += r.nutrition[k]));
+    const n = r.nutrition;
+    t.protein += n.protein;
+    t.fibre += n.fibre;
+    t.fat += n.fat;
+    t.goodFat += n.goodFat;
+    t.kcal += n.kcal;
+    t.sat += n.sat;
+    t.oil += r.oilTsp || 0;
   });
   return t;
+}
+
+// Dinner calorie limit, with room for a grilled side when one is wanted at dinner.
+function dinnerLimit() {
+  const s = state.settings;
+  return s.dinnerKcal + (s.nonveg === "both" ? DINNER_SIDE_KCAL : 0);
+}
+
+// Saturated fat limit in grams, from the calorie limit.
+function satLimit() {
+  return Math.round((state.settings.kcal * SAT_FAT_PCT) / 100 / 9);
+}
+
+function isFishDay(date) {
+  return FISH_DAYS.includes(new Date(date + "T12:00:00").getDay());
 }
 
 // Index superfoods, bowel-friendly foods and main proteins once, so scoring is fast.
@@ -201,6 +247,9 @@ Object.values(RECIPES).flat().forEach((r) => {
   r.sfIdx = r.superfoods.map((n) => SF_INDEX[n]);
   r.gutIdx = r.gut.map((n) => GUT_INDEX[n]);
   r.pgIdx = r.proteinGroups.map((g) => PG_LIST.indexOf(g)).filter((x) => x >= 0);
+  r.isFish = r.proteinGroups.includes("Fish");
+  r.amla = r.ingredients.some((ing) => /^Amla/.test(ing.name));
+  r.sweetPotato = r.ingredients.some((ing) => ing.name === "Sweet potato (shakarkandi)");
 });
 const IS_DINNER = SLOTS.map((s) => s.group === "dinner");
 const sfBuf = new Uint8Array(Object.keys(SUPERFOODS).length);
@@ -215,19 +264,20 @@ function dayContext(date) {
     const r = yesterday[s.key] && findRecipe(s.pool, yesterday[s.key]);
     if (r) r.sfIdx.forEach((i) => (ySf[i] = 1));
   });
-  return { yesterday, ySf };
+  return { yesterday, ySf, fishDay: isFishDay(date) };
 }
 
 // Lower is better. Heavily penalises missing protein / fibre / good-fat targets,
-// penalises going over calories, repeats and too much of one protein, and
-// rewards a wide range of superfoods and bowel-friendly foods. This runs
-// thousands of times per plan, so it avoids allocating.
+// penalises going over calories, oil and saturated fat, repeats and too much
+// of one protein, and rewards a wide range of superfoods and bowel-friendly
+// foods. This runs thousands of times per plan, so it avoids allocating.
 function score(plan, ctx, jitter) {
   const s = state.settings;
   sfBuf.fill(0);
   gutBuf.fill(0);
   pgBuf.fill(0);
   let protein = 0, fibre = 0, goodFat = 0, kcal = 0, dinnerKcal = 0, sc = 0;
+  let oil = 0, sat = 0, amla = 0, sweetPotato = 0, fish = 0;
   for (let idx = 0; idx < plan.length; idx++) {
     const r = plan[idx];
     const n = r.nutrition;
@@ -235,6 +285,11 @@ function score(plan, ctx, jitter) {
     fibre += n.fibre;
     goodFat += n.goodFat;
     kcal += n.kcal;
+    oil += r.oilTsp;
+    sat += n.sat;
+    if (r.amla) amla = 1;
+    if (r.sweetPotato) sweetPotato = 1;
+    if (r.isFish) fish++;
     for (let k = 0; k < r.sfIdx.length; k++) sfBuf[r.sfIdx[k]] = 1;
     for (let k = 0; k < r.gutIdx.length; k++) gutBuf[r.gutIdx[k]] = 1;
     for (let k = 0; k < r.pgIdx.length; k++) pgBuf[r.pgIdx[k]]++;
@@ -242,8 +297,9 @@ function score(plan, ctx, jitter) {
       dinnerKcal += n.kcal;
       if (r.heavy) sc += 25; // rich or heavy dishes stay away from dinner
     }
-    // A grilled chicken or fish side is expected at lunch and dinner.
-    if (r.id === "none") sc += 40;
+    // A grilled side is expected wherever the settings ask for one. "No side"
+    // stays in the dropdown for days you want to skip it.
+    if (r.id === "none") sc += 150;
     // Avoid repeating yesterday's dishes.
     else if (ctx.yesterday[SLOTS[idx].key] === r.id) sc += 8;
     // Per-day random preference so menus vary.
@@ -251,10 +307,15 @@ function score(plan, ctx, jitter) {
   }
   sc += 4 * Math.max(0, s.protein + 3 - protein); // small margin so rounding never shows a miss
   sc += 8 * Math.max(0, s.fibre + 1 - fibre);
+  sc += 0.5 * Math.max(0, fibre - FIBRE_SOFT_MAX); // very high fibre can bring gas and bloating
   sc += 10 * Math.max(0, GOOD_FAT_TARGET + 2 - goodFat);
   sc += 1.5 * Math.max(0, kcal - (s.kcal - 10)) + 0.01 * kcal; // stay under the calorie limit, lighter is slightly better
   sc += 0.3 * Math.max(0, protein - (s.protein + 40)); // don't overshoot protein by a lot
-  sc += 3 * Math.max(0, dinnerKcal - (s.dinnerKcal - 10)) + 0.01 * dinnerKcal;
+  sc += 3 * Math.max(0, dinnerKcal - (dinnerLimit() - 10)) + 0.01 * dinnerKcal;
+  sc += 20 * Math.max(0, oil - s.oilTsp); // low-oil cooking
+  sc += 10 * Math.max(0, sat - (satLimit() - 0.3)); // little saturated fat, for LDL
+  sc -= 4 * amla + 2 * sweetPotato; // asked for: amla and sweet potato often
+  sc += ctx.fishDay ? (fish ? -5 : 0) : 4 * fish; // fish on fish days, chicken on others
   // Lunch and dinner shouldn't repeat a dish.
   for (let k = 0; k < PAIRS.length; k++) {
     const p = PAIRS[k];
@@ -310,7 +371,8 @@ function planDay(date, rand) {
   const prev = state.days[date];
   const day = prev && typeof prev === "object" ? prev : { have: [], extras: [] };
   SLOTS.forEach((s, idx) => (day[s.key] = best[idx].id));
-  day.diet = state.settings.diet;
+  delete day.diet;
+  day.nonveg = state.settings.nonveg;
   state.days[date] = day;
   return day;
 }
@@ -320,13 +382,13 @@ function planDay(date, rand) {
 function getDay(date) {
   setViewDate(date);
   const day = state.days[date];
-  const valid = day && day.diet === state.settings.diet && SLOTS.every((s) => {
+  const valid = day && day.nonveg === state.settings.nonveg && SLOTS.every((s) => {
     const r = findRecipe(s.pool, day[s.key]);
     return r && slotCandidates(s).includes(r);
   });
   if (valid) return day;
   const s = state.settings;
-  return planDay(date, rng(hash([date, s.diet, s.protein, s.fibre, s.kcal].join("|"))));
+  return planDay(date, rng(hash([date, s.nonveg, s.protein, s.fibre, s.kcal].join("|"))));
 }
 
 function replanToday() {
@@ -405,16 +467,21 @@ function buildShoppingList(day) {
     CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.name.localeCompare(b.name));
 }
 
-// "At home" is remembered per day, except spice packs, which stay ticked on every day.
+// "At home" is remembered per day, except spice packs and supplements, which
+// last for weeks and stay ticked on every day.
+function isPantry(it) {
+  return it.unit === "pack" || it.category === "Supplements";
+}
+
 function isHave(day, it) {
-  return it.unit === "pack" ? state.pantry.includes(it.id) : (day.have || []).includes(it.id);
+  return isPantry(it) ? state.pantry.includes(it.id) : (day.have || []).includes(it.id);
 }
 
 function setHave(day, it, on) {
-  const next = new Set(it.unit === "pack" ? state.pantry : (day.have || []));
+  const next = new Set(isPantry(it) ? state.pantry : (day.have || []));
   if (on) next.add(it.id);
   else next.delete(it.id);
-  if (it.unit === "pack") state.pantry = Array.from(next);
+  if (isPantry(it)) state.pantry = Array.from(next);
   else day.have = Array.from(next);
 }
 
@@ -424,9 +491,27 @@ function itemLabel(item) {
 
 // ---------- WhatsApp ----------
 
+// Teaspoons as kitchen fractions: 0.75 -> "¾", 1.5 -> "1½".
+function fmtTsp(x) {
+  const q = Math.round(x * 4);
+  const whole = Math.floor(q / 4);
+  const frac = ["", "¼", "½", "¾"][q % 4];
+  return whole || frac ? `${whole || ""}${frac}` : "0";
+}
+
 function nutritionLine(t) {
   return `Protein ${Math.round(t.protein)} g · Fibre ${Math.round(t.fibre)} g · ` +
-    `Good fats ${Math.round(t.goodFat)} g · ${Math.round(t.kcal).toLocaleString()} kcal`;
+    `Good fats ${Math.round(t.goodFat)} g · ${Math.round(t.kcal).toLocaleString()} kcal · Oil ${fmtTsp(t.oil)} tsp`;
+}
+
+// One dish line for a message, with its cooking oil for everyone eating.
+function dishLine(slot, r) {
+  const oil = r.oilTsp ? ` (${fmtTsp(r.oilTsp * state.settings.people)} tsp oil)` : "";
+  return `• ${slotLabel(slot)}: ${r.name}${oil}`;
+}
+
+function slotLabel(slot) {
+  return slot.part === "side" ? "Side" : slot.label;
 }
 
 function groupSlots(groupKey) {
@@ -440,15 +525,8 @@ function menuText(day) {
       .map(({ slot }) => ({ slot, r: slotRecipe(day, slot) }))
       .filter(({ r }) => r && r.id !== "none");
     lines.push("");
-    if (parts.length === 1) {
-      lines.push(`${g.emoji} *${g.label}:* ${parts[0].r.name}`);
-    } else {
-      lines.push(`${g.emoji} *${g.label}*`);
-      parts.forEach(({ slot, r }) => {
-        const label = slot.part === "side" ? "Side" : slot.label;
-        lines.push(`• ${label}: ${r.name}`);
-      });
-    }
+    lines.push(`${g.emoji} *${g.label}* · ${g.time}`);
+    parts.forEach(({ slot, r }) => lines.push(dishLine(slot, r)));
   });
   const t = totals(SLOTS.map((s) => slotRecipe(day, s)));
   lines.push("", `_Per person: ${nutritionLine(t)}_`);
@@ -482,8 +560,8 @@ function mealText(groupKey, day) {
     .map(({ slot }) => ({ slot, r: slotRecipe(day, slot) }))
     .filter(({ r }) => r && r.id !== "none");
   const title = g.label.replace(" (light)", "");
-  const lines = [`${g.emoji} *${title} – ${prettyDate(currentDate)}*${n > 1 ? ` (for ${n} people)` : ""}`];
-  rows.forEach(({ slot, r }) => lines.push(`• ${slot.part === "side" ? "Side" : slot.label}: ${r.name}`));
+  const lines = [`${g.emoji} *${title} – ${prettyDate(currentDate)}* · ${g.time}${n > 1 ? ` (for ${n} people)` : ""}`];
+  rows.forEach(({ slot, r }) => lines.push(dishLine(slot, r)));
   lines.push("", `_Per person: ${nutritionLine(totals(rows.map((x) => x.r)))}_`);
   if (state.settings.mealIngredients) {
     lines.push("", `*Ingredients${n > 1 ? ` (for ${n} people)` : ""}*`);
@@ -609,6 +687,66 @@ function dinnerKcalOf(day) {
   return DINNER_IDX.reduce((sum, idx) => sum + slotRecipe(day, SLOTS[idx]).nutrition.kcal, 0);
 }
 
+// ---------- the day at a glance ----------
+
+const SHORT_LABEL = { morning: "Waking", breakfast: "Breakfast", lunch: "Lunch", snack: "Snack", dinner: "Dinner", bedtime: "Bedtime" };
+
+function minutesOf(time) {
+  const m = /(\d+):(\d+)\s*(am|pm)/i.exec(time || "");
+  if (!m) return 0;
+  return ((Number(m[1]) % 12) + (m[3].toLowerCase() === "pm" ? 12 : 0)) * 60 + Number(m[2]);
+}
+
+// The meal coming up next, when looking at today.
+function upNextGroup() {
+  if (currentDate !== todayISO()) return null;
+  const d = new Date();
+  const now = d.getHours() * 60 + d.getMinutes();
+  const g = MEAL_GROUPS.find((x) => minutesOf(x.time) + 30 >= now);
+  return g ? g.key : null;
+}
+
+// The dish that stands for each meal in the timeline.
+const TIMELINE_SLOT = { morning: "wakeNuts", breakfast: "breakfastEgg", lunch: "lunchDal", snack: "snack",
+  dinner: "dinnerSalad", bedtime: "nightTea" };
+
+function renderTimeline(day) {
+  const nav = $("#timeline");
+  nav.innerHTML = "";
+  const next = upNextGroup();
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  MEAL_GROUPS.forEach((g) => {
+    const slot = SLOTS.find((s) => s.key === TIMELINE_SLOT[g.key]);
+    const r = slot && slotRecipe(day, slot);
+    const art = el("span", { class: "tl-art", "aria-hidden": "true" });
+    if (r && r.id !== "none" && window.MealArt) art.innerHTML = MealArt.dish(r, slot.pool);
+    nav.append(el("button", {
+      type: "button", class: `tl tl-${g.key}${g.key === next ? " next" : ""}`,
+      "aria-label": `${g.label.replace(" (light)", "")} at ${g.time}${g.key === next ? ", up next" : ""}`,
+      onclick: () => {
+        const card = document.getElementById(`meal-${g.key}`);
+        if (card) card.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      },
+    },
+    g.key === next ? el("span", { class: "next-pill" }, "Up next") : null,
+    art,
+    el("span", { class: "tl-time" }, g.time),
+    el("span", { class: "tl-label" }, SHORT_LABEL[g.key])));
+  });
+}
+
+// ---------- nutrition rings ----------
+
+const RING_C = 2 * Math.PI * 30;
+
+function ringSvg(frac) {
+  const f = Math.max(0, Math.min(1, frac));
+  return `<svg viewBox="0 0 72 72" aria-hidden="true" focusable="false">` +
+    `<circle class="track" cx="36" cy="36" r="30"/>` +
+    `<circle class="val" cx="36" cy="36" r="30" stroke-dasharray="${(f * RING_C).toFixed(1)} ${RING_C.toFixed(1)}" transform="rotate(-90 36 36)"/>` +
+    `</svg>`;
+}
+
 function renderTargets(day) {
   const s = state.settings;
   const t = totals(SLOTS.map((sl) => slotRecipe(day, sl)));
@@ -617,26 +755,30 @@ function renderTargets(day) {
     { label: "Fibre", value: t.fibre, target: s.fibre, unit: "g", min: true },
     { label: "Good fats", value: t.goodFat, target: GOOD_FAT_TARGET, unit: "g", min: true },
     { label: "Calories", value: t.kcal, target: s.kcal, unit: "kcal", min: false },
-    { label: "Dinner calories", value: dinnerKcalOf(day), target: s.dinnerKcal, unit: "kcal", min: false },
+    { label: "Dinner", value: dinnerKcalOf(day), target: dinnerLimit(), unit: "kcal", min: false },
+    { label: "Sat. fat", value: t.sat, target: satLimit(), unit: "g", min: false },
+    { label: "Oil", value: t.oil, target: s.oilTsp, unit: "tsp", min: false, tsp: true },
   ];
   const wrap = $("#targets");
   wrap.innerHTML = "";
   rows.forEach((row) => {
-    const pct = Math.min(100, (row.value / row.target) * 100);
+    const shown = row.tsp ? fmtTsp(row.value) : Math.round(row.value).toLocaleString();
+    const target = row.tsp ? fmtTsp(row.target) : row.target.toLocaleString();
     let status;
-    if (row.min) status = row.value >= row.target ? "ok" : row.value >= row.target * 0.9 ? "near" : "low";
-    else status = row.value <= row.target ? "ok" : row.value <= row.target * 1.1 ? "near" : "low";
-    const statusText = row.min
-      ? (status === "ok" ? "Target met" : `${Math.round(row.target - row.value)} ${row.unit} short`)
-      : (status === "ok" ? "Within limit" : `${Math.round(row.value - row.target)} kcal over`);
-    wrap.append(el("div", { class: `target ${status}` },
-      el("div", { class: "target-top" },
-        el("span", { class: "target-label" }, row.label),
-        el("span", { class: "target-value" },
-          el("strong", {}, Math.round(row.value).toLocaleString()),
-          ` / ${row.target.toLocaleString()} ${row.unit}`)),
-      el("div", { class: "bar" }, el("span", { style: `width:${pct}%` })),
-      el("div", { class: "target-status" }, statusText)));
+    if (row.min) status = row.value >= row.target - 0.5 ? "ok" : row.value >= row.target * 0.9 ? "near" : "low";
+    else status = row.value <= row.target + (row.tsp ? 0.01 : 0.5) ? "ok" : row.value <= row.target * 1.1 ? "near" : "low";
+    const diff = Math.abs(row.value - row.target);
+    const diffText = row.tsp ? `${fmtTsp(diff)} tsp` : `${Math.round(diff).toLocaleString()} ${row.unit}`;
+    const statusText = status === "ok" ? (row.min ? "Met" : "Within limit")
+      : row.min ? `${diffText} short` : `${diffText} over`;
+    const ring = el("div", { class: "ring-art" });
+    ring.innerHTML = ringSvg(row.value / row.target);
+    ring.append(el("span", { class: "ring-num" }, shown, el("small", {}, row.unit)));
+    wrap.append(el("div", { class: `ring ${status}`, role: "group", "aria-label": `${row.label}: ${shown} ${row.unit}, ${row.min ? "target" : "limit"} ${target} ${row.unit}. ${statusText}.` },
+      ring,
+      el("div", { class: "ring-label" }, row.label),
+      el("div", { class: "ring-target" }, `${row.min ? "of" : "max"} ${target}`),
+      el("div", { class: "ring-status" }, statusText)));
   });
   const sources = new Set();
   SLOTS.forEach((sl) => (slotRecipe(day, sl).goodFatSources || []).forEach((x) => sources.add(x)));
@@ -645,31 +787,82 @@ function renderTargets(day) {
     : "No good-fat sources today. Shuffle a salad or snack to add nuts or seeds.";
 }
 
+// ---------- water ----------
+
+const GLASS_SVG = `<svg viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path class="w" d="M6.2 12 L17.8 12 L16.6 29 L7.4 29 Z"/><path class="glass-line" d="M3.5 3 L20.5 3 L18.2 30 L5.8 30 Z"/></svg>`;
+
+function renderWater(day) {
+  const wrap = $("#water");
+  wrap.innerHTML = "";
+  const n = Math.max(0, Math.min(WATER_GLASSES, day.water || 0));
+  for (let k = 0; k < WATER_GLASSES; k++) {
+    const b = el("button", {
+      type: "button", class: `glass${k < n ? " full" : ""}`, "aria-pressed": String(k < n),
+      "aria-label": `${k + 1} ${k ? "glasses" : "glass"} of water`,
+      onclick: () => {
+        day.water = n === k + 1 ? k : k + 1; // tap the last full glass again to empty it
+        saveState();
+        renderWater(day);
+      },
+    });
+    b.innerHTML = GLASS_SVG;
+    wrap.append(b);
+  }
+  const ml = n * GLASS_ML;
+  $("#water-count").textContent = `${n} of ${WATER_GLASSES} glasses (${ml >= 1000 ? `${ml / 1000} L` : `${ml} ml`})`;
+}
+
+// ---------- menu ----------
+
 function chip(value, label) {
   return el("span", { class: "chip" }, el("b", {}, value), ` ${label}`);
 }
 
+// A meal's totals. Meals of plain drinks and tablets get none.
 function nutritionChips(n, withKcal) {
+  if (n.kcal < 20) return null;
   return el("div", { class: "chips" },
     chip(`${Math.round(n.protein)} g`, "protein"),
     chip(`${Math.round(n.fibre)} g`, "fibre"),
     n.goodFat >= 1 ? chip(`${Math.round(n.goodFat)} g`, "good fats") : null,
-    withKcal ? el("span", { class: "chip muted" }, `${Math.round(n.kcal)} kcal`) : null);
+    withKcal ? el("span", { class: "chip muted" }, `${Math.round(n.kcal).toLocaleString()} kcal`) : null,
+    withKcal && n.oil > 0 ? el("span", { class: "chip muted" }, `${fmtTsp(n.oil)} tsp oil`) : null);
 }
 
-const POOL_NOTE = { wake: "Unsweetened", nuts: "Soak overnight", tea: "Unsweetened", chutney: "No added salt" };
+// How and when to have things, shown under the dish.
+const POOL_NOTE = {
+  wake: "Warm and unsweetened",
+  nuts: "Soak overnight",
+  shake: "Certified gluten-free oats. No sugar or honey",
+  tea: "Unsweetened, after lunch",
+  chutney: "No added salt",
+  nightTea: "Caffeine-free, about an hour before bed",
+  omega: "With lunch, as food helps absorption. Vegetarian option: algal oil",
+  isabgol: "7 pm, 30 min before dinner. Drink at once, then one more glass of water. Keep 2 hours away from medicines",
+  magnesium: "Only as your doctor advises. From supplements, no more than 350 mg a day",
+};
 
-// The small grey line under a dish: a note, then nutrition when it is worth showing.
-function rowSub(slot, r) {
+// The small lines under a dish: how and when to have it, then its nutrition
+// and cooking oil when worth showing.
+function dishMeta(slot, r) {
   if (r.id === "none") {
-    return el("div", { class: "row-sub" }, "Skipped to stay within your calorie limits. Pick one from the list if you want it.");
+    return el("span", { class: "m" }, "Skipped to stay within your calorie limits. Pick one if you want it.");
   }
-  const bits = [];
-  if (POOL_NOTE[slot.pool]) bits.push(POOL_NOTE[slot.pool]);
-  if (r.nutrition.kcal >= 20) {
-    bits.push(`${Math.round(r.nutrition.protein)} g protein · ${Math.round(r.nutrition.fibre)} g fibre · ${Math.round(r.nutrition.kcal)} kcal`);
+  const nums = [];
+  if (r.nutrition.kcal >= 20 && slot.part !== "supp") {
+    nums.push(`${Math.round(r.nutrition.protein)} g protein`, `${Math.round(r.nutrition.fibre)} g fibre`, `${Math.round(r.nutrition.kcal)} kcal`);
   }
-  return bits.length ? el("div", { class: "row-sub" }, bits.join(" · ")) : null;
+  if (r.oilTsp) nums.push(`${fmtTsp(r.oilTsp)} tsp oil`);
+  return [
+    POOL_NOTE[slot.pool] ? el("span", { class: "m" }, POOL_NOTE[slot.pool]) : null,
+    nums.length ? el("span", { class: "m" }, nums.join(", ")) : null,
+  ];
+}
+
+function dishArt(slot, r) {
+  const art = el("span", { class: `dish-art${r.id === "none" ? " empty" : ""}`, "aria-hidden": "true" });
+  if (r.id !== "none" && window.MealArt) art.innerHTML = MealArt.dish(r, slot.pool);
+  return art;
 }
 
 // A dropdown with the current dish plus a Shuffle button.
@@ -690,46 +883,59 @@ function slotControls(day, slot, idx) {
 
 const editing = new Set(); // meals that are open for changing dishes
 
-function summaryItem(slot, r) {
+function dishItem(slot, r) {
   const none = r.id === "none";
-  return el("li", {},
-    el("span", { class: "k" }, slot.part === "side" ? "Side" : slot.label),
-    el("span", { class: `v${none ? " dim" : ""}` },
-      none ? "None today (skipped to stay within your calorie limits)" : r.name));
+  return el("li", { class: `dish${slot.part === "supp" ? " supp" : ""}` },
+    dishArt(slot, r),
+    el("div", { class: "dish-text" },
+      el("span", { class: "k" }, slotLabel(slot)),
+      el("span", { class: `v${none ? " dim" : ""}` }, none ? "None today" : r.name),
+      dishMeta(slot, r)));
 }
 
 function renderMenu(day) {
   const wrap = $("#menu");
   wrap.innerHTML = "";
   const people = state.settings.people;
+  const next = upNextGroup();
   MEAL_GROUPS.forEach((g) => {
     const rows = groupSlots(g.key).filter(({ slot }) => slotVisible(slot));
     const recipes = rows.map(({ slot }) => slotRecipe(day, slot));
     const open = editing.has(g.key);
-    const card = el("article", { class: "meal" });
+    const card = el("article", { class: `meal meal-${g.key}`, id: `meal-${g.key}`, "aria-labelledby": `title-${g.key}` });
+    const scene = el("div", { class: "scene", "aria-hidden": "true" });
+    if (window.MealArt) scene.innerHTML = MealArt.scene(g.key, rows.map(({ slot }, n) => ({ slot, r: recipes[n] })));
     card.append(
       el("div", { class: "meal-head" },
-        el("h3", { class: "meal-title" }, g.label),
-        el("div", { class: "head-actions" },
-          sendButton(g.key, "Send", `Send ${g.label.replace(" (light)", "")} on WhatsApp`),
-          el("button", {
-            class: "btn sm", "aria-expanded": String(open),
-            onclick: () => { if (open) editing.delete(g.key); else editing.add(g.key); renderMenu(day); },
-          }, open ? "Done" : "Change"))),
-      nutritionChips(totals(recipes), true));
+        el("div", { class: "meal-when" },
+          el("span", { class: "meal-time" }, g.time),
+          g.key === next ? el("span", { class: "next-pill" }, "Up next") : null),
+        el("div", { class: "meal-title-row" },
+          el("h3", { class: "meal-title", id: `title-${g.key}` }, g.label),
+          el("div", { class: "head-actions" },
+            sendButton(g.key, "Send", `Send ${g.label.replace(" (light)", "")} on WhatsApp`),
+            el("button", {
+              class: "btn sm", "aria-expanded": String(open),
+              onclick: () => { if (open) editing.delete(g.key); else editing.add(g.key); renderMenu(day); },
+            }, open ? "Done" : "Change")))),
+      scene);
+    const chips = nutritionChips(totals(recipes), true);
+    if (chips) card.append(chips);
 
     if (open) {
       rows.forEach(({ slot, idx }, n) => {
         const r = recipes[n];
         card.append(el("div", { class: "row" },
-          el("div", { class: "part" },
-            el("span", {}, slot.label),
-            r.diet !== "veg" ? el("span", { class: `badge ${r.diet}` }, DIET_BADGE[r.diet]) : null),
-          slotControls(day, slot, idx),
-          rowSub(slot, r)));
+          dishArt(slot, r),
+          el("div", { class: "row-main" },
+            el("div", { class: "part" },
+              el("span", {}, slotLabel(slot)),
+              r.diet !== "veg" ? el("span", { class: `badge ${r.diet}` }, DIET_BADGE[r.diet]) : null),
+            slotControls(day, slot, idx),
+            el("div", { class: "row-sub" }, dishMeta(slot, r)))));
       });
     } else {
-      card.append(el("ul", { class: "summary" }, rows.map(({ slot }, n) => summaryItem(slot, recipes[n]))));
+      card.append(el("ul", { class: "dishes" }, rows.map(({ slot }, n) => dishItem(slot, recipes[n]))));
     }
 
     card.append(el("details", {},
@@ -738,7 +944,8 @@ function renderMenu(day) {
         el("div", { class: "ing-group" },
           el("strong", {}, r.name),
           el("ul", { class: "ing" }, r.ingredients.map((ing) =>
-            el("li", {}, `${ing.name} – ${formatQty(ing.unit === "pack" ? ing.qty : ing.qty * people, ing.unit)}`)))))));
+            el("li", {}, `${ing.name} – ${formatQty(ing.unit === "pack" ? ing.qty : ing.qty * people, ing.unit)}`)),
+            r.oilTsp ? el("li", {}, `Cooking oil – ${fmtTsp(r.oilTsp * people)} tsp`) : null)))));
     wrap.append(card);
   });
 }
@@ -876,7 +1083,7 @@ function render() {
   $("#date").value = currentDate;
   $("#date-label").textContent = currentDate === todayISO() ? "Today" : prettyDate(currentDate);
   $("#people").value = s.people;
-  $("#diet").value = s.diet;
+  $("#nonveg").value = s.nonveg;
   $("#phone").value = s.phone;
   $("#group-link").value = s.groupLink;
   $("#send-mode").value = s.sendMode;
@@ -885,7 +1092,11 @@ function render() {
   $("#t-fibre").value = s.fibre;
   $("#t-kcal").value = s.kcal;
   $("#t-dinner").value = s.dinnerKcal;
+  $("#t-oil").value = s.oilTsp;
+  $("#sat-limit").textContent = `${satLimit()} g`;
+  renderTimeline(day);
   renderTargets(day);
+  renderWater(day);
   renderMenu(day);
   renderSuperfoods(day);
   renderList(day);
@@ -904,6 +1115,7 @@ function numberSetting(id, key, min, max, replan) {
 }
 
 function init() {
+  if (window.MealArt) document.body.insertAdjacentHTML("afterbegin", MealArt.defs());
   $("#prev").addEventListener("click", () => { currentDate = shiftDate(currentDate, -1); render(); });
   $("#next").addEventListener("click", () => { currentDate = shiftDate(currentDate, 1); render(); });
   $("#date").addEventListener("change", (e) => { if (e.target.value) { currentDate = e.target.value; render(); } });
@@ -912,8 +1124,9 @@ function init() {
   numberSetting("#t-fibre", "fibre", 10, 80, true);
   numberSetting("#t-kcal", "kcal", 1000, 5000, true);
   numberSetting("#t-dinner", "dinnerKcal", 300, 2000, true);
-  $("#diet").addEventListener("change", (e) => {
-    state.settings.diet = e.target.value;
+  numberSetting("#t-oil", "oilTsp", 2, 10, true);
+  $("#nonveg").addEventListener("change", (e) => {
+    state.settings.nonveg = NONVEG.includes(e.target.value) ? e.target.value : "lunch";
     planDay(currentDate, Math.random);
     render();
   });

@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Daily Meal Planner</title>
+  <meta name="claude:search" content="A daily Indian meal planner that shows waking drinks, breakfast, lunch, snack, dinner and bedtime as drawn thalis, plates and glasses along the day. You check protein, fibre, fat, calorie and oil rings, swap dishes, tick a shopping list and send menus or order lists on WhatsApp. Like a diet planner, tiffin menu card or meal-prep app on a banana-leaf green header.">
+  <meta name="claude:viewport-fit-sides" content="cover">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;600;700&display=swap">
-  <meta name="theme-color" content="#1f7a4d">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+  <meta name="theme-color" content="#1d5e34">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -16,329 +18,421 @@
   <meta name="apple-mobile-web-app-title" content="Meal Planner">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <style>
-    /* Layout: one narrow column — settings, three meal cards, order checklist, share panel. */
+    /* VOICE everyday: a home kitchen's menu card for the day, warm and practical
+       IDEA the day served on a banana leaf: each meal on its own plate at its hour, sunrise to bedtime
+       PICTURE drawn thalis, plates, glasses and cups for every meal, plus the six meal stops on the leaf
+       COLOUR white ground, banana-leaf green leads, turmeric supports, tomato marks a missed limit; each meal tinted for its hour
+       TYPE Baloo 2 (an Indian display face) + Mukta
+       LAYOUT laptop: green band with title, date and six stops, then rings, meal cards in two columns, list and send side by side; phone: one column, stops 3 by 2 */
     :root {
-      --bg: #f4f6f2; --card: #ffffff; --text: #1b211d; --muted: #646d66;
-      --line: #dfe4dd; --accent: #1f7a4d; --accent-soft: #e2f0e7;
-      --wa: #25d366; --wa-text: #0b3d22;
+      --bg: #ffffff; --card: #ffffff; --ink: #1c211d; --muted: #5d665f; --line: #e3e7e1; --soft: #f5f7f3;
+      --accent: #1d7a3e; --accent-soft: #e5f3e8; --turmeric: #c98a08; --tomato: #cf3f27;
+      --ok: #1d7a3e; --near: #b07800; --low: #cf3f27;
+      --leaf: #1d5e34; --leaf-vein: rgba(255, 255, 255, .06); --on-leaf: #ffffff; --on-leaf-2: #d9eedf;
+      --wa: #25d366; --wa-text: #0b3d22; --water: #3d97d3;
       --veg: #2e8b57; --egg: #8a5f00; --nonveg: #b8412c;
-      --ok: #1f7a4d; --near: #8a5f00; --low: #b8412c; --salad: #f3f9f2;
-      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --t-morning: #ffeedd; --i-morning: #a84d0c; --t-breakfast: #fff4c9; --i-breakfast: #7d5b00;
+      --t-lunch: #e4f3dc; --i-lunch: #1d6e37; --t-snack: #ffe6d6; --i-snack: #a83f17;
+      --t-dinner: #e2e8fb; --i-dinner: #34449b; --t-bedtime: #ebe4fa; --i-bedtime: #563aa0;
+      --font-display: "Baloo 2", system-ui, sans-serif;
+      --font-body: "Mukta", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #131714; --card: #1c211d; --text: #e9ede9; --muted: #9ea69f;
-        --line: #2f3630; --accent: #5cc48e; --accent-soft: #213428;
-        --veg: #5cc48e; --egg: #e0b040; --nonveg: #ef7a62;
-        --ok: #5cc48e; --near: #e0b040; --low: #ef7a62; --salad: #1a251d; color-scheme: dark;
+        --bg: #121512; --card: #1b1f1b; --ink: #eaeee9; --muted: #a2aba3; --line: #2f3630; --soft: #171b17;
+        --accent: #6fd093; --accent-soft: #1f3526; --turmeric: #e9b949; --tomato: #f0826b;
+        --ok: #6fd093; --near: #e9b949; --low: #f0826b;
+        --leaf: #123821; --leaf-vein: rgba(255, 255, 255, .035); --on-leaf: #f1f7f2; --on-leaf-2: #b9d6c2;
+        --water: #6cb6e8; --veg: #5cc48e; --egg: #e0b040; --nonveg: #ef7a62;
+        --t-morning: #2d2116; --i-morning: #f2b37b; --t-breakfast: #2b2612; --i-breakfast: #e8c75a;
+        --t-lunch: #172a1b; --i-lunch: #84d49e; --t-snack: #2d1f17; --i-snack: #f2a37e;
+        --t-dinner: #19203a; --i-dinner: #a3b3f3; --t-bedtime: #211b38; --i-bedtime: #bfaaf3;
+        color-scheme: dark;
       }
     }
     :root[data-theme="dark"] {
-      --bg: #131714; --card: #1c211d; --text: #e9ede9; --muted: #9ea69f;
-      --line: #2f3630; --accent: #5cc48e; --accent-soft: #213428;
-      --veg: #5cc48e; --egg: #e0b040; --nonveg: #ef7a62;
-        --ok: #5cc48e; --near: #e0b040; --low: #ef7a62; --salad: #1a251d; color-scheme: dark;
+      --bg: #121512; --card: #1b1f1b; --ink: #eaeee9; --muted: #a2aba3; --line: #2f3630; --soft: #171b17;
+      --accent: #6fd093; --accent-soft: #1f3526; --turmeric: #e9b949; --tomato: #f0826b;
+      --ok: #6fd093; --near: #e9b949; --low: #f0826b;
+      --leaf: #123821; --leaf-vein: rgba(255, 255, 255, .035); --on-leaf: #f1f7f2; --on-leaf-2: #b9d6c2;
+      --water: #6cb6e8; --veg: #5cc48e; --egg: #e0b040; --nonveg: #ef7a62;
+      --t-morning: #2d2116; --i-morning: #f2b37b; --t-breakfast: #2b2612; --i-breakfast: #e8c75a;
+      --t-lunch: #172a1b; --i-lunch: #84d49e; --t-snack: #2d1f17; --i-snack: #f2a37e;
+      --t-dinner: #19203a; --i-dinner: #a3b3f3; --t-bedtime: #211b38; --i-bedtime: #bfaaf3;
+      color-scheme: dark;
     }
     [hidden] { display: none !important; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 16px/1.45 var(--font-body);
-    }
-    main {
-      max-width: 760px; margin: 0 auto; padding-block: 16px 48px;
-      padding-left: max(16px, env(safe-area-inset-left, 0px));
-      padding-right: max(16px, env(safe-area-inset-right, 0px));
-    }
-    h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+    * { box-sizing: border-box; min-width: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-body); overflow-x: clip; }
+    h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -.01em; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    header h1 { margin: 8px 0 2px; font-size: 1.5rem; }
-    header p { margin: 0 0 16px; color: var(--muted); }
-    section { margin-top: 24px; }
-    h2 { font-size: 1.1rem; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    h2 small { font-weight: 400; color: var(--muted); font-size: .85rem; }
-
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-    .controls label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
     input, select, button { font: inherit; color: inherit; }
-    input, select {
-      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
-      padding: 8px 10px; min-height: 40px; width: 100%;
-    }
-    .datebar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .datebar strong { flex: 1; text-align: center; font-size: 1.05rem; }
-    .datebar input { width: auto; }
+    .gutter { padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
+    .wrap { max-width: 1100px; margin: 0 auto; }
 
-    .btn {
-      border: 1px solid var(--line); background: var(--card); border-radius: 10px;
-      padding: 8px 12px; min-height: 40px; cursor: pointer; white-space: nowrap;
+    /* The banana-leaf band */
+    .hero {
+      background-color: var(--leaf); color: var(--on-leaf);
+      background-image: repeating-linear-gradient(100deg, transparent 0 26px, var(--leaf-vein) 26px 28px);
+      margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+      padding-top: calc(env(safe-area-inset-top, 0px) + 28px); padding-bottom: 22px;
     }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 24px; }
+    .hero h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+    .lede { margin: 6px 0 0; max-width: 56ch; color: var(--on-leaf-2); }
+    .datebar { display: flex; align-items: center; gap: 8px; }
+    .datebar .date-mid { display: flex; flex-direction: column; align-items: center; min-width: 9.5em; }
+    .datebar strong { font: 700 20px/1.1 var(--font-display); }
+    .datebar input { background: transparent; border: 0; color: var(--on-leaf-2); padding: 0; min-height: 28px; width: auto; text-align: center; color-scheme: dark; }
+    .round { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .1); color: var(--on-leaf); display: grid; place-items: center; cursor: pointer; }
+    .round:hover { background: rgba(255, 255, 255, .2); }
+    .round svg { width: 20px; height: 20px; }
+
+    .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+    @media (min-width: 720px) { .timeline { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .tl { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 8px 4px 10px; border-radius: 16px;
+      border: 1px solid transparent; background: var(--tint); color: var(--ink); cursor: pointer; text-align: center; }
+    .tl:hover { border-color: var(--tint-ink); }
+    .tl-art { width: 52px; height: 52px; display: block; }
+    .tl-art svg { width: 100%; height: 100%; display: block; }
+    .tl-time { font-size: 13px; color: var(--tint-ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tl-label { font: 700 16px/1.1 var(--font-display); }
+    .tl.next { border: 2px solid var(--turmeric); }
+    .tl .next-pill { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+    .next-pill { background: var(--turmeric); color: #1c1606; font-size: 13px; font-weight: 700; line-height: 1; padding: 4px 8px; border-radius: 999px; }
+
+    .meal-morning, .tl-morning { --tint: var(--t-morning); --tint-ink: var(--i-morning); }
+    .meal-breakfast, .tl-breakfast { --tint: var(--t-breakfast); --tint-ink: var(--i-breakfast); }
+    .meal-lunch, .tl-lunch { --tint: var(--t-lunch); --tint-ink: var(--i-lunch); }
+    .meal-snack, .tl-snack { --tint: var(--t-snack); --tint-ink: var(--i-snack); }
+    .meal-dinner, .tl-dinner { --tint: var(--t-dinner); --tint-ink: var(--i-dinner); }
+    .meal-bedtime, .tl-bedtime { --tint: var(--t-bedtime); --tint-ink: var(--i-bedtime); }
+
+    main { padding-block: 18px 56px; }
+    section { margin-top: 28px; }
+    h2 { font-size: 24px; line-height: 1.15; margin: 0 0 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; }
+    h2 small { font: 400 15px var(--font-body); color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .hint { color: var(--muted); font-size: 14px; margin: 10px 0 0; max-width: 72ch; }
+
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+    .controls label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .controls + .controls { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .group-title { grid-column: 1 / -1; font: 700 16px var(--font-display); color: var(--ink); }
+    input, select { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-height: 44px; width: 100%; font-size: 16px; }
+    label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); font-size: 15px; }
+    label.check input { flex: none; width: 22px; height: 22px; min-height: 0; accent-color: var(--accent); }
+    .field-hint { font-size: 13px; color: var(--muted); }
+    .field-hint.warn { color: var(--low); }
+
+    .btn { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 8px 14px; min-height: 44px; cursor: pointer; white-space: nowrap; font-weight: 600; }
     .btn:hover { border-color: var(--accent); }
-    .btn.ghost { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
-    .btn.wa {
-      background: var(--wa); color: var(--wa-text); border-color: transparent; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .btn.ghost { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .btn.wa { background: var(--wa); color: var(--wa-text); border-color: transparent; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn.wa:hover { filter: brightness(.96); }
+    .btn.sm { padding: 6px 14px; }
+    .quick-send { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; margin-top: 14px; }
+    .install { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
 
-    #menu { display: grid; gap: 12px; }
-    .meal { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .meal-head { display: flex; justify-content: space-between; align-items: center; }
-    .meal-label { font-size: .85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-    .meal h3 { margin: 6px 0 10px; font-size: 1.2rem; }
-    .meal-actions { display: flex; gap: 8px; }
-    .meal-actions select { flex: 1; min-width: 0; }
-    .badge { font-size: .75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; font-weight: 600; }
-    .badge.veg { color: var(--veg); } .badge.egg { color: var(--egg); } .badge.nonveg { color: var(--nonveg); }
-    details { margin-top: 10px; }
-    summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
-    ul.ing { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: .9rem; }
+    /* Nutrition rings */
+    .rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 16px 6px; }
+    .ring { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; }
+    .ring-art { position: relative; width: 70px; height: 70px; margin-bottom: 4px; }
+    .ring-art svg { width: 100%; height: 100%; display: block; }
+    .ring-art .track { fill: none; stroke: var(--line); stroke-width: 7; }
+    .ring-art .val { fill: none; stroke: var(--ok); stroke-width: 7; stroke-linecap: round; transition: stroke-dasharray .5s ease; }
+    .ring.near .val { stroke: var(--near); }
+    .ring.low .val { stroke: var(--low); }
+    .ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 17px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+    .ring-num small { font: 500 13px/1.1 var(--font-body); color: var(--muted); }
+    .ring-label { font-weight: 700; font-size: 15px; line-height: 1.2; }
+    .ring-target { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .ring-status { font-size: 13px; font-weight: 600; color: var(--ok); line-height: 1.25; text-wrap: balance; }
+    .ring.near .ring-status { color: var(--near); }
+    .ring.low .ring-status { color: var(--low); }
 
-    .controls + .controls { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .group-title { grid-column: 1 / -1; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: .9rem; }
-    label.check input { flex: none; width: 20px; height: 20px; min-height: 0; accent-color: var(--accent); }
+    .water-row { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .water-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+    .water-head strong { font: 700 17px var(--font-display); }
+    .water-head span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .glasses { display: flex; gap: 2px; margin-top: 6px; }
+    .glass { flex: 1 1 0; max-width: 46px; height: 46px; padding: 3px 2px; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+    .glass:hover { background: var(--soft); }
+    .glass svg { width: 100%; height: 100%; display: block; }
+    .glass .glass-line { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }
+    .glass .w { fill: transparent; transition: fill .2s; }
+    .glass.full .w { fill: var(--water); }
+    .glass.full .glass-line { stroke: var(--water); }
 
-    #targets { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
-    .target-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 6px; }
-    .target-label { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    .target-value { font-variant-numeric: tabular-nums; font-size: .85rem; color: var(--muted); white-space: nowrap; }
-    .target-value strong { font-family: var(--font-display); font-size: 1.35rem; color: var(--text); }
-    .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
-    .bar span { display: block; height: 100%; border-radius: inherit; background: var(--ok); }
-    .target.near .bar span { background: var(--near); }
-    .target.low .bar span { background: var(--low); }
-    .target-status { font-size: .8rem; font-weight: 600; color: var(--ok); }
-    .target.near .target-status { color: var(--near); }
-    .target.low .target-status { color: var(--low); }
-    #fat-sources { margin-top: 12px; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
-    .chip { font-size: .8rem; padding: 3px 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    /* Menu */
+    .menu-head-btn { font-family: var(--font-body); font-size: 15px; }
+    #menu { columns: 2 340px; column-gap: 16px; }
+    .meal { break-inside: avoid; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 0 0 16px; scroll-margin-top: 12px; }
+    .meal-when { display: flex; align-items: center; gap: 8px; }
+    .meal-time { font: 700 16px/1.2 var(--font-display); color: var(--tint-ink); font-variant-numeric: tabular-nums; }
+    .meal-title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .meal-title { margin: 0; font-size: 26px; line-height: 1.1; }
+    .head-actions { display: flex; gap: 6px; align-items: center; }
+    .scene { background: var(--tint); border-radius: 14px; margin: 12px 0 10px; aspect-ratio: 400 / 240; overflow: hidden; }
+    .scene svg { width: 100%; height: 100%; display: block; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 14px; padding: 2px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); white-space: nowrap; }
     .chip b { font-weight: 700; }
     .chip.muted { color: var(--muted); }
-    .meal-head h3.meal-title { margin: 0; font-size: 1.25rem; }
-    .meal > .chips { margin-top: 8px; }
-    .row { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .part { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;
-      font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    .row .meal-actions select { font-weight: 600; }
-    .row-sub { margin-top: 6px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    ul.dishes { list-style: none; margin: 10px 0 0; padding: 0; }
+    .dish { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+    .dish-art { width: 52px; height: 52px; border-radius: 50%; background: var(--tint); display: block; overflow: hidden; }
+    .dish-art svg { width: 100%; height: 100%; display: block; }
+    .dish-art.empty { background: none; border: 2px dashed var(--line); }
+    .dish-text { display: flex; flex-direction: column; }
+    .dish-text .k { font-size: 13px; color: var(--tint-ink); font-weight: 600; }
+    .dish-text .v { font-weight: 600; line-height: 1.3; }
+    .dish-text .v.dim { font-weight: 400; color: var(--muted); }
+    .dish-text .m, .row-sub .m { font-size: 14px; color: var(--muted); line-height: 1.35; display: block; }
+    .dish.supp .dish-art { background: var(--soft); }
+
+    .row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .row-main { display: flex; flex-direction: column; gap: 6px; }
+    .part { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--tint-ink); }
+    .meal-actions { display: flex; gap: 8px; }
+    .meal-actions select { flex: 1; min-width: 0; font-weight: 600; }
+    .fixed-dish { padding: 9px 10px; min-height: 44px; border: 1px dashed var(--line); border-radius: 10px; font-weight: 600; background: var(--soft); }
+    .badge { font-size: 13px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; font-weight: 600; }
+    .badge.veg { color: var(--veg); } .badge.egg { color: var(--egg); } .badge.nonveg { color: var(--nonveg); }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+    .ing-group { margin-top: 10px; }
+    .ing-group strong { font-size: 15px; }
+    ul.ing { margin: 4px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+
+    /* Superfoods, list, sending */
+    .lower { display: grid; gap: 0 20px; }
+    @media (min-width: 900px) { .lower { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
     #sf-chips { margin: 0 0 4px; }
-    .sf-block h4 { margin: 14px 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    .sf-block h4:first-child { margin-top: 0; }
+    .sf-block h4, #list h4 { margin: 16px 0 4px; font: 700 16px var(--font-display); color: var(--ink); }
+    .sf-block h4:first-child, #list h4:first-child { margin-top: 0; }
     ul.sf { list-style: none; margin: 0; padding: 0; }
     ul.sf li { padding: 8px 0; border-bottom: 1px solid var(--line); }
     ul.sf li:last-child { border-bottom: 0; }
     .sf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-    .tag { font-size: .7rem; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+    .tag { font-size: 13px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
     .tag.fact { color: var(--accent); border-color: var(--accent); }
-    .sf-why { font-size: .9rem; margin-top: 2px; }
-    .sf-in { font-size: .8rem; color: var(--muted); margin-top: 2px; }
-    ul.hint-list { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: .85rem; }
+    .sf-why { font-size: 15px; margin-top: 2px; }
+    .sf-in { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    ul.hint-list { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
     ul.hint-list li + li { margin-top: 6px; }
-    .install { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
-    .fixed-dish { padding: 9px 10px; min-height: 40px; border: 1px dashed var(--line); border-radius: 10px; font-weight: 600; background: var(--bg); }
-    details.rules { margin-bottom: 0; }
-    details.rules > summary { font-weight: 600; }
-    .btn.sm { min-height: 40px; padding: 6px 14px; font-weight: 600; }
-    .head-actions { display: flex; gap: 6px; align-items: center; }
-    ul.summary { list-style: none; margin: 12px 0 0; padding: 0; }
-    ul.summary li { display: grid; grid-template-columns: minmax(84px, 34%) 1fr; gap: 2px 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .92rem; }
-    ul.summary .k { color: var(--muted); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding-top: 3px; }
-    ul.summary .v { font-weight: 600; min-width: 0; }
-    ul.summary .v.dim { font-weight: 400; color: var(--muted); }
-    .quick-send { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
-    .field-hint { font-size: .78rem; color: var(--muted); }
-    .field-hint.warn { color: var(--low); }
-    details.settings > summary { font-weight: 600; }
-    .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      width: max-content; max-width: min(92vw, 420px); background: var(--text); color: var(--bg); padding: 10px 14px;
-      border-radius: 10px; font-size: .9rem; z-index: 20; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
-    .ing-group { margin-top: 10px; }
-    .ing-group strong { font-size: .9rem; }
-
-    #list h4 { margin: 14px 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    #list h4:first-child { margin-top: 0; }
     ul.items { list-style: none; margin: 0; padding: 0; }
     ul.items li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
     ul.items li:last-child { border-bottom: 0; }
-    ul.items label { flex: 1; display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; padding: 8px 0; cursor: pointer; }
+    ul.items label { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; padding: 8px 0; cursor: pointer; }
     ul.items label > small:not(.inline) { grid-column: 2 / 4; }
     ul.items input { width: 22px; height: 22px; min-height: 0; grid-row: span 2; align-self: center; accent-color: var(--accent); }
-    ul.items small { color: var(--muted); font-size: .78rem; }
+    ul.items small { color: var(--muted); font-size: 13px; }
     ul.items small.inline { grid-row: 1; grid-column: 3; align-self: center; white-space: nowrap; }
     ul.items li.have .name { text-decoration: line-through; color: var(--muted); }
-    .icon { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px; }
-    .hint { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+    .icon { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px; min-width: 44px; min-height: 44px; }
     #extra-form { display: flex; gap: 8px; margin-top: 12px; }
-
-    .share { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
-    pre#preview {
-      white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line);
-      border-radius: 10px; padding: 12px; font-size: .85rem; max-height: 320px; overflow: auto; margin: 12px 0 8px;
-    }
+    .share { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+    pre#preview { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px; font: 14px/1.45 var(--font-body); max-height: 340px; overflow: auto; margin: 12px 0 8px; }
+    details.card > summary { font: 700 18px var(--font-display); color: var(--ink); }
+    details.card { margin-top: 0; }
+    .settings-area { margin-top: 28px; display: grid; gap: 16px; }
+    @media (min-width: 900px) { .settings-area { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+    .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      width: max-content; max-width: min(92vw, 420px); background: var(--ink); color: var(--bg); padding: 10px 14px;
+      border-radius: 10px; font-size: 15px; z-index: 20; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Daily Meal Planner</h1>
-    <p>High-protein, high-fibre, gluten-free Indian meals with a light dinner. Get the list of items to order and send both on WhatsApp.</p>
-  </header>
+<header class="hero gutter">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Daily Meal Planner</h1>
+        <p class="lede">Heart-friendly Indian meals from waking to bedtime: high protein, plenty of fibre and fruit, good fats, little oil and a light dinner.</p>
+      </div>
+      <div class="datebar">
+        <button class="round" id="prev" type="button" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="date-mid">
+          <strong id="date-label">Today</strong>
+          <input type="date" id="date" aria-label="Pick a date">
+        </div>
+        <button class="round" id="next" type="button" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <nav id="timeline" class="timeline" aria-label="Meals of the day"></nav>
+  </div>
+</header>
 
-  <details class="card rules">
-    <summary>How this menu follows your rules</summary>
-    <ul class="hint-list">
-      <li><b>Gluten-free:</b> rotis use jowar, bajra, ragi, makki, besan or rajgira. No wheat, maida, daliya or sooji. Check labels on masala blends, hing and sattu, as some contain wheat or barley.</li>
-      <li><b>No maida, no fried food, no added sugar:</b> dishes are roasted, steamed, grilled or pressure-cooked with a light tadka. Sweetness comes only from whole fruit and a little soaked anjeer.</li>
-      <li><b>No red chilli:</b> masalas use black pepper, ajwain, garam masala and dhania-jeera. Fresh green chilli is small and optional, so skip it if it upsets your stomach.</li>
-      <li><b>No soya</b> anywhere in the menu.</li>
-      <li><b>Chicken and fish:</b> only grilled, as a side at lunch and dinner, never in gravy. Eggs are at breakfast only, not in the side.</li>
-      <li><b>In season:</b> raw mango, jamun, melons, plums and peaches only appear in their summer months, and fresh amla and sarson only in winter.</li>
-      <li><b>Every morning:</b> soaked almonds, walnuts and anjeer, plus a warm digestive drink. Anjeer is a traditional help for sluggish bowels and has natural sugar, so the portion is small.</li>
-      <li><b>Buttermilk and flax daily:</b> lunch always includes chaas with ground flax (alsi). Flax, chia, pumpkin and sesame seeds also appear in chutneys, drinks and snacks.</li>
-      <li><b>Breakfast always has</b> 4 egg whites + 1 yolk and a collagen protein shake. Collagen lacks the amino acid tryptophan, so it counts toward your protein total but does not replace eggs, dal and dahi.</li>
-      <li><b>Light dinner:</b> no dal or legumes (dals, rajma, chana, sprouts, besan), a smaller roti, and no rich or heavy dishes such as paneer gravies or egg curry. Those stay at lunch. Try to finish dinner 2–3 hours before bed.</li>
-      <li><b>Sluggish bowels:</b> the planner favours fibre-rich fruit (papaya, guava, pear), flax and chia, soaked anjeer, greens and dahi, and starts the day with warm water drinks. Fibre works best with plenty of water. If the problem continues, or there is pain or blood, see a doctor.</li>
-    </ul>
-  </details>
+<main class="gutter">
+  <div class="wrap">
+    <div class="card">
+      <div class="controls">
+        <label>People eating
+          <input type="number" id="people" min="1" max="30" inputmode="numeric">
+        </label>
+        <label>Grilled chicken or fish
+          <select id="nonveg">
+            <option value="lunch">At lunch only (keeps dinner light)</option>
+            <option value="both">At lunch and dinner</option>
+            <option value="none">None (vegetarian lunch and dinner)</option>
+          </select>
+        </label>
+      </div>
+      <div class="quick-send">
+        <a class="btn wa" id="top-menu" data-send="1" target="_blank" rel="noopener">Send day's menu</a>
+        <a class="btn wa" id="top-order" data-send="1" target="_blank" rel="noopener">Send order list</a>
+      </div>
+      <p class="hint" id="send-target"></p>
+      <div class="install" id="install-row" hidden>
+        <span id="install-text">Install this planner as an app on your phone.</span>
+        <button class="btn sm" id="install-btn" type="button" hidden>Install app</button>
+      </div>
+    </div>
 
-  <div class="card" style="margin-top: 14px">
-    <div class="datebar">
-      <button class="btn" id="prev" aria-label="Previous day">◀</button>
-      <strong id="date-label">Today</strong>
-      <input type="date" id="date" aria-label="Pick a date">
-      <button class="btn" id="next" aria-label="Next day">▶</button>
+    <section aria-labelledby="h-nutrition">
+      <h2 id="h-nutrition">Today's nutrition <small>per person</small></h2>
+      <div class="card">
+        <div id="targets" class="rings"></div>
+        <div class="water-row">
+          <div class="water-head"><strong>Water</strong><span id="water-count"></span></div>
+          <div id="water" class="glasses" role="group" aria-label="Glasses of water drunk today"></div>
+          <p class="hint">Glasses of 250 ml, on top of the drinks in the menu. Fibre and isabgol only work with plenty of water.</p>
+        </div>
+        <p class="hint" id="fat-sources"></p>
+        <p class="hint">Estimates from standard food tables, using raw weights. Cooking oil is counted per dish. The saturated fat limit,
+          <span id="sat-limit"></span>, is 6% of your calorie limit, the level advised for lowering LDL cholesterol.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-menu">
+      <h2 id="h-menu">Menu <button class="btn ghost menu-head-btn" id="shuffle-all" type="button">New plan</button></h2>
+      <div id="menu"></div>
+    </section>
+
+    <div class="lower">
+      <section aria-labelledby="h-list">
+        <h2 id="h-list">Items to order <small id="list-count"></small></h2>
+        <div class="card">
+          <div id="list"></div>
+          <form id="extra-form">
+            <input id="extra" placeholder="Add another item (e.g. Milk 2 L)" aria-label="Add another item">
+            <button class="btn" type="submit">Add</button>
+          </form>
+          <p class="hint">Tick what you already have at home. Ticked items are left out of the WhatsApp order.
+            Spice packs and supplements you tick stay ticked on every day. Salt and cooking oil are assumed to be at home.</p>
+        </div>
+      </section>
+      <div>
+        <section aria-labelledby="h-send">
+          <h2 id="h-send">Send on WhatsApp</h2>
+          <div class="card">
+            <div class="share">
+              <a class="btn wa" id="wa-menu" data-send="1" target="_blank" rel="noopener">Send menu</a>
+              <a class="btn wa" id="wa-order" data-send="1" target="_blank" rel="noopener">Send order list</a>
+              <a class="btn wa" id="wa-both" data-send="1" target="_blank" rel="noopener">Send both</a>
+            </div>
+            <pre id="preview"></pre>
+            <button class="btn" id="copy" type="button">Copy text</button>
+            <p class="hint">Each meal card also has its own Send button. Messages list the oil for each dish, so the cook knows how much to use.
+              Change where messages go, including to a group, in the settings at the bottom.</p>
+          </div>
+        </section>
+        <section aria-labelledby="h-sf">
+          <h2 id="h-sf">Superfoods today <small id="sf-count"></small></h2>
+          <div class="card">
+            <p class="hint" id="gut-today" style="margin: 0 0 10px"></p>
+            <div id="sf-chips" class="chips"></div>
+            <details>
+              <summary>Why each one is in today's menu</summary>
+              <div id="sf-today" class="sf-block"></div>
+            </details>
+            <details>
+              <summary>More superfoods in the rotation</summary>
+              <div id="sf-all" class="sf-block"></div>
+            </details>
+            <ul class="hint-list" id="sf-notes"></ul>
+          </div>
+        </section>
+      </div>
     </div>
-    <div class="controls">
-      <label>People eating
-        <input type="number" id="people" min="1" max="30" inputmode="numeric">
-      </label>
-      <label>Diet
-        <select id="diet">
-          <option value="egg">Vegetarian lunch & dinner (egg at breakfast)</option>
-          <option value="nonveg">Grilled chicken or fish at lunch & dinner</option>
-        </select>
-      </label>
-    </div>
-    <div class="quick-send">
-      <a class="btn wa" id="top-menu" data-send="1" target="_blank" rel="noopener">Send day's menu</a>
-      <a class="btn wa" id="top-order" data-send="1" target="_blank" rel="noopener">Send order list</a>
-    </div>
-    <p class="hint" id="send-target" style="margin-bottom: 0"></p>
-    <div class="install" id="install-row" hidden>
-      <span id="install-text">Install this planner as an app on your phone.</span>
-      <button class="btn sm" id="install-btn" type="button" hidden>Install app</button>
+
+    <div class="settings-area">
+      <details class="card rules">
+        <summary>Your rules and health focus</summary>
+        <ul class="hint-list">
+          <li><b>Heart-friendly:</b> soluble fibre every day (oats in the shake, isabgol before dinner, dals and fruit), omega-3 from fish, flax, chia, walnuts and the capsule, good fats from avocado, nuts and seeds, and little saturated fat: low-fat dahi and milk, small amounts of paneer and coconut, no ghee, butter or cream. Regular exercise matters as much as food for HDL and triglycerides.</li>
+          <li><b>Low oil:</b> every dish has its oil measured, about ¾ tsp for a dal or sabzi tadka, ½ tsp to grill and none for salads, rotis, chutneys and drinks. The day stays under your oil limit (5 tsp by default). Use mustard or groundnut oil.</li>
+          <li><b>Uric-acid friendly:</b> no organ meat, red meat, shellfish or sweet drinks, low-fat dairy every day and plenty of water.</li>
+          <li><b>Supplements:</b> an omega-3 capsule with lunch, isabgol at 7 pm with a full glass of water, and magnesium at bedtime. The doses are typical, not a prescription. Check them with your doctor, especially if you take any medicines, and keep isabgol 2 hours away from medicines.</li>
+          <li><b>Gluten-free:</b> rotis use jowar, bajra, ragi, makki, besan or rajgira. Oats must be labelled certified gluten-free. No wheat, maida, daliya or sooji. Check labels on masala blends, hing and sattu, as some contain wheat or barley.</li>
+          <li><b>No maida, no fried food, no added sugar:</b> dishes are roasted, steamed, grilled or pressure-cooked with a light tadka. Sweetness comes only from whole fruit and a little soaked anjeer.</li>
+          <li><b>No red chilli:</b> masalas use black pepper, ajwain, garam masala and dhania-jeera. Fresh green chilli is small and optional. <b>No soya</b> anywhere.</li>
+          <li><b>Every morning:</b> soaked almonds, walnuts and anjeer with a warm drink. <b>Breakfast always has</b> 4 egg whites + 1 yolk and a collagen-oats shake with flax. Collagen lacks the amino acid tryptophan, so it counts toward protein but does not replace eggs, dal and dahi.</li>
+          <li><b>Lunch</b> is the full thali, with chaas and ground flax, haldi-nimbu tea and the omega-3 capsule. <b>Chicken and fish</b> are only grilled, as a side, at lunch by default, with fish on Monday, Wednesday and Friday. Eggs stay at breakfast.</li>
+          <li><b>Light dinner by 7:30 pm:</b> no dal or legumes, no heavy dishes, a big avocado salad with seeds and a smaller roti or sweet potato. Finish 2–3 hours before bed, then a caffeine-free tea.</li>
+          <li><b>In season:</b> raw mango, jamun, melons, plums and peaches appear only in their summer months, and fresh amla and sarson only in winter. Amla powder covers the rest of the year.</li>
+          <li><b>Sluggish bowels:</b> the planner favours fibre-rich fruit (papaya, guava, pear), flax, chia, isabgol, soaked anjeer, greens and dahi. If the problem continues, or there is pain or blood, see a doctor.</li>
+        </ul>
+      </details>
+
+      <details class="card settings">
+        <summary>Targets and WhatsApp settings</summary>
+        <div class="controls" style="margin-top: 12px">
+          <span class="group-title">Daily targets per person</span>
+          <label>Protein (g)
+            <input type="number" id="t-protein" min="30" max="300" step="5" inputmode="numeric">
+          </label>
+          <label>Fibre (g)
+            <input type="number" id="t-fibre" min="10" max="80" inputmode="numeric">
+          </label>
+          <label>Calories (kcal, max)
+            <input type="number" id="t-kcal" min="1000" max="5000" step="50" inputmode="numeric">
+          </label>
+          <label>Dinner (kcal, max)
+            <input type="number" id="t-dinner" min="300" max="2000" step="50" inputmode="numeric">
+            <small class="field-hint">Plus 250 kcal for the grilled side when chicken or fish is at dinner too.</small>
+          </label>
+          <label>Cooking oil (tsp a day, max)
+            <input type="number" id="t-oil" min="2" max="10" inputmode="numeric">
+          </label>
+        </div>
+        <div class="controls">
+          <span class="group-title">Where the Send buttons go</span>
+          <label>Send to
+            <select id="send-mode">
+              <option value="choose">Any chat or group (pick in WhatsApp)</option>
+              <option value="number">A saved number</option>
+              <option value="group">A saved WhatsApp group</option>
+            </select>
+          </label>
+          <label id="phone-field">WhatsApp number
+            <input type="tel" id="phone" placeholder="e.g. 919876543210">
+            <small class="field-hint" id="phone-hint"></small>
+          </label>
+          <label id="group-field">Group invite link
+            <input type="url" id="group-link" placeholder="https://chat.whatsapp.com/…">
+            <small class="field-hint" id="group-hint"></small>
+          </label>
+          <label class="check"><input type="checkbox" id="meal-ing"> Add ingredient quantities to each meal's message</label>
+        </div>
+        <p class="hint">Any chat or group: WhatsApp opens its chat list with the message ready, so you can pick a person or a group.
+          Saved number: the message goes straight to that chat. Saved group: WhatsApp cannot pre-fill a message into a group from a link,
+          so the app copies the message and opens the group, and you paste and send. To get the link, open the group in WhatsApp,
+          tap the group name, then Invite to group via link, then Copy link.</p>
+      </details>
     </div>
   </div>
-
-  <details class="card settings" style="margin-top: 14px">
-    <summary>Targets and WhatsApp settings</summary>
-    <div class="controls" style="margin-top: 12px">
-      <span class="group-title">Daily targets per person</span>
-      <label>Protein (g)
-        <input type="number" id="t-protein" min="30" max="300" step="5" inputmode="numeric">
-      </label>
-      <label>Fibre (g)
-        <input type="number" id="t-fibre" min="10" max="80" inputmode="numeric">
-      </label>
-      <label>Calories (kcal, max)
-        <input type="number" id="t-kcal" min="1000" max="5000" step="50" inputmode="numeric">
-      </label>
-      <label>Dinner (kcal, max)
-        <input type="number" id="t-dinner" min="300" max="2000" step="50" inputmode="numeric">
-      </label>
-    </div>
-    <div class="controls">
-      <span class="group-title">Where the Send buttons go</span>
-      <label>Send to
-        <select id="send-mode">
-          <option value="choose">Any chat or group (pick in WhatsApp)</option>
-          <option value="number">A saved number</option>
-          <option value="group">A saved WhatsApp group</option>
-        </select>
-      </label>
-      <label id="phone-field">WhatsApp number
-        <input type="tel" id="phone" placeholder="e.g. 919876543210">
-        <small class="field-hint" id="phone-hint"></small>
-      </label>
-      <label id="group-field">Group invite link
-        <input type="url" id="group-link" placeholder="https://chat.whatsapp.com/…">
-        <small class="field-hint" id="group-hint"></small>
-      </label>
-      <label class="check"><input type="checkbox" id="meal-ing"> Add ingredient quantities to each meal's message</label>
-    </div>
-    <p class="hint">Any chat or group: WhatsApp opens its chat list with the message ready, so you can pick a person or a group.
-      Saved number: the message goes straight to that chat. Saved group: WhatsApp cannot pre-fill a message into a group from a link,
-      so the app copies the message and opens the group, and you paste and send. To get the link, open the group in WhatsApp,
-      tap the group name, then Invite to group via link, then Copy link.</p>
-  </details>
-
-  <section>
-    <h2>Today's nutrition <small>per person</small></h2>
-    <div class="card">
-      <div id="targets"></div>
-      <p class="hint" id="fat-sources"></p>
-      <p class="hint">Estimates from standard food tables, using raw weights. Cooking oil is not counted.
-        Use 1–2 tsp of mustard or groundnut oil per meal. Gluten-free and no maida: rotis use jowar, bajra, ragi, makki, besan or rajgira flour.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Menu <button class="btn ghost" id="shuffle-all">New plan</button></h2>
-    <div id="menu"></div>
-  </section>
-
-  <section>
-    <h2>Superfoods today <small id="sf-count"></small></h2>
-    <div class="card">
-      <p class="hint" id="gut-today" style="margin: 0 0 10px"></p>
-      <div id="sf-chips" class="chips"></div>
-      <details>
-        <summary>Why each one is in today's menu</summary>
-        <div id="sf-today" class="sf-block"></div>
-      </details>
-      <details>
-        <summary>More superfoods in the rotation</summary>
-        <div id="sf-all" class="sf-block"></div>
-      </details>
-      <ul class="hint-list" id="sf-notes"></ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Items to order <small id="list-count"></small></h2>
-    <div class="card">
-      <div id="list"></div>
-      <form id="extra-form">
-        <input id="extra" placeholder="Add another item (e.g. Milk 2 L)" aria-label="Add another item">
-        <button class="btn" type="submit">Add</button>
-      </form>
-      <p class="hint">Tick what you already have at home. Ticked items are left out of the WhatsApp order.
-        A spice pack you tick stays ticked on every day. Salt and cooking oil are assumed to be at home.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Send on WhatsApp</h2>
-    <div class="card">
-      <div class="share">
-        <a class="btn wa" id="wa-menu" data-send="1" target="_blank" rel="noopener">Send menu</a>
-        <a class="btn wa" id="wa-order" data-send="1" target="_blank" rel="noopener">Send order list</a>
-        <a class="btn wa" id="wa-both" data-send="1" target="_blank" rel="noopener">Send both</a>
-      </div>
-      <pre id="preview"></pre>
-      <button class="btn" id="copy">Copy text</button>
-      <p class="hint">Each meal card above also has its own Send button. Change where messages go, including to a group,
-        in Targets and WhatsApp settings near the top.</p>
-    </div>
-  </section>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </main>
 <script src="recipes.js"></script>
 <script src="superfoods.js"></script>
+<script src="visuals.js"></script>
 <script src="app.js"></script>
 <script>
   // Offline support. Only on a real website, never in a preview.

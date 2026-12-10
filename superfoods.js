@@ -128,9 +128,19 @@ const SUPERFOODS = {
   "Kalonji (nigella seeds)": { group: "Herbs & spices", kind: "traditional",
     why: "Used in Bengali panch phoron and pickle blends. Small studies exist, but the evidence is limited." },
 
+  // Heart-friendly additions
+  "Oats (certified gluten-free)": { group: "Grains, millets & pulses", kind: "fact",
+    why: "Oat beta-glucan, a soluble fibre: about 3 g a day lowers LDL cholesterol by roughly 10 mg/dL in trials. Buy certified gluten-free oats; ordinary oats are often mixed with wheat." },
+  "Isabgol (psyllium husk)": { group: "Grains, millets & pulses", kind: "fact",
+    why: "Soluble fibre that helps regular bowel movements. About 10 g a day lowered LDL by around 7% in a trial. Always take it with a full glass of water, 2 hours apart from other medicines." },
+  "Avocado": { group: "Fruits", kind: "fact",
+    why: "Mostly monounsaturated fat plus fibre. A daily avocado lowered LDL only modestly in a large trial, so it is a good swap for saturated fat rather than a cure." },
+  "Chamomile (dried flowers)": { group: "Herbs & spices", kind: "traditional",
+    why: "A caffeine-free bedtime tea. Trials found a modest improvement in sleep quality, though tea is weaker than the extracts tested." },
+
   // Dairy
-  "Dahi (curd)": { group: "Dairy", kind: "fact",
-    why: "Protein and calcium, plus live cultures (probiotics) when fresh and not heat-treated. Churned with water, it becomes chaas (buttermilk)." },
+  "Dahi (low-fat)": { group: "Dairy", kind: "fact",
+    why: "Protein and calcium with little saturated fat, plus live cultures (probiotics) when fresh. Low-fat dairy is also linked with lower uric acid. Churned with water, it becomes chaas." },
   "Hung curd (chakka)": { group: "Dairy", kind: "fact",
     why: "Thick dahi with about three times the protein of plain curd." },
 };
@@ -139,6 +149,8 @@ const SUPERFOOD_GROUPS = ["Fruits", "Nuts & seeds", "Greens & vegetables",
   "Grains, millets & pulses", "Herbs & spices", "Dairy"];
 
 const SUPERFOOD_NOTES = [
+  "Supplements (collagen, omega-3, isabgol, magnesium) are listed with typical amounts. Check doses with your doctor, especially if you take any medicines. Keep magnesium from supplements at or under 350 mg a day unless your doctor says otherwise.",
+  "The strongest diet levers for cholesterol here are soluble fibre (oats, isabgol, dals, fruit), less saturated fat (low-fat dairy, little paneer and coconut, low oil) and regular exercise. Omega-3 capsules at 1 g a day and avocado help only a little on their own.",
   "“Superfood” is a marketing word. The reasons here are nutrient facts unless marked Traditional use, where research is limited or mixed.",
   "The haldi-nimbu-ginger-kali mirch tea is a traditional drink. Black pepper helps turmeric's curcumin absorb, and ginger is the best-studied digestive herb, but the research mostly uses concentrated extracts, not tea.",
   "Chutneys have no added salt. Most published amla and flaxseed chutney recipes include salt, so these rely on lemon, roasted jeera, ginger and chilli. Taste and adjust.",
@@ -150,8 +162,8 @@ const SUPERFOOD_NOTES = [
 // works best with plenty of water.
 const GUT_FRIENDLY = ["Papaya", "Guava", "Pear", "Apple", "Kiwi", "Orange / mosambi",
   "Flax seeds (alsi)", "Chia seeds", "Anjeer (dried fig)", "Spinach (palak)", "Methi leaves",
-  "Sweet potato (shakarkandi)", "Dahi (curd)", "Moong sprouts", "Amla (Indian gooseberry)",
-  "Plum (aloo bukhara)"];
+  "Sweet potato (shakarkandi)", "Dahi (low-fat)", "Moong sprouts", "Amla (Indian gooseberry)",
+  "Plum (aloo bukhara)", "Oats (certified gluten-free)", "Isabgol (psyllium husk)", "Avocado"];
 
 
 // Check every name exists, and tag each dish with the superfoods it contains.

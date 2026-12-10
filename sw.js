@@ -2,10 +2,10 @@
 // Online: always fetch fresh files, so updates show up straight away.
 // Offline: serve the last copy of each file, so the planner still opens.
 // Bump VERSION when you publish a change; it clears the old cache.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `meal-planner-${VERSION}`;
 const SHELL = [
-  "./", "index.html", "app.js", "recipes.js", "superfoods.js", "manifest.webmanifest",
+  "./", "index.html", "app.js", "recipes.js", "superfoods.js", "visuals.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
 ];

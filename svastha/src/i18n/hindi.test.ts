@@ -24,6 +24,8 @@ import * as V10 from '@/content/visuals/m10';
 import * as V11 from '@/content/visuals/m11';
 import * as V12 from '@/content/visuals/m12';
 import * as V13 from '@/content/visuals/m13';
+import * as V14 from '@/content/visuals/m14';
+import * as V15 from '@/content/visuals/m15';
 import { ELEMENTS, GUNA_PAIRS } from '@/content/visuals/m02';
 import * as FOODS from '@/content/foods';
 import { PRACTICE_TEXT, ROUTINE_SUMMARY, WIND_DOWN_CARDS } from '@/content/visuals/m11';
@@ -104,6 +106,8 @@ const MODULE_SOURCES: Record<string, () => Promise<unknown[]>> = {
   m11: async () => [await loadModule('m11'), V11],
   m12: async () => [await loadModule('m12'), V12],
   m13: async () => [await loadModule('m13'), V13],
+  m14: async () => [await loadModule('m14'), V14],
+  m15: async () => [await loadModule('m15'), V15],
 };
 const SOURCES: Record<string, () => Promise<string[]>> = {
   // The six tastes' names show in many modules' activities (8, 9, 12, 17), so they are core.

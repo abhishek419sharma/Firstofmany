@@ -274,6 +274,8 @@ describe('interactive and diagram text (built modules)', () => {
           expect(s.normalize('NFC'), path).toBe(s);
           continue;
         }
+        // A label's own Hindi (an LText's hi), written in where the English word is ambiguous: “Right” (side) is not “Right” (correct)
+        if (/\.hi$/.test(path) && /^[\u0900-\u097F\s]+$/.test(s)) continue;
         // ids, local names (romanised Hindi, tagged hi-Latn), source tags and other keys
         if (/\.(id|local|ring|certainty|module|lesson)$/.test(path) || /\.(tags|refs)\[\d+\]$/.test(path)) continue;
         problems.push(...plainProblems(path, s));

@@ -119,7 +119,8 @@ export const NADI_TEXT = {
     { en: 'Compare the two sides.' },
   ] as LText[],
   question: { en: 'Which side was more open?' } as LText,
-  sides: { left: { en: 'Left' }, right: { en: 'Right' }, same: { en: 'About the same' } } as Record<NostrilSide, LText>,
+  // In Hindi, the sides are written in here: “Right” elsewhere means “correct” (सही).
+  sides: { left: { en: 'Left', hi: 'बायाँ' }, right: { en: 'Right', hi: 'दायाँ' }, same: { en: 'About the same' } } as Record<NostrilSide, LText>,
   results: {
     left: { en: 'Your left side is more open just now. Yoga calls this a time of Ida, the cooling, lunar channel, said to suit rest and quiet work.' },
     right: { en: 'Your right side is more open just now. Yoga calls this a time of Pingala, the heating, solar channel, said to suit activity, effort and eating.' },

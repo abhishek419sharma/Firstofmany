@@ -120,7 +120,7 @@ function SeatedFigure() {
  */
 export function VayuFigureArt({ active = null, onPick }: { active?: VayuId | null; onPick?: (v: VayuId) => void }) {
   const l = useL();
-  const { sa, lang } = useSanskrit();
+  const { sa, lang, hi } = useSanskrit();
   return (
     <g>
       <SeatedFigure />
@@ -147,7 +147,7 @@ export function VayuFigureArt({ active = null, onPick }: { active?: VayuId | nul
             {onPick && <circle cx={a.seat[0]} cy={a.seat[1]} r="16" fill="transparent" />}
             <text x={a.at.x} y={a.at.y} textAnchor={a.at.anchor} lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 14, fill: c.text }}>{sa(VAYUS[v])}</text>
             {wrap(l(VAYUS[v].direction), 14).map((ln, i) => (
-              <text key={i} x={a.at.x} y={a.at.y + 15 + i * 13.5} textAnchor={a.at.anchor} style={{ ...note, fontSize: 12 }}>{ln}</text>
+              <text key={i} x={a.at.x} y={a.at.y + 15 + i * (hi ? 15 : 13.5)} textAnchor={a.at.anchor} style={{ ...note, fontSize: 12 }}>{ln}</text>
             ))}
           </g>
         );
@@ -218,13 +218,13 @@ export function alongPath(pts: Pt[], u: number): Pt {
  */
 export function NadiSpiralArt({ flow, lit = null }: { flow?: Record<NadiId, number[]>; lit?: NadiId | null }) {
   const l = useL();
-  const { sa, lang } = useSanskrit();
+  const { sa, lang, hi } = useSanskrit();
   const fade = (id: NadiId) => (lit && lit !== id ? 0.25 : 1);
   const label3 = (id: NadiId, x: number, y: number, max = 14) => (
     <g key={id}>
       <text x={x} y={y} textAnchor="middle" lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 15, fill: NADI_COLOUR[id].text }}>{sa(NADIS[id])}</text>
       {wrap(l(NADI_SPIRAL.labels[id]), max).map((ln, i) => (
-        <text key={i} x={x} y={y + 15 + i * 13.5} textAnchor="middle" style={{ ...note, fontSize: 12 }}>{ln}</text>
+        <text key={i} x={x} y={y + 15 + i * (hi ? 15 : 13.5)} textAnchor="middle" style={{ ...note, fontSize: 12 }}>{ln}</text>
       ))}
     </g>
   );
@@ -436,31 +436,36 @@ export function SpotDrawing({ art, on = null }: { art: SpotArt; on?: SelfMarmaSp
 
 export function SelfMarmaMaps({ alt }: DiagramProps) {
   const l = useL();
-  const { sa, lang } = useSanskrit();
+  const { sa, lang, hi } = useSanskrit();
   const arts: SpotArt[] = ['hand', 'foot', 'face'];
   const titles = { hand: SELF_MARMA_MAPS.hand, foot: SELF_MARMA_MAPS.foot, face: SELF_MARMA_MAPS.face };
+  const LH = hi ? 15 : 13; // Devanagari lines need more room
+  // Each column's spot names, stacked under its drawing; the figure grows to the longest column.
+  const cols = arts.map((a) => {
+    let y = 192;
+    return SPOT_IDS.filter((s) => SPOTS[s].art === a).map((s) => {
+      const p = SPOTS[s];
+      const name = wrap(`${p.n} ${l(SELF_MARMA_MAPS[p.name])}`, 19);
+      const top = y;
+      y += (name.length + 1) * LH + 4;
+      return { s, name, top, m: MARMAS.find((x) => x.id === p.marma)! };
+    });
+  });
+  const height = Math.max(252, ...cols.flat().map((r) => r.top + r.name.length * LH + 10));
   return (
-    <svg viewBox="0 0 360 252" role="img" aria-label={alt} style={{ maxWidth: 560, margin: '0 auto' }}>
+    <svg viewBox={`0 0 360 ${height}`} role="img" aria-label={alt} style={{ maxWidth: 560, margin: '0 auto' }}>
       {arts.map((a, c) => {
         const x = c * 120;
-        let y = 192;
         return (
           <g key={a}>
             <g transform={`translate(${x} 2)`}><SpotDrawing art={a} /></g>
             <text x={x + 60} y="174" textAnchor="middle" style={{ ...label, fontSize: 13.5 }}>{l(titles[a])}</text>
-            {SPOT_IDS.filter((s) => SPOTS[s].art === a).map((s) => {
-              const p = SPOTS[s];
-              const name = wrap(`${p.n} ${l(SELF_MARMA_MAPS[p.name])}`, 19);
-              const m = MARMAS.find((x) => x.id === p.marma)!;
-              const top = y;
-              y += (name.length + 1) * 13 + 4;
-              return (
-                <g key={s}>
-                  {name.map((ln, i) => <text key={i} x={x + 60} y={top + i * 13} textAnchor="middle" style={{ ...body, fontSize: 11.5 }}>{ln}</text>)}
-                  <text x={x + 60} y={top + name.length * 13} textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 11.5 }}>{sa(m, name.join(' '))}</text>
-                </g>
-              );
-            })}
+            {cols[c]!.map(({ s, name, top, m }) => (
+              <g key={s}>
+                {name.map((ln, i) => <text key={i} x={x + 60} y={top + i * LH} textAnchor="middle" style={{ ...body, fontSize: 11.5 }}>{ln}</text>)}
+                <text x={x + 60} y={top + name.length * LH} textAnchor="middle" lang={lang} style={{ ...iast, fontSize: 11.5 }}>{sa(m, name.join(' '))}</text>
+              </g>
+            ))}
           </g>
         );
       })}

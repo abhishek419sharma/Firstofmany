@@ -324,7 +324,7 @@ export function UpperYantras({ alt }: DiagramProps) {
 // ── 15.4 The correspondences ─────────────────────────────────────────
 export function ChakraCorrespondences({ alt }: DiagramProps) {
   const l = useL();
-  const { sa, lang } = useSanskrit();
+  const { sa, lang, hi } = useSanskrit();
   const { t } = useTranslation();
   const COL = { chakra: 12, element: 104, sense: 176, dosha: 242, vayu: 296 } as const;
   const MODERN = 234;
@@ -356,7 +356,7 @@ export function ChakraCorrespondences({ alt }: DiagramProps) {
             <path d={`M8 ${y}H352`} stroke="var(--line)" strokeWidth="1" />
             <text x={COL.chakra} y={mid} lang={lang} style={{ ...iast, fontWeight: 600, fontSize: 13, fill: INK }}>{sa(c)}</text>
             {el.map((ln, k) => (
-              <text key={k} x={COL.element} y={mid + (k - (el.length - 1) / 2) * 13} style={{ ...body, fontSize: 12.5 }}>{ln}</text>
+              <text key={k} x={COL.element} y={mid + (k - (el.length - 1) / 2) * (hi ? 15 : 13)} style={{ ...body, fontSize: 12.5 }}>{ln}</text>
             ))}
             <text x={COL.sense} y={mid} style={{ ...body, fontSize: 12.5 }}>{m.sense ? l(m.sense) : dash}</text>
             <text x={COL.dosha} y={mid} style={{ ...body, fontWeight: 600, fontSize: 12.5, fill: m.byElement ? `var(--${m.byElement}-text)` : INK }}>
@@ -366,7 +366,7 @@ export function ChakraCorrespondences({ alt }: DiagramProps) {
               <text x={COL.vayu} y={mid} style={{ ...body, fontSize: 12.5 }}>{dash}</text>
             ) : (
               vayus.map((v, k) => (
-                <text key={v} x={COL.vayu} y={mid + (k - (vayus.length - 1) / 2) * 13} lang={lang} style={{ ...iast, fontSize: 13 }}>
+                <text key={v} x={COL.vayu} y={mid + (k - (vayus.length - 1) / 2) * (hi ? 15 : 13)} lang={lang} style={{ ...iast, fontSize: 13 }}>
                   {v}{k < vayus.length - 1 ? ',' : ''}
                 </text>
               ))

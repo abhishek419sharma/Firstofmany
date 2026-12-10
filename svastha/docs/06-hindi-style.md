@@ -185,6 +185,12 @@ Use these words everywhere, so the interface, the outline and the lessons agree.
 | strength of mind, graded superior, medium, inferior | सत्त्व बल (मन का बल in plain wording); उत्तम, मध्यम, हीन |
 | modern / traditional / classical teaching | आधुनिक / पारंपरिक / शास्त्रीय मत |
 | rung (of the practice ladder); bowl (Three Bowls) | पायदान; कटोरा |
+| the five vayus (masculine) | प्राण, उदान, समान, अपान, व्यान; वायुओं |
+| ida, pingala, sushumna (in running text) | इड़ा, पिंगला, सुषुम्ना (the glossary keeps इडा, पिङ्गला, सुषुम्णा) |
+| vessel; ligament; pulse (to keep it apart from नाड़ी) | वाहिका; स्नायु; नब्ज़ |
+| seed syllable, seed sound (bija) | बीज मंत्र; the syllables themselves in Devanagari: लं, वं, रं, यं, हं, ॐ |
+| crimson; deep red; vermilion; indigo; violet | सुर्ख़ लाल; गहरा लाल; सिंदूरी; जामुनी; बैंगनी |
+| left, right (sides, not “correct”) | बायाँ, दायाँ (written into the content: “Right” elsewhere is सही) |
 
 The three doshas: **वात, पित्त, कफ** (never वाता, पिट्टा). Dosha pairs: वात-पित्त, पित्त-कफ, वात-कफ.
 

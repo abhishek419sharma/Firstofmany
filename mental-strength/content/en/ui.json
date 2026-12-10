@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "app": {
+    "name": "Mental Strength",
+    "loading": "Loading…",
+    "sos": "SOS",
+    "sosLabel": "SOS: get help now",
+    "settings": "Settings",
+    "back": "Back",
+    "home": "Today",
+    "progress": "Setup progress",
+    "storageWarning": "This browser isn’t saving your answers, maybe because it’s in private mode. They’ll be lost when you close the app.",
+    "loadError": "The app couldn’t load. Check your connection and try again.",
+    "retry": "Try again",
+    "notFound": "That page doesn’t exist.",
+    "goHome": "Go to the start"
+  },
+  "disclaimer": {
+    "short": "An educational tool, not therapy or medical advice. If you’re in danger, call {emergency} or your local emergency number.",
+    "shortNoNumber": "An educational tool, not therapy or medical advice. If you’re in danger, call your local emergency number."
+  },
+  "welcome": {
+    "eyebrow": "A 60-day practice",
+    "title": "Strong doesn’t mean unfeeling",
+    "lead": "Mental strength isn’t pushing feelings down or pretending not to care. In this app, it means:",
+    "points": [
+      "Feeling your emotions fully, without being controlled by them",
+      "Not taking criticism, rejection or other people’s opinions personally",
+      "Staying steady under pressure, and recovering fast from setbacks",
+      "Acting on your values, even when it’s uncomfortable"
+    ],
+    "body": "Each day takes about 10 minutes: one idea from psychology research, a question to reflect on, and one small action.",
+    "cta": "Begin"
+  },
+  "consent": {
+    "title": "Before you start",
+    "notTherapyTitle": "A learning tool, not therapy",
+    "notTherapyBody": "Mental Strength teaches skills from psychology research. It can’t diagnose anything, and it doesn’t replace a doctor, therapist or counsellor.",
+    "notCrisisTitle": "Not a crisis service",
+    "notCrisisBody": "If you’re ever in danger, or thinking about harming yourself, call {emergency} or a helpline. The SOS button at the top of every screen shows you who to call.",
+    "notCrisisBodyNoNumber": "If you’re ever in danger, or thinking about harming yourself, call your local emergency number or a helpline. The SOS button at the top of every screen shows you who to call.",
+    "countryLabel": "Your country, for helplines",
+    "countryHint": "You can change this at any time.",
+    "helplinePreview": "Your helpline: {name}, {number}",
+    "helplinePreviewNoNumber": "Your helplines: {name}",
+    "cta": "I understand"
+  },
+  "how": {
+    "title": "How it works",
+    "points": [
+      {
+        "title": "60 days, 6 phases",
+        "body": "Awareness, emotional control, thick skin, discomfort tolerance, resilience, and an unshakeable sense of who you are."
+      },
+      {
+        "title": "About 10 minutes a day",
+        "body": "Learn one idea, reflect on it, and try one action at the level you choose: easy, medium or hard. In the evening, check in."
+      },
+      {
+        "title": "Missed days are fine",
+        "body": "One new lesson unlocks each day. If you miss a day, a streak freeze covers it. You start with 2 and earn more as you go."
+      },
+      {
+        "title": "Private by design",
+        "body": "Your answers stay on this device. There’s no account, and nothing you write is sent anywhere."
+      },
+      {
+        "title": "First, a 3-minute check",
+        "body": "20 short statements about how you handle pressure. You’ll take it again on Day 30 and Day 60 to see what’s changed."
+      }
+    ],
+    "cta": "Start the check"
+  },
+  "check": {
+    "progress": "{n} of {total}",
+    "hint": "Go with your first instinct. There are no right or wrong answers."
+  },
+  "wellbeing": {
+    "title": "A short wellbeing check",
+    "body": [
+      "These 4 questions are optional. Doctors use them as a quick first check for low mood and anxiety.",
+      "They can’t diagnose anything. If your answers suggest that talking to someone could help, the app will say so."
+    ],
+    "cta": "Answer 4 questions",
+    "skip": "Skip",
+    "progress": "{n} of {total}"
+  },
+  "note": {
+    "title": "Thank you for answering honestly",
+    "body": [
+      "Your answers suggest the last two weeks have been hard.",
+      "These questions can’t tell what’s going on. But answers like yours are a good reason to talk to a doctor or a mental health professional, who can ask more and help properly.",
+      "You can use this app alongside that support."
+    ],
+    "helpLink": "See where to get support",
+    "cta": "Continue"
+  },
+  "results": {
+    "title": "Your starting point",
+    "titleLater": "Your scores",
+    "lead": "How you see yourself today, across the four parts of mental strength.",
+    "overall": "Overall",
+    "outOf": "out of 100",
+    "strongest": "Your strongest area today: {pillars}.",
+    "growth": "Most room to grow: {pillars}.",
+    "and": "and",
+    "allEqual": "Your four scores are level today.",
+    "mirror": "This is a mirror, not a diagnosis. Scores move with your mood and your week. You’ll take the check again on Day 30 and Day 60.",
+    "about": "The statements were written for this app, inspired by the 4C model of mental toughness (Clough, Earle & Sewell, 2002). It isn’t a validated psychological test.",
+    "takenOn": "Taken on {date}",
+    "tableCaption": "Scores out of 100",
+    "pillarHeader": "Area",
+    "scoreHeader": "Score",
+    "bandHeader": "Band",
+    "cta": "Continue"
+  },
+  "rhythm": {
+    "title": "Your daily rhythm",
+    "lead": "Choose when you’ll do each part of your day.",
+    "morningLabel": "Morning: learn and choose an action",
+    "eveningLabel": "Evening: check in",
+    "ifThenLabel": "Link it to something you already do (optional)",
+    "ifThenHint": "Plans like this make you more likely to follow through. Psychologists call them implementation intentions.",
+    "ifThenPlaceholder": "After I make my morning tea, I’ll open the app.",
+    "cta": "Finish setup"
+  },
+  "home": {
+    "title": "You’re all set",
+    "lead": "Your starting point is saved on this device.",
+    "dayEyebrow": "Day 1 of 60 · Awareness",
+    "dayTitle": "What mental strength really is",
+    "dayBody": "The daily lessons arrive in the next update of the app. When they do, you’ll start here.",
+    "scoresTitle": "Your starting point",
+    "seeDetails": "See details",
+    "rhythmTitle": "Your daily rhythm",
+    "morning": "Morning",
+    "evening": "Evening",
+    "plan": "Your plan",
+    "change": "Change",
+    "installTitle": "Add it to your home screen",
+    "installBody": "It opens full screen, like an app, and works offline.",
+    "installButton": "Install",
+    "installIos": "In Safari, tap Share, then Add to Home Screen. On iPhone this also keeps your answers safe, because Safari can clear data from websites you haven’t opened for a while.",
+    "supportTitle": "Support is there if you need it",
+    "supportBody": "Your wellbeing answers suggested that talking to a professional could help.",
+    "supportLink": "See where to get support"
+  },
+  "help": {
+    "title": "Get help now",
+    "lead": "You don’t have to handle this alone. Talking to someone can help, even if you’re not sure what to say.",
+    "emergencyTitle": "In danger right now?",
+    "emergencyBody": "If you might act on thoughts of harming yourself, or someone is in danger, call emergency services.",
+    "emergencyCall": "Call {number}",
+    "emergencyNone": "Call your local emergency number.",
+    "linesTitle": "Talk to someone",
+    "call": "Call {number}",
+    "callAlt": "Or call {number}",
+    "text": "Text {number}",
+    "website": "Website",
+    "opensNewTab": "(opens in a new tab)",
+    "trustedTitle": "Someone you trust",
+    "trustedCall": "Call {name}",
+    "trustedAdd": "Add a trusted contact",
+    "trustedHint": "A friend or family member you could call on a hard day.",
+    "countryLabel": "Helplines for",
+    "elsewhere": "Somewhere else? Find a helpline in your country at",
+    "verified": "Numbers checked on {date}.",
+    "safe": "I’m safe for now"
+  },
+  "settings": {
+    "title": "Settings",
+    "countryTitle": "Country and helplines",
+    "countryLabel": "Your country",
+    "rhythmTitle": "Daily rhythm",
+    "contactTitle": "Trusted contact",
+    "contactHint": "Shown on the help screen, so you can call them in one tap.",
+    "contactName": "Name",
+    "contactPhone": "Phone number",
+    "contactSave": "Save contact",
+    "contactRemove": "Remove contact",
+    "contactInvalid": "Enter a name and a phone number with at least 3 digits.",
+    "save": "Save",
+    "saved": "Saved",
+    "aboutTitle": "About",
+    "aboutBody": [
+      "Mental Strength is an educational tool. It teaches skills from established psychology research, such as cognitive behavioural therapy (CBT), acceptance and commitment therapy (ACT) and self-compassion.",
+      "It is not therapy, medical advice or a crisis service. If you’re struggling, please talk to a doctor or a mental health professional.",
+      "Every lesson names its sources and how strong the evidence is: strong, moderate or emerging."
+    ],
+    "privacyTitle": "Your data",
+    "privacyBody": [
+      "Everything you enter is stored only in this browser, on this device. There’s no account, no server and no tracking.",
+      "If you clear this browser’s data for this site, your answers are deleted too."
+    ],
+    "deleteButton": "Delete all my data",
+    "deleteConfirmTitle": "Delete everything?",
+    "deleteConfirmBody": "This permanently removes your answers, scores and settings from this device. It can’t be undone.",
+    "deleteConfirm": "Delete everything",
+    "deleteCancel": "Cancel",
+    "version": "Version {version}"
+  },
+  "regions": {
+    "label": "Country"
+  }
+}

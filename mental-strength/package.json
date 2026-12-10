@@ -1,0 +1,13 @@
+{
+  "name": "mental-strength",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A calm, research-based 60-day practice for mental strength. Installable web app and drop-in Web Component.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.js\" && node tests/check-content.js",
+    "check": "node tests/check-content.js",
+    "e2e": "node tests/e2e/run.cjs",
+    "serve": "node tests/e2e/serve.cjs 8080"
+  }
+}

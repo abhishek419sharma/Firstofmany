@@ -891,24 +891,38 @@ interface Day {
 
 interface Assessment {              // assessment.json
   version: number;
-  scale: string[];                  // 5 labels: "Not like me" … "Very like me"
+  prompt: string;                   // "How much is this like you?"
+  scale: { value: number; label: string }[];      // 1 "Not like me" … 5 "Very like me"
+  pillars: Record<Pillar, { name: string; summary: string }>;
+  pillarOrder: Pillar[];
+  bands: { id: string; min: number; label: string }[];   // "Room to grow" from 0, …
   items: { id: string; pillar: Pillar; text: string; reverse: boolean }[];
-  wellbeing: { id: "phq2" | "gad2"; items: string[]; flagAt: number }[];
+  wellbeing: {
+    stem: string;                   // "Over the last 2 weeks, how often …"
+    scale: { value: number; label: string }[];    // 0–3
+    screens: { id: "phq2" | "gad2"; flagAt: number; items: { id: string; text: string }[] }[];
+  };
 }
 
-interface HelplineRegion {          // helplines.json
-  region: string;                   // "IN", "US", …
-  emergency: string;                // "112"
-  lines: { name: string; phone?: string; sms?: string; url?: string;
-           hours: string; languages?: string[]; notes?: string }[];
-  verifiedOn: string;
+interface Helplines {               // helplines.json
+  verifiedOn: string;               // "2026-12-10"
+  defaultRegion: string;            // "IN"
+  regions: {
+    region: string;                 // "IN", "US", …, "OTHER"
+    name: string;
+    emergency: Dial | null;         // { dial: "112", label: "112" }
+    lines: { name: string; about?: string; hours?: string;
+             phone?: Dial; altPhone?: Dial; sms?: Dial; url?: string }[];
+  }[];
 }
+type Dial = { dial: string; label: string };   // dial goes in tel:/sms: links
 
 interface SafetyConfig {            // safety.json
-  patterns: { id: string; level: "crisis" | "distress"; lang: string; regex: string }[];
+  patterns: { id: string; level: "crisis" | "distress"; lang: string; regex: string }[];  // added in Phase 2
   messages: Record<string, string>;
   supportRules: { lowMood: number; lowMoodDays: number; windowDays: number;
-                  crisisRepeats: number; crisisWindowDays: number; screenFlagAt: number };
+                  crisisRepeats: number; crisisWindowDays: number };
+  // The PHQ-2/GAD-2 cut-off (flagAt) lives with the questions in assessment.json.
 }
 ```
 
@@ -959,6 +973,7 @@ interface Profile {                 // one record
   startedOn: string; region: string; timeZone: string;
   defaultLevel: Level;
   reminders: { morning?: string; evening?: string; via: "calendar" | "in-app" };
+  ifThen?: Text;                    // the daily-rhythm plan: "After I make my tea, I'll open the app"
   disclaimerAcceptedAt: string;
   contentVersion: string;
   trustedContact?: { name: string; phone: string };
@@ -966,7 +981,7 @@ interface Profile {                 // one record
 }
 
 interface AssessmentResult {
-  id: string; takenAt: string;
+  id: string; takenAt: string; date: string;   // date: the local calendar day
   kind: "baseline" | "day30" | "day60" | "extra";
   version: number;
   answers: Record<string, number>;          // item id → 1–5

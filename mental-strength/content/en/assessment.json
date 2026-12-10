@@ -1,0 +1,79 @@
+{
+  "id": "4c-check",
+  "version": 1,
+  "note": "Original items written for this app, inspired by the 4C model of mental toughness (Clough, Earle & Sewell, 2002). Not taken or adapted from the MTQ48 or any other questionnaire, and not a validated psychological test.",
+  "prompt": "How much is this like you?",
+  "scale": [
+    {"value": 1, "label": "Not like me"},
+    {"value": 2, "label": "A little like me"},
+    {"value": 3, "label": "Somewhat like me"},
+    {"value": 4, "label": "Mostly like me"},
+    {"value": 5, "label": "Very like me"}
+  ],
+  "pillars": {
+    "control": {
+      "name": "Control",
+      "summary": "Staying steady: handling your emotions, and feeling you can influence your life."
+    },
+    "commitment": {
+      "name": "Commitment",
+      "summary": "Following through: sticking with what matters when it gets boring or hard."
+    },
+    "challenge": {
+      "name": "Challenge",
+      "summary": "Leaning in: treating difficulty, failure and rejection as things you can learn from."
+    },
+    "confidence": {
+      "name": "Confidence",
+      "summary": "Self-trust: believing in yourself and speaking up, whatever others think."
+    }
+  },
+  "pillarOrder": ["control", "commitment", "challenge", "confidence"],
+  "bands": [
+    {"id": "growing", "min": 0, "label": "Room to grow"},
+    {"id": "building", "min": 45, "label": "Building"},
+    {"id": "strength", "min": 70, "label": "A strength"}
+  ],
+  "items": [
+    {"id": "ctl-1", "pillar": "control", "reverse": false, "text": "When something upsets me, I can still choose how I respond."},
+    {"id": "com-1", "pillar": "commitment", "reverse": false, "text": "When something matters to me, I follow through even when it gets boring or hard."},
+    {"id": "cha-1", "pillar": "challenge", "reverse": false, "text": "I see difficult situations as a chance to grow."},
+    {"id": "con-1", "pillar": "confidence", "reverse": false, "text": "I trust myself to handle whatever the day brings."},
+    {"id": "ctl-2", "pillar": "control", "reverse": true, "text": "One harsh comment can ruin my whole day."},
+    {"id": "com-2", "pillar": "commitment", "reverse": true, "text": "I tend to drop goals after the first real setback."},
+    {"id": "cha-2", "pillar": "challenge", "reverse": true, "text": "I avoid situations where I might be turned down or rejected."},
+    {"id": "con-2", "pillar": "confidence", "reverse": false, "text": "I can say what I think in a group, even if others might disagree."},
+    {"id": "ctl-3", "pillar": "control", "reverse": false, "text": "Under pressure, I can slow down enough to think clearly."},
+    {"id": "com-3", "pillar": "commitment", "reverse": false, "text": "I keep the promises I make to myself."},
+    {"id": "cha-3", "pillar": "challenge", "reverse": false, "text": "After a failure, I can look at what went wrong without tearing myself apart."},
+    {"id": "con-3", "pillar": "confidence", "reverse": true, "text": "Other people’s opinions of me decide how I feel about myself."},
+    {"id": "ctl-4", "pillar": "control", "reverse": false, "text": "I can feel angry or hurt without acting on it straight away."},
+    {"id": "com-4", "pillar": "commitment", "reverse": false, "text": "I know what I stand for, and it guides my choices."},
+    {"id": "cha-4", "pillar": "challenge", "reverse": true, "text": "Setbacks knock me off course for a long time."},
+    {"id": "con-4", "pillar": "confidence", "reverse": true, "text": "I find it hard to ask for what I want."},
+    {"id": "ctl-5", "pillar": "control", "reverse": true, "text": "I often feel my life is steered by things outside my control."},
+    {"id": "com-5", "pillar": "commitment", "reverse": true, "text": "I put things off when they make me uncomfortable."},
+    {"id": "cha-5", "pillar": "challenge", "reverse": false, "text": "I’m willing to feel uncomfortable to do something worthwhile."},
+    {"id": "con-5", "pillar": "confidence", "reverse": false, "text": "When someone criticises my work, I can keep it separate from my worth as a person."}
+  ],
+  "wellbeing": {
+    "note": "PHQ-2 (Kroenke, Spitzer & Williams, 2003) and GAD-2 (Kroenke et al., 2007). Standard wording; free to use without permission. Used only to suggest professional support, never as a diagnosis.",
+    "stem": "Over the last 2 weeks, how often have you been bothered by:",
+    "scale": [
+      {"value": 0, "label": "Not at all"},
+      {"value": 1, "label": "Several days"},
+      {"value": 2, "label": "More than half the days"},
+      {"value": 3, "label": "Nearly every day"}
+    ],
+    "screens": [
+      { "id": "phq2", "flagAt": 3, "items": [
+        {"id": "phq-1", "text": "Little interest or pleasure in doing things"},
+        {"id": "phq-2", "text": "Feeling down, depressed, or hopeless"}
+      ] },
+      { "id": "gad2", "flagAt": 3, "items": [
+        {"id": "gad-1", "text": "Feeling nervous, anxious or on edge"},
+        {"id": "gad-2", "text": "Not being able to stop or control worrying"}
+      ] }
+    ]
+  }
+}

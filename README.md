@@ -9,13 +9,13 @@ Live app: https://abhishek419sharma.github.io/Firstofmany/
 | --- | --- | --- |
 | 6:30 am | Morning | Jeera, saunf, methi and ajwain water; haldi, lemon and black pepper tea; soaked almonds, walnuts and anjeer |
 | 8:30 am | Breakfast | Egg-white veggie omelette (4 whites + 1 yolk, palak, onion, tomato); collagen protein shake with oats and flax; papaya with chia |
-| 1:30 pm | Lunch thali | Moong dal, dry bhindi, palak-methi saag, 2 jowar rotis, simple salad with pumpkin, sunflower and til seeds, low-fat dahi, amla chutney with no salt, grilled chicken tikka or grilled fish, chaas with flax, an omega-3 capsule |
+| 1:30 pm | Lunch thali | Moong dal, baingan bharta, palak-methi saag, 2 jowar rotis, simple salad with pumpkin, sunflower and til seeds, low-fat dahi, amla chutney with no salt, grilled chicken tikka or grilled fish, chaas with flax, an omega-3 capsule |
 | 4:30 pm | Fruit | Guava (or an apple, pear or orange) |
 | 7:00 pm | Isabgol | 2 tsp in a large glass of water (start with 1 tsp) |
 | 7:30 pm | Light dinner | Clear vegetable soup, paneer and mushroom tikka, roasted sweet potato, avocado salad with pumpkin and sunflower seeds, amla chutney. No dal or legumes |
 | 10:00 pm | Bedtime | Chamomile tea and magnesium |
 
-About 2,270 kcal, 156 g protein, 187 g carbohydrate, 81 g fat (80% of it unsaturated) and 84 g fibre a day, with 3½ tsp of oil and saturated fat under 7% of calories. Fish days have a little more protein. Every vitamin and mineral the app tracks meets what an adult man needs (ICMR-NIN 2020), with three exceptions. Vitamin D comes mainly from sunlight. Zinc and vitamin E reach about 90%. Vitamin B12 reaches 92% on chicken days, but averages 3.5 µg a day over the week. All of it is worked out from every ingredient.
+About 2,290 kcal, 156 g protein, 190 g carbohydrate, 81 g fat (80% of it unsaturated) and 86 g fibre a day, with 3½ tsp of oil and saturated fat under 7% of calories. Fish days have a little more protein. Every vitamin and mineral the app tracks meets what an adult man needs (ICMR-NIN 2020), with three exceptions. Vitamin D comes mainly from sunlight. Zinc and vitamin E reach about 90%. Vitamin B12 reaches 92% on chicken days, but averages 3.5 µg a day over the week. All of it is worked out from every ingredient.
 
 ## House rules
 - Gluten-free: jowar rotis and certified gluten-free oats. No maida.

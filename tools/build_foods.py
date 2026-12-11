@@ -71,7 +71,7 @@ FOODS = [
         "pufa": 2.3, "omega3": 0.1, "chol": 0, "calcium": 52, "iron": 4.25, "magnesium": 138, "potassium": 362,
         "zinc": 3.64, "vitA": 0, "vitC": 0, "vitD": 0, "vitE": 0.42, "folate": 32, "b12": 0},
      "USDA SR Legacy 08120 (oats, dry)"),
-    ("Bhindi", "Vegetables", None, ["D056"], {}, "IFCT D056"),
+    ("Baingan (brinjal)", "Vegetables", None, ["D031"], {}, "IFCT D031 (brinjal, all varieties)"),
     ("Palak", "Vegetables", None, ["C033"], {}, "IFCT C033"),
     ("Methi leaves", "Vegetables", None, ["C020"], {}, "IFCT C020"),
     ("Onion", "Vegetables", None, ["G017"], {}, "IFCT G017"),

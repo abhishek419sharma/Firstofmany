@@ -69,25 +69,37 @@ def dal_fill(size, rf):
     return cv.rgb
 
 
-def bhindi_fill(size, rf):
-    rng = rng_for("bhindi")
-    cv = base_fill(size, rf, (0.42, 0.34, 0.13), (0.27, 0.21, 0.07), 202, relief=3, spec=0.3)
+def bharta_fill(size, rf):
+    """Baingan bharta: a coarse, glossy mash of flame-roasted baingan with onion, tomato and coriander."""
+    rng = rng_for("bharta")
+    cv = base_fill(size, rf, (0.62, 0.43, 0.21), (0.40, 0.25, 0.11), 202, relief=8, scale=0.22, fine=0.05,
+                   fine_amp=0.16, spec=0.55, shin=40, fine_relief=0.8)
     c = size / 2
-    items = ["s"] * 34 + ["p"] * 16 + ["o"] * 10 + ["t"] * 4
-    rng.shuffle(items)
-    for it in items:
+    for _ in range(56):  # soft lumps of roasted flesh
+        x, y = in_disk(rng, rf * 0.9)
+        col = (0.58, 0.41, 0.20) if rng.random() < 0.55 else (0.36, 0.23, 0.10)
+        F.bit(cv, c + x, c + y, rf * rng.uniform(0.07, 0.14), rng, col, spec=0.45, amp=0.45, lift=0.35)
+    for _ in range(150):  # the seeds
         x, y = in_disk(rng, rf * 0.92)
-        if it == "s":
-            F.okra_slice(cv, c + x, c + y, rf * rng.uniform(0.30, 0.38), rng)
-        elif it == "p":
-            F.okra_piece(cv, c + x, c + y, rf * rng.uniform(0.45, 0.6), rng)
-        elif it == "o":
-            F.sliver(cv, c + x, c + y, rf * 0.3, rng, col=(0.80, 0.60, 0.35))
-        else:
-            F.bit(cv, c + x, c + y, rf * 0.1, rng, (0.80, 0.28, 0.10))
-    for _ in range(6):
-        x, y = in_disk(rng, rf * 0.7)
-        F.leaf(cv, c + x, c + y, rf * 0.15, rng)
+        F.bit(cv, c + x, c + y, rng.uniform(1.2, 2.2), rng, (0.24, 0.17, 0.08), spec=0.1, lift=0.15)
+    for _ in range(7):  # flakes of charred skin
+        x, y = in_disk(rng, rf * 0.85)
+        F.bit(cv, c + x, c + y, rf * rng.uniform(0.05, 0.08), rng, (0.20, 0.12, 0.16), amp=0.4, lift=0.3)
+    for _ in range(10):
+        x, y = in_disk(rng, rf * 0.8)
+        F.bit(cv, c + x, c + y, rf * rng.uniform(0.06, 0.09), rng, (0.82, 0.30, 0.13), lift=0.5)
+    for _ in range(9):
+        x, y = in_disk(rng, rf * 0.8)
+        F.sliver(cv, c + x, c + y, rf * 0.22, rng, col=(0.88, 0.74, 0.50))
+    for _ in range(14):
+        x, y = in_disk(rng, rf * 0.6)
+        F.cumin(cv, c + x, c + y, rf * 0.1, rng)
+    for _ in range(7):
+        x, y = in_disk(rng, rf * 0.65)
+        F.leaf(cv, c + x, c + y, rf * 0.16, rng)
+    for _ in range(10):
+        x, y = in_disk(rng, rf * 0.8)
+        F.droplet(cv, c + x, c + y, rf * rng.uniform(0.015, 0.035), col=(0.80, 0.58, 0.22))
     return cv.rgb
 
 
@@ -396,7 +408,7 @@ def scene_lunch(side):
     spot(name, "plate", TX, TY, TR - 1, W, H)
     KR = 100
     ring = 0.885 * TR - KR - 8
-    kat = {"dal": (-170, dal_fill, (0.9, 0.65, 0.2)), "bhindi": (-120, bhindi_fill, (0.4, 0.45, 0.15)),
+    kat = {"dal": (-170, dal_fill, (0.9, 0.65, 0.2)), "sabzi": (-120, bharta_fill, (0.45, 0.33, 0.15)),
            "saag": (-70, saag_fill, (0.2, 0.35, 0.1)), "dahi": (-20, dahi_fill, (0.95, 0.95, 0.92))}
     for i, (key, (deg, fn, tint)) in enumerate(kat.items()):
         x = TX + ring * math.cos(math.radians(deg))

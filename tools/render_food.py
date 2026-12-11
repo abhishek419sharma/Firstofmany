@@ -117,42 +117,6 @@ def julienne(cv, cx, cy, L, w, col, rng, spec=0.2):
     put(cv, cx, cy, m, alb, bevel=w / 2, lift=1.0, spec=spec, shin=30, cast=(0.3, 2, 2, 1.5))
 
 
-# ----------------------------------------------------------------- sabzi bits
-def okra_slice(cv, cx, cy, d, rng, brown=0.55):
-    s = int(d + 6)
-    U, V = rot(*grid(s, s), _ang(rng))
-    U = U / rng.uniform(0.65, 1.0)
-    R = d / 2
-    th = np.arctan2(V, U)
-    rho = np.hypot(U, V)
-    rr = R * (1 + 0.075 * np.cos(5 * th)) * (1 + 0.04 * rng.standard_normal())
-    m = np.clip(rr - rho + 0.5, 0, 1)
-    t = rho / rr
-    alb = solid((s, s), C(0.50, 0.60, 0.25))
-    alb = mix(alb, C(0.66, 0.70, 0.42), smooth(0.40, 0.05, t))
-    for k in range(5):
-        a = k * 2 * math.pi / 5 + math.pi / 5
-        dd = np.hypot(U - 0.52 * R * math.cos(a), V - 0.52 * R * math.sin(a))
-        alb = mix(alb, C(0.70, 0.73, 0.50), np.clip(0.21 * R - dd + 0.5, 0, 1))
-        alb = mix(alb, C(0.80, 0.80, 0.62), np.clip(0.10 * R - dd + 0.5, 0, 1))
-    alb = mix(alb, C(0.22, 0.38, 0.11), smooth(0.80, 0.94, t))
-    n = noise(s, s, max(2.5, d / 4), 3, _rng(rng))
-    alb = mix(alb, C(0.52, 0.42, 0.14), brown * smooth(0.45, 1.0, n))  # masala + roasting
-    alb = mix(alb, C(0.30, 0.20, 0.08), 0.5 * brown * smooth(0.82, 1.0, n) * smooth(0.6, 1, t))
-    put(cv, cx, cy, m, alb, bevel=R * 0.35, lift=0.9, spec=0.22, shin=22, cast=(0.32, 2, 3, 2))
-
-
-def okra_piece(cv, cx, cy, L, rng, brown=0.55):
-    s = int(L + 6)
-    U, V = rot(*grid(s, s), _ang(rng))
-    w = L * 0.34
-    m = m_ellipse(U, V, L / 2, w / 2) * np.clip((L / 2 - np.abs(U)) * 0.6 + 0.4, 0, 1)
-    alb = solid((s, s), C(0.30, 0.47, 0.15)) * (0.75 + 0.35 * np.cos(V / w * 9) ** 2)[..., None]
-    n = noise(s, s, max(3, L / 5), 3, _rng(rng))
-    alb = mix(alb, C(0.48, 0.40, 0.14), brown * smooth(0.4, 1, n))
-    put(cv, cx, cy, m, alb, bevel=w * 0.4, lift=1.0, spec=0.25, cast=(0.32, 2, 3, 2))
-
-
 def sliver(cv, cx, cy, L, rng, col=(0.86, 0.70, 0.48), k=0.9):
     s = int(L + 6)
     U, V = rot(*grid(s, s), _ang(rng))
